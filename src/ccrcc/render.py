@@ -19,7 +19,7 @@ from . import report_figures_m15 as F15
 from .m15_tables import build as build_m15
 from .report_help import HELP
 from .report_text import GLOSSARY, PLAIN, TOUR
-from .graph import GraphStore
+from .graph import GraphStore, load_coverage_declarations
 from .paths import PROCESSED, REPORTS
 
 ASSETS = Path(__file__).parent / "report_assets"
@@ -30,7 +30,7 @@ def anchor(ev_id: str) -> str:
     return "ev-" + "".join(c if c.isalnum() else "-" for c in ev_id)
 
 
-def collect_ids(f: dict) -> list[str]:
+def collect_ids(f: dict, extra_ids: list[str] | None = None) -> list[str]:
     ids: list[str] = []
     for p in f["narrative"].get("summary", []):
         ids += p["evidence_ids"]
@@ -53,7 +53,7 @@ def collect_ids(f: dict) -> list[str]:
         if isinstance(block, list):
             for row in block:
                 ids += row.get("evidence_ids", [])
-    return list(dict.fromkeys(ids))
+    return list(dict.fromkeys(ids + (extra_ids or [])))
 
 
 def evidence_view(e: dict) -> dict:
@@ -204,6 +204,10 @@ def evidence_view(e: dict) -> dict:
                   f"{e['protein_conf_pairs']} pairs) vs {e['protein_discovery_log2fc']} in discovery; replicates: {e['protein_replicates']}"
                   + (f"; phosphosites replicating {e['phosphosites_replicating']} of {e['phosphosites_significant_in_discovery']}"
                      if "phosphosites_measured_in_both" in e else ""))
+    elif t == "coverage_declaration":
+        link = e.get("url")
+        detail = (f"{e.get('slot_label') or e.get('slot')} [{e.get('classification')}]: {e.get('statement')} "
+                  f"(audit {e.get('audit_date') or e.get('date')}, {e.get('gwas_accession')})")
     return {"id": e["evidence_id"], "anchor": anchor(e["evidence_id"]), "type": t, "label": label,
             "link": link, "detail": detail}
 
@@ -256,7 +260,8 @@ def badges(f: dict) -> dict:
 def render(findings_path: Path, out: Path | None = None) -> Path:
     f = json.loads(findings_path.read_text(encoding="utf-8"))
     store = GraphStore()
-    ids = collect_ids(f)
+    coverage_decls = list(load_coverage_declarations().values())
+    ids = collect_ids(f, [d["evidence_id"] for d in coverage_decls])
     records = {e["evidence_id"]: e for e in store.get_evidence(ids)}
     for eid, e in records.items():  # chunk evidence: attach sentence text for display
         if e["type"] == "provenance":
@@ -352,6 +357,7 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
     from .protein_viewer import build as build_protein_viewer, script_json
     html_out = tpl.render(
         degradation=degradation_data,
+        coverage_decls=coverage_decls,
         candidate_evidence=build_candidate_evidence(cand),
         protein_json=script_json(build_protein_viewer(references=degradation_data["references"])),
         protein_library_js=(ASSETS / "3Dmol-min.js").read_text(encoding="utf-8"),
