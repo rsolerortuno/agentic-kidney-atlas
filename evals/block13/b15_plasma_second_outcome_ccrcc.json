@@ -1,0 +1,267 @@
+{
+  "milestone": "B15",
+  "date": "2026-12-24",
+  "atlas": "ccrcc",
+  "preregistered_in": "evals/history.md (this repository), commit 5f247fb, before the file was downloaded and before any estimate existed",
+  "label": "an outcome chosen after the first positive control failed: not independent of the failure, and it does not replace the original verdict",
+  "engine_sha256": "7174fe0a905edacf0ee0b6dd4ba7079a2a0135b38d7f38c2b9df0a4c7431cae0",
+  "outcomes": {
+    "first": {
+      "name": "clear cell renal cell carcinoma (Purdue 2024, GCST90320058; European, GRCh38, SAIGE)",
+      "n_cases": 14627,
+      "n_controls": 738190
+    },
+    "second": {
+      "name": "kidney cancer, all renal cell carcinoma (Purdue 2024, GCST90320057; European; 25,890 cases and 743,585 controls)",
+      "md5": "6770641cf969a07ecb7fc371ddde9d40",
+      "md5_verified": true,
+      "bytes": 527287388,
+      "n_total": 770648,
+      "n_cases": 25890,
+      "n_controls": 744758,
+      "variants": 13729611,
+      "variants_with_the_full_sample": 6896256,
+      "source": "maximum of the per-variant n_samples and n_cases columns of the GWAS file (the study table and the catalog do not give the split)"
+    }
+  },
+  "plasma_layer": {
+    "first": {
+      "genes_tested": 1705,
+      "significant_q05": 14,
+      "lambda_inflation": 1.327
+    },
+    "second": {
+      "genes_tested": 1704,
+      "significant_q05": 31,
+      "lambda_inflation": 1.365,
+      "instruments_used": 8793,
+      "credible_sets": 13581
+    }
+  },
+  "positive_control": {
+    "first_outcome_original_verdict": {
+      "recovered": 1,
+      "required": 2,
+      "met": false,
+      "items": [
+        {
+          "gene": "TYMP",
+          "estimate": true,
+          "n_instruments": 4,
+          "or_per_sd": 0.415,
+          "p": 7.25e-08,
+          "same_direction": true,
+          "recovered": true
+        },
+        {
+          "gene": "UMOD",
+          "estimate": true,
+          "n_instruments": 10,
+          "or_per_sd": 1.035,
+          "p": 0.538,
+          "same_direction": true,
+          "recovered": false
+        },
+        {
+          "gene": "USP28",
+          "estimate": false,
+          "n_instruments": null,
+          "or_per_sd": null,
+          "p": null,
+          "same_direction": null,
+          "recovered": false
+        }
+      ]
+    },
+    "second_outcome": {
+      "items": [
+        {
+          "gene": "TYMP",
+          "estimate": true,
+          "n_instruments": 4,
+          "or_per_sd": 0.481,
+          "p": 6.35e-09,
+          "same_direction": true,
+          "recovered": true
+        },
+        {
+          "gene": "UMOD",
+          "estimate": true,
+          "n_instruments": 10,
+          "or_per_sd": 1.081,
+          "p": 0.0884,
+          "same_direction": true,
+          "recovered": false
+        },
+        {
+          "gene": "USP28",
+          "estimate": false,
+          "n_instruments": null,
+          "or_per_sd": null,
+          "p": null,
+          "same_direction": null,
+          "recovered": false
+        }
+      ],
+      "recovered": 1,
+      "required": 2,
+      "met": false,
+      "verdict": "not met"
+    }
+  },
+  "agreement_of_the_two_outcomes": {
+    "genes_tested_in_both": 1704,
+    "spearman_rho_of_the_betas": 0.7364,
+    "pearson_r_of_the_betas": 0.5109,
+    "same_sign": 1372,
+    "same_sign_among_the_genes_significant_in_the_first": [
+      14,
+      14
+    ],
+    "median_standard_error_ratio_second_over_first": 0.776,
+    "expected_ratio_from_the_cases": 0.752
+  },
+  "significant_in_the_second_and_not_in_the_first": [
+    {
+      "gene": "PDIA4",
+      "or_per_sd": 3.125,
+      "p": 4.38e-06,
+      "q": 0.00124,
+      "n_instruments": 1
+    },
+    {
+      "gene": "ITGAV",
+      "or_per_sd": 0.702,
+      "p": 4.62e-05,
+      "q": 0.00787,
+      "n_instruments": 8
+    },
+    {
+      "gene": "PAG1",
+      "or_per_sd": 2.524,
+      "p": 8.84e-05,
+      "q": 0.0116,
+      "n_instruments": 2
+    },
+    {
+      "gene": "PKLR",
+      "or_per_sd": 0.963,
+      "p": 0.000137,
+      "q": 0.0167,
+      "n_instruments": 2
+    },
+    {
+      "gene": "SCAMP3",
+      "or_per_sd": 0.961,
+      "p": 0.000164,
+      "q": 0.0186,
+      "n_instruments": 1
+    },
+    {
+      "gene": "SEMA4D",
+      "or_per_sd": 1.526,
+      "p": 0.000175,
+      "q": 0.0186,
+      "n_instruments": 3
+    },
+    {
+      "gene": "TFPI",
+      "or_per_sd": 1.202,
+      "p": 0.000227,
+      "q": 0.0216,
+      "n_instruments": 16
+    },
+    {
+      "gene": "BCL2L15",
+      "or_per_sd": 0.711,
+      "p": 0.000228,
+      "q": 0.0216,
+      "n_instruments": 2
+    },
+    {
+      "gene": "CRIM1",
+      "or_per_sd": 0.643,
+      "p": 0.000319,
+      "q": 0.028,
+      "n_instruments": 3
+    },
+    {
+      "gene": "PARP1",
+      "or_per_sd": 1.831,
+      "p": 0.000329,
+      "q": 0.028,
+      "n_instruments": 1
+    },
+    {
+      "gene": "PROS1",
+      "or_per_sd": 1.608,
+      "p": 0.000377,
+      "q": 0.0299,
+      "n_instruments": 8
+    },
+    {
+      "gene": "CD79B",
+      "or_per_sd": 0.939,
+      "p": 0.000394,
+      "q": 0.0299,
+      "n_instruments": 2
+    },
+    {
+      "gene": "MEGF11",
+      "or_per_sd": 1.528,
+      "p": 0.000404,
+      "q": 0.0299,
+      "n_instruments": 4
+    },
+    {
+      "gene": "TYRO3",
+      "or_per_sd": 1.087,
+      "p": 0.000453,
+      "q": 0.0312,
+      "n_instruments": 29
+    },
+    {
+      "gene": "KIR3DL2",
+      "or_per_sd": 1.121,
+      "p": 0.000457,
+      "q": 0.0312,
+      "n_instruments": 3
+    },
+    {
+      "gene": "CD300LG",
+      "or_per_sd": 1.027,
+      "p": 0.000552,
+      "q": 0.0362,
+      "n_instruments": 4
+    },
+    {
+      "gene": "DAPP1",
+      "or_per_sd": 1.685,
+      "p": 0.000574,
+      "q": 0.0362,
+      "n_instruments": 1
+    },
+    {
+      "gene": "DNMBP",
+      "or_per_sd": 3.708,
+      "p": 0.000623,
+      "q": 0.0379,
+      "n_instruments": 2
+    },
+    {
+      "gene": "TACSTD2",
+      "or_per_sd": 0.933,
+      "p": 0.000649,
+      "q": 0.0382,
+      "n_instruments": 9
+    },
+    {
+      "gene": "SULT1A1",
+      "or_per_sd": 0.43,
+      "p": 0.000857,
+      "q": 0.0471,
+      "n_instruments": 9
+    }
+  ],
+  "not_done": "no other layer against the second outcome; no colocalisation; nothing enters the lists, the lights, the convergence scores or the graph"
+}
