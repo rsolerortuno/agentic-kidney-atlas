@@ -345,8 +345,13 @@ def genetic_table(d: pd.DataFrame) -> pd.DataFrame:
     drivers = mut[(mut.padj < 0.05) & (mut.freq >= SOMATIC_MIN_FREQ)].sort_values("freq", ascending=False)
     for g, r in drivers.iterrows():
         rows.append({"gene": g, "kind": "somatic driver", "tier": "C", "layer": "CPTAC + TCGA-KIRC", "or_per_sd": None, "q": float(r.padj), "colocalises": None, "direction": f"mutated in {r.freq:.0%} of tumours", "tumour_replicated_increase": None, "window": None})
-    t = pd.DataFrame(rows)
-    return t.sort_values(["tier", "kind", "q"]).reset_index(drop=True)
+    return order_genetic(pd.DataFrame(rows))
+
+
+def order_genetic(t: pd.DataFrame) -> pd.DataFrame:
+    """Tier, kind, then q. Genes of one locus share their instrument, so they can tie on tier and q (PMF1 and its read-through PMF1-BGLAP do): a plain symbol then goes before a
+    hyphenated one and the rest is alphabetical, so that the representative of a window is not a read-through transcript and the order does not depend on chance (B15)."""
+    return t.assign(_hyphen=t["gene"].str.contains("-")).sort_values(["tier", "kind", "q", "_hyphen", "gene"], kind="stable").drop(columns="_hyphen").reset_index(drop=True)
 
 
 def calibration(d: pd.DataFrame, ls: dict[str, pd.DataFrame]) -> dict:

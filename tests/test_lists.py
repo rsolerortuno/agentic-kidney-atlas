@@ -123,3 +123,9 @@ def test_best_mr_has_three_views_and_the_directional_one_has_no_splicing_layer(t
 def test_the_direction_column_does_not_read_a_splicing_exposure():
     assert L.mr_direction("kidney_tissue_sqtl", 1.3) == L.mr_direction("kidney_tissue_tuqtl", 0.7) == "splicing estimate: direction not interpretable"
     assert L.mr_direction("plasma", 1.3) == "a higher level raises ccRCC risk" and L.mr_direction("immune_cell", 0.7) == "a higher level lowers ccRCC risk"
+
+
+def test_genes_tied_on_tier_and_q_are_ordered_by_a_rule_that_prefers_the_gene_to_its_read_through():
+    t = pd.DataFrame({"gene": ["PMF1-BGLAP", "PMF1", "ABC", "ZZZ"], "tier": ["B", "B", "B", "A"], "kind": "germline MR", "q": [4.2e-16, 4.2e-16, 1e-9, 0.5]})
+    assert L.order_genetic(t).gene.tolist() == ["ZZZ", "PMF1", "PMF1-BGLAP", "ABC"]          # tier first, then q, then a plain symbol before a hyphenated one
+    assert L.order_genetic(t.iloc[::-1]).gene.tolist() == L.order_genetic(t).gene.tolist()    # the order does not depend on the input order
