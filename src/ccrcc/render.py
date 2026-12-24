@@ -19,7 +19,7 @@ from . import report_figures_m15 as F15
 from .m15_tables import build as build_m15
 from .report_help import HELP
 from .report_text import PLAIN, NAV, NAV_TEXT
-from .graph import GraphStore
+from .graph import GraphStore, load_coverage_declarations
 from .paths import PROCESSED, REPORTS
 
 ASSETS = Path(__file__).parent / "report_assets"
@@ -53,6 +53,7 @@ def collect_ids(f: dict) -> list[str]:
         if isinstance(block, list):
             for row in block:
                 ids += row.get("evidence_ids", [])
+    ids += [d["evidence_id"] for d in load_coverage_declarations().values()]  # B13-M59: declared coverage gaps
     return list(dict.fromkeys(ids))
 
 
@@ -143,6 +144,9 @@ def evidence_view(e: dict) -> dict:
         exs = ", ".join(f"{x['cell_group']} ({x['in_situ_contribution']}; corrected share {x['composition_corrected_share']})"
                         for x in e["in_situ_expressers"]) or "none"
         detail = f"{e['gene']} in situ ({e['n_high_spots']} high spots, {e['n_sections']} sections): expressed by {exs}; enriched neighbours {nbs}"
+    elif t == "coverage_declaration":
+        detail = (f"{e.get('slot_label') or e.get('slot')} [{e.get('classification')}]: {e.get('statement')} "
+                  f"(audit {e.get('audit_date') or e.get('date')}; {e.get('reference')})")
     elif t == "somatic_recurrence":
         detail = (f"{e['gene']}: nonsynonymous mutation in {e['mutated_patients']}/{e['patients']} tumours "
                   f"(CPTAC {e['cptac_mutated']}, TCGA {e['tcga_mutated']}); observed/expected {e['obs_exp']} for "
@@ -377,6 +381,7 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
         profiles=profiles, profile_weights=f["convergence"].get("profile_weights") or {}, evals=evals, layers=layers,
         m15=m15, grade_caption=grade_caption, viewer_b64=gzip_b64(viewer_json), release=RELEASE,
         ab=build_agents_benchmark(),
+        coverage_decls=list(load_coverage_declarations().values()),
         nav=NAV, nav_text=NAV_TEXT,
     )
     out = out or REPORTS / "ccrcc_report.html"

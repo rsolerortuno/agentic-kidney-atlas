@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "milestone": "B13-M59",
+  "atlas": "ccrcc",
+  "mondo_id": "MONDO:0005005",
+  "audit_date": "2026-12-24",
+  "note": "Read-only provenance registry of coverage_declaration records resolved alongside the frozen data/graph/kg.sqlite without mutating the SQLite database.",
+  "declarations": [
+    {
+      "evidence_id": "EV:coverage_declaration:61eeb7ae4f89",
+      "type": "coverage_declaration",
+      "source": "COVERAGE_AUDIT:B13-M59",
+      "date": "2026-12-24",
+      "built_at": "2026-12-24",
+      "source_date": "2026-12-24",
+      "source_date_kind": "release_version",
+      "atlas": "ccrcc",
+      "slot": "germline_mr_somatic_target",
+      "slot_label": "Germline Mendelian randomisation as the somatic therapeutic-target slot",
+      "classification": "not_applicable_construct",
+      "audit_date": "2026-12-24",
+      "reference": "docs/ccrcc-mr-audit.md (colitis repository, M40); docs/coverage-standard.md",
+      "statement": "The data exist: the ccRCC GWAS GCST90320058 (Purdue et al. 2024, PMID 38671320; 752,817 European-ancestry participants; GRCh38, GWAS-SSF) is downloadable without registration (HTTP 200 on 2026-12-24, MD5 d570db0decf89e52566ac3d7d514fc48), and plasma cis-pQTL instruments exist (UKB-PPP, 1,693 proteins). The layer measures a different construct: germline MR on a case-control GWAS estimates the lifelong inherited risk of developing a tumour, not the somatic state of an established VHL-inactivated tumour, whose expression is not determined by the germline. This slot is therefore filled by somatic evidence instead: DepMap CRISPR dependency (24 ccRCC lines), somatic recurrence of VHL, PBRM1, BAP1 and SETD2, tumour-surface handles (CA9, CD70, ENPP3) and treatment-response cohorts. If the question were widened to aetiology or prevention this layer would become applicable, and that separate slot is declared below."
+    },
+    {
+      "evidence_id": "EV:coverage_declaration:56ef35945961",
+      "type": "coverage_declaration",
+      "source": "COVERAGE_AUDIT:B13-M59",
+      "date": "2026-12-24",
+      "built_at": "2026-12-24",
+      "source_date": "2026-12-24",
+      "source_date_kind": "release_version",
+      "atlas": "ccrcc",
+      "slot": "germline_etiology_mr",
+      "slot_label": "Germline aetiology / prevention slot (plasma pQTL, kidney-tissue eQTL, circulating immune-cell sc-eQTL against the ccRCC GWAS)",
+      "classification": "not_implemented",
+      "audit_date": "2026-12-24",
+      "reference": "evals/history.md (Block 13 pre-registration); docs/coverage-standard.md",
+      "statement": "A germline aetiology slot answers a different question from the somatic target slot: which protein or transcript causes the risk of developing ccRCC. It is valid for this disease class and its inputs are public (GCST90320058; UKB-PPP and Sun 2018 pQTL; GTEx v10 kidney cortex eQTL, n = 106 donors, against n = 497 for colon in the colitis atlas; five circulating immune-cell sc-eQTL projects). It is declared not_implemented at this audit date and is built in B13-M65 with positive controls TYMP, UMOD and USP28 fixed beforehand."
+    },
+    {
+      "evidence_id": "EV:coverage_declaration:d73206fd6740",
+      "type": "coverage_declaration",
+      "source": "COVERAGE_AUDIT:B13-M59",
+      "date": "2026-12-24",
+      "built_at": "2026-12-24",
+      "source_date": "2026-12-24",
+      "source_date_kind": "release_version",
+      "atlas": "ccrcc",
+      "slot": "kidney_cell_sceqtl",
+      "slot_label": "Kidney cell-type single-cell eQTL",
+      "classification": "unavailable_data",
+      "audit_date": "2026-12-24",
+      "reference": "Open Targets 26.09 study table (data/raw/extra/ot_study.parquet, colitis repository); PubMed search 2026-12-24",
+      "statement": "No kidney sc-eQTL exists in the sources checked on 2026-12-24. The Open Targets 26.09 study table holds 114,263 sceqtl studies from 7 projects (OTAR2057_IBDverse, Cytoimmgen, OneK1K, Nathan_2022, Jerber_2021, Perez_2022, Randolph_2021) and none is renal; the PubMed search for single-nucleus kidney eQTL returned no peer-reviewed kidney release. A single-nucleus multiome eQTL/caQTL resource for 94 kidneys is announced by the Susztak laboratory, but its peer-reviewed status could not be confirmed, so it is recorded as a candidate to review and not as data."
+    }
+  ]
+}

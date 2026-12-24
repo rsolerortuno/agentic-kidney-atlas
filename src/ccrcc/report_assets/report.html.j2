@@ -605,6 +605,15 @@ These checks do not constitute complete scientific validation.{% endif %}
 <li>The pocket-based scores are only a heuristic for ordering sites in one protein. This version does not extend them.</li>
 <li>"Undrugged" now uses Open Targets and ChEMBL, but not company pipelines, trial registries or full patent text.</li>
 </ul>
+{% if coverage_decls %}
+<h2>Coverage declarations (two-atlas standard)</h2>
+<p class="small">Formal coverage-standard provenance records (<code>reproducibility/coverage_declarations.json</code>) separating slots that do not apply to this disease class from slots that are valid but not built and from data that do not exist. Each one states what it is, why, and what fills the slot instead.</p>
+<ul class="roadmap">
+{% for d in coverage_decls %}
+<li class="claim" data-evidence="{{ d.evidence_id }}"><strong>{{ d.slot_label }}</strong> <span class="tag">{{ d.classification }}</span> — {{ d.statement }} {{ [d.evidence_id] | cite | safe }}</li>
+{% endfor %}
+</ul>
+{% endif %}
 <h2>Evidence ({{ evidence | length }} records cited)</h2>
 <div class="filters"><input class="search" id="esearch" type="search" placeholder="Filter evidence (gene, type, id)" aria-label="Filter evidence records"><span class="small" id="ecount"></span></div>
 <div id="evlist">
