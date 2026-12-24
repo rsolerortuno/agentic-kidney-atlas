@@ -3,6 +3,7 @@ import json
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from ccrcc import lists as L
 
@@ -82,3 +83,43 @@ def test_the_recorded_summary_is_twenty_genes_in_four_lists_each_inside_its_list
     s = json.loads((L.SUMMARY).read_text(encoding="utf-8"))
     assert s["per_list"] == 5 and s["decision_pool_size"] == 20 and set(s["decision_pool"]) == {"first", "known", "repurposing", "genetic"}
     assert all(len(v) == 5 for v in s["decision_pool"].values())
+
+
+def test_a_splicing_estimate_is_a_sentence_never_a_colour():
+    spl = {"spl_q": 1e-8, "spl_or": 1.3, "spl_coloc": True, "spl_layer": "kidney_tissue_sqtl"}
+    for base in ({}, {"mr_q": 0.4, "mr_coloc": False, "mr_or": 1.0, "mr_layer": "plasma", "mr_tested": "plasma"},
+                 {"mr_q": 1e-5, "mr_coloc": True, "mr_or": 1.3, "mr_layer": "plasma", "mr_tested": "plasma"},
+                 {"mr_q": 1e-5, "mr_coloc": True, "mr_or": 0.4, "mr_layer": "immune_cell", "mr_tested": "immune_cell, plasma"}):
+        without, with_ = L.l_genetics(base), L.l_genetics({**base, **spl})
+        assert with_[0] == without[0]                                              # the colour is the same with or without the splicing estimate
+        assert "splicing estimate (kidney_tissue_sqtl): OR 1.30 per SD" in with_[1] and "does not set the colour" in with_[1]
+        assert "splicing" not in without[1]
+    assert "splicing" not in L.l_genetics({"spl_q": 0.3, "spl_or": 1.1, "spl_coloc": False, "spl_layer": "kidney_tissue_sqtl"})[1]     # not significant: no sentence
+    assert "splicing" not in L.l_genetics({"spl_q": np.nan, "spl_layer": np.nan})[1]                                                 # absent: no sentence
+    # a splicing layer handed in as the strongest estimate cannot colour the light either
+    assert L.l_genetics({"mr_q": 1e-9, "mr_coloc": True, "mr_or": 2.0, "mr_layer": "kidney_tissue_tuqtl"})[0] == "grey"
+    # a gene with no instrument in the layers that set the colour and a splicing estimate is grey, and the text says what it has
+    col, txt = L.l_genetics(spl)
+    assert col == "grey" and "no genetic instrument (plasma, kidney tissue, immune cells)" in txt and "splicing estimate" in txt
+    # the amber text names the layers that were tested, so it never claims that a gene with a splicing estimate has no effect anywhere
+    assert "tested without effect in immune_cell, plasma" in L.l_genetics({"mr_q": 0.4, "mr_coloc": False, "mr_or": 1.0, "mr_layer": "plasma", "mr_tested": "immune_cell, plasma"})[1]
+
+
+def test_best_mr_has_three_views_and_the_directional_one_has_no_splicing_layer(tmp_path, monkeypatch):
+    def layer(name, rows):
+        pd.DataFrame(rows, columns=["gene", "or_per_sd", "q", "colocalises", "layer", "lead_instrument"]).to_parquet(tmp_path / f"germline_mr_{name}.parquet")
+    layer("plasma", [("A", 1.2, 0.2, False, "plasma", "rs1"), ("B", 1.2, 0.01, True, "plasma", "rs2")])
+    layer("kidney_tissue_sqtl", [("A", 0.8, 1e-9, True, "kidney_tissue_sqtl", "rs3"), ("C", 1.1, 0.03, False, "kidney_tissue_sqtl", "rs4")])
+    monkeypatch.setattr(L, "PROCESSED", tmp_path)
+    allv, direc, spl = L.best_mr(), L.best_mr("directional"), L.best_mr("splicing")
+    assert set(allv.index) == {"A", "B", "C"} and allv.at["A", "mr_layer"] == "kidney_tissue_sqtl"      # the five-layer rule of the genetics-first list keeps splicing
+    assert allv.at["A", "mr_tested"] == "kidney_tissue_sqtl, plasma"
+    assert set(direc.index) == {"A", "B"} and direc.at["A", "mr_layer"] == "plasma" and direc.at["A", "mr_tested"] == "plasma"
+    assert set(spl.index) == {"A", "C"} and set(spl.mr_layer) == {"kidney_tissue_sqtl"}
+    with pytest.raises(ValueError):
+        L.best_mr("other")
+
+
+def test_the_direction_column_does_not_read_a_splicing_exposure():
+    assert L.mr_direction("kidney_tissue_sqtl", 1.3) == L.mr_direction("kidney_tissue_tuqtl", 0.7) == "splicing estimate: direction not interpretable"
+    assert L.mr_direction("plasma", 1.3) == "a higher level raises ccRCC risk" and L.mr_direction("immune_cell", 0.7) == "a higher level lowers ccRCC risk"

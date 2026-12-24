@@ -24,6 +24,7 @@ TOP = 10
 PER_LIST = 5                      # k = 20 over the four lists
 SAFE_NTPM, SAFE_NTPM_AMBER = 50.0, 150.0
 SOMATIC_MIN_FREQ = 0.05
+SPLICING_LAYERS = ("kidney_tissue_sqtl", "kidney_tissue_tuqtl")     # B15: a sentence in the genetics light, never its colour
 STAGE_GREEN = {"APPROVAL", "PHASE_4"}
 STAGE_AMBER = {"PHASE_3", "PHASE_2_3", "PHASE_2"}
 
@@ -96,10 +97,27 @@ def l_cell(x: dict) -> tuple[str, str]:
     return "amber", txt + ("; a different group dominates in Zhang 2021" if agree is not None and not bool(agree) else "; not confirmed in Zhang 2021")
 
 
+def _splicing_note(x: dict) -> str:
+    """B15: a splicing estimate at q < 0.05 is written in the text of the light, never in its colour (the sign of a splicing exposure does not say whether inhibiting the gene helps)."""
+    q = _num(x.get("spl_q"))
+    if q is None or q >= 0.05:
+        return ""
+    co = "colocalises" if bool(_num(x.get("spl_coloc"))) else "no colocalisation"
+    return (f"splicing estimate ({x['spl_layer']}): OR {x['spl_or']:.2f} per SD, q {q:.1e}, {co}; the direction of a splicing exposure is not read as inhibition, "
+            "so it does not set the colour")
+
+
+def mr_direction(layer: str, odds: float) -> str:
+    """The direction of an MR estimate; a splicing exposure has none that can be read as inhibition (B15)."""
+    if layer in SPLICING_LAYERS:
+        return "splicing estimate: direction not interpretable"
+    return "a higher level raises ccRCC risk" if odds > 1 else "a higher level lowers ccRCC risk"
+
+
 def l_genetics(x: dict) -> tuple[str, str]:
     found = []                                                     # (light, detail)
     q = _num(x.get("mr_q"))
-    if q is not None:
+    if q is not None and x.get("mr_layer") not in SPLICING_LAYERS:  # B15: a splicing layer never sets the colour
         if q < 0.05 and bool(x.get("mr_coloc")):
             up = x["mr_or"] > 1
             found.append(("green" if up else "red", f"germline MR ({x['mr_layer']}): OR {x['mr_or']:.2f} per SD, q {q:.1e}, colocalises; "
@@ -107,18 +125,19 @@ def l_genetics(x: dict) -> tuple[str, str]:
         elif q < 0.05:
             found.append(("amber", f"germline MR ({x['mr_layer']}): q {q:.1e}, no colocalisation"))
         else:
-            found.append(("amber", "germline MR tested without effect (scores 0)"))
+            found.append(("amber", f"germline MR tested without effect in {x.get('mr_tested') or 'the layers read'} (scores 0)"))
     og = _num(x.get("ot_genetic"))
     if og is not None and og > 0:
         found.append(("green" if og >= 0.5 else "amber", f"Open Targets germline association {og:.2f}"))
     mp, mf = _num(x.get("mut_padj")), _num(x.get("mut_freq"))
     if mp is not None and mp < 0.05 and mf is not None and mf >= SOMATIC_MIN_FREQ:
         found.append(("green", f"recurrent somatic mutation in {mf:.0%} of tumours (q {mp:.1e})"))
+    note = _splicing_note(x)
     for want in ("green", "red", "amber"):
         hit = [d for light, d in found if light == want]
         if hit:
-            return want, "; ".join(hit)
-    return "grey", "no genetic instrument or recurrent mutation"
+            return want, "; ".join(hit + ([note] if note else []))
+    return "grey", "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation" + (f"; {note}" if note else "")
 
 
 def l_druggable(x: dict) -> tuple[str, str]:
@@ -219,8 +238,11 @@ def experiment(x: dict, repurposing: bool = False) -> str:
 
 
 # ---- inputs ---------------------------------------------------------------------------------------------------------------------------------------------------
-def best_mr() -> pd.DataFrame:
-    """One row per gene: the strongest germline MR estimate over the five aetiology layers (colocalising and significant first, then smallest q)."""
+def best_mr(which: str = "all") -> pd.DataFrame:
+    """One row per gene: the strongest germline MR estimate (colocalising and significant first, then smallest q).
+
+    which = "all": the five aetiology layers (the genetics-first list, whose rule of B14 is unchanged); "directional": without the two splicing layers (the colour of the
+    genetics light, B15); "splicing": only the two splicing layers (the sentence in the light). `mr_tested` lists the layers in which the gene was tested, in that selection."""
     frames = []
     for f in sorted(PROCESSED.glob("germline_mr_*.parquet")):
         if f.stem.endswith("_instruments"):
@@ -228,13 +250,21 @@ def best_mr() -> pd.DataFrame:
         t = pd.read_parquet(f, columns=["gene", "or_per_sd", "q", "colocalises", "layer", "lead_instrument"])
         t["colocalises"] = t["colocalises"].fillna(False).astype(bool)
         frames.append(t)
+    cols = ["mr_or", "mr_q", "mr_coloc", "mr_layer", "mr_lead", "mr_tested"]
+    if which not in ("all", "directional", "splicing"):
+        raise ValueError(f"which must be all, directional or splicing, not {which!r}")
     if not frames:
-        return pd.DataFrame(columns=["gene", "mr_or", "mr_q", "mr_coloc", "mr_layer", "mr_lead"]).set_index("gene")
+        return pd.DataFrame(columns=["gene"] + cols).set_index("gene")
     t = pd.concat(frames)
+    if which == "directional":
+        t = t[~t.layer.isin(SPLICING_LAYERS)]
+    elif which == "splicing":
+        t = t[t.layer.isin(SPLICING_LAYERS)]
+    tested = t.groupby("gene").layer.agg(lambda s: ", ".join(sorted(set(s)))).rename("mr_tested")
     t["sig_coloc"] = (t.q < 0.05) & t.colocalises
     t["sig"] = t.q < 0.05
-    t = t.sort_values(["sig_coloc", "sig", "q"], ascending=[False, False, True]).drop_duplicates("gene")
-    return t.rename(columns={"or_per_sd": "mr_or", "q": "mr_q", "colocalises": "mr_coloc", "layer": "mr_layer", "lead_instrument": "mr_lead"}).set_index("gene")[["mr_or", "mr_q", "mr_coloc", "mr_layer", "mr_lead"]]
+    t = t.sort_values(["sig_coloc", "sig", "q"], ascending=[False, False, True]).drop_duplicates("gene").merge(tested, left_on="gene", right_index=True)
+    return t.rename(columns={"or_per_sd": "mr_or", "q": "mr_q", "colocalises": "mr_coloc", "layer": "mr_layer", "lead_instrument": "mr_lead"}).set_index("gene")[cols]
 
 
 def inputs() -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -254,7 +284,9 @@ def inputs() -> tuple[pd.DataFrame, pd.DataFrame]:
     mouse = pd.read_parquet(PROCESSED / "mouse_kidney.parquet")[["gene", "kidney_genotypes", "kidney_neoplasia_genotypes"]]
     for t in (rep, cp, sc, mut, mouse):
         d = d.merge(t.drop_duplicates("gene"), on="gene", how="left")
-    d = d.merge(best_mr().reset_index(), on="gene", how="left")
+    d = d.merge(best_mr("directional").reset_index(), on="gene", how="left")                 # the colour of the genetics light: no splicing layer (B15)
+    spl = best_mr("splicing").rename(columns={"mr_or": "spl_or", "mr_q": "spl_q", "mr_coloc": "spl_coloc", "mr_layer": "spl_layer"}).reset_index()
+    d = d.merge(spl[["gene", "spl_or", "spl_q", "spl_coloc", "spl_layer"]], on="gene", how="left")     # the sentence about splicing
     d = d.merge(conv[["gene", "n_literature", "rank_convergence", "rank_data_only"]], on="gene", how="left")
     return d, conv
 
@@ -308,7 +340,7 @@ def genetic_table(d: pd.DataFrame) -> pd.DataFrame:
         up_rep = x.gene in disc.index and bool(disc.at[x.gene, "replicated"]) and disc.at[x.gene, "rna_log2fc"] > 0
         tier = ("A" if x.mr_coloc and up_rep else "B" if x.mr_coloc else "C")
         rows.append({"gene": x.gene, "kind": "germline MR", "tier": tier, "layer": x.mr_layer, "or_per_sd": float(x.mr_or), "q": float(x.mr_q), "colocalises": bool(x.mr_coloc),
-                     "direction": "a higher level raises ccRCC risk" if x.mr_or > 1 else "a higher level lowers ccRCC risk", "tumour_replicated_increase": bool(up_rep),
+                     "direction": mr_direction(x.mr_layer, x.mr_or), "tumour_replicated_increase": bool(up_rep),
                      "window": window.get(x.gene)})
     drivers = mut[(mut.padj < 0.05) & (mut.freq >= SOMATIC_MIN_FREQ)].sort_values("freq", ascending=False)
     for g, r in drivers.iterrows():
