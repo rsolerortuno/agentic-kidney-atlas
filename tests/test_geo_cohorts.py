@@ -87,3 +87,18 @@ def test_failing_cohorts_are_named_and_not_removed():
     weak = pd.DataFrame({"gene": ["CA9"], "log2fc": [2.0], "padj": [0.8]})
     res = gc.evaluate_controls({"A": good, "B": weak}, ["CA9"], 0.05)
     assert res["all_met"] is False and res["items"]["CA9"]["failing_cohorts"] == ["B"] and res["cohorts_where_every_control_holds"] == ["A"]
+
+
+def test_load_writes_one_replication_record_per_gene_with_its_cohorts(tmp_path, monkeypatch):
+    from ccrcc import graph
+    pd.DataFrame({"gene": ["CA9"], "log2fc": [4.0], "padj": [1e-9]}).to_parquet(tmp_path / "replication_cohort_GSE53757.parquet", index=False)
+    pd.DataFrame({"gene": ["CA9"], "log2fc": [2.0], "padj": [0.8]}).to_parquet(tmp_path / "replication_cohort_GSE105261.parquet", index=False)
+    pd.DataFrame({"gene": ["CA9", "NOTINGRAPH"], "cohorts_tested": [2, 1], "cohorts_up_sig": [1, 0], "cohorts_down_sig": [0, 0], "mean_log2fc": [3.0, 0.1],
+                  "discovery_log2fc": [5.0, 0.0], "same_direction_sig_as_discovery": [1, 0]}).to_parquet(tmp_path / "replication_multi.parquet", index=False)
+    monkeypatch.setattr(gc, "PROCESSED", tmp_path)
+    monkeypatch.setattr(gc, "_cfg", lambda: {"cohorts": {"GSE53757": {}, "GSE105261": {}}})
+    store = graph.GraphStore(tmp_path / "t.sqlite")
+    store.add_node("GENE:CA9", "Gene", "CA9")
+    assert gc.load(store) == 1
+    rec = store.get_evidence([graph.evidence_id("replication_cohorts", "CA9")])[0]
+    assert rec["cohorts_up_significant"] == 1 and set(rec["per_cohort"]) == {"GSE53757", "GSE105261"} and rec["per_cohort"]["GSE105261"]["padj"] == 0.8

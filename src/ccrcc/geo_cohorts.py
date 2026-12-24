@@ -211,5 +211,36 @@ def run(write: bool = True) -> dict:
     return summary
 
 
+def load(store=None) -> int:
+    """One `replication_cohorts` record per gene, written only at B13-M70 (the graph is frozen until then): in how many of the independent GEO cohorts the gene was
+    tested and changed significantly in each direction, and the per-cohort log2FC and BH p."""
+    from datetime import date as _date
+
+    from .graph import GraphStore, evidence_id
+    store = store or GraphStore()
+    per = {}
+    for name in _cfg()["cohorts"]:
+        f = PROCESSED / f"replication_cohort_{name}.parquet"
+        if f.exists():
+            per[name] = pd.read_parquet(f, columns=["gene", "log2fc", "padj"]).drop_duplicates("gene").set_index("gene")
+    n = 0
+    with store.batch():
+        store.add_node("DATASET:REPLICATION_COHORTS_CCRCC", "Dataset", "Independent ccRCC tumour-versus-normal cohorts: " + ", ".join(per))
+        for r in pd.read_parquet(PROCESSED / "replication_multi.parquet").itertuples():
+            node = store.resolve(r.gene)
+            if not node or node["type"] != "Gene":
+                continue
+            rec = {"gene": r.gene, "cohorts_tested": int(r.cohorts_tested), "cohorts_up_significant": int(r.cohorts_up_sig), "cohorts_down_significant": int(r.cohorts_down_sig),
+                   "mean_log2fc": round(float(r.mean_log2fc), 3), "per_cohort": {c: {"log2fc": round(float(d.at[r.gene, "log2fc"]), 3), "padj": float(f"{d.at[r.gene, 'padj']:.3g}")}
+                                                                                  for c, d in per.items() if r.gene in d.index},
+                   "discovery_log2fc_cptac": None if pd.isna(getattr(r, "discovery_log2fc", np.nan)) else round(float(r.discovery_log2fc), 3),
+                   "same_direction_significant_as_discovery": int(getattr(r, "same_direction_sig_as_discovery", 0)),
+                   "limit": "GSE105261 (9 against 8) has no gene at BH p < 0.05; the pre-registered control CA9 / NDUFA4L2 failed there and in no other cohort"}
+            ev = store.add_evidence(evidence_id("replication_cohorts", r.gene), "replication_cohorts", "DATASET:REPLICATION_COHORTS_CCRCC", _date.today().isoformat(), **rec)
+            store.add_claim(node["id"], "replicated_in_cohorts", "DATASET:REPLICATION_COHORTS_CCRCC", ev)
+            n += 1
+    return n
+
+
 if __name__ == "__main__":
     print(json.dumps(run(), indent=1))
