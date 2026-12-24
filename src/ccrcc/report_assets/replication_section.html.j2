@@ -1,0 +1,15 @@
+{% from "macros.j2" import q, plot, plain, question with context %}
+<h2>Does the tumour-against-normal signal hold in independent cohorts?</h2>
+<p class="lede">Besides TCGA-KIRC (used by the v3 replication stream), four public GEO cohorts of ccRCC against normal kidney were analysed with the same differential-expression function and Benjamini-Hochberg correction as the rest of the atlas. Cohorts, rule and positive control were fixed before any file was downloaded (<code>{{ RP.m.preregistered_in }}</code>). At least {{ RP.m.min_cohorts }} accepted cohorts were required; {{ RP.m.n_accepted }} were accepted.</p>
+<div class="kpis">
+  <div class="kpi"><b>{{ RP.m.n_accepted }}</b><span>accepted GEO cohorts (plus TCGA-KIRC)</span></div>
+  <div class="kpi"><b>{{ "{:,}".format(RP.m.genes_in_at_least_3_cohorts) }}</b><span>genes measured in at least 3 of the 4 GEO cohorts</span></div>
+</div>
+<h3>Pre-registered positive control: CA9 and NDUFA4L2 (now COXFA4L2) up in every accepted cohort</h3>
+<div class="tw"><table><thead><tr><th>Cohort</th><th class="num">Tumour / normal</th><th>Test</th><th class="num">Genes tested</th><th class="num">Significant (BH &lt; 0.05)</th>{% for g in RP.genes %}<th>{{ g }}{% if RP.evaluated_as[g] != g %} (as {{ RP.evaluated_as[g] }}){% endif %} log2FC (adj. p)</th>{% endfor %}</tr></thead><tbody>
+{% for r in RP.rows %}<tr><td><b>{{ r.cohort }}</b></td><td class="num">{{ r.tumour }} / {{ r.normal }}{% if r.matched_pairs %} ({{ r.matched_pairs }} pairs){% endif %}</td><td>{{ r.test }}</td><td class="num">{{ "{:,}".format(r.genes_tested) }}</td><td class="num">{{ "{:,}".format(r.significant_padj_005) }}</td>{% for g in RP.genes %}{% set c = r.control[g] %}<td>{% if c and c.present %}{{ c.log2fc }} ({{ "%.0e" | format(c.padj) }}) <span class="tag"{% if not c.met %} style="background:#b3402e;color:#fff"{% endif %}>{{ "met" if c.met else "not met" }}</span>{% else %}not present{% endif %}</td>{% endfor %}</tr>
+{% endfor %}</tbody></table></div>
+<p class="note"><strong>The control passes in {{ RP.passes }} of {{ RP.rows | length }} cohorts{% if RP.fails %} and fails in {% for r in RP.fails %}{{ r.cohort }} ({{ r.tumour }} tumours against {{ r.normal }} normals, {{ r.significant_padj_005 }} genes at BH p &lt; 0.05){% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</strong>: a failing cohort is reported and not removed, as the rule said. Genes are re-keyed to current HGNC symbols; NDUFA4L2 is evaluated as COXFA4L2.</p>
+<h3>Cohorts discarded, and why</h3>
+<ul class="roadmap">{% for k, v in RP.m.discarded.items() %}<li><strong>{{ k }}</strong>: {{ v }}.</li>{% endfor %}</ul>
+<p class="small">Independence: {{ RP.m.independence }}. The convergence v4 of this block replaces the TCGA-only replication component by the share of these five cohorts that agree in direction (tab Convergence v4).</p>

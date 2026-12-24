@@ -36,6 +36,9 @@ CREATE INDEX IF NOT EXISTS ix_nodes_name ON nodes(name);
 CREATE INDEX IF NOT EXISTS ix_nodes_type ON nodes(type);
 """
 
+# Date written into the evidence records that the Block 13 loaders add to the v4 graph. It is fixed, not today's date, so that rebuilding the graph on another day gives the same file.
+V4_BUILD_DATE = "2026-12-24"
+
 NODE_TYPES = {"Gene", "Protein", "Pathway", "Drug", "Disease", "Dataset", "Publication", "Chunk", "Concept",
               "CellType", "Pocket", "PathwayActivity", "CellCommunication"}
 

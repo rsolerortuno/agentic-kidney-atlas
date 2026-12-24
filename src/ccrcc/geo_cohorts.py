@@ -214,9 +214,7 @@ def run(write: bool = True) -> dict:
 def load(store=None) -> int:
     """One `replication_cohorts` record per gene, written only at B13-M70 (the graph is frozen until then): in how many of the independent GEO cohorts the gene was
     tested and changed significantly in each direction, and the per-cohort log2FC and BH p."""
-    from datetime import date as _date
-
-    from .graph import GraphStore, evidence_id
+    from .graph import V4_BUILD_DATE, GraphStore, evidence_id
     store = store or GraphStore()
     per = {}
     for name in _cfg()["cohorts"]:
@@ -236,7 +234,7 @@ def load(store=None) -> int:
                    "discovery_log2fc_cptac": None if pd.isna(getattr(r, "discovery_log2fc", np.nan)) else round(float(r.discovery_log2fc), 3),
                    "same_direction_significant_as_discovery": int(getattr(r, "same_direction_sig_as_discovery", 0)),
                    "limit": "GSE105261 (9 against 8) has no gene at BH p < 0.05; the pre-registered control CA9 / NDUFA4L2 failed there and in no other cohort"}
-            ev = store.add_evidence(evidence_id("replication_cohorts", r.gene), "replication_cohorts", "DATASET:REPLICATION_COHORTS_CCRCC", _date.today().isoformat(), **rec)
+            ev = store.add_evidence(evidence_id("replication_cohorts", r.gene), "replication_cohorts", "DATASET:REPLICATION_COHORTS_CCRCC", V4_BUILD_DATE, **rec)
             store.add_claim(node["id"], "replicated_in_cohorts", "DATASET:REPLICATION_COHORTS_CCRCC", ev)
             n += 1
     return n

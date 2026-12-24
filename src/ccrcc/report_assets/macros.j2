@@ -8,6 +8,22 @@
 {%- if html -%}<div class="plot" data-key="{{ key }}"><div class="plot-q">{{ q(key) }}</div>{{ html | safe }}</div>{%- endif -%}
 {%- endmacro %}
 
+{% macro question(key) -%}
+{%- if QUESTIONS.get(key) -%}<p class="question"><span>The question</span> {{ QUESTIONS[key] }}</p>{%- endif -%}
+{%- endmacro %}
+
 {% macro plain(key) -%}
 {%- if PLAIN.get(key) -%}<div class="plainbox"><b>In plain words.</b> {{ PLAIN[key] }}</div>{%- endif -%}
+{%- endmacro %}
+
+{% macro paras(list) -%}
+{% for p in list %}<p class="claim" data-evidence="{{ p.evidence_ids | evattr }}">{{ p | statement_html | safe }} {{ p.evidence_ids | cite | safe }}</p>
+{% endfor %}
+{%- endmacro %}
+
+{% macro findings(name, title) -%}
+{% if f.agent_findings[name] %}<h3>{{ title }} (passed automated checks)</h3>
+{% for x in f.agent_findings[name].findings %}
+<p class="claim" data-evidence="{{ x.evidence_ids | evattr }}"><strong>{{ x.gene }}</strong> <span class="tag">{{ (x.role or x.layer or "") | replace("_"," ") }}</span> {{ x | statement_html | safe }} {{ x.evidence_ids | cite | safe }}</p>
+{% endfor %}{% endif %}
 {%- endmacro %}

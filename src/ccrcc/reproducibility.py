@@ -10,7 +10,9 @@ from pathlib import Path
 
 from .paths import DATA, ROOT
 
-MANIFEST = ROOT / "reproducibility" / "inputs.json"
+BASE = ROOT / "reproducibility" / "inputs.json"        # the frozen v3 inventory; it is never rewritten
+DELTA = ROOT / "reproducibility" / "inputs_v4.json"    # what Block 13 changed or added to the tree, written by scripts/freeze_inputs_v4.py
+MANIFEST = DELTA if DELTA.is_file() else BASE
 
 
 def sha256(path: Path) -> str:
@@ -18,13 +20,44 @@ def sha256(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def verify(manifest: Path = MANIFEST, data: Path = DATA, project: Path = ROOT) -> dict:
-    expected = json.loads(manifest.read_text(encoding="utf-8"))
+def sha256_lf(path: Path) -> str:
+    """sha256 of the file with CRLF turned into LF, so a Windows checkout (autocrlf) and a Linux one agree."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def load_manifest(manifest) -> dict:
+    """The inventory to verify. A delta (it has "extends") is merged over the frozen inventory it extends: the v3 files stay as frozen,
+    the files Block 13 changed carry their new hash, the files it added are listed, and the configuration and lock are hashed on LF-normalised bytes."""
+    if isinstance(manifest, dict):
+        return manifest
+    path = Path(manifest)
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    if "extends" not in doc:
+        return doc
+    base = json.loads((path.parent / doc["extends"]).read_text(encoding="utf-8"))
+    base.pop("config_sha256", None)
+    base.pop("uv_lock_sha256", None)
+    for key in ("config_lf_sha256", "uv_lock_lf_sha256"):
+        base[key] = doc[key]
+    changed = {e["path"]: e for e in doc.get("files_changed", [])}
+    base["files"] = [changed.get(e["path"], e) for e in base["files"]] + list(doc.get("files_added", []))
+    base["input_trees"] = list(dict.fromkeys(base.get("input_trees", []) + doc.get("input_trees_added", [])))
+    base["generated_exclusions"] = list(base.get("generated_exclusions", [])) + list(doc.get("generated_exclusions_added", []))
+    base["project_files"] = list(base.get("project_files", [])) + list(doc.get("project_files_added", []))
+    if doc.get("analysis_run"):
+        base["analysis_run"] = doc["analysis_run"]
+    base["v4"] = {k: doc[k] for k in ("frozen_on", "status") if k in doc}
+    return base
+
+
+def verify(manifest=MANIFEST, data: Path = DATA, project: Path = ROOT) -> dict:
+    expected = load_manifest(manifest)
     errors = []
-    for key, name in (("config_sha256", "config.yaml"), ("uv_lock_sha256", "uv.lock")):
+    for key, name, digest in (("config_sha256", "config.yaml", sha256), ("uv_lock_sha256", "uv.lock", sha256),
+                              ("config_lf_sha256", "config.yaml", sha256_lf), ("uv_lock_lf_sha256", "uv.lock", sha256_lf)):
         if key in expected:
             path = project / name
-            if not path.is_file() or sha256(path) != expected[key]:
+            if not path.is_file() or digest(path) != expected[key]:
                 errors.append({"path":name, "error":"project configuration/lock checksum mismatch"})
     root = data.resolve()
     for entry in expected["files"]:
@@ -73,13 +106,13 @@ def verify(manifest: Path = MANIFEST, data: Path = DATA, project: Path = ROOT) -
             errors.append({"path": analysis_run, "error": "analysis run outside runs directory"})
         elif (selected / "narrative.json").relative_to(project_root).as_posix() not in project_listed:
             errors.append({"path": analysis_run, "error": "selected narrative is not frozen"})
-    return {"checked": len(expected["files"]),
+    return {"manifest": "v3 inventory plus the Block 13 delta" if "v4" in expected else "frozen v3 inventory", "checked": len(expected["files"]),
             "project_checked": len(expected.get("project_files", [])),
             "analysis_run": analysis_run,
             "errors": errors, "ok": not errors}
 
 
-def require_verified(manifest: Path = MANIFEST, data: Path = DATA, project: Path = ROOT) -> dict:
+def require_verified(manifest=MANIFEST, data: Path = DATA, project: Path = ROOT) -> dict:
     result = verify(manifest, data, project)
     if not result["ok"]:
         raise RuntimeError("Frozen input verification failed; expectations were not changed: " + json.dumps(result["errors"]))

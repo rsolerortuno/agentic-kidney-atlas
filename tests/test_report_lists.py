@@ -1,0 +1,55 @@
+"""B14: the report tabs built from the ccRCC lists compile, and what they show is the pool that the pre-registered rule took."""
+import json
+
+import pytest
+from jinja2 import Environment, FileSystemLoader
+
+from ccrcc import render
+from ccrcc.paths import PROCESSED
+
+needs_lists = pytest.mark.skipif(not (PROCESSED / "lists_pool.json").exists(), reason="the lists are not built (python -m ccrcc.lists)")
+
+
+def test_every_report_template_compiles():
+    env = Environment(loader=FileSystemLoader(render.ASSETS))
+    env.filters.update({"cite": str, "evattr": str, "statement_html": str, "fmt": str})
+    names = sorted(p.name for p in render.ASSETS.glob("*.j2"))
+    assert {"lists_tabs.html.j2", "discovery_section.html.j2", "replication_section.html.j2", "communication_section.html.j2",
+            "mouse_section.html.j2", "v4_section.html.j2", "ties_section.html.j2"} <= set(names)
+    for n in names:
+        env.get_template(n)
+
+
+@needs_lists
+def test_the_decision_tab_shows_five_genes_per_list_and_they_are_the_pool_of_the_rule():
+    from ccrcc.report_lists import lists_view
+    v = lists_view()
+    pool = json.loads((PROCESSED / "lists_pool.json").read_text(encoding="utf-8"))
+    blocks = {b["key"]: b for b in v["decision"]["blocks"]}
+    assert list(blocks) == ["first", "known", "repurposing", "genetic"]
+    for key, b in blocks.items():
+        assert len(b["cards"]) == 5 and [c["gene"] for c in b["cards"]] == [x["gene"] for x in pool[key]]
+    assert v["decision"]["n"] == 20 == sum(len(b["cards"]) for b in blocks.values())
+
+
+@needs_lists
+def test_the_list_tabs_have_the_rows_of_the_tables_and_groups_add_up():
+    from ccrcc.report_lists import lists_view
+    v = lists_view()
+    s = v["summary"]["lists"]
+    for k in ("first", "known", "repurposing"):
+        assert len(v[k]) == s[k]["genes"] == sum(s[k]["groups"].values())
+        assert all(set(r["criteria"]) == {c for c, _ in v["criteria"]} for r in v[k])
+    assert v["clinical"]["n"] == len(v["clinical"]["rows"]) == s["clinical"]["genes"]
+    assert len(v["genetic"]["mr"]) + len(v["genetic"]["somatic"]) == s["genetic"]["genes"]
+
+
+@needs_lists
+def test_the_surface_view_has_one_row_per_decision_gene_and_reports_the_post_hoc_checks():
+    from ccrcc.report_lists import lists_view, surface_view
+    v = lists_view()
+    pairs = [(b["title"], c["gene"]) for b in v["decision"]["blocks"] for c in b["cards"]]
+    s = surface_view(pairs)
+    assert [(r["list"], r["gene"]) for r in s["rows"]] == pairs
+    assert {c["gene"] for c in s["ctrl2"]} == {"ALB", "APOA1", "TNNT2", "MYH7"} and s["ctrl2_enriched"] == sum(bool(c["enriched"]) for c in s["ctrl2"])
+    assert {c["gene"] for c in s["ctrl1"]} == {"CA9", "CD70", "ENPP3"}

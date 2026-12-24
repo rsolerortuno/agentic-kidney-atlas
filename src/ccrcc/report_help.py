@@ -7,6 +7,58 @@ biology but not this pipeline. Nothing here is computed; numbers always come fro
 
 HELP: dict[str, dict[str, str]] = {
     # ------------------------------------------------------------------ overview counters
+    "pathway_bars": {
+        "what": "How active each of 14 signalling pathways is in tumours compared with normal kidney, inferred from the expression of their target genes (PROGENy), in two cohorts.",
+        "read": "A bar to the right means the pathway looks more active in the tumour, to the left more active in normal kidney. Each pathway has one bar per cohort; the hover shows the difference and the adjusted p.",
+        "watch": "It is a statistical proxy built from RNA, not a measurement of the pathway. Two cohorts that agree are not independent confirmation of a mechanism."},
+    "tf_bars": {
+        "what": "The ten transcription factors most active in tumours and the ten most active in normal kidney, inferred from how their target genes move (CollecTRI).",
+        "read": "Bars are the mean of the two cohorts' t statistics. Red: more active in the tumour; blue: more active in normal kidney; both only when q < 0.05 in both cohorts. Grey: not significant in both.",
+        "watch": "Factors with many known targets reach large t values more easily. The ranking says which targets move together, not which factor causes the change."},
+    "mr_plasma": {
+        "what": "Mendelian randomisation of 1,705 plasma proteins (UKB-PPP) on the risk of ccRCC: does a genetically higher level of the protein change risk?",
+        "read": "x is the log odds ratio of ccRCC per standard deviation of the protein, y is the strength of evidence (\u2212log10 p). Coloured dots pass q < 0.05, the 15 strongest are named.",
+        "watch": "The pre-registered positive control of this layer was not met (1 of 3 published genes). A significant gene is a hypothesis about what starts a tumour, not a target."},
+    "mr_kidney": {
+        "what": "The same test with the expression of 571 genes in the kidney cortex (GTEx v10, 106 donors) as the exposure.",
+        "read": "Same axes as the plasma figure. Most genes have a single instrument.",
+        "watch": "The kidney layer has far fewer genes and donors than the colon layer of the colitis atlas, so a gene that is absent here is not shown to be non-causal."},
+    "mr_agree": {
+        "what": "Do genetically higher plasma protein and genetically higher kidney expression push ccRCC risk the same way for the same gene?",
+        "read": "Each dot is a gene tested in both layers: x is its plasma estimate, y its kidney estimate (log OR per SD). Points in the top right and bottom left agree in sign.",
+        "watch": "The pre-registered sign-agreement control of the kidney layer was not met. Plasma levels and kidney expression need not move together."},
+    "mr_immune": {
+        "what": "The same test with expression in circulating immune cells (single-cell eQTL) as the exposure, 4,297 genes.",
+        "read": "Same axes as the plasma figure; each gene shows its best estimate over the cell types.",
+        "watch": "These are circulating cells under several stimulation conditions, not the cells of the tumour. The sign-agreement control was not met here either."},
+    "kpi_cohorts": {
+        "what": "Cohorts that compare tumour tissue with normal kidney: CPTAC discovery and confirmatory, TCGA-KIRC and the accepted GEO cohorts.",
+        "read": "Each cohort is a separate set of patients, run on its own platform. A change that repeats in several of them is less likely to be chance.",
+        "watch": "Some cohorts are small (GSE105261 has 9 tumours against 8 normals) and cannot reach significance on their own."},
+    "kpi_mr": {
+        "what": "Gene-by-layer tests of germline Mendelian randomisation: a gene is counted once in every layer where it has a genetic instrument. There are five layers: plasma protein, kidney expression, kidney splicing, kidney transcript usage and immune-cell expression.",
+        "read": "The test asks whether people who inherit a version that raises a gene's level develop ccRCC more or less often.",
+        "watch": "It is about what may start a tumour, not about what to attack in an established one. Several of its pre-registered checks did not pass."},
+    "shortlist": {
+        "what": "The first-in-class shortlist: genes that rise in ccRCC tumours, have 15 or fewer ccRCC papers and no drug in the clinic, with a traffic light for each criterion.",
+        "read": "Green meets the criterion, amber partly, red fails and grey was not measured. Group A genes stay among the first ten under every one of six ways of scoring, group B under at least one, group C never.",
+        "watch": "No gene meets every criterion: causal genetics and ccRCC literature are missing for most. These are hypotheses ranked by data, not validated targets."},
+    "known": {
+        "what": "Genes with established ccRCC biology (more than 15 papers) among the 100 with the most agreeing evidence, with a possible route for a drug and no drug in the clinic for any disease.",
+        "read": "The same traffic lights, groups and first experiments as the first-in-class shortlist.",
+        "watch": "Many papers mean that the biology is known, not that the gene is a good target."},
+    "repurposing": {
+        "what": "Genes that rise in ccRCC tumours and have a drug in the clinic for another disease, with no ccRCC trial.",
+        "read": "The druggable light reads the stage of the drug: green for approved or phase 4, amber for phase 2 or 3, red for earlier stages.",
+        "watch": "The drug may activate the gene instead of blocking it, or may have been made for cancer: each row needs a manual check before an experiment."},
+    "genetic": {
+        "what": "Genes whose inherited variation changes the risk of developing ccRCC (germline Mendelian randomisation) and genes recurrently mutated in tumours.",
+        "read": "Tier A: colocalising estimate with a replicated increase in tumours. Tier B: colocalising. Tier C: significant without colocalisation, or a somatic driver.",
+        "watch": "Germline risk says what may start a tumour, not what to attack in an established one. Genes of one locus are not independent findings."},
+    "decision": {
+        "what": "Twenty genes, five from each of the four lists, taken by a fixed rule from the stable group A of each list.",
+        "read": "Each card shows the values the list measured and the proposed first experiment. The ten candidates of the orchestrator of the published run are below.",
+        "watch": "No AI orchestrator or reviewer wrote reasons for these twenty genes: the selection is the rule. Running them is a language-model step with a cost."},
     "kpi_universe": {
         "what": "The number of human genes that received a score.",
         "read": "A gene is counted if it has an approved gene name and at least one measurement in the data.",

@@ -1,122 +1,13 @@
-{% from "macros.j2" import q, plot, plain %}<!doctype html>
+{% from "macros.j2" import q, plot, plain, paras, findings, question with context %}<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ccRCC Target Atlas</title>
 <style>
-:root{
-  color-scheme:light;
-  --bg:#fbfbfa;--surface:#ffffff;--ink:#1c1c1b;--ink2:#4d4c49;--muted:#85837d;--line:#e6e5e0;--axis:#c9c8c0;
-  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#008300;--s7:#6250d6;--s8:#e34948;
-  --chip:#f1f0ec;--good:#006300;--warn:#8a5a00;--bad:#b02e2e;--shadow:0 1px 2px rgba(28,28,27,.05);
-  --grid:rgba(137,135,129,.22);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--s1)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;padding:12px 0 6px}
-.brand h1{font-size:2rem;line-height:1.15;margin:0;font-weight:700;letter-spacing:-.02em}
-.brand .sub{color:var(--muted);font-size:.85rem;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:flex-end;padding-bottom:5px}
-.themebtn{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:8px;padding:5px 10px;font:inherit;font-size:.8rem;cursor:pointer}
-.nav{position:relative;display:flex;align-items:center;gap:8px;padding:2px 0 10px;flex-wrap:nowrap}
-.navbtn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 12px;font:inherit;font-size:.9rem;cursor:pointer;max-width:100%;box-shadow:var(--shadow)}
-.navbtn:hover,.navbtn[aria-expanded="true"]{border-color:var(--s1)}
-.navbtn .lbl{font-weight:600;color:var(--s1);white-space:nowrap}
-.navbtn .crumb{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.navbtn .crumb b{color:var(--ink)}
-.navbtn .caret{color:var(--muted);transition:transform .15s}.navbtn[aria-expanded="true"] .caret{transform:rotate(180deg)}
-.navstep{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:10px;padding:7px 10px;font:inherit;font-size:.85rem;cursor:pointer}
-.navstep:hover{color:var(--ink);border-color:var(--s1)}
-.navmenu{position:absolute;left:0;right:0;top:calc(100% - 4px);z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(28,28,27,.16);padding:16px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));max-height:min(78vh,720px);overflow-y:auto}
-.navmenu[hidden]{display:none}
-.navcat h4{margin:0 0 6px;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.navsub{margin:0 0 10px}.navsub>span{display:block;font-size:.76rem;font-weight:600;color:var(--ink2);margin:6px 0 2px}
-.tab{appearance:none;display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;border-radius:0 8px 8px 0;color:var(--ink);font:inherit;font-size:.9rem;font-weight:600;padding:6px 10px;cursor:pointer}
-.tab small{display:block;font-weight:400;font-size:.76rem;color:var(--muted);line-height:1.35;margin-top:1px}
-.tab:hover{background:var(--chip)}
-.tab[aria-selected="true"]{border-left-color:var(--s1);background:var(--chip);color:var(--s1)}
-.tab .n{font-size:.7rem;background:var(--chip);color:var(--muted);border-radius:99px;padding:1px 7px;margin-left:5px;font-weight:600}
-@media (max-width:640px){.navbtn .crumb .cat{display:none}.navbtn{flex:1;min-width:0}.navstep{padding:7px 9px}.navmenu{grid-template-columns:1fr;max-height:72vh}}
-.panel{display:none;padding:26px 0 60px}
-.panel.on{display:block}
-h2{font-size:1.25rem;margin:1.6em 0 .4em;letter-spacing:-.01em}
-h2:first-child{margin-top:0}
-h3{font-size:.98rem;margin:1.2em 0 .3em}
-.lede{color:var(--ink2);max-width:80ch;margin:.2em 0 1em}
-.small{font-size:.82rem;color:var(--muted);line-height:1.5}
-.claim{margin:.55em 0;max-width:92ch}
-.cite{color:var(--s1);text-decoration:none;font-size:.7rem;font-weight:600}
-.cite:hover{text-decoration:underline}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
-.grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
-.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0 0 22px}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.kpi b{display:block;font-size:1.65rem;line-height:1.15;letter-spacing:-.02em}
-.kpi span{color:var(--muted);font-size:.78rem}
-.tag{display:inline-block;font-size:.68rem;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--chip);color:var(--ink2);margin:0 4px 2px 0;white-space:nowrap}
-.tag.t{background:var(--s1);color:#fff}.tag.b{background:var(--s2);color:#fff}.tag.tb{background:linear-gradient(90deg,var(--s1),var(--s2));color:#fff}
+{{ css | safe }}
 .tag.tumor{background:var(--s1);color:#fff}.tag.stroma{background:var(--s2);color:#fff}.tag.immune{background:var(--s3);color:#fff}
-.tag.fic{background:var(--good);color:#fff}
-.tag.warn{background:transparent;border:1px solid var(--warn);color:var(--warn)}
-.cand h3{margin:.1em 0 .35em;font-size:1.05rem}
-.cand .meta{display:flex;flex-wrap:wrap;gap:4px;margin:.2em 0 .5em}
-.cand p{margin:.3em 0;font-size:.88rem;color:var(--ink2)}
-.score{display:inline-block;height:7px;border-radius:4px;background:var(--s1);vertical-align:middle;margin-right:6px}
-.note{border-left:3px solid var(--s4);background:var(--chip);padding:10px 14px;border-radius:0 8px 8px 0;font-size:.88rem;color:var(--ink2);margin:14px 0}
-.note.bad{border-left-color:var(--s8)}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;font-size:.82rem}
-th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-th{color:var(--muted);font-weight:600;background:var(--surface);white-space:nowrap}
-tr:last-child td{border-bottom:0}
-td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tbody tr:hover{background:var(--chip)}
-.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
-.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:99px;padding:4px 12px;font:inherit;font-size:.8rem;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--s1);border-color:var(--s1);color:#fff}
-.search{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit;font-size:.85rem;min-width:200px}
-.plot{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:0}
-#cy{height:600px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-.ev{font-size:.8rem;border-bottom:1px dashed var(--line);padding:6px 0;line-height:1.45}
-.ev code{font-size:.7rem;color:var(--muted)}
-.ev:target{background:color-mix(in srgb,var(--s4) 22%,transparent)}
-ul.roadmap li{margin:.5em 0;max-width:90ch}
-footer{color:var(--muted);font-size:.8rem;padding:10px 0 50px;border-top:1px solid var(--line)}
-
-.q{width:22px;height:22px;border-radius:50%;border:1px solid var(--axis);background:var(--surface);color:var(--ink2);font:600 .75rem/1 system-ui;cursor:pointer;padding:0;margin-left:8px;vertical-align:middle}
-.q:hover,.q[aria-expanded="true"]{background:var(--s1);border-color:var(--s1);color:#fff}
-.plot,.kpi,.card{position:relative}
-.plot-q{position:absolute;top:8px;right:8px;z-index:5}
-.kpi .q{position:absolute;top:8px;right:8px;margin:0}
-.helpbox{background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:.85rem;color:var(--ink2);line-height:1.55;text-align:left;font-weight:400;letter-spacing:0}
-.helpbox p{margin:.3em 0}.helpbox b{color:var(--ink)}
-.howbox{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--s1);border-radius:0 10px 10px 0;padding:12px 18px;margin:14px 0 18px;font-size:.9rem;color:var(--ink2);max-width:110ch}
-.howbox h4{margin:0 0 .4em;font-size:.95rem;color:var(--ink)}.howbox ul,.howbox ol{margin:.3em 0 0;padding-left:1.25em}.howbox li{margin:.35em 0}
-.calc table{font-size:.8rem}.calc td:first-child{white-space:nowrap;font-weight:600}
-.plainbox{background:var(--chip);border-left:4px solid var(--s3);border-radius:0 10px 10px 0;padding:11px 16px;margin:0 0 20px;font-size:.92rem;color:var(--ink2);max-width:100ch}
-.plainbox b{color:var(--ink)}
-.intro{margin-bottom:26px}.intro ol.steps{max-width:100ch;padding-left:1.3em}.intro ol.steps li{margin:.5em 0}
-.whatsnew{border:1px solid var(--line);border-left:4px solid var(--s1);background:var(--surface);border-radius:10px;padding:14px 18px;margin:0 0 22px}
-.whatsnew h3{margin:.1em 0 .5em}.whatsnew ul{margin:.3em 0 0 1.1em;padding:0}.whatsnew li{margin:.35em 0;max-width:95ch}
-.vwrap{display:grid;gap:14px;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr)}
-@media (max-width:900px){.vwrap{grid-template-columns:1fr}}
-.vctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
-.vctl label{font-size:.8rem;color:var(--muted)}
-.vctl select,.vctl input[type=range]{font:inherit;font-size:.85rem}
-.vctl select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:5px 8px}
-#vcanvas{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:crosshair;display:block}
-.bar{display:flex;align-items:center;gap:8px;font-size:.78rem;margin:3px 0}
-.bar .lab{width:84px;color:var(--ink2);flex:none}.bar .track{flex:1;background:var(--chip);border-radius:4px;height:11px;position:relative}
-.bar .fill{height:100%;border-radius:4px;background:var(--s1)}.bar .fill.b{background:var(--s2)}
-.bar .val{width:84px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
-#vtip{position:fixed;pointer-events:none;background:#1c1c1b;color:#fff;font-size:.75rem;padding:5px 8px;border-radius:6px;display:none;z-index:50;max-width:260px}
-@media (max-width:640px){.brand .sub{display:none}.kpi b{font-size:1.35rem}}
-@media print{.top{position:static}.panel{display:block!important}.themebtn,.filters{display:none}}
+details.howbox summary{cursor:pointer}
 </style>
 <script>{{ plotly_js | safe }}</script>
 <script>{{ cytoscape_js | safe }}</script>
@@ -133,7 +24,7 @@ footer{color:var(--muted);font-size:.8rem;padding:10px 0 50px;border-top:1px sol
     <div class="navmenu" id="navmenu" hidden>
     {% for cat, subs in nav %}<div class="navcat"><h4>{{ cat }}</h4>
       {% for sub, keys in subs %}<div class="navsub"><span>{{ sub }}</span>
-        {% for k in keys %}{% if k != 'agents' or ab %}<button class="tab" type="button" data-tab="{{ k }}" data-cat="{{ cat }}">{{ nav_text[k][0] }}{% if k == 'discovery' %}<span class="n">{{ kpis.fic }}</span>{% endif %}<small>{{ nav_text[k][1] }}</small></button>{% endif %}{% endfor %}
+        {% for k in keys %}{% if k != 'agents' or ab %}<button class="tab" type="button" data-tab="{{ k }}" data-cat="{{ cat }}">{{ nav_text[k][0] }}{% if k == 'shortlist' %}<span class="n">{{ kpis.fic }}</span>{% endif %}<small>{{ nav_text[k][1] }}</small></button>{% endif %}{% endfor %}
       </div>{% endfor %}
     </div>{% endfor %}
     </div>
@@ -145,35 +36,29 @@ footer{color:var(--muted);font-size:.8rem;padding:10px 0 50px;border-top:1px sol
 <section class="panel" id="tab-overview" data-name="overview">
 {% include "overview_intro.html.j2" %}
 <div class="kpis">
+  <div class="kpi">{{ q("kpi_cohorts") }}<b>{{ kpis.cohorts }}</b><span>tumour-versus-normal cohorts (CPTAC discovery and confirmatory, TCGA-KIRC and {{ RP.rows | length }} GEO)</span></div>
   <div class="kpi">{{ q("kpi_universe") }}<b>{{ "{:,}".format(kpis.universe) }}</b><span>genes scored</span></div>
   <div class="kpi">{{ q("kpi_claims") }}<b>{{ "{:,}".format(kpis.claims) }}</b><span>evidence-backed claims in the graph</span></div>
-  <div class="kpi">{{ q("kpi_cells") }}<b>{{ "{:,}".format(kpis.cells) }}</b><span>single cells (scRNA-seq)</span></div>
-  <div class="kpi">{{ q("kpi_spots") }}<b>{{ "{:,}".format(kpis.spots) }}</b><span>Visium spots</span></div>
+  <div class="kpi">{{ q("kpi_cells") }}<b>{{ "{:,}".format(kpis.cells) }}</b><span>single cells in two scRNA-seq cohorts</span></div>
+  <div class="kpi">{{ q("kpi_spots") }}<b>{{ "{:,}".format(kpis.spots) }}</b><span>Visium spots in 16 tissue sections</span></div>
+  <div class="kpi">{{ q("kpi_mr") }}<b>{{ "{:,}".format(kpis.mr_tests) }}</b><span>gene tests of germline causality (MR, five layers)</span></div>
   <div class="kpi">{{ q("kpi_proteins") }}<b>{{ kpis.proteins }}</b><span>AlphaFold models analysed</span></div>
   <div class="kpi">{{ q("kpi_fic") }}<b>{{ kpis.fic }}</b><span>first-in-class opportunities (of {{ kpis.pool }} screened)</span></div>
 </div>
 <h2>Summary of the findings</h2>
 <p class="small">Written by the orchestrating agent from the five agent reports. Every sentence cites evidence records and passed the automatic checks.</p>
-{% for p in f.narrative.summary %}
-<p class="claim" data-evidence="{{ p.evidence_ids | evattr }}">{{ p | statement_html | safe }} {{ p.evidence_ids | cite | safe }}</p>
-{% endfor %}
-<h2>Prioritised candidates</h2>
-<p class="small">The orchestrator picked these from the numeric ranking and the verified agent reports. It may depart from the ranking and then says why. The tags show the role (target, biomarker or both), the rank, the cell type that makes the gene, the best pocket score and any drug that already reached the clinic.</p>
+{{ paras(f.narrative.summary) }}
+<h2>Where to look, by what you are after</h2>
+<p class="small">Which gene comes first depends on the question, so the atlas has no single list of best targets. Five lists answer five questions, each with its criteria and evidence; the decision pool takes five genes from each of the four lists of candidates.</p>
 <div class="grid">
-{% for t in f.targets %}{% set b = badges.get(t.gene, {}) %}
-<div class="card cand claim" data-evidence="{{ t.evidence_ids | evattr }}">
-  <h3>{{ loop.index }}. {{ t.gene }}</h3>
-  <div class="meta">
-    <span class="tag {{ {'target':'t','biomarker':'b','target_and_biomarker':'tb'}.get(t.category,'') }}">{{ t.category | replace("_"," ") }}</span>
-    {% if b.rank %}<span class="tag">rank {{ b.rank }}</span>{% endif %}
-    {% if b.cell_label %}<span class="tag">{{ b.cell_label }}{% if b.cell_share is not none %} {{ "%.0f" | format(b.cell_share * 100) }}%{% endif %}</span>{% endif %}
-    {% if b.mgd %}<span class="tag">Structural context {{ b.mgd }}</span>{% endif %}
-    {% if b.drug %}<span class="tag fic">{{ b.drug }}</span>{% endif %}
-  </div>
-  <p>{{ t | statement_html | safe }} {{ t.evidence_ids | cite | safe }}</p>
+<div class="card"><h3><a href="#tab-shortlist">New targets nobody works on</a></h3><p class="question">{{ QUESTIONS.shortlist }}</p><p class="small">First-in-class: genes that rise in the tumour itself, with 15 or fewer ccRCC papers and no drug for any disease, each with traffic lights and a proposed first experiment. {{ LS.first | length }} genes.</p></div>
+<div class="card"><h3><a href="#tab-known">Well known in ccRCC, no drug yet</a></h3><p class="question">{{ QUESTIONS.known }}</p><p class="small">Established ccRCC biology (more than 15 papers) that no drug reaches. {{ LS.known | length }} genes.</p></div>
+<div class="card"><h3><a href="#tab-repurposing">A drug exists for another disease</a></h3><p class="question">{{ QUESTIONS.repurposing }}</p><p class="small">Genes that rise in ccRCC and have a drug in the clinic outside ccRCC, never tried in this tumour. {{ LS.repurposing | length }} genes.</p></div>
+<div class="card"><h3><a href="#tab-genetic">Start from inherited risk</a></h3><p class="question">{{ QUESTIONS.genetic }}</p><p class="small">Genetics first: germline Mendelian randomisation in five layers and the recurrently mutated driver genes. {{ LS.genetic.mr | length }} genes with an inherited signal and {{ LS.genetic.somatic | length }} somatic drivers.</p></div>
+<div class="card"><h3><a href="#tab-decision">Decision pool: what to test first</a></h3><p class="question">{{ QUESTIONS.decision }}</p><p class="small">Five genes from each of the first four lists, chosen by a fixed rule, with the values each list measured and the ten candidates of the orchestrator of the published run. {{ DEC.n }} genes; no language-model reasons were written for them.</p></div>
+<div class="card"><h3><a href="#tab-clinical">Already in the clinic</a></h3><p class="question">{{ QUESTIONS.clinical }}</p><p class="small">A drug tried or approved in ccRCC, with how strongly the omics back each gene; approved targets marked for comparison. {{ LS.clinical.n }} genes, {{ LS.clinical.approved }} approved.</p></div>
 </div>
-{% endfor %}
-</div>
+<p class="small">How the evidence is combined into one score per gene, the genes it ranks first and how the weights change the order are in the <a href="#tab-candidates">Convergence score</a> tab (Trust and methods).</p>
 </section>
 
 <section class="panel" id="tab-candidates" data-name="candidates">
@@ -225,10 +110,11 @@ Weights are in <code>config.yaml</code> and were set before the results were exa
 {% for p in f.narrative.sections.integration or [] %}
 <p class="claim" data-evidence="{{ p.evidence_ids | evattr }}">{{ p | statement_html | safe }} {{ p.evidence_ids | cite | safe }}</p>
 {% endfor %}
+{% include "v4_section.html.j2" %}
 </section>
 
-<section class="panel" id="tab-omics" data-name="omics">
-{{ plain('omics') }}
+<section class="panel" id="tab-expression" data-name="expression">
+{{ plain('expression') }}
 <h2>Tumour versus healthy kidney (CPTAC discovery cohort)</h2>
 {% for p in f.narrative.sections.omics or [] %}
 <p class="claim" data-evidence="{{ p.evidence_ids | evattr }}">{{ p | statement_html | safe }} {{ p.evidence_ids | cite | safe }}</p>
@@ -253,6 +139,7 @@ A correlation of 0.4 is a clear trend but far from a rule, and the cohort has no
 {% for x in f.agent_findings.omics.findings %}
 <p class="claim" data-evidence="{{ x.evidence_ids | evattr }}"><strong>{{ x.gene }}</strong> <span class="tag">{{ x.role | replace("_"," ") }}</span> {{ x | statement_html | safe }} {{ x.evidence_ids | cite | safe }}</p>
 {% endfor %}{% endif %}
+{% include "replication_section.html.j2" %}
 </section>
 
 <section class="panel" id="tab-cells" data-name="cells">
@@ -349,75 +236,7 @@ A correlation of 0.4 is a clear trend but far from a rule, and the cohort has no
 {% endfor %}</tbody></table></div>
 </section>
 
-<section class="panel" id="tab-discovery" data-name="discovery">
-{{ plain('discovery') }}
-<h2>Target discovery: promising, little studied, no drug yet</h2>
-<p class="lede">The screen starts from <strong>{{ cell.discovery.pool }}</strong> genes that are up in tumour in both CPTAC RNA (log2 fold change at least {{ cell.discovery.thresholds.min_rna_log2fc }}) and protein (at least {{ cell.discovery.thresholds.min_protein_log2fc }}) and that single-cell data tie mostly to one cell type (at least {{ (cell.discovery.thresholds.min_source_share * 100) | int }} % of the gene's tumour transcripts). Each gene is then checked for how much ccRCC literature it has (Europe PMC, counting only aliases that belong to that gene), whether a clinical drug or potent compounds already exist (Open Targets, ChEMBL), where the protein sits (UniProt), how much it is expressed in vital organs (Human Protein Atlas), and whether it follows grade, replicates in TCGA-KIRC, survives correction for tumour purity, tracks survival or is a selective cell-line dependency. A gene is <strong>novel</strong> when it has no clinical-stage drug and at most {{ cell.discovery.thresholds.novel_max_ccrcc_papers }} ccRCC papers ({{ cell.discovery.novel }} genes). It is a <strong>first-in-class opportunity</strong> when it is also tractable by a small molecule or an antibody, stays at or below 50 nTPM in every vital organ, replicates in TCGA-KIRC and, for tumour and stroma genes, keeps its up-regulation at purity one ({{ kpis.fic }} genes: {% for t, n in (cell.discovery.first_in_class_by_track or {}).items() %}{{ n }} {{ t }}{% if not loop.last %}, {% endif %}{% endfor %}). These are hypotheses ranked by data, not validated targets.</p>
-{% for p in f.narrative.sections.discovery or [] %}
-<p class="claim" data-evidence="{{ p.evidence_ids | evattr }}">{{ p | statement_html | safe }} {{ p.evidence_ids | cite | safe }}</p>
-{% endfor %}
-<div class="kpis">
-  <div class="kpi"><b>{{ cell.discovery.by_track.tumor }}</b><span>tumor-cell track</span></div>
-  <div class="kpi"><b>{{ cell.discovery.by_track.stroma }}</b><span>stroma / vasculature track</span></div>
-  <div class="kpi"><b>{{ cell.discovery.by_track.immune }}</b><span>immune track</span></div>
-  <div class="kpi"><b>{{ cell.discovery.novel }}</b><span>novel (no drug, little literature)</span></div>
-  <div class="kpi"><b>{{ cell.discovery.by_status["novel, off-tumor risk (vital-organ expression)"] or 0 }}</b><span>novel but expressed in vital organs</span></div>
-</div>
-{% if cell.discovery.m13 %}<div class="kpis">
-  <div class="kpi"><b>{{ cell.discovery.m13.replicated }}</b><span>replicate in TCGA-KIRC (of {{ cell.discovery.pool }})</span></div>
-  <div class="kpi"><b>{{ cell.discovery.m13.purity_robust }}</b><span>purity-robust up-regulation</span></div>
-  <div class="kpi"><b>{{ cell.discovery.m13.infiltration_driven }}</b><span>immune genes that vanish at purity 1 (infiltration-driven)</span></div>
-  <div class="kpi"><b>{{ cell.discovery.m13.adverse_prognosis }}</b><span>higher expression, worse survival</span></div>
-  <div class="kpi"><b>{{ cell.discovery.m13.selective_dependency }}</b><span>selective DepMap dependency</span></div>
-</div>{% endif %}
-<div class="grid two">
-  {{ plot('discovery_scatter', figs.discovery_scatter) }}{{ plot('discovery_bars', figs.discovery_bars) }}
-</div>
-<h3>Spotlight: novel, tractable candidates</h3>
-<p class="small">These are the best candidates of each track (ranked inside the track) with no clinical-stage drug, few ccRCC papers and a small-molecule or antibody route, whatever their other flags. "Off-tumor risk" means expression above 50 nTPM in a vital organ. "Not replicated" and "not purity-robust" mean the gene failed one of those two tests. Most novel tumour-cell genes are expressed in some vital organ, which is why only a few reach first-in-class.</p>
-<div class="grid">
-{% for r in cell.discovery_cards %}
-<div class="card cand claim" data-evidence="{{ r.evidence_ids | evattr }}">
-  <h3>{{ r.gene }} <span class="small">{{ r.name or "" }}</span></h3>
-  <div class="meta"><span class="tag {{ r.track }}">{{ r.track }} #{{ r.rank_in_track }}</span>{% if r.status == "first-in-class opportunity" %}<span class="tag fic">first-in-class</span>{% else %}<span class="tag warn">{{ r.status | replace("novel, ", "") }}</span>{% endif %}
-    <span class="tag">novelty {{ r.novelty }}</span>
-    {% if r.replicated %}<span class="tag">TCGA ✓</span>{% endif %}{% if r.purity_robust %}<span class="tag">purity-robust</span>{% elif r.infiltration %}<span class="tag warn">infiltration-driven</span>{% endif %}
-    {% if r.adverse_prognosis %}<span class="tag warn">worse survival</span>{% endif %}
-    {% if r.mgd %}<span class="tag">Structural context {{ r.mgd }}</span>{% endif %}</div>
-  <p>{{ r.why }}. {{ r.evidence_ids | cite | safe }}</p>
-</div>
-{% endfor %}
-</div>
-{{ plot('safety', figs.safety) }}
-<h3>Screen results (top 30 per track by novelty score) {{ q('discovery_table') }}</h3>
-<div class="filters">
-  <span class="small">Track</span>
-  <button class="chip" aria-pressed="true" data-ftrack="all">all</button><button class="chip" aria-pressed="false" data-ftrack="tumor">tumor</button>
-  <button class="chip" aria-pressed="false" data-ftrack="stroma">stroma</button><button class="chip" aria-pressed="false" data-ftrack="immune">immune</button>
-  <span class="small" style="margin-left:10px">Status</span>
-  <button class="chip" aria-pressed="false" data-fstatus="first-in-class opportunity">first-in-class</button>
-  <button class="chip" aria-pressed="false" data-fstatus="novel">any novel</button>
-  <input class="search" id="dsearch" type="search" placeholder="Search gene or cell type" aria-label="Search discovery table">
-  <span class="small" id="dcount"></span>
-</div>
-<div class="tw"><table id="dtable">
-<thead><tr><th>Gene</th><th>Track</th><th>Cell type (share)</th><th>Novelty</th><th>ccRCC / all papers</th><th>Clinical drugs</th><th>Tractability</th><th>Surface</th>
-<th>Vital-organ max</th><th>Grade ρ</th><th>TCGA log2FC</th><th>At purity 1</th><th>MGD</th><th>Status</th><th>Evidence</th></tr></thead><tbody>
-{% for r in cell.discovery_rows %}
-<tr class="claim" data-evidence="{{ r.evidence_ids | evattr }}" data-track="{{ r.track }}" data-status="{{ r.status }}" data-text="{{ (r.gene ~ ' ' ~ r.source_group ~ ' ' ~ (r.name or '')) | lower }}">
-<td><strong>{{ r.gene }}</strong></td><td><span class="tag {{ r.track }}">{{ r.track }}</span></td>
-<td>{{ r.source_group }} ({{ "%.0f" | format(r.source_share * 100) }}%)</td>
-<td class="num"><span class="score" style="width:{{ (r.novelty * 50) | round(0) | int }}px"></span>{{ r.novelty }}</td>
-<td class="num">{{ r.papers }} / {{ "{:,}".format(r.total_papers) }}</td><td>{{ r.drugs or "none" }}</td><td>{{ r.modalities or "—" }}</td>
-<td>{{ "yes" if r.surface else "no" }}</td><td class="num">{% if r.vital is not none %}{{ r.vital | int }} ({{ r.vital_tissue }}){% else %}—{% endif %}</td>
-<td class="num">{{ r.grade | fmt }}</td><td class="num">{{ r.tcga | fmt }}{% if r.tcga is not none and not r.replicated %}*{% endif %}</td>
-<td class="num">{{ r.pure | fmt }}{% if r.infiltration %} ↓{% endif %}</td><td class="num">{{ r.mgd | fmt }}</td><td>{{ r.status }}</td><td>{{ r.evidence_ids[:3] | cite | safe }}</td></tr>
-{% endfor %}</tbody></table></div>
-<div class="note"><strong>Caveats.</strong> Literature volume is a Europe PMC title/abstract count for the gene symbol (plus specific aliases) and ccRCC terms; ambiguous or recently renamed symbols can under- or
-over-count. “No clinical drug” and tractability come from Open Targets (predicted tractability, not experimental). Vital-organ expression is RNA (HPA consensus), not protein.
-Cell-type attribution comes from a different cohort than CPTAC (12 donors, dissociation bias). TCGA log2FC marked * did not replicate; ↓ = immune gene whose change vanishes at purity 1.
-DepMap tests dependency in cell lines grown in normoxia; no candidate here is a selective dependency, so these are targeting handles (antibody, ADC, radioligand), not genes the tumour needs.</div>
-</section>
+{% include "lists_tabs.html.j2" %}
 
 {% include "new_tabs.html.j2" %}
 {% include "block13_tabs.html.j2" %}
@@ -551,6 +370,8 @@ Pipeline targets: {% for c in pl.targets %}{{ c | join(", ") }}{% if not loop.la
 <td class="num">{{ r.target_profile_score | fmt }}</td><td class="num">{{ r.biomarker_profile_score | fmt }}</td></tr>{% endfor %}
 </tbody></table></div>{% endif %}
 {% endif %}
+{% include "ties_section.html.j2" %}
+{% include "mouse_section.html.j2" %}
 </section>
 
 <section class="panel" id="tab-literature" data-name="literature">
