@@ -444,3 +444,17 @@ Controls, fixed here, all structural because the kidney layers are under-powered
  (one-sided Fisher, p < 0.05), judged only when each table has at least 5 significant genes; otherwise "not testable".
 Reported without a threshold next to every result: genes tested, genes at q < 0.05, colocalising genes, lambda, the number of studies and donors, and the colitis counterpart.
 The somatic target slot is untouched: nothing in these layers feeds the target ranking. If a control is not met the result is reported as it came out and the author is asked.
+
+## 2026-12-24, B13-M70 recall@100 as a range where a block of tied genes straddles the cut (`evals/block13/m70_recall_ties_ccrcc.json`)
+`outcomes.metrics` breaks ties with one random draw (seed 4), and the two binary tractability baselines add a fixed 1e-9 noise; wherever a tie block straddles rank 100 the published
+recall@100 is one draw out of a range. `outcomes.tie_range` states that range exactly: the least and the most favourable order of the tied genes, and the expected value and 95 % interval
+under a uniform random order (hypergeometric). `evals/results.json` is not rewritten (it is a Block 8 artifact); the published figure, with the date of its file, sits next to the range.
+Result as it came out. The current code reproduces every published recall@100 (so v3 is reproducible), and every published figure lies inside its range.
+- The objective of Block 13 named the published **1 of 75** as a tie artifact. It is not: that ranking (`convergence v3 without literature/tractability`) has a unique score at rank 100
+  (tie of size 1), so 1 of 75 is exact.
+- The tie artifact is in the **binary tractability baselines**, 7 of the 24 rankings in all: `predicted tractability alone` (5,301 genes tied at the cut, 72 of the 75 clinical targets inside the
+  tie, published 0 of 75) has a possible range of 0 to 72 and an expected value of 1.4 of 75 (1.8 %; 95 % interval 0 to 5.3 %); `predicted tractability without ligand history, alone`
+  (3,968 tied genes) has range 0 to 53 and expected 1.8 %. The same two rankings are tied in the temporal holdout (5,235 and 3,917 genes) and in the 33 CLEAR-CODE34 biomarkers.
+  `target profile without tractability` has a tie of 2 genes at the cut in the temporal holdout, and both orders give the same count.
+- Reading: the sentence that tractability alone recovers none of the clinical targets at rank 100 rests on one draw; the honest sentence is that, tied as they are, the 5,301 predicted-tractable
+  genes give about 1 to 2 of 75 at rank 100 by chance with a possible range of 0 to 72, so the binary baseline says nothing about ordering. No weight, no gold set and no published figure changed.
