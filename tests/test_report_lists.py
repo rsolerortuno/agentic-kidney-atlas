@@ -60,3 +60,13 @@ def test_the_genetics_first_rows_that_are_fragile_to_heterogeneity_are_flagged()
     t = (Path(__file__).resolve().parents[1] / "reports" / "ccrcc_report.html").read_text(encoding="utf-8")
     assert "fragile (q 0.16 with random effects)" in t                                       # TYMP, the recovered positive control
     assert "fragile to heterogeneity between its instruments (q 0.16 with random effects)" in t    # and its decision card
+
+
+def test_a_genetics_light_that_rests_on_a_fragile_estimate_says_so_without_changing_its_colour():
+    from ccrcc.report_lists import flag_fragile
+    c = {"genetics": ["red", "germline MR (plasma): OR 0.41 per SD, q 4.7e-05, colocalises; a higher level lowers ccRCC risk"], "safety": ["green", "x"]}
+    out = flag_fragile(c, "TYMP", {("TYMP", "plasma"): 0.1588})
+    assert out["genetics"][0] == "red" and out["genetics"][1].endswith("fragile to heterogeneity between its instruments (q 0.16 with random effects)") and out["safety"] == c["safety"]
+    assert flag_fragile(c, "TYMP", {("TYMP", "immune_cell"): 0.1}) == c and flag_fragile(c, "OTHER", {("TYMP", "plasma"): 0.1}) == c      # another layer or another gene: untouched
+    assert flag_fragile({"genetics": ["grey", "no genetic instrument"]}, "TYMP", {("TYMP", "plasma"): 0.1})["genetics"][1] == "no genetic instrument"
+    assert c["genetics"][1].endswith("lowers ccRCC risk")                                                                               # the input is not modified

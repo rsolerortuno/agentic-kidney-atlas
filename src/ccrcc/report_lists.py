@@ -5,6 +5,7 @@ Everything is read from the tables that `ccrcc.lists` wrote and from the tracked
 from __future__ import annotations
 
 import json
+import re
 
 import numpy as np
 import pandas as pd
@@ -16,10 +17,20 @@ from .paths import PROCESSED
 TITLES = {"first": "First-in-class shortlist", "known": "Well known in ccRCC, no drug yet", "repurposing": "Repurposing", "genetic": "Genetics first"}
 
 
+def flag_fragile(criteria: dict, gene: str, fragile: dict) -> dict:
+    """B15: the text of a genetics light that rests on an estimate that the sensitivity analysis flagged as fragile to heterogeneity says so (the colour and the points do not change)."""
+    g = criteria.get("genetics")
+    m = re.search(r"germline MR \(([a-z_]+)\)", g[1]) if g else None
+    if m and fragile.get((gene, m.group(1))) is not None:
+        criteria = {**criteria, "genetics": [g[0], f"{g[1]}; fragile to heterogeneity between its instruments (q {fragile[(gene, m.group(1))]:.2f} with random effects)"]}
+    return criteria
+
+
 def _list_rows(key: str) -> list[dict]:
     t = pd.read_parquet(PROCESSED / f"lists_{key}.parquet")
+    frag = _fragile()
     return [{"rank": int(r.rank), "group": r.group, "stability": int(r.stability), "best_rank": int(r.best_rank), "worst_rank": int(r.worst_rank), "gene": r.gene, "lineage": r.cell_family,
-             "track": r.track, "log2fc": round(float(r.rna_log2fc), 2), "papers": int(r.ccrcc_papers), "criteria": json.loads(r.criteria), "experiment": r.experiment,
+             "track": r.track, "log2fc": round(float(r.rna_log2fc), 2), "papers": int(r.ccrcc_papers), "criteria": flag_fragile(json.loads(r.criteria), r.gene, frag), "experiment": r.experiment,
              "drugs": r.drugs, "stage": r.drug_stage if isinstance(r.drug_stage, str) else None, "score": int(r.score),
              "evidence_ids": [evidence_id("discovery", r.gene)]} for r in t.itertuples()]
 
