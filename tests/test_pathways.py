@@ -63,3 +63,60 @@ def test_load_writes_activity_nodes_and_evidence(tmp_path, monkeypatch):
     store = graph.GraphStore(tmp_path / "t.sqlite")
     assert pathways.load(store) == 6                       # 3 pathways + 3 transcription factors
     assert store.conn.execute("SELECT count(*) FROM evidence WHERE type='tf_activity'").fetchone()[0] == 3
+
+
+# ---------------------------------------------------------------- B13-M62 communication
+def _sh():
+    """Two conditions, three groups. VEGFA is made by RCC in tumour; KDR by Endothelial in both; a decoy pair is flat."""
+    rows = []
+    for health in ("tumor", "normal"):
+        for cluster, n in (("RCC", 200 if health == "tumor" else 10), ("Endothelial", 120), ("T", 300)):
+            for gene, cp10k, pct in (("VEGFA", 40.0 if cluster == "RCC" and health == "tumor" else 1.0, 60.0),
+                                     ("KDR", 25.0 if cluster == "Endothelial" else 0.0, 50.0 if cluster == "Endothelial" else 2.0),
+                                     ("LIGX", 5.0, 40.0), ("RECX", 5.0, 40.0)):
+                rows.append((gene, health, cluster, n, pct, cp10k))
+    return pd.DataFrame(rows, columns=["gene", "health", "cluster", "n_cells", "pct_expressing", "mean_cp10k"])
+
+
+def _lr():
+    return pd.DataFrame({"source_genesymbol": ["VEGFA", "LIGX", "KDR"], "target_genesymbol": ["KDR", "RECX", "VEGFA"],
+                         "sources": ["a;b", "a;b", "a;b"], "is_directed": [True, True, True]})
+
+
+def _ann():
+    return pd.DataFrame({"receptor": [True, True]}, index=pd.Index(["KDR", "RECX"], name="genesymbol"))
+
+
+_CFG = {"min_pct": 10.0, "min_cells": 50, "min_sources": 2, "condition_case": "tumor", "condition_control": "normal"}
+_CTL = {"ligand": "VEGFA", "receptor": "KDR", "sender": "RCC", "receiver": "Endothelial", "top_fraction": 0.05}
+
+
+def test_communication_scores_and_filters():
+    w = pathways.communication(lr=_lr(), ann=_ann(), sh=_sh(), cfg=_CFG)
+    assert set(zip(w.ligand, w.receptor)) == {("VEGFA", "KDR"), ("LIGX", "RECX")}      # KDR -> VEGFA: receptor as ligand is excluded
+    hit = w[(w.ligand == "VEGFA") & (w.sender == "RCC") & (w.receiver == "Endothelial")].iloc[0]
+    assert hit["tumor"] == pytest.approx(40.0 * 25.0) and hit["log2_change"] > 0
+    # the 50-cell rule: RCC has 10 cells in normal, so it cannot send there
+    assert w[(w.sender == "RCC")]["normal"].eq(0).all()
+
+
+def test_communication_control_is_judged_on_rank_and_direction():
+    w = pathways.communication(lr=_lr(), ann=_ann(), sh=_sh(), cfg=_CFG)
+    res = pathways.evaluate_communication_control(w, {**_CTL, "top_fraction": 0.5}, "tumor", "normal")
+    assert res["present"] and res["rank"] == 1 and res["met"] is True
+    # rank 1 of only a handful of combinations is not "top 5 %": the fraction rule is applied, not just the rank
+    strict = pathways.evaluate_communication_control(w, _CTL, "tumor", "normal")
+    assert strict["rank"] == 1 and strict["rank_fraction"] > 0.05 and strict["met"] is False
+    assert pathways.evaluate_communication_control(w, {**_CTL, "ligand": "NOPE"}, "tumor", "normal")["present"] is False
+    flat = w.assign(log2_change=-1.0)
+    assert pathways.evaluate_communication_control(flat, _CTL, "tumor", "normal")["met"] is False
+
+
+def test_load_communication_writes_cell_communication_nodes(tmp_path, monkeypatch):
+    from ccrcc import graph
+    pathways.communication(lr=_lr(), ann=_ann(), sh=_sh(), cfg=_CFG).to_parquet(tmp_path / "communication.parquet", index=False)
+    monkeypatch.setattr(pathways, "PROCESSED", tmp_path)
+    monkeypatch.setattr(pathways, "_comm_cfg", lambda: _CFG)
+    store = graph.GraphStore(tmp_path / "t.sqlite")
+    assert pathways._load_communication(store, graph.evidence_id, "2026-12-24") >= 2
+    assert store.conn.execute("SELECT count(*) FROM evidence WHERE type='cell_communication'").fetchone()[0] >= 2

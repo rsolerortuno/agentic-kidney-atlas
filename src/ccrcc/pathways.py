@@ -11,7 +11,12 @@ config.yaml (`pathways`) instead of being fixed in the code, so the two atlases 
 
 Cohorts, both already on disk (no new raw file): CPTAC ccRCC RNA and TCGA-KIRC RNA (UCSC Xena), tumour vs normal.
 Outputs: data/processed/pathway_activity.parquet, data/processed/tf_activity.parquet and the tracked summary
-evals/block13/m61_pathways_ccrcc.json. `load()` writes the layer into kg.sqlite; it is run only at B13-M70, because the
+evals/block13/m61_pathways_ccrcc.json.
+
+B13-M62 adds the second layer of the colitis module, cell-cell communication (`communication`): OmniPath ligand-receptor pairs
+(>= 2 resources; receptor side a CellPhoneDB receptor, ligand side not) scored on the single-cell groups as
+expression(ligand, sender) x expression(receptor, receiver), tumour vs adjacent normal. Output: data/processed/communication.parquet
+and evals/block13/m62_communication_ccrcc.json. `load()` writes the layer into kg.sqlite; it is run only at B13-M70, because the
 graph is frozen until then.
 """
 from __future__ import annotations
@@ -202,6 +207,168 @@ def run(write: bool = True) -> dict:
     return summary
 
 
+# ---------------------------------------------------------------- communication (B13-M62)
+COMM_SUMMARY = ROOT / "evals" / "block13" / "m62_communication_ccrcc.json"
+
+
+def _comm_cfg() -> dict:
+    return _cfg()["communication"]
+
+
+def expression_table(cfg: dict | None = None) -> pd.DataFrame:
+    """Group x condition x gene table on the CP10K scale of the colitis module (gene, health, cluster, n_cells,
+    pct_expressing, mean_cp10k). Groups without a usable donor pseudobulk (NaN) are left out, as the 50-cell rule does."""
+    cfg = cfg or _comm_cfg()
+    sh = pd.read_parquet(PROCESSED / cfg["expression_table"],
+                         columns=["hgnc_symbol", cfg["condition_column"], "cell_group", "n_cells", "pct_expressing", cfg["expression_column"]])
+    sh = sh.rename(columns={"hgnc_symbol": "gene", cfg["condition_column"]: "health", "cell_group": "cluster"})
+    sh["mean_cp10k"] = sh[cfg["expression_column"]].astype("float64") / cfg["cpm_to_cp10k"]
+    sh = sh[sh["health"].isin([cfg["condition_case"], cfg["condition_control"]])]
+    return sh.dropna(subset=["mean_cp10k"])
+
+
+def ligand_receptor_pairs(lr: pd.DataFrame, ann: pd.DataFrame, min_sources: int = 2) -> pd.DataFrame:
+    """Curated pairs only: >= `min_sources` resources, directed, receptor side annotated as a receptor and ligand side not."""
+    is_rec = lambda g: all(bool(ann["receptor"].get(x, False)) for x in g.split("_"))
+    lr = lr.copy()
+    lr["n_sources"] = lr["sources"].fillna("").str.split(";").map(len)
+    lr = lr[lr["is_directed"] & (lr["n_sources"] >= min_sources)]
+    lr = lr[lr["target_genesymbol"].map(is_rec) & ~lr["source_genesymbol"].map(is_rec)]
+    return lr[["source_genesymbol", "target_genesymbol"]].drop_duplicates()
+
+
+def communication(lr: pd.DataFrame | None = None, ann: pd.DataFrame | None = None, sh: pd.DataFrame | None = None,
+                  cfg: dict | None = None) -> pd.DataFrame:
+    cfg = cfg or _comm_cfg()
+    if lr is None:
+        lr = pd.read_csv(RAW / cfg["ligrec_file"], sep="\t")
+    if ann is None:
+        import decoupler as dc
+        ann = dc.op.resource("CellPhoneDB").drop_duplicates("genesymbol").set_index("genesymbol")
+    pairs = ligand_receptor_pairs(lr, ann, cfg["min_sources"])
+    sh = expression_table(cfg) if sh is None else sh
+    sh = sh[sh["n_cells"] >= cfg["min_cells"]]
+    mean = sh.pivot_table(index=["health", "cluster"], columns="gene", values="mean_cp10k", fill_value=0.0)
+    pct = sh.pivot_table(index=["health", "cluster"], columns="gene", values="pct_expressing", fill_value=0.0)
+    case, control, min_pct = cfg["condition_case"], cfg["condition_control"], cfg["min_pct"]
+
+    def level(genes: str, tab):                       # complexes "A_B": least-expressed subunit
+        parts = genes.split("_")
+        return tab[parts].min(axis=1) if all(g in tab.columns for g in parts) else None
+
+    frames = []
+    for lig, rec in pairs.itertuples(index=False):
+        ml, mr, pl, pr = level(lig, mean), level(rec, mean), level(lig, pct), level(rec, pct)
+        if ml is None or mr is None:
+            continue
+        for h in (case, control):
+            if h not in ml.index.get_level_values(0):
+                continue
+            L, R, PL, PR = ml.loc[h], mr.loc[h], pl.loc[h], pr.loc[h]
+            snd, rcv = L[(PL >= min_pct) & (L > 0)], R[(PR >= min_pct) & (R > 0)]
+            if snd.empty or rcv.empty:
+                continue
+            ss, rr = np.meshgrid(snd.index.to_numpy(), rcv.index.to_numpy(), indexing="ij")
+            frames.append(pd.DataFrame({"ligand": lig, "receptor": rec, "sender": ss.ravel(), "receiver": rr.ravel(),
+                                        "health": h, "score": np.outer(snd.to_numpy(), rcv.to_numpy()).ravel()}))
+    d = pd.concat(frames, ignore_index=True)
+    w = d.pivot_table(index=["ligand", "receptor", "sender", "receiver"], columns="health", values="score", fill_value=0.0).reset_index()
+    for c in (case, control):
+        if c not in w.columns:
+            w[c] = 0.0
+    w["log2_change"] = np.log2((w[case] + 1e-3) / (w[control] + 1e-3))
+    return w.sort_values(case, ascending=False, kind="stable").reset_index(drop=True)
+
+
+def evaluate_communication_control(w: pd.DataFrame, ctl: dict, case: str, control: str) -> dict:
+    """The pre-registered control: the pair must be present with a positive case score, higher in the case than in the
+    control condition, and within the top `top_fraction` of every sender-receiver-pair combination by case score."""
+    d = w[w[case] > 0].copy()
+    d["rank"] = d[case].rank(ascending=False, method="min")
+    key = (d["ligand"] == ctl["ligand"]) & (d["receptor"] == ctl["receptor"])
+    hit = d[key & (d["sender"] == ctl["sender"]) & (d["receiver"] == ctl["receiver"])]
+    out = {"pair": f"{ctl['ligand']} -> {ctl['receptor']} ({ctl['sender']} -> {ctl['receiver']})",
+           "combinations_with_case_score": int(len(d)), "top_fraction": ctl["top_fraction"]}
+    if hit.empty:
+        return {**out, "present": False, "met": False}
+    r = hit.iloc[0]
+    frac = float(r["rank"]) / len(d)
+    best_any = d[key]
+    return {**out, "present": True, case + "_score": round(float(r[case]), 3), control + "_score": round(float(r[control]), 3),
+            "log2_change": round(float(r["log2_change"]), 3), "rank": int(r["rank"]), "rank_fraction": round(frac, 5),
+            "best_sender_receiver_for_pair": [str(best_any.iloc[0]["sender"]), str(best_any.iloc[0]["receiver"])] if len(best_any) else None,
+            "met": bool(r[case] > 0 and r["log2_change"] > 0 and frac <= ctl["top_fraction"])}
+
+
+def post_hoc_context(w: pd.DataFrame, ctl: dict, case: str, control: str) -> dict:
+    """Descriptive context added AFTER the pre-registered control was judged. It does not replace the control."""
+    d = w[w[case] > 0]
+    me = d[(d["ligand"] == ctl["ligand"]) & (d["receptor"] == ctl["receptor"]) & (d["sender"] == ctl["sender"]) & (d["receiver"] == ctl["receiver"])]
+    if me.empty:
+        return {}
+    v = float(me.iloc[0][case])
+    same_axis = d[(d["sender"] == ctl["sender"]) & (d["receiver"] == ctl["receiver"])]
+    only_case = d[d[control] == 0]
+    return {"note": "post hoc, not the pre-registered criterion",
+            "rank_among_same_sender_receiver": [int((same_axis[case] > v).sum() + 1), int(len(same_axis))],
+            "rank_among_case_only_combinations": [int((only_case[case] > v).sum() + 1), int(len(only_case))],
+            "top_score_is_dominated_by": "ubiquitous high-abundance ligands (MIF, APP, B2M ...), as expected from a product of mean expressions"}
+
+
+def _file_hashes(path) -> dict:
+    b = path.read_bytes()
+    return {"bytes": len(b), "sha256": hashlib.sha256(b).hexdigest(), "md5": hashlib.md5(b).hexdigest()}
+
+
+def run_communication(write: bool = True) -> dict:
+    import decoupler as dc
+    cfg = _comm_cfg()
+    ann = dc.op.resource("CellPhoneDB").drop_duplicates("genesymbol").set_index("genesymbol")
+    lr = pd.read_csv(RAW / cfg["ligrec_file"], sep="\t")
+    sh = expression_table(cfg)
+    w = communication(lr=lr, ann=ann, sh=sh, cfg=cfg)
+    case, control = cfg["condition_case"], cfg["condition_control"]
+    ctl = evaluate_communication_control(w, cfg["control"], case, control)
+
+    declared = json.loads((PROCESSED / "sc_summary.json").read_text(encoding="utf-8"))["cells_by_group"]
+    in_case = w[w[case] > 0]
+    used = set(in_case["sender"]) | set(in_case["receiver"])
+    raw = pd.read_parquet(PROCESSED / cfg["expression_table"], columns=[cfg["condition_column"], "cell_group", "n_cells"])
+    cells = raw.drop_duplicates([cfg["condition_column"], "cell_group"]).set_index([cfg["condition_column"], "cell_group"])["n_cells"]
+    below = {h: {c: int(n) for (hh, c), n in cells.items() if hh == h and n < cfg["min_cells"]} for h in (case, control)}
+    pairs = ligand_receptor_pairs(lr, ann, cfg["min_sources"])
+    top = w.head(15)
+    summary = {
+        "milestone": "B13-M62", "date": date.today().isoformat(), "atlas": "ccrcc", "decoupler": dc.__version__,
+        "preregistered_in": "evals/history.md (this repository), commit 1f99d29, before the layer was computed",
+        "method": "OmniPath ligand-receptor pairs (>= %d resources; receptor side a CellPhoneDB receptor, ligand side not); score = "
+                  "expression(ligand, sender) x expression(receptor, receiver); both genes in >= %s %% of the cells involved; "
+                  "groups with >= %d cells; %s vs %s" % (cfg["min_sources"], cfg["min_pct"], cfg["min_cells"], case, control),
+        "parameters": {k: cfg[k] for k in ("min_pct", "min_cells", "min_sources", "expression_column", "cpm_to_cp10k", "condition_case", "condition_control")},
+        "declared_differences_from_colitis": [
+            "expression summary: donor-averaged pseudobulk CPM / 100 (ccRCC) instead of mean CP10K per cell (colitis)",
+            "condition axis: tumour vs adjacent normal (ccRCC) instead of inflamed vs non-inflamed (colitis); the interface tissue is not used"],
+        "inputs": {"ligand_receptor_file": {"path": "data/raw/" + cfg["ligrec_file"], **_file_hashes(RAW / cfg["ligrec_file"]),
+                                            "provenance": "copied unchanged from the colitis atlas data/raw/extra/omnipath_ligrec.tsv; no manifest entry exists upstream"},
+                   "cellphonedb_receptor_annotation": {"rows": int(len(ann)), "retrieved_via": "decoupler -> OmniPath web service (read only)"}},
+        "pairs_after_curation": int(len(pairs)), "combinations_total": int(len(w)),
+        "combinations_with_tumour_score": int((w[case] > 0).sum()),
+        "cell_type_rule": {"declared_in_sc_summary": len(declared), "groups_in_tumour_condition": len(used & set(declared)),
+                           "declared_groups_missing": sorted(set(declared) - used),
+                           "groups_below_min_cells": below, "met": bool(set(declared) <= used),
+                           "every_missing_group_is_below_min_cells": bool(set(declared) - used <= set(below[case]))},
+        "control": ctl, "control_post_hoc_context": post_hoc_context(w, cfg["control"], case, control),
+        "top_by_tumour_score": [{"ligand": r.ligand, "receptor": r.receptor, "sender": r.sender, "receiver": r.receiver,
+                                 case: round(float(getattr(r, case)), 2), control: round(float(getattr(r, control)), 2),
+                                 "log2_change": round(float(r.log2_change), 2)} for r in top.itertuples()],
+    }
+    if write:
+        w.to_parquet(PROCESSED / "communication.parquet", index=False)
+        COMM_SUMMARY.parent.mkdir(parents=True, exist_ok=True)
+        COMM_SUMMARY.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    return summary
+
+
 # ---------------------------------------------------------------- graph (run at B13-M70 only)
 def load(store=None) -> int:
     from .graph import GraphStore, evidence_id
@@ -225,6 +392,36 @@ def load(store=None) -> int:
                 if tf_node and tf_node["type"] == "Gene":
                     store.add_claim(tf_node["id"], "tf_activity_assessed_in", "ANALYSIS:pathways", ev)
                 n += 1
+        if (PROCESSED / "communication.parquet").exists():
+            n += _load_communication(store, evidence_id, today)
+    return n
+
+
+def _load_communication(store, evidence_id, today: str) -> int:
+    cfg = _comm_cfg()
+    case, control = cfg["condition_case"], cfg["condition_control"]
+    store.add_node("ANALYSIS:communication", "Dataset", "Ligand-receptor communication, ccRCC single cell (tumour vs adjacent normal)")
+    c = pd.read_parquet(PROCESSED / "communication.parquet")
+    # deterministic selection, independent of what was loaded before: the 400 highest tumour scores overall plus, per
+    # ligand-receptor pair, the three sender-receiver combinations with the highest tumour score (as in colitis)
+    c = c[c[case] > 0]
+    c = pd.concat([c.head(400), c.groupby(["ligand", "receptor"], group_keys=False).head(3)]).drop_duplicates(
+        ["ligand", "receptor", "sender", "receiver"])
+    n = 0
+    for r in c.itertuples():
+        rec = {"ligand": r.ligand, "receptor": r.receptor, "sender": r.sender, "receiver": r.receiver,
+               "score_" + case: round(float(getattr(r, case)), 3), "score_" + control: round(float(getattr(r, control)), 3),
+               "log2_change": round(float(r.log2_change), 3), "dataset": "ccRCC single-cell atlas (tumour vs adjacent normal)"}
+        eid = evidence_id("communication", r.ligand, r.receptor, r.sender, r.receiver)
+        nid = f"COMM:{r.ligand}->{r.receptor}:{r.sender}->{r.receiver}"
+        store.add_node(nid, "CellCommunication", f"{r.ligand} -> {r.receptor} ({r.sender} -> {r.receiver})")
+        store.add_evidence(eid, "cell_communication", "ANALYSIS:communication", today, **rec)
+        store.add_claim(nid, "observed_in", "ANALYSIS:communication", eid)
+        for gname in (r.ligand.split("_")[0], r.receptor.split("_")[0]):
+            g = store.resolve(gname)
+            if g and g["type"] == "Gene":
+                store.add_claim(g["id"], "participates_in", nid, eid)
+        n += 1
     return n
 
 
@@ -232,3 +429,6 @@ if __name__ == "__main__":
     s = run()
     print("coverage rule met:", s["coverage_rule_met"], {k: v["universe_coverage"] for k, v in s["cohorts"].items()})
     print("controls:", json.dumps(s["controls"], indent=1))
+    c = run_communication()
+    print("communication control:", json.dumps(c["control"], indent=1))
+    print("cell-type rule:", json.dumps(c["cell_type_rule"], indent=1))
