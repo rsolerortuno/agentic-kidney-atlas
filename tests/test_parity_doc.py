@@ -10,7 +10,7 @@ CITE = re.compile(r"(colitis|ccRCC) `(EV:coverage_declaration:[0-9a-f]{12})`")
 
 def test_every_colitis_citation_is_the_id_of_a_declared_colitis_slot():
     known = {evidence_id("coverage_declaration", "colitis", s) for s in (
-        "somatic_tumour_layers", "primary_human_immune_crispr_screens", "host_associated_microbiome")}
+        "somatic_tumour_layers", "primary_human_immune_crispr_screens", "host_associated_microbiome", "adc_cytotoxic_payload")}
     mine = [i for atlas, i in CITE.findall(DOC) if atlas == "colitis"]
     assert mine and set(mine) <= known
 
