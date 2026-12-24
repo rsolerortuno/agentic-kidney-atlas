@@ -151,7 +151,7 @@ lists candidates and is not a validated ranking.
 | Known-answer questions answered with the project's tools | 10 of 10 |
 | Agent text against its evidence | 118 statements checked, no failures detected by the automatic checks |
 | Deliberately corrupted copies of those statements | Caught: 100 % of changed numbers, other-gene attributions and swapped evidence; 74 % of flipped directions where the sentence cites expression evidence, 28 % of all flipped directions (literature and treatment sentences are not direction-checked) |
-| Report validator | 451 claims, 1,653 evidence records, all resolvable, no external resources |
+| Report validator | 554 claims, 1,756 evidence records, 1,821 citation links, all resolvable, no external resources (including the six Block 13 tabs, checked against the v4 graph) |
 | Agents against a model answering from memory | The memory-only model gives the textbook list (60 % clinical targets, nothing citable); the pipeline gives data-backed candidates |
 | Repeat agent runs | Mean overlap (Jaccard) 0.86 between the final target lists of three runs. The overlap mostly reflects the shared deterministic ranking |
 | Agents against a list taken straight from the rankings | Overlap 0.53 with a same-length list alternating target profile, biomarker profile and discovery screen; the agents add ENPP3, EPAS1, COXFA4L2 and ALDOB and leave out ALDH6A1, TNFAIP6, SLC6A19 and FABP6 |
@@ -201,7 +201,15 @@ The online report is published automatically from `reports/ccrcc_report.html` by
 - **Clinical gold sets are small**, and clinical targets are mostly druggable by construction.
 - **Agent text is not bit-for-bit repeatable.** Its outputs are saved and checked, and the checks have limits described in
   [docs/numeric-claims.md](docs/numeric-claims.md).
-- **No licence file yet.** Add one before reusing the code or the report.
+- **Licence.** Code under MIT ([LICENSE](LICENSE), identical to the colitis atlas); third-party data and bundled libraries keep their providers' terms.
+
+**Block 13 (2026-12-24): layers added, asymmetries with the colitis atlas, and controls that were not met.** Each atlas received the layers the other had, built and checked the same way (`docs/universal-core-parity.md`, slot by slot, with the number beside every asymmetry). The published run of 2026-11-03 is frozen as **v3** (graph `70AA58EE...`, tag `archive/v3-frozen`, kept locally as `data/graph/kg_v3_frozen.sqlite`); the new layers are **v4** (graph `1C5A4E92...`, `evals/block13/m70_kg_hashes_ccrcc.json`).
+
+- **Added, each with its pre-registered control:** pathway and transcription-factor activity (3 of 3 controls met); ligand-receptor communication (control **not met**, read as unvalidated); a germline aetiology slot with five exposures (plasma positive control **1 of 3, not met**; sign agreement with the plasma layer **not met** in the kidney and immune layers; splicing against expression **not testable**); four independent replication cohorts (CA9 and COXFA4L2 control met in 3 of 4); mouse kidney phenotype (Vhl control met); and the cohort-scope check ported to the verifier (stale substitutions caught 0 of 19 to 19 of 19).
+- **Not a target slot.** Germline Mendelian randomisation estimates the inherited risk of *developing* ccRCC, not the state of an established VHL-inactivated tumour, so it never enters the target ranking; the somatic target slot stays `not_applicable_construct`.
+- **Power asymmetry.** The kidney layers have about one seventeenth of the gene-level tissue eQTL studies of the colon layer (851 against 14,534), 106 donors against 497, and returned an estimate for 571 genes against 5,852; the absence of a gene must not be read as absence of causal genes. The outcome GWAS has 14,627 cases, about half of the all-RCC study that the positive controls come from.
+- **Convergence v4** (only the replication component recomputed from five cohorts, decided before looking) did **not** improve the outcome benchmark (AUROC 0.886 to 0.858 on 75 clinical targets); v3 stays the headline ranking. The benchmark is now reported with its tie range: the published 1 of 75 is exact, whereas the two binary tractability baselines (published 0 of 75, 5,301 and 3,968 genes tied at the cut) could have scored anywhere from 0 to 72 or 53, with an expected value near 1.4 (`evals/block13/m70_recall_ties_ccrcc.json`).
+- **Declared, not built:** kidney cell-type single-cell eQTL and a population-scale survival GWAS (`unavailable_data`); IMmotion151 and the TCGA-KIRC controlled tier (`blocked_permissions`); the host microbiome (`not_implemented`).
 
 **Decisions made after seeing data** (not pre-registered, logged with their effect in
 [evals/history.md](evals/history.md)):
