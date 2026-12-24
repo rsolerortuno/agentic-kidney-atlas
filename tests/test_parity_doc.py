@@ -24,7 +24,7 @@ def test_every_ccrcc_citation_resolves_in_the_ccrcc_registry():
 def test_no_promise_of_automatic_transfer_and_controls_not_met_are_listed():
     assert "makes no claim that the engine transfers by itself" in DOC
     assert not re.search(r"one[- ]click|automatic(ally)? (transfer|generali)", DOC.replace("makes no claim that the engine transfers by itself", ""), re.I)
-    assert DOC.count("pre-registered control") >= 1 and "four" in DOC and "unvalidated" in DOC
+    assert DOC.count("pre-registered control") >= 1 and "these six as validated" in DOC and "unvalidated" in DOC and "not testable" in DOC
 
 
 def test_every_asymmetric_row_of_section_two_has_a_declaration_or_says_it_has_none():

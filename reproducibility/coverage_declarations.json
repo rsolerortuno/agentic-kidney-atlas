@@ -65,10 +65,11 @@
       "atlas": "ccrcc",
       "slot": "germline_etiology_kidney_tissue",
       "slot_label": "Germline aetiology slot: kidney-cortex eQTL, sQTL and tuQTL against the ccRCC GWAS",
-      "classification": "not_implemented",
+      "classification": "functional_real",
       "audit_date": "2026-12-24",
-      "reference": "evals/block13/m65_germline_ccrcc.json (status extract_missing); src/ccrcc/qtl_mr.py",
-      "statement": "Valid for this disease class and public (GTEx v10 kidney cortex, 106 donors: 851 gene-level eQTL, 2,689 sQTL and 1,415 tuQTL studies in the Open Targets 26.09 study table), but not built: its credible-set extract needs one pass over the Open Targets credible_set parts (200 parts, 2.85 GB), which was not run without the author's approval. When built it will be under-powered against the colitis atlas (about 17 to 1 in gene-level studies, 106 against 497 donors), so few instruments are expected and their absence must not be read as absence of causal genes."
+      "reference": "evals/block13/m65_germline_ccrcc.json; evals/history.md (pre-registration, second part, commit 03142e4); src/ccrcc/germline.py",
+      "statement": "Built. The common engine (identical to the colitis one) was run on GCST90320058 (14,627 ccRCC cases) with GTEx v10 kidney-cortex instruments (106 donors) taken from the Open Targets 26.09 credible sets: eQTL 571 genes tested (851 studies, 579 instruments), 10 at q < 0.05 and 2 colocalising; sQTL 874 genes (2,689 studies, 1,684 instruments), 21 at q < 0.05 and 2 colocalising; tuQTL 717 genes (1,415 studies, 841 instruments), 9 at q < 0.05 and 3 colocalising. It is under-powered against the colitis atlas (about 17 to 1 in gene-level eQTL studies, 106 against 497 donors), so few instruments are expected and the absence of a gene must not be read as absence of causal genes. Pre-registered controls, as they came out: K1 (TYMP, UMOD, USP28, no threshold) the three are absent from the eQTL and tuQTL layers, and UMOD is recovered in sign and at q = 0.035 in the sQTL layer with a single instrument; K2 (sign agreement with the plasma layer, kidney eQTL) NOT MET, 7 of 11 genes with the same sign (64 %, one-sided exact p = 0.27); K3 (splicing against expression) NOT TESTABLE, 2 and 1 significant genes among the 126 and 106 tested in both layers, fewer than the 5 required. These layers answer which gene changes the risk of developing ccRCC, not which target to attack in an established tumour, and nothing in them feeds the target ranking.",
+      "updated": "2026-12-24, after the Open Targets credible-set pass"
     },
     {
       "evidence_id": "EV:coverage_declaration:49e5a52424fe",
@@ -81,10 +82,11 @@
       "atlas": "ccrcc",
       "slot": "germline_etiology_immune_cell",
       "slot_label": "Germline aetiology slot: circulating immune-cell single-cell eQTL against the ccRCC GWAS",
-      "classification": "not_implemented",
+      "classification": "functional_real",
       "audit_date": "2026-12-24",
-      "reference": "evals/block13/m65_germline_ccrcc.json (status extract_missing); src/ccrcc/qtl_mr.py",
-      "statement": "Valid and public (Cytoimmgen, OneK1K, Nathan 2022, Perez 2022 and Randolph 2021: 41,102 gene-level single-cell eQTL studies in the Open Targets 26.09 study table) but not built, for the same reason as the kidney-tissue slot (the 2.85 GB credible-set pass). These are circulating immune cells, not the tumour microenvironment, and must not be presented as such."
+      "reference": "evals/block13/m65_germline_ccrcc.json; evals/history.md (pre-registration, second part, commit 03142e4); src/ccrcc/germline.py",
+      "statement": "Built. The common engine was run on GCST90320058 with circulating immune-cell single-cell eQTL instruments (Cytoimmgen, OneK1K, Nathan 2022, Perez 2022 and Randolph 2021): 41,102 studies selected, 38,477 credible sets, 23,353 instruments, 4,297 genes tested, 19 at q < 0.05 and 11 colocalising (lambda 1.56). These are circulating immune cells, several of them in vitro stimulation conditions, not the tumour microenvironment, and must not be presented as such. Pre-registered controls, as they came out: K1 TYMP is estimated with a single Wald-ratio instrument in the published direction (OR 0.897, p = 7.3e-4, q = 0.12, so not significant after correction) and UMOD and USP28 are absent; K2 (sign agreement with the plasma layer) NOT MET, 32 of 56 genes with the same sign (57 %, one-sided exact p = 0.18). Nothing in this layer feeds the target ranking.",
+      "updated": "2026-12-24, after the Open Targets credible-set pass"
     },
     {
       "evidence_id": "EV:coverage_declaration:9669f3baa95c",

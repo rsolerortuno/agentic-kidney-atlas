@@ -26,6 +26,9 @@ apply to a disease class, `not_applicable_construct`.
 | Antibody-modality suitability | `functional_real`: `biologics`, 1,152 candidates | `functional_real`: ADC and radioligand suitability, 2,017 candidates | same four weights (0.30, 0.25, 0.25, 0.20); the cytotoxic-payload ADC is **pending the author's decision** for colitis |
 | Mouse phenotype (MGI) | `functional_real`: colitis terms | `functional_real` (B13-M68): kidney terms, 1,552 of 19,366 genes; **Vhl control met** (4 genotypes) | the term set is the only disease-specific part; it is in `config.yaml` |
 | Germline MR, plasma pQTL (UKB-PPP) | `functional_real`: outcome de Lange 2017 (12,366 cases); 1,693 proteins | `functional_real` (B13-M65), **aetiology slot, not target slot**: outcome GCST90320058 (14,627 cases); 1,705 proteins, 14 at q < 0.05; **1 of 3 positive controls met** (TYMP; UMOD without significance; USP28 without instrument) | same engine, file identical byte for byte; the control failed, read as unvalidated |
+| Germline MR, tissue eQTL | `functional_real`: colon (GTEx v10 and CEDAR), 5,852 genes with an estimate | `functional_real` (B13-M65), aetiology slot: kidney cortex, 106 donors; 571 genes with an estimate, 10 at q < 0.05, 2 colocalising; **K2 not met** (sign agreement with the plasma layer 7 of 11, p = 0.27) | same engine; about one tenth of the genes reach an estimate in the kidney |
+| Germline MR, splicing (sQTL, tuQTL) | `functional_real` (B13-M64): sQTL 4,814 genes, 157 at q < 0.05, 31 colocalising; tuQTL 4,500 genes, 133 at q < 0.05, 34 colocalising; **S1 met** (overlap with expression, odds ratio 131 and 146) | `functional_real` (B13-M65): sQTL 874 genes, 21 at q < 0.05, 2 colocalising; tuQTL 717 genes, 9 at q < 0.05, 3 colocalising; **K3 not testable** (2 and 1 significant genes among those tested in both layers, 5 required) | the colocalising genes of colitis stand for 22 and 21 genomic windows of 1 Mb (post-hoc, `evals/block13/m64_loci_context_colitis.json`) |
+| Germline MR, cell-type eQTL | `functional_real`: gut cell types (IBDverse), 6,895 genes with an estimate | `functional_real` (B13-M65): **circulating** immune cells, not the tumour microenvironment; 4,297 genes, 19 at q < 0.05, 11 colocalising; **K2 not met** (32 of 56, p = 0.18) | different cells: gut mucosa against blood |
 | Knowledge graph | 592,211 claims, 48 evidence types | 221,861 claims, 23 evidence types | |
 
 ## 2. Slots that exist in one atlas because of the disease class
@@ -35,8 +38,8 @@ apply to a disease class, `not_applicable_construct`.
 | Tumour somatic layers (mutation recurrence, copy-number cis effects, DepMap CRISPR dependency, kinase activity, purity) | `not_applicable_construct` | `functional_real`: VHL mutated in 247 of 511 tumours; 24 ccRCC lines against 1,184 others | colitis `EV:coverage_declaration:5e6e07a18e6f` |
 | Germline MR as a **somatic therapeutic-target** slot | built (UC is a germline-risk disease) | `not_applicable_construct`: it measures inherited tumour risk, not the state of a VHL-inactivated tumour | ccRCC `EV:coverage_declaration:61eeb7ae4f89` |
 | Germline **aetiology** slot, plasma pQTL | (the colitis layer above) | `functional_real` | ccRCC `EV:coverage_declaration:f9eaa5eebd68` |
-| Germline aetiology, kidney-cortex eQTL, sQTL, tuQTL | colon equivalents: tissue eQTL `functional_real`; sQTL and tuQTL `not_implemented` | `not_implemented` (credible-set extract not built) | ccRCC `EV:coverage_declaration:6d61ac6f04b4` |
-| Germline aetiology, immune-cell sc-eQTL (circulating cells, not tumour microenvironment) | gut cell types (IBDverse), `functional_real` | `not_implemented` | ccRCC `EV:coverage_declaration:49e5a52424fe` |
+| Germline aetiology, kidney-cortex eQTL, sQTL, tuQTL | colon equivalents: tissue eQTL, sQTL and tuQTL all `functional_real` | `functional_real` (B13-M65), under-powered, see section 3 | ccRCC `EV:coverage_declaration:6d61ac6f04b4` |
+| Germline aetiology, immune-cell sc-eQTL (circulating cells, not tumour microenvironment) | gut cell types (IBDverse), `functional_real` | `functional_real` (B13-M65) | ccRCC `EV:coverage_declaration:49e5a52424fe` |
 | Kidney cell-type single-cell eQTL | n/a | `unavailable_data`: no kidney sc-eQTL in the 7 Open Targets projects or in peer-reviewed sources checked | ccRCC `EV:coverage_declaration:d73206fd6740` |
 | Population-scale ccRCC survival or progression GWAS | n/a | `unavailable_data`: one small drug-specific GWAS exists (754 patients), not in the catalog | ccRCC `EV:coverage_declaration:9669f3baa95c` |
 | Primary immune-cell CRISPR screens | `not_implemented` | DepMap cancer-line CRISPR is `functional_real` instead; the immune-cell screen is a different slot | colitis `EV:coverage_declaration:06fd26a4046c` |
@@ -53,15 +56,18 @@ apply to a disease class, `not_applicable_construct`.
 | Tissue donors for eQTL | 497 (GTEx colon) and 286 (CEDAR) | 106 (GTEx kidney cortex) |
 | Gene-level tissue eQTL studies in Open Targets 26.09 | 14,534 (colon, GTEx and CEDAR) | 851 (kidney cortex) |
 | sQTL / tuQTL studies | 31,891 / 16,313 | 2,689 / 1,415 |
+| Genes with an estimate, tissue eQTL | 5,852 | 571 |
+| Genes with an estimate, sQTL / tuQTL | 4,814 / 4,500 | 874 / 717 |
+| Genes with an estimate, cell-type eQTL | 6,895 (gut cells) | 4,297 (circulating immune cells) |
 | Cell-type eQTL studies | IBDverse gut cells, 57,922 | circulating immune cells, 41,102 |
 | Bulk tissue cohorts | 8 | 1 discovery + 5 replication |
 
-The kidney tissue layer would have about one seventeenth of the gene-level studies of the colon layer and about a fifth of its donors. When it is built, few instruments
-are expected, and their absence must not be read as absence of causal genes.
+The kidney tissue layer has about one seventeenth of the gene-level studies of the colon layer and about a fifth of its donors, and it returned an estimate for 571 genes
+against 5,852 in the colon. The absence of a gene from a kidney layer must not be read as absence of causal genes.
 
 ## 4. Layers whose pre-registered control was not met
 
-A reader must not take these four as validated. The controls were fixed before the layers were computed and were not changed afterwards.
+A reader must not take these six as validated. The controls were fixed before the layers were computed and were not changed afterwards.
 
 | Layer | Control | Result |
 |---|---|---|
@@ -69,15 +75,21 @@ A reader must not take these four as validated. The controls were fixed before t
 | Colitis normal-tissue proteome (`B13-M63`) | at least 3 of ALB, APOA1, TNNT2, MYH7 tissue-enriched | 2 of 4; ALB and APOA1 are plasma proteins |
 | ccRCC germline plasma MR (`B13-M65`) | at least 2 of TYMP, UMOD, USP28 with the published sign and p < 0.05 | 1 of 3 |
 | ccRCC replication cohorts (`B13-M67`) | CA9 and NDUFA4L2 (now COXFA4L2) up in every accepted cohort | 3 of 4 cohorts |
+| ccRCC kidney-cortex eQTL (`B13-M65`, K2) | share of genes with the same sign as in the plasma layer above 50 % (one-sided exact p < 0.05, at least 10 genes) | 7 of 11 (64 %), p = 0.27 |
+| ccRCC circulating immune-cell eQTL (`B13-M65`, K2) | same rule | 32 of 56 (57 %), p = 0.18 |
 
-Met: ccRCC pathway and TF activity (`B13-M61`), colitis ITGA4 and ITGB7 as surface targets with an approved drug (`B13-M63`), ccRCC mouse Vhl kidney phenotype (`B13-M68`),
+Neither met nor failed, because the pre-registered rule says "not testable" and that is not a pass: ccRCC kidney sQTL and tuQTL against expression (`B13-M65`, K3), with 2 and 1 significant genes among
+those tested in both layers and 5 required.
+
+Met: ccRCC pathway and TF activity (`B13-M61`), colitis ITGA4 and ITGB7 as surface targets with an approved drug (`B13-M63`), colitis sQTL and tuQTL overlap with expression (`B13-M64`, S1),
+ccRCC mouse Vhl kidney phenotype (`B13-M68`),
 and the six-mode verifier audit on ccRCC after the cohort-scope port (`B13-M58`: stale 0 of 19 to 19 of 19).
 
 ## 5. Where every number comes from
 
 Colitis: `data/processed/` (`meta`, `convergence_table`, `biologics`, `surface_genes`, `normal_proteome`, `proteomics_summary.json`, `sc4_summary.json`,
-`spatial_visium_summary.json`, `antitnf_summary.json`, `graph_stats.json`), `evals/block13/m63_surface_colitis.json`, `evals/block13/m64_qtl_regression_colitis.json`,
+`spatial_visium_summary.json`, `antitnf_summary.json`, `graph_stats.json`), `evals/block13/m63_surface_colitis.json`, `evals/block13/m64_qtl_regression_colitis.json`, `m64_qtl_colitis.json`, `m64_loci_context_colitis.json`, `m70_displacement_colitis.json`,
 `reproducibility/coverage_declarations.json`. ccRCC: `data/processed/` (`omics_summary.json`, `sc_summary.json`, `spatial_summary.json`, `treatment_summary.json`,
 `layers_summary.json`, `adc_summary.json`, `confirmatory_summary.json`, `graph_stats.json`), `evals/block13/m61_pathways_ccrcc.json`, `m62_communication_ccrcc.json`,
-`m65_germline_ccrcc.json`, `m67_replication_ccrcc.json`, `m68_mouse_ccrcc.json`, `reproducibility/coverage_declarations.json` and `reproducibility/block13_inputs.json`.
+`m65_germline_ccrcc.json`, `m65_loci_context_ccrcc.json`, `m67_replication_ccrcc.json`, `m68_mouse_ccrcc.json`, `reproducibility/coverage_declarations.json` and `reproducibility/block13_inputs.json`.
 The Mendelian-randomisation engine is `src/ucatlas/qtl_mr.py` and `src/ccrcc/qtl_mr.py`, byte-identical (sha256 `7174fe0a905edacf...`).
