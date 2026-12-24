@@ -519,3 +519,8 @@ Points and groups: the colitis scheme unchanged. Points = sum over the eight sco
 group A = in the top ten under all six, B = under at least one, C = never; ties share the better position. Proposed first experiment: by the dominant cell group (RCC cell lines; endothelial cells; fibroblasts; macrophages and dendritic cells; T and NK cells) and the route (antibody or small molecule).
 Decision pool: group A of each of the four lists, filled from group B when fewer than five; **five genes per list, twenty in all** (k = 20), chosen by the rule (stability, then score), not by a language model. No orchestrator and no reviewer were run for ccRCC; the tab says so.
 Reported with every list: its size, the group sizes and how many genes are green on each light. If a list is empty it is written as empty.
+
+## 2026-12-24, B14 amendment to the list pre-registration (made after computing the lists once, before any report uses them)
+Two presentation rules were added after the first run showed their need; no light, threshold, group or list membership changes. (1) In the repurposing experiment text the drug names are title-cased and cut to the first three (the first run listed eleven
+in capitals). (2) The decision pool of the genetics list takes one gene per 1 Mb genomic window of the lead variants (the colitis splicing tab already says that genes of one locus are not independent findings): the first run would have chosen PMF1 and
+its read-through PMF1-BGLAP, which are one signal. The pool still takes the first gene of the window in the order tier, then q.
