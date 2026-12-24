@@ -311,3 +311,21 @@ downloaded and that only IMmotion150 had enough patients; both were out of date.
 moves the ADC ranks that verified sentences cite and needs an agent re-run: 68 proteins called "surface" by the
 surfaceome rule (TNFRSF4, IL20RB, SIGLEC8 ...) get a surface score of 0 in the ADC screen, which still uses its own
 older location rule.
+
+## 2026-12-24, B13-M61 pre-registration: pathway and transcription-factor activity in ccRCC (written before the layer is computed)
+Method: the colitis atlas module (`pathways.py`, M15) ported with the same parameters, which now live in `config.yaml`
+(`pathways`). PROGENy (14 pathways, top 500 target genes) and CollecTRI transcription-factor activity are estimated per
+sample with the univariate linear model (decoupler 2.3.1 `ulm`, `tmin` 5) on gene-centred expression, then tumour vs
+normal with Welch's t test, Benjamini-Hochberg across sources inside each cohort, and the number of cohorts with a
+significant change in the same direction. Inputs already on disk: CPTAC ccRCC RNA (tumour vs normal) and TCGA-KIRC RNA
+(tumour `-01` vs adjacent normal `-11`), re-keyed on current HGNC symbols. No new file enters `data/raw/`; the two
+networks are read from OmniPath through decoupler and their SHA-256 is recorded in the output.
+Positive controls, fixed here: a control is met when the activity is higher in tumour than in normal with BH-adjusted
+p < 0.05 in BOTH cohorts. (1) the transcription factors HIF1A and EPAS1 (both must be met); (2) the PROGENy pathway
+Hypoxia; (3) the PROGENy pathway VEGF (angiogenesis). Rationale: VHL is inactivated in more than 90 % of ccRCC, which
+stabilises HIF. If a control is not met the layer is reported as it came out and the author is asked before it is
+published; it is not tuned.
+Coverage, fixed here: for each cohort, the share of the atlas gene universe (`gene_universe.parquet`) present in the
+expression matrix given to the model must be at least 0.90. The share of network target genes found in the matrix is
+reported alongside.
+Not done here: loading the layer into `kg.sqlite` (frozen until B13-M70) and any use of it in a convergence stream.
