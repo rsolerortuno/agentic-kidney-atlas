@@ -29,7 +29,7 @@ apply to a disease class, `not_applicable_construct`.
 | Germline MR, tissue eQTL | `functional_real`: colon (GTEx v10 and CEDAR), 5,852 genes with an estimate | `functional_real` (B13-M65), aetiology slot: kidney cortex, 106 donors; 571 genes with an estimate, 10 at q < 0.05, 2 colocalising; **K2 not met** (sign agreement with the plasma layer 7 of 11, p = 0.27) | same engine; about one tenth of the genes reach an estimate in the kidney |
 | Germline MR, splicing (sQTL, tuQTL) | `functional_real` (B13-M64): sQTL 4,814 genes, 157 at q < 0.05, 31 colocalising; tuQTL 4,500 genes, 133 at q < 0.05, 34 colocalising; **S1 met** (overlap with expression, odds ratio 131 and 146) | `functional_real` (B13-M65): sQTL 874 genes, 21 at q < 0.05, 2 colocalising; tuQTL 717 genes, 9 at q < 0.05, 3 colocalising; **K3 not testable** (2 and 1 significant genes among those tested in both layers, 5 required) | the colocalising genes of colitis stand for 22 and 21 genomic windows of 1 Mb (post-hoc, `evals/block13/m64_loci_context_colitis.json`) |
 | Germline MR, cell-type eQTL | `functional_real`: gut cell types (IBDverse), 6,895 genes with an estimate | `functional_real` (B13-M65): **circulating** immune cells, not the tumour microenvironment; 4,297 genes, 19 at q < 0.05, 11 colocalising; **K2 not met** (32 of 56, p = 0.18) | different cells: gut mucosa against blood |
-| Knowledge graph | 592,211 claims, 48 evidence types | 221,861 claims, 23 evidence types | |
+| Knowledge graph | v4 (B13-M70): 619,031 claims, 50 evidence types; v3: 592,211 claims, 48 types | v4 (B13-M70): 266,332 claims, 47 evidence types; v3: 230,646 claims, 40 types | an earlier version of this table gave 221,861 claims and 23 types for ccRCC, read from `graph_stats.json` before the applied layers were loaded; the two hashes of each atlas are in `evals/block13/m70_kg_hashes_*.json` |
 
 ## 2. Slots that exist in one atlas because of the disease class
 
@@ -88,8 +88,8 @@ and the six-mode verifier audit on ccRCC after the cohort-scope port (`B13-M58`:
 ## 5. Where every number comes from
 
 Colitis: `data/processed/` (`meta`, `convergence_table`, `biologics`, `surface_genes`, `normal_proteome`, `proteomics_summary.json`, `sc4_summary.json`,
-`spatial_visium_summary.json`, `antitnf_summary.json`, `graph_stats.json`), `evals/block13/m63_surface_colitis.json`, `evals/block13/m64_qtl_regression_colitis.json`, `m64_qtl_colitis.json`, `m64_loci_context_colitis.json`, `m70_displacement_colitis.json`,
+`spatial_visium_summary.json`, `antitnf_summary.json`, `graph_stats.json`), `evals/block13/m63_surface_colitis.json`, `evals/block13/m64_qtl_regression_colitis.json`, `m64_qtl_colitis.json`, `m64_loci_context_colitis.json`, `m70_displacement_colitis.json`, `m70_kg_hashes_colitis.json`,
 `reproducibility/coverage_declarations.json`. ccRCC: `data/processed/` (`omics_summary.json`, `sc_summary.json`, `spatial_summary.json`, `treatment_summary.json`,
 `layers_summary.json`, `adc_summary.json`, `confirmatory_summary.json`, `graph_stats.json`), `evals/block13/m61_pathways_ccrcc.json`, `m62_communication_ccrcc.json`,
-`m65_germline_ccrcc.json`, `m65_loci_context_ccrcc.json`, `m67_replication_ccrcc.json`, `m68_mouse_ccrcc.json`, `reproducibility/coverage_declarations.json` and `reproducibility/block13_inputs.json`.
+`m65_germline_ccrcc.json`, `m65_loci_context_ccrcc.json`, `m67_replication_ccrcc.json`, `m70_convergence_v4_ccrcc.json`, `m70_recall_ties_ccrcc.json`, `m70_kg_hashes_ccrcc.json`, `m68_mouse_ccrcc.json`, `reproducibility/coverage_declarations.json` and `reproducibility/block13_inputs.json`.
 The Mendelian-randomisation engine is `src/ucatlas/qtl_mr.py` and `src/ccrcc/qtl_mr.py`, byte-identical (sha256 `7174fe0a905edacf...`).

@@ -45,6 +45,9 @@ def main() -> dict:
     before = counts(DB)
     loaded = {"pathway_tf_activity_and_communication (B13-M61, M62)": pathways.load(), "germline_aetiology_mr, five layers (B13-M65)": germline.load(),
               "replication_cohorts (B13-M67)": geo_cohorts.load(), "mouse_phenotype (B13-M68)": mouse_phenotype.load(), "convergence_v4 top 100 (B13-M70)": integrate.load_v4()}
+    from ccrcc.graph import GraphStore
+    from ccrcc.paths import PROCESSED
+    (PROCESSED / "graph_stats.json").write_text(json.dumps(GraphStore().stats(), indent=1))   # the report and a test compare it with the graph
     after = counts(DB)
     new_types = {t: n - before["evidence_by_type"].get(t, 0) for t, n in after["evidence_by_type"].items() if n != before["evidence_by_type"].get(t, 0)}
     out = {"milestone": "B13-M70", "atlas": "ccrcc", "date": date.today().isoformat(),
