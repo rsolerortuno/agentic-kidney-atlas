@@ -73,3 +73,17 @@ def test_combine_counts_same_direction_cohorts(tmp_path, monkeypatch):
     c = pd.DataFrame({"gene": ["G"], "log2fc": [1.0], "padj": [0.5]})
     out = gc.combine({"A": a, "B": b, "C": c}, 0.05).iloc[0]
     assert out["cohorts_tested"] == 3 and out["cohorts_up_sig"] == 1 and out["cohorts_down_sig"] == 1
+
+
+def test_a_former_symbol_is_evaluated_under_its_current_one():
+    de = pd.DataFrame({"gene": ["CA9", "COXFA4L2"], "log2fc": [3.0, 2.0], "padj": [1e-9, 1e-6]})
+    res = gc.evaluate_controls({"A": de}, ["CA9", "NDUFA4L2"], 0.05, {"NDUFA4L2": {"current": "COXFA4L2"}})
+    assert res["all_met"] is True and res["items"]["NDUFA4L2"]["former_symbol"] is True and res["items"]["NDUFA4L2"]["evaluated_as"] == "COXFA4L2"
+    assert gc.evaluate_controls({"A": de}, ["NDUFA4L2"], 0.05)["all_met"] is False                    # without the resolution the gene is not found
+
+
+def test_failing_cohorts_are_named_and_not_removed():
+    good = pd.DataFrame({"gene": ["CA9"], "log2fc": [3.0], "padj": [1e-9]})
+    weak = pd.DataFrame({"gene": ["CA9"], "log2fc": [2.0], "padj": [0.8]})
+    res = gc.evaluate_controls({"A": good, "B": weak}, ["CA9"], 0.05)
+    assert res["all_met"] is False and res["items"]["CA9"]["failing_cohorts"] == ["B"] and res["cohorts_where_every_control_holds"] == ["A"]

@@ -1,0 +1,182 @@
+{
+  "milestone": "B13-M67",
+  "date": "2026-12-24",
+  "atlas": "ccrcc",
+  "preregistered_in": "evals/history.md (this repository), commit 89caf04, before any cohort was downloaded or analysed",
+  "method": "omics.differential (paired t with >= 10 matched pairs, otherwise Welch) + BH within cohort; HGNC re-keying as in the other layers",
+  "accepted_cohorts": {
+    "GSE53757": {
+      "samples": 144,
+      "tumour": 72,
+      "normal": 72,
+      "excluded": 0,
+      "matched_pairs": 0,
+      "test": "Welch t",
+      "paired_by": null,
+      "log2_transformed": true,
+      "scale_before": {
+        "min": 0.08,
+        "max": 169847.5
+      },
+      "probes": 54675,
+      "unannotated": 9557,
+      "multi_symbol_dropped": 2214,
+      "genes": 20848,
+      "genes_tested": 20817,
+      "significant_padj_005": 13894
+    },
+    "GSE40435": {
+      "samples": 202,
+      "tumour": 101,
+      "normal": 101,
+      "excluded": 0,
+      "matched_pairs": 101,
+      "test": "paired t",
+      "paired_by": "pair_key",
+      "log2_transformed": false,
+      "scale_before": {
+        "min": 6.31,
+        "max": 14.82
+      },
+      "probes": 47191,
+      "unannotated": 15949,
+      "multi_symbol_dropped": 13,
+      "genes": 20737,
+      "genes_tested": 20715,
+      "significant_padj_005": 13511
+    },
+    "GSE105261": {
+      "samples": 44,
+      "tumour": 9,
+      "normal": 8,
+      "excluded": 27,
+      "matched_pairs": 0,
+      "test": "Welch t",
+      "paired_by": null,
+      "log2_transformed": false,
+      "scale_before": {
+        "min": 6.23,
+        "max": 15.14
+      },
+      "probes": 48107,
+      "unannotated": 16841,
+      "multi_symbol_dropped": 13,
+      "genes": 20750,
+      "genes_tested": 20728,
+      "significant_padj_005": 0
+    },
+    "GSE36895": {
+      "samples": 76,
+      "tumour": 29,
+      "normal": 23,
+      "excluded": 24,
+      "matched_pairs": 8,
+      "test": "Welch t",
+      "paired_by": "pair_key",
+      "log2_transformed": false,
+      "scale_before": {
+        "min": 2.35,
+        "max": 14.89
+      },
+      "probes": 54675,
+      "unannotated": 9557,
+      "multi_symbol_dropped": 2214,
+      "genes": 20848,
+      "genes_tested": 20817,
+      "significant_padj_005": 6556
+    }
+  },
+  "n_accepted": 4,
+  "min_cohorts": 3,
+  "requirement_met": true,
+  "discarded": {
+    "GSE167573": "TFE3-translocation RCC, a different tumour type, not ccRCC",
+    "E-MTAB-1980": "101 ccRCC samples with no normal tissue (no tumour-versus-normal contrast); possible overlap with GSE40435",
+    "ICGC ccRCC": "access and portal status not confirmed"
+  },
+  "positive_control": {
+    "genes": [
+      "CA9",
+      "NDUFA4L2"
+    ],
+    "rule": "log2FC > 0 and BH-adjusted p < 0.05 in every accepted cohort; a failing cohort is reported, not removed",
+    "items": {
+      "CA9": {
+        "evaluated_as": "CA9",
+        "former_symbol": false,
+        "per_cohort": {
+          "GSE53757": {
+            "present": true,
+            "log2fc": 4.779,
+            "padj": 1.68e-54,
+            "met": true
+          },
+          "GSE40435": {
+            "present": true,
+            "log2fc": 4.049,
+            "padj": 3.39e-59,
+            "met": true
+          },
+          "GSE105261": {
+            "present": true,
+            "log2fc": 2.364,
+            "padj": 0.805,
+            "met": false
+          },
+          "GSE36895": {
+            "present": true,
+            "log2fc": 3.856,
+            "padj": 9.41e-05,
+            "met": true
+          }
+        },
+        "met": false,
+        "failing_cohorts": [
+          "GSE105261"
+        ]
+      },
+      "NDUFA4L2": {
+        "evaluated_as": "COXFA4L2",
+        "former_symbol": true,
+        "per_cohort": {
+          "GSE53757": {
+            "present": true,
+            "log2fc": 6.44,
+            "padj": 2.04e-49,
+            "met": true
+          },
+          "GSE40435": {
+            "present": true,
+            "log2fc": 4.97,
+            "padj": 1.34e-56,
+            "met": true
+          },
+          "GSE105261": {
+            "present": true,
+            "log2fc": 2.88,
+            "padj": 0.805,
+            "met": false
+          },
+          "GSE36895": {
+            "present": true,
+            "log2fc": 4.932,
+            "padj": 4.72e-06,
+            "met": true
+          }
+        },
+        "met": false,
+        "failing_cohorts": [
+          "GSE105261"
+        ]
+      }
+    },
+    "all_met": false,
+    "cohorts_where_every_control_holds": [
+      "GSE53757",
+      "GSE40435",
+      "GSE36895"
+    ]
+  },
+  "genes_in_at_least_3_cohorts": 17503,
+  "independence": "accession, institution and platform differ; overlap of patients between public cohorts cannot be excluded from the metadata"
+}

@@ -136,20 +136,34 @@ def analyse(name: str, spec: dict, c: dict) -> tuple[pd.DataFrame, dict]:
     return de, info
 
 
-def evaluate_controls(per_cohort: dict[str, pd.DataFrame], genes: list[str], alpha: float) -> dict:
+def resolve_symbols(genes: list[str]) -> dict[str, dict]:
+    """Current HGNC symbol of each control gene. The layers are keyed on current symbols, so a control registered under a former symbol
+    (NDUFA4L2, now COXFA4L2) is the same gene and is evaluated under its current one; this is a resolution, not a change of control."""
+    from .omics import build_symbol_map
+    m = build_symbol_map(genes, load_hgnc()).set_index("dataset_symbol")
+    return {g: {"current": (m.at[g, "symbol"] if isinstance(m.at[g, "symbol"], str) else g), "mapping": m.at[g, "mapping"], "hgnc_id": m.at[g, "hgnc_id"]}
+            for g in genes}
+
+
+def evaluate_controls(per_cohort: dict[str, pd.DataFrame], genes: list[str], alpha: float, resolve: dict | None = None) -> dict:
     items = {}
     for gene in genes:
+        current = (resolve or {}).get(gene, {}).get("current", gene)
         row = {}
         for name, de in per_cohort.items():
-            r = de[de["gene"] == gene]
+            r = de[de["gene"] == current]
             if r.empty:
                 row[name] = {"present": False, "met": False}
                 continue
             r = r.iloc[0]
             row[name] = {"present": True, "log2fc": round(float(r["log2fc"]), 3), "padj": float(f"{r['padj']:.3g}"),
                          "met": bool(r["log2fc"] > 0 and r["padj"] < alpha)}
-        items[gene] = {"per_cohort": row, "met": all(v["met"] for v in row.values())}
-    return {"items": items, "all_met": all(v["met"] for v in items.values())}
+        failing = [n for n, v in row.items() if not v["met"]]
+        items[gene] = {"evaluated_as": current, "former_symbol": current != gene, "per_cohort": row,
+                       "met": not failing, "failing_cohorts": failing}
+    out = {"items": items, "all_met": all(v["met"] for v in items.values())}
+    out["cohorts_where_every_control_holds"] = [n for n in per_cohort if all(items[g]["per_cohort"][n]["met"] for g in items)]
+    return out
 
 
 def combine(per_cohort: dict[str, pd.DataFrame], alpha: float) -> pd.DataFrame:
@@ -179,7 +193,7 @@ def run(write: bool = True) -> dict:
         per[name] = de
         if write:
             de.to_parquet(PROCESSED / f"replication_cohort_{name}.parquet", index=False)
-    ctl = evaluate_controls(per, c["controls"], c["alpha"])
+    ctl = evaluate_controls(per, c["controls"], c["alpha"], resolve_symbols(c["controls"]))
     multi = combine(per, c["alpha"])
     summary = {"milestone": "B13-M67", "date": date.today().isoformat(), "atlas": "ccrcc", "preregistered_in": PREREGISTERED,
                "method": "omics.differential (paired t with >= 10 matched pairs, otherwise Welch) + BH within cohort; HGNC re-keying as in the other layers",
@@ -187,7 +201,7 @@ def run(write: bool = True) -> dict:
                "discarded": {"GSE167573": "TFE3-translocation RCC, a different tumour type, not ccRCC",
                              "E-MTAB-1980": "101 ccRCC samples with no normal tissue (no tumour-versus-normal contrast); possible overlap with GSE40435",
                              "ICGC ccRCC": "access and portal status not confirmed"},
-               "positive_control": {"genes": c["controls"], "rule": "log2FC > 0 and BH-adjusted p < %s in every accepted cohort" % c["alpha"], **ctl},
+               "positive_control": {"genes": c["controls"], "rule": "log2FC > 0 and BH-adjusted p < %s in every accepted cohort; a failing cohort is reported, not removed" % c["alpha"], **ctl},
                "genes_in_at_least_3_cohorts": int((multi["cohorts_tested"] >= 3).sum()),
                "independence": "accession, institution and platform differ; overlap of patients between public cohorts cannot be excluded from the metadata"}
     if write:
