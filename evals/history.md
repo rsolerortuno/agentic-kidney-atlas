@@ -488,3 +488,12 @@ largest score difference 0.0). Nothing in `runs/` and nothing in `evals/results.
 - Reading: **v4 does not improve the benchmark.** AUROC and median rank are worse in every ranking that uses replication; recall@100 gains one gene in two rankings, which with 75 targets is not a signal.
   Dropping the magnitude of v3 and counting cohorts costs discrimination (2,350 genes share the value 0.8). v3 therefore stays the headline ranking, as pre-registered, and v4 is reported beside it.
   No weight and no definition was changed after seeing this.
+
+## 2026-12-24, B13 closure of the ccRCC atlas (what entered, what did not pass, what is still open)
+State at this date: local branches only, nothing pushed; the published run `2026-11-03` and its graph `70AA58EE...` are untouched and kept beside v4.
+- **Entered, with its control:** pathway and TF activity (met), ligand-receptor communication (NOT met), germline aetiology with five exposures (plasma NOT met, K2 NOT met twice, K3 not testable twice),
+  four replication cohorts (met in 3 of 4), mouse kidney phenotype (met), the cohort-scope check in the verifier (met).
+- **v4:** replication component only; v3 reproduced exactly; the benchmark is not better (AUROC 0.886 to 0.858), so v3 stays the headline. The objective's premise that the published 1 of 75 was a tie artifact was checked and is
+  not right for that ranking; the artifact is in the binary tractability baselines (see the section above).
+- **Open, for the author:** the push and the pruning of `origin` branches (10 now, the objective asks for fewer than 5); the Block 12 commit `98a8bbc` (README and licence proposal) lives only on the stale local `main` line and is superseded by `12a4b46`;
+  `reproducibility.py` still reports the Block 13 inputs as unlisted and `config.yaml`, `uv.lock` and `raw/manifest.json` as changed, by design, until a v4 inventory replaces the frozen one.
