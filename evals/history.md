@@ -429,3 +429,18 @@ Positive control, fixed here: Vhl (human VHL) has at least one single-gene genot
 the share of genes with an MGI ortholog that have any kidney phenotype.
 Not done here: loading into `kg.sqlite` (frozen until B13-M70). The MCP tool answers from the graph; until M70 it says the layer is built and not yet loaded
 and returns no citable evidence_id, because a record absent from the graph cannot be cited.
+
+## 2026-12-24, B13-M65 pre-registration (second part): kidney-cortex eQTL, sQTL, tuQTL and circulating immune-cell sc-eQTL for the ccRCC aetiology slot (written before any estimate exists)
+Layers (same engine as colitis, sha256 7174fe0a905edacf..., same outcome GCST90320058 and same rules): `kidney_tissue_eqtl` (851 gene-level studies, GTEx v10 kidney cortex, 106
+donors), `kidney_tissue_sqtl` (2,689), `kidney_tissue_tuqtl` (1,415) and `immune_cell` (41,102 studies from Cytoimmgen, OneK1K, Nathan 2022, Perez 2022 and Randolph 2021; circulating
+immune cells, not the tumour microenvironment, and several are in vitro stimulation conditions). Their extracts come from the single Open Targets pass approved by the author.
+Controls, fixed here, all structural because the kidney layers are under-powered by construction (about 17 to 1 below colon in gene-level studies):
+ K1, published controls. For every new layer the estimates of TYMP, UMOD and USP28 are reported wherever they exist, with no pass or fail threshold: a gene absent from an
+ 851-study layer, or diluted by the Bonferroni factor of a cell layer, is not a failure of the layer.
+ K2, consistency with the plasma layer (kidney_tissue_eqtl and immune_cell only, because an eQTL and a pQTL of one gene should usually agree in sign). Among the genes with an
+ estimate in both the layer and the plasma layer and p < 0.05 in at least one, the share with the same sign exceeds 50 % (one-sided exact binomial, p < 0.05). It needs at
+ least 10 such genes; with fewer it is "not testable", reported as such and not counted as a pass.
+ K3, overlap with expression (kidney_tissue_sqtl and kidney_tissue_tuqtl): the genes significant at q < 0.05 are over-represented among those significant in kidney_tissue_eqtl
+ (one-sided Fisher, p < 0.05), judged only when each table has at least 5 significant genes; otherwise "not testable".
+Reported without a threshold next to every result: genes tested, genes at q < 0.05, colocalising genes, lambda, the number of studies and donors, and the colitis counterpart.
+The somatic target slot is untouched: nothing in these layers feeds the target ranking. If a control is not met the result is reported as it came out and the author is asked.
