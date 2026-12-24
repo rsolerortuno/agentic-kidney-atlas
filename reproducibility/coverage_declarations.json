@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "milestone": "B13-M59",
+  "milestone": "B13-M66",
   "atlas": "ccrcc",
   "mondo_id": "MONDO:0005005",
   "audit_date": "2026-12-24",
-  "note": "Read-only provenance registry of coverage_declaration records resolved alongside the frozen data/graph/kg.sqlite without mutating the SQLite database.",
+  "note": "Read-only provenance registry of coverage_declaration records resolved alongside the frozen data/graph/kg.sqlite without mutating the SQLite database. B13-M66 splits the germline aetiology slot by layer and adds the survival-GWAS search.",
   "declarations": [
     {
       "evidence_id": "EV:coverage_declaration:61eeb7ae4f89",
@@ -23,25 +23,9 @@
       "statement": "The data exist: the ccRCC GWAS GCST90320058 (Purdue et al. 2024, PMID 38671320; 752,817 European-ancestry participants; GRCh38, GWAS-SSF) is downloadable without registration (HTTP 200 on 2026-12-24, MD5 d570db0decf89e52566ac3d7d514fc48), and plasma cis-pQTL instruments exist (UKB-PPP, 1,693 proteins). The layer measures a different construct: germline MR on a case-control GWAS estimates the lifelong inherited risk of developing a tumour, not the somatic state of an established VHL-inactivated tumour, whose expression is not determined by the germline. This slot is therefore filled by somatic evidence instead: DepMap CRISPR dependency (24 ccRCC lines), somatic recurrence of VHL, PBRM1, BAP1 and SETD2, tumour-surface handles (CA9, CD70, ENPP3) and treatment-response cohorts. If the question were widened to aetiology or prevention this layer would become applicable, and that separate slot is declared below."
     },
     {
-      "evidence_id": "EV:coverage_declaration:56ef35945961",
-      "type": "coverage_declaration",
-      "source": "COVERAGE_AUDIT:B13-M59",
-      "date": "2026-12-24",
-      "built_at": "2026-12-24",
-      "source_date": "2026-12-24",
-      "source_date_kind": "release_version",
-      "atlas": "ccrcc",
-      "slot": "germline_etiology_mr",
-      "slot_label": "Germline aetiology / prevention slot (plasma pQTL, kidney-tissue eQTL, circulating immune-cell sc-eQTL against the ccRCC GWAS)",
-      "classification": "not_implemented",
-      "audit_date": "2026-12-24",
-      "reference": "evals/history.md (Block 13 pre-registration); docs/coverage-standard.md",
-      "statement": "A germline aetiology slot answers a different question from the somatic target slot: which protein or transcript causes the risk of developing ccRCC. It is valid for this disease class and its inputs are public (GCST90320058; UKB-PPP and Sun 2018 pQTL; GTEx v10 kidney cortex eQTL, n = 106 donors, against n = 497 for colon in the colitis atlas; five circulating immune-cell sc-eQTL projects). It is declared not_implemented at this audit date and is built in B13-M65 with positive controls TYMP, UMOD and USP28 fixed beforehand."
-    },
-    {
       "evidence_id": "EV:coverage_declaration:d73206fd6740",
       "type": "coverage_declaration",
-      "source": "COVERAGE_AUDIT:B13-M59",
+      "source": "COVERAGE_AUDIT:B13-M66",
       "date": "2026-12-24",
       "built_at": "2026-12-24",
       "source_date": "2026-12-24",
@@ -52,7 +36,71 @@
       "classification": "unavailable_data",
       "audit_date": "2026-12-24",
       "reference": "Open Targets 26.09 study table (data/raw/extra/ot_study.parquet, colitis repository); PubMed search 2026-12-24",
-      "statement": "No kidney sc-eQTL exists in the sources checked on 2026-12-24. The Open Targets 26.09 study table holds 114,263 sceqtl studies from 7 projects (OTAR2057_IBDverse, Cytoimmgen, OneK1K, Nathan_2022, Jerber_2021, Perez_2022, Randolph_2021) and none is renal; the PubMed search for single-nucleus kidney eQTL returned no peer-reviewed kidney release. A single-nucleus multiome eQTL/caQTL resource for 94 kidneys is announced by the Susztak laboratory, but its peer-reviewed status could not be confirmed, so it is recorded as a candidate to review and not as data."
+      "statement": "No kidney sc-eQTL exists in the sources checked on 2026-12-24. The Open Targets 26.09 study table holds 114,263 sceqtl studies from 7 projects (OTAR2057_IBDverse, Cytoimmgen, OneK1K, Nathan_2022, Jerber_2021, Perez_2022, Randolph_2021) and none is renal; the PubMed search for single-nucleus kidney eQTL returned no peer-reviewed kidney release. The closest peer-reviewed kidney single-cell regulatory resource found, Loeb et al. 2024 (Nat Genet, doi 10.1038/s41588-024-01904-6), maps kidney-function GWAS variants to single-cell ATAC regulatory elements and offers no cell-type eQTL. A single-nucleus multiome eQTL/caQTL resource for 94 kidneys is announced by the Susztak laboratory, but its peer-reviewed status could not be confirmed, so it is recorded as a candidate to review and not as data."
+    },
+    {
+      "evidence_id": "EV:coverage_declaration:f9eaa5eebd68",
+      "type": "coverage_declaration",
+      "source": "COVERAGE_AUDIT:B13-M66",
+      "date": "2026-12-24",
+      "built_at": "2026-12-24",
+      "source_date": "2026-12-24",
+      "source_date_kind": "release_version",
+      "atlas": "ccrcc",
+      "slot": "germline_etiology_plasma",
+      "slot_label": "Germline aetiology slot: plasma pQTL against the ccRCC GWAS",
+      "classification": "functional_real",
+      "audit_date": "2026-12-24",
+      "reference": "evals/block13/m65_germline_ccrcc.json; evals/history.md (pre-registration, commit fd1395c)",
+      "statement": "Built. The common Mendelian-randomisation engine (identical to the colitis one) was run on GCST90320058 (14,627 ccRCC cases and 738,190 controls, European) with UKB-PPP plasma cis-pQTL instruments: 1,705 proteins tested, 8,752 instruments, 14 proteins at q < 0.05 and 3 colocalising with a kidney-cancer GWAS signal. This answers which protein causes the risk of developing ccRCC, not which target to attack in an established tumour. Its pre-registered positive control was NOT met: of TYMP, UMOD and USP28 only TYMP was recovered (OR 0.415 per SD, p 7.3e-8); UMOD had the published sign without significance (p 0.54) and USP28 had no instrument. The source paper used 29,020 all-RCC cases, about twice this subtype GWAS."
+    },
+    {
+      "evidence_id": "EV:coverage_declaration:6d61ac6f04b4",
+      "type": "coverage_declaration",
+      "source": "COVERAGE_AUDIT:B13-M66",
+      "date": "2026-12-24",
+      "built_at": "2026-12-24",
+      "source_date": "2026-12-24",
+      "source_date_kind": "release_version",
+      "atlas": "ccrcc",
+      "slot": "germline_etiology_kidney_tissue",
+      "slot_label": "Germline aetiology slot: kidney-cortex eQTL, sQTL and tuQTL against the ccRCC GWAS",
+      "classification": "not_implemented",
+      "audit_date": "2026-12-24",
+      "reference": "evals/block13/m65_germline_ccrcc.json (status extract_missing); src/ccrcc/qtl_mr.py",
+      "statement": "Valid for this disease class and public (GTEx v10 kidney cortex, 106 donors: 851 gene-level eQTL, 2,689 sQTL and 1,415 tuQTL studies in the Open Targets 26.09 study table), but not built: its credible-set extract needs one pass over the Open Targets credible_set parts (200 parts, 2.85 GB), which was not run without the author's approval. When built it will be under-powered against the colitis atlas (about 17 to 1 in gene-level studies, 106 against 497 donors), so few instruments are expected and their absence must not be read as absence of causal genes."
+    },
+    {
+      "evidence_id": "EV:coverage_declaration:49e5a52424fe",
+      "type": "coverage_declaration",
+      "source": "COVERAGE_AUDIT:B13-M66",
+      "date": "2026-12-24",
+      "built_at": "2026-12-24",
+      "source_date": "2026-12-24",
+      "source_date_kind": "release_version",
+      "atlas": "ccrcc",
+      "slot": "germline_etiology_immune_cell",
+      "slot_label": "Germline aetiology slot: circulating immune-cell single-cell eQTL against the ccRCC GWAS",
+      "classification": "not_implemented",
+      "audit_date": "2026-12-24",
+      "reference": "evals/block13/m65_germline_ccrcc.json (status extract_missing); src/ccrcc/qtl_mr.py",
+      "statement": "Valid and public (Cytoimmgen, OneK1K, Nathan 2022, Perez 2022 and Randolph 2021: 41,102 gene-level single-cell eQTL studies in the Open Targets 26.09 study table) but not built, for the same reason as the kidney-tissue slot (the 2.85 GB credible-set pass). These are circulating immune cells, not the tumour microenvironment, and must not be presented as such."
+    },
+    {
+      "evidence_id": "EV:coverage_declaration:9669f3baa95c",
+      "type": "coverage_declaration",
+      "source": "COVERAGE_AUDIT:B13-M66",
+      "date": "2026-12-24",
+      "built_at": "2026-12-24",
+      "source_date": "2026-12-24",
+      "source_date_kind": "release_version",
+      "atlas": "ccrcc",
+      "slot": "rcc_survival_progression_gwas",
+      "slot_label": "Population-scale GWAS of ccRCC survival or progression",
+      "classification": "unavailable_data",
+      "audit_date": "2026-12-24",
+      "reference": "GWAS Catalog REST API v2 and PubMed, searched 2026-12-24 (queries in evals/history.md)",
+      "statement": "No population-scale GWAS of ccRCC survival or progression with public summary statistics was found on 2026-12-24. The GWAS Catalog lists 12 studies for renal cell carcinoma and 9 for kidney cancer, all of susceptibility, and none for survival or prognosis (queries 'renal cell carcinoma survival' and 'renal cell carcinoma prognosis' return 0). PubMed returns one germline GWAS of outcome, Diekstra et al. 2022 (Cancers, doi 10.3390/cancers14122838): 754 sunitinib-treated metastatic RCC patients (EuroTARGET 550, RIKEN 204), progression-free and overall survival. It is small, drug-specific, not in the catalog, and its summary statistics were not confirmed public; it cannot support an MR of target validity, so this slot is declared unavailable, not absent."
     }
   ]
 }

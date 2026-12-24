@@ -375,3 +375,17 @@ p < 0.05 must not exceed chance (one-sided exact binomial test against 0.05, p >
 private; only counts and a SHA-256 of the sorted list are reported. A genomic-inflation lambda of the layer is reported without a threshold.
 If a control is not met the result is reported as it came out and the author is asked; nothing is tuned.
 Reported next to every estimate, not in a footnote: the number of instruments, the outcome sample, and the power gap to the colitis layer.
+
+## 2026-12-24, B13-M66 record of the searches behind the ccRCC `unavailable_data` declarations
+Each declaration that says data are unavailable rests on a search made on this date; the queries and what they returned are kept here.
+Population-scale ccRCC survival or progression GWAS: GWAS Catalog REST API v2 `studies?disease_trait=` returned 12 studies for 'renal cell carcinoma' and
+9 for 'kidney cancer' (all susceptibility) and 0 for 'renal cell carcinoma survival' and 'renal cell carcinoma prognosis'. PubMed, 2022 onwards: 'renal cell
+carcinoma genome-wide association survival summary statistics' returned one article, Diekstra et al. 2022 (doi 10.3390/cancers14122838), a GWAS meta-analysis of
+progression-free and overall survival in 754 sunitinib-treated metastatic RCC patients; 'kidney cancer prognosis GWAS overall survival germline variants'
+returned one irrelevant colorectal-cancer article. An earlier web search of the same day found no public summary statistics. Correction of an earlier statement:
+a survival GWAS does exist, but it is small, drug-specific, absent from the catalog and without confirmed public summary statistics; it cannot support an MR of
+target validity. The slot is therefore declared unavailable, not absent.
+Kidney cell-type single-cell eQTL: the Open Targets 26.09 study table has 7 sceqtl projects and none is renal; PubMed 2024 onwards 'single nucleus kidney expression
+quantitative trait loci cell type chromatin accessibility' returned three articles: a tandem-repeat immune-cell sc-eQTL study (doi 10.1038/s41586-026-10438-2), a
+skeletal-muscle snRNA/snATAC study (10.1038/s41588-026-02786-6) and Loeb et al. 2024 (10.1038/s41588-024-01904-6), a kidney-function GWAS with single-cell ATAC
+regulatory elements and no eQTL. The announced snMultiome kidney resource was not confirmed as peer-reviewed.
