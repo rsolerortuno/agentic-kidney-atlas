@@ -458,3 +458,19 @@ Result as it came out. The current code reproduces every published recall@100 (s
   `target profile without tractability` has a tie of 2 genes at the cut in the temporal holdout, and both orders give the same count.
 - Reading: the sentence that tractability alone recovers none of the clinical targets at rank 100 rests on one draw; the honest sentence is that, tied as they are, the 5,301 predicted-tractable
   genes give about 1 to 2 of 75 at rank 100 by chance with a possible range of 0 to 72, so the binary baseline says nothing about ordering. No weight, no gold set and no published figure changed.
+
+## 2026-12-24, B13-M70 pre-registration: ccRCC convergence v4 (written and committed before any v4 ranking is computed)
+Decision taken by default, after the author asked to continue to the end ("sigue hasta terminar todo paso a paso") and reversible: option A of the M64 / M70 proposal above. The author did not choose
+between A and B. If B was meant, it is a new pre-registration, not an edit of this one.
+- Colitis: v4 equals v3 (Mendelian randomisation, surfaceome and normal-tissue proteome are evidence for the agents, not streams). Measured by recomputation in commit 962975e (top 100 identical,
+  16 of 16 pre-registered targets still in their pools, `kg.sqlite` CA780631... unchanged at that point).
+- ccRCC: only the `replication` component changes. v3: |TCGA log2FC| / cap x (TCGA padj < 0.05 and the sign of the CPTAC reference). v4: among TCGA-KIRC and the four accepted GEO cohorts
+  (GSE53757, GSE40435, GSE36895, GSE105261), the share of the cohorts in which the gene was measured that show padj < 0.05 with the sign of the same CPTAC reference as v3 (RNA if significant,
+  else protein; no reference gives 0). The denominator is the cohorts that measured the gene, because 6,534 genes are measured by only two of the four GEO cohorts (platform coverage) and a fixed
+  denominator would punish coverage; at least 2 measuring cohorts are needed, else 0. The magnitude factor of v3 is dropped: the proposal says "the share".
+- Weights: none is changed. The stream weights (omics 2.0, cnv 0.5, literature 1.0, genetics 2.0, tractability 0.5, dependency 1.0, replication 1.0), the omics layer weights and the profile weights
+  (including replication 1.5 in the biomarker profile) are pinned in `config.yaml` (`convergence_v4.v3_weights_sha256`, 3860a01a4900cbfb5c4f019dc3bd32162e93f2d1863bf579786e6eefababf2d9) and a test compares them. `c_replication` replaces v3's in
+  every place that uses it (the convergence and the profiles), because it is one component.
+- What will be reported, whatever comes out: v3 and v4 side by side; overlap of the top 25 and top 100; the rank displacement of the genes the published report prioritises; Spearman correlation;
+  the outcome benchmark under v4 with the tie-aware recall. If v4 is worse on a benchmark, that is what is written. No weight and no definition is tuned afterwards.
+- The v3 ranking stays the headline of the published report (the agents interpreted it); v4 is shown beside it.

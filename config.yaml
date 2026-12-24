@@ -301,3 +301,12 @@ mouse_phenotype:
   neoplasia_term_regex: "neoplas|tumou?r|carcinom|cancer|adenoma"
   controls: ["VHL"]
   top_terms: 5
+
+# B13-M70. Convergence v4 for ccRCC changes ONLY the replication component (see evals/history.md, pre-registration of 2026-12-24). It restates no weight: the v3 stream weights,
+# omics layer weights and profile weights are pinned by this sha256 (canonical JSON of convergence.stream_weights, convergence.omics_layer_weights and profiles), and a test fails if they differ.
+convergence_v4:
+  v3_weights_sha256: 3860a01a4900cbfb5c4f019dc3bd32162e93f2d1863bf579786e6eefababf2d9
+  replication:
+    cohorts: [TCGA-KIRC, GSE53757, GSE40435, GSE36895, GSE105261]
+    padj: 0.05
+    min_cohorts_tested: 2
