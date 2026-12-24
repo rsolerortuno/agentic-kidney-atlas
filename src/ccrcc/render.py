@@ -19,9 +19,10 @@ from . import report_figures_m15 as F15
 from .m15_tables import build as build_m15
 from .report_help import HELP
 from .report_block13 import communication_view, germline_view, mouse_view, parity_html, pathways_view, replication_view, v4_view
-from .report_text import PLAIN, NAV, NAV_TEXT
+from .report_text import PLAIN, QUESTIONS, NAV, NAV_TEXT
 from .graph import GraphStore, load_coverage_declarations
-from .paths import PROCESSED, REPORTS
+from .paths import PROCESSED, REPORTS, ROOT
+from .report_lists import lists_view, surface_view
 
 ASSETS = Path(__file__).parent / "report_assets"
 RELEASE = {"version": "15", "date": "1 November 2026"}
@@ -284,12 +285,32 @@ def badges(f: dict) -> dict:
     return out
 
 
+def architecture_jpeg() -> str | None:
+    """The architecture picture of the README as a downscaled JPEG, for the overview (None when the file is absent)."""
+    p = ROOT / "assets" / "ccrcc-architecture.png"
+    if not p.exists():
+        return None
+    import base64
+    import io
+
+    from PIL import Image
+    im = Image.open(p).convert("RGB")
+    im = im.resize((1374, round(im.height * 1374 / im.width)), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=85, optimize=True)
+    return base64.b64encode(buf.getvalue()).decode()
+
+
 def render(findings_path: Path, out: Path | None = None) -> Path:
     f = json.loads(findings_path.read_text(encoding="utf-8"))
     store = GraphStore()
     PW, CM, GL, RP, MO, V4 = (pathways_view(), communication_view(), germline_view(), replication_view(),
                               mouse_view([r["gene"] for r in f["convergence"]["ranking"][:25]]), v4_view())
-    b13_rows = PW["pathways"] + PW["tf_up"] + PW["tf_down"] + CM["rows"] + GL["rows"] + MO["rows"] + V4["rows"]
+    LS = lists_view()
+    SF = surface_view([(b["title"], c["gene"]) for b in LS["decision"]["blocks"] for c in b["cards"]])
+    list_rows = ([r for k in ("first", "known", "repurposing") for r in LS[k]] + LS["clinical"]["rows"] + LS["genetic"]["rows"]
+                 + SF["rows"] + [c for b in LS["decision"]["blocks"] for c in b["cards"]])
+    b13_rows = PW["pathways"] + PW["tf_up"] + PW["tf_down"] + CM["rows"] + GL["rows"] + MO["rows"] + V4["rows"] + list_rows
     present = {e["evidence_id"] for e in store.get_evidence(list(dict.fromkeys(i for r in b13_rows for i in r["evidence_ids"])))}
     for r in b13_rows:    # a row cites only records that exist in the graph
         r["evidence_ids"] = [i for i in r["evidence_ids"] if i in present]
@@ -367,7 +388,8 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
             "claims": json.loads((PROCESSED / "graph_stats.json").read_text())["claims_total"],
             "evidence": len(ev_views), "cells": cell["sc"]["cells_used"], "spots": cell["spatial"]["spots"],
             "proteins": st["modeled"], "novel": cell["discovery"]["novel"], "pool": cell["discovery"]["pool"],
-            "fic": cell["discovery"]["by_status"].get("first-in-class opportunity", 0)}
+            "fic": cell["discovery"]["by_status"].get("first-in-class opportunity", 0),
+            "cohorts": 3 + len(RP["rows"]), "mr_tests": sum(l["genes_tested"] for l in GL["layers"])}
 
     env = Environment(loader=FileSystemLoader(ASSETS), autoescape=select_autoescape(["html"]))
 
@@ -378,6 +400,7 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
 
     env.globals["H"] = HELP
     env.globals["PLAIN"] = PLAIN
+    env.globals["QUESTIONS"] = QUESTIONS
     env.filters["cite"] = cite
     from .claim_display import statement_html
     env.filters["statement_html"] = lambda statement: statement_html(statement, records)
@@ -406,6 +429,7 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
         ab=build_agents_benchmark(),
         coverage_decls=list(load_coverage_declarations().values()),
         P=PW, CM=CM, G=GL, RP=RP, MO=MO, V4=V4, parity_html=parity_html(),
+        css=(ASSETS / "style.css").read_text(encoding="utf-8"), LS=LS, DEC=LS["decision"], SF=SF, architecture_img=architecture_jpeg(),
         nav=NAV, nav_text=NAV_TEXT,
     )
     out = out or REPORTS / "ccrcc_report.html"

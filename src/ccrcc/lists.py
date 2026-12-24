@@ -317,6 +317,20 @@ def genetic_table(d: pd.DataFrame) -> pd.DataFrame:
     return t.sort_values(["tier", "kind", "q"]).reset_index(drop=True)
 
 
+def calibration(d: pd.DataFrame, ls: dict[str, pd.DataFrame]) -> dict:
+    """The same lights on the ccRCC clinical targets that are in the candidate table: share of green lights, first-in-class genes against clinical targets."""
+    from .outcomes import clinical_targets
+    clin = d[d.gene.isin(set(clinical_targets()["gene"]))]
+    rows = [_row(x) for _, x in clin.iterrows()]
+    crit = [json.loads(r["criteria"]) for r in rows]
+    first = [json.loads(c) for c in ls["first"].criteria]
+    share = lambda cs: {k: round(float(np.mean([c[k][0] == "green" for c in cs])), 3) if cs else None for k in CRITERIA}
+    return {"clinical_targets_in_the_table": [{"gene": r["gene"], "score": r["score"]} for r in sorted(rows, key=lambda r: -r["score"])],
+            "green_share_first_in_class": share(first), "green_share_clinical_targets": share(crit),
+            "median_points_first_in_class": float(np.median(ls["first"].score)) if len(ls["first"]) else None,
+            "median_points_clinical_targets": float(np.median([r["score"] for r in rows])) if rows else None}
+
+
 def decision_pool(ls: dict[str, pd.DataFrame]) -> dict[str, list[dict]]:
     """Five genes per list from group A, filled from group B, chosen by the rule (stability, then score); not by a language model."""
     pool = {}
@@ -358,6 +372,7 @@ def build(write: bool = True) -> dict:
             e["tiers"] = {g: int((t.tier == g).sum()) for g in "ABC"}; e["germline_mr"] = int((t.kind == "germline MR").sum()); e["somatic_drivers"] = int((t.kind == "somatic driver").sum())
         summary["lists"][k] = e
     summary["decision_pool"] = {k: [x["gene"] for x in v] for k, v in pool.items()}
+    summary["calibration"] = calibration(d, ls)
     if write:
         for k, t in ls.items():
             t.to_parquet(PROCESSED / f"lists_{k}.parquet", index=False)

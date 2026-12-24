@@ -1,0 +1,225 @@
+{% from "macros.j2" import q, plain, question with context %}
+<style>
+.lt{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;border:1px solid rgba(0,0,0,.08)}
+.lt.green{background:#1baf7a}.lt.amber{background:#eda100}.lt.red{background:#e34948}.lt.grey{background:#d4d3cd}
+table.sl td.c{text-align:center}
+table.sl td.c .lt{cursor:help}
+.sl-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--ink2);margin:8px 0 12px}
+.sl-card h3{margin:.1em 0 .3em}.sl-card dl{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;font-size:.84rem;margin:.4em 0}
+.sl-card dt{color:var(--muted)}.sl-card dd{margin:0}
+</style>
+{% macro legend() %}<div class="sl-legend"><span><i class="lt green"></i> meets</span><span><i class="lt amber"></i> partly</span><span><i class="lt red"></i> fails</span><span><i class="lt grey"></i> not measured</span></div>{% endmacro %}
+{% macro lights_table(rows, extra_head, show_stage) %}
+<div class="tw"><table class="sl"><thead><tr><th>Group</th><th>Stable in top 10</th><th>Gene</th><th>Cell source</th><th class="num">RNA log2FC</th><th class="num">ccRCC papers</th>{% for k, label in LS.criteria %}<th>{{ label }}</th>{% endfor %}<th>Evidence</th></tr></thead><tbody>
+{% for r in rows %}<tr{% if r.evidence_ids %} class="claim" data-evidence="{{ r.evidence_ids | evattr }}"{% endif %}><td><strong>{{ r.group }}</strong></td><td title="Position range across the six scorings: {{ r.best_rank }} to {{ r.worst_rank }}">{{ r.stability }} of 6</td><td><strong>{{ r.gene }}</strong></td><td>{{ r.lineage }} <span class="small">({{ r.track }})</span></td><td class="num">{{ r.log2fc }}</td><td class="num">{{ "{:,}".format(r.papers) }}</td>
+{% for k, label in LS.criteria %}{% set v = r.criteria[k] %}<td class="c"><i class="lt {{ v[0] }}" title="{{ (label ~ ': ' ~ v[1]) | e }}" aria-label="{{ (label ~ ': ' ~ v[0] ~ ', ' ~ v[1]) | e }}"></i></td>{% endfor %}
+<td>{{ r.evidence_ids | cite | safe }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endmacro %}
+{% macro dossiers(rows) %}
+<div class="grid">
+{% for r in rows if r.group != "C" %}
+<div class="card sl-card"><h3>Group {{ r.group }}: {{ r.gene }} <span class="small">{{ r.lineage }}, in the top 10 in {{ r.stability }} of 6 scorings</span></h3>
+<dl>{% for k, label in LS.criteria %}{% set v = r.criteria[k] %}<dt><i class="lt {{ v[0] }}"></i> {{ label }}</dt><dd>{{ v[1] }}</dd>{% endfor %}</dl>
+{% if r.drugs %}<p class="small"><strong>Drug:</strong> {{ r.drugs[:140] }}{% if r.stage %} ({{ r.stage | replace("_", " ") | lower }}){% endif %}</p>{% endif %}
+<p class="small"><strong>Proposed:</strong> {{ r.experiment }}</p></div>
+{% endfor %}
+</div>
+{% endmacro %}
+{% macro criteria_box(title) %}
+<div class="howbox"><h4>{{ title }}</h4><ul>
+<li><strong>Reproducible:</strong> green when the change is significant, in the direction of the discovery cohort, in at least 4 of the cohorts that measure it (TCGA-KIRC and four GEO cohorts, at least 4 of them measuring the gene); amber with 3; red with 2 or fewer; grey when fewer than 3 cohorts measure it. GSE105261 (9 tumours against 8 normals) has no significant gene, so 4 of 5 is the best possible result.</li>
+<li><strong>Protein:</strong> green when the protein rises in CPTAC and in the confirmatory cohort; amber when it rises in CPTAC and was not measured in the confirmatory cohort; red when it is not a significant increase or the confirmatory cohort does not replicate it; grey when mass spectrometry did not quantify it.</li>
+<li><strong>Tissue change:</strong> green when the rise holds at 100 % tumour purity (log2FC of at least 1); red when it follows immune infiltration; amber otherwise. Immune-cell genes are amber unless their rise also holds at purity 1: it is mostly immune infiltration, to be judged on the cell light.</li>
+<li><strong>Cell source:</strong> green when at least half of the gene's tumour single-cell RNA is in one cell group (Li 2022) and the same group dominates in Zhang 2021; amber with 30 to 50 %, or when the groups disagree or Zhang 2021 does not measure it; red below 30 %.</li>
+<li><strong>Causal genetics:</strong> green for a colocalising germline Mendelian-randomisation estimate in which a higher level raises ccRCC risk, an Open Targets germline association of at least 0.5, or a recurrent somatic mutation (5 % of tumours or more, q &lt; 0.05); red for a colocalising estimate in which a higher level lowers risk; amber for weaker evidence (significant without colocalisation, a weaker association or a test without effect), which scores 0; grey when no instrument or mutation exists. It is evidence about the cause of the tumour, not about the target.</li>
+<li><strong>Druggable:</strong> green when Open Targets predicts a modality (the druggable core; AB antibody, SM small molecule, PR PROTAC, OC other) and the product is on the surface or secreted or has chemical matter; amber with one of the three; red with none.</li>
+<li><strong>Safety:</strong> green when HPA vital-organ RNA is at most 50 nTPM and the protein is not tissue-enriched in a vital organ (GTEx proteome); red above 150 nTPM, or when the protein is tissue-enriched in a vital organ above 50 nTPM; amber in between; grey without data.</li>
+<li><strong>ccRCC literature:</strong> green when at least one verbatim-validated ccRCC relation exists in the corpus; amber with papers but no validated relation; grey with no paper. No classifier agent read the papers for ccRCC.</li>
+<li><strong>Mouse kidney:</strong> from single-gene mouse models (MGI): green for a kidney phenotype without neoplasia, amber for a kidney-neoplasia genotype, grey for no kidney phenotype. Shown for information; it does not score.</li></ul></div>
+{% endmacro %}
+{% macro groups_box() %}
+<div class="howbox"><h4>Groups instead of positions</h4>
+<p class="small">Each gene is scored six ways: the base points; without the protein light; without the literature light; without both; red lights costing two points; and an unmeasured protein as amber. Group A genes stay among the first ten under every scoring, group B under at least one, group C never; ties share the better position. A single ranking would claim more than the data say.</p></div>
+{% endmacro %}
+
+<!-- ================================================================ B14 FIRST-IN-CLASS SHORTLIST -->
+<section class="panel" id="tab-shortlist" data-name="shortlist">
+{{ plain('shortlist') }}
+<h2>First-in-class shortlist: candidates for experimental validation {{ q('shortlist') }}</h2>
+{{ question('shortlist') }}
+{% set GA = LS.summary.lists.first.groups %}
+<p class="lede">The {{ LS.first | length }} first-in-class genes: they rise in ccRCC tumours, have 15 or fewer ccRCC papers and no clinical drug, look druggable, stay low in vital organs and replicate in TCGA (<a href="#screen">how they were found</a>). Each has a light per criterion, a group (A: {{ GA.A }}, B: {{ GA.B }}, C: {{ GA.C }}) and a proposed first experiment.</p>
+{{ legend() }}
+{{ criteria_box("The criteria") }}
+{{ groups_box() }}
+{{ lights_table(LS.first) }}
+<h3>Groups A and B, with the proposed first experiment</h3>
+<p class="small">The experiment is chosen from the cell group that holds most of the gene's tumour RNA, and from the route (antibody for a surface or secreted product, otherwise a small-molecule probe or a knock-down).</p>
+{{ dossiers(LS.first) }}
+<h3>Calibration: the same lights on known ccRCC drug targets</h3>
+<p>The {{ LS.cal.clinical_targets_in_the_table | length }} ccRCC clinical targets that are in the same candidate table, scored with the same rules. Share of green lights:</p>
+<div class="tw"><table><thead><tr><th>Criterion</th><th class="num">First-in-class genes</th><th class="num">Clinical targets</th></tr></thead><tbody>
+{% for k, label in LS.criteria[:-1] %}<tr><td>{{ label }}</td><td class="num">{{ (LS.cal.green_share_first_in_class[k] * 100) | round | int }} %</td><td class="num">{{ (LS.cal.green_share_clinical_targets[k] * 100) | round | int }} %</td></tr>{% endfor %}
+<tr><td><strong>Median points</strong></td><td class="num">{{ LS.cal.median_points_first_in_class }}</td><td class="num">{{ LS.cal.median_points_clinical_targets }}</td></tr>
+</tbody></table></div>
+<p class="small">Clinical targets: {% for r in LS.cal.clinical_targets_in_the_table %}{{ r.gene }} {{ r.score }}{% if not loop.last %}, {% endif %}{% endfor %}. Only {{ LS.cal.clinical_targets_in_the_table | length }} of the 75 clinical targets pass the candidate filters (a log2FC of at least 1 and a single-cell source), so this calibration is small.</p>
+<div class="howbox"><h4>What the calibration says</h4><ul>
+<li><strong>Safety</strong> is green for all new genes by construction (the screen requires it) and for {{ (LS.cal.green_share_clinical_targets.safety * 100) | round | int }} % of the clinical targets: known targets are known to be expressed in vital organs. A green safety light on a new gene means "not seen yet", not "safe".</li>
+<li><strong>Druggable</strong> is green for {{ (LS.cal.green_share_clinical_targets.druggable * 100) | round | int }} % of the clinical targets and {{ (LS.cal.green_share_first_in_class.druggable * 100) | round | int }} % of the new genes.</li>
+<li>No gene of either set has a green causal-genetics light: inherited risk is not where the targets of ccRCC came from.</li></ul></div>
+<div class="note"><strong>How to read this.</strong> No new gene meets every criterion: causal genetics is missing for almost all of them, and in the ccRCC literature most are named in few papers; what supports them is this atlas. These are hypotheses ranked by data, to be tested; none is a validated target.</div>
+<h2 id="screen">How these {{ LS.first | length }} genes were found</h2>
+{% include "discovery_section.html.j2" %}
+</section>
+
+<!-- ================================================================ B14 WELL KNOWN -->
+<section class="panel" id="tab-known" data-name="known">
+{{ plain('known') }}
+<h2>Well known in ccRCC, no drug yet {{ q('known') }}</h2>
+{{ question('known') }}
+{% set GK = LS.summary.lists.known.groups %}
+<p class="lede">These {{ LS.known | length }} genes are among the 100 with the most agreeing evidence (Convergence score tab), have more than 15 ccRCC papers, a predicted antibody or small-molecule route and no clinical drug for any disease (group A: {{ GK.A }}, B: {{ GK.B }}, C: {{ GK.C }}). They are the established biology that no drug reaches yet.</p>
+{{ legend() }}
+{{ criteria_box("How to read this list") }}
+{{ lights_table(LS.known) }}
+<h3>Groups A and B, with the proposed first test</h3>
+{{ dossiers(LS.known) }}
+</section>
+
+<!-- ================================================================ B14 REPURPOSING -->
+<section class="panel" id="tab-repurposing" data-name="repurposing">
+{{ plain('repurposing') }}
+<h2>Repurposing: existing drugs never tried in ccRCC {{ q('repurposing') }}</h2>
+{{ question('repurposing') }}
+{% set GR = LS.summary.lists.repurposing.groups %}
+<p class="lede">The first-in-class shortlist asks for targets with no drug at all. This page asks the other question: which genes that rise in ccRCC already have a <strong>drug</strong> in the clinic for another disease and have no ccRCC trial. {{ LS.repurposing | length }} genes (group A: {{ GR.A }}, B: {{ GR.B }}, C: {{ GR.C }}); the 75 genes with a ccRCC trial are on the In clinical validation page.</p>
+{{ legend() }}
+<div class="howbox"><h4>How this list differs from the First-in-class shortlist</h4><ul>
+<li>The <strong>druggable</strong> light reads the stage of the drug: green for an approved drug or phase 4, amber for phase 2 or 3, red for earlier stages or a withdrawn drug.</li>
+<li>The drug mechanism (inhibitor or activator) and the disease it was made for are <strong>not</strong> filtered here: Open Targets lists the drugs of a gene, and a drug that activates its target or was made for cancer needs a manual check before an experiment.</li>
+<li>The other lights are those of the other lists; the groups come from the same six scorings.</li></ul></div>
+{{ lights_table(LS.repurposing, show_stage=true) }}
+<h3>Groups A and B, with the proposed first test</h3>
+{{ dossiers(LS.repurposing) }}
+</section>
+
+<!-- ================================================================ B14 GENETICS FIRST -->
+<section class="panel" id="tab-genetic" data-name="genetic">
+{{ plain('genetic') }}
+<h2>Genetics first: inherited risk and recurrent mutation {{ q('genetic') }}</h2>
+{{ question('genetic') }}
+{% set GG = LS.genetic %}
+<p class="lede">The other lists start from what changes in tumours, which mixes cause and consequence. This list starts from genetics: genes whose inherited variation changes the risk of developing ccRCC (germline Mendelian randomisation, the aetiology slot of the Genetics and Splicing tabs) and, as context, the genes recurrently mutated in tumours. <strong>Germline risk is not a statement about the target in an established tumour</strong>: the somatic target slot stays not applicable for germline Mendelian randomisation.</p>
+<div class="kpis">
+  <div class="kpi"><b>{{ GG.mr | length }}</b><span>genes with a significant germline MR estimate in at least one of five layers (q &lt; 0.05)</span></div>
+  <div class="kpi"><b>{{ GG.tiers.A }} / {{ GG.tiers.B }} / {{ GG.tiers.C }}</b><span>tiers A, B and C among them</span></div>
+  <div class="kpi"><b>{{ GG.somatic | length }}</b><span>somatic drivers (mutated in at least 5 % of tumours, q &lt; 0.05)</span></div>
+</div>
+<div class="howbox"><h4>How the list is built</h4><ul>
+<li><strong>Germline MR.</strong> The same engine as the colitis atlas, the Purdue 2024 ccRCC GWAS (14,627 cases) and five exposures: plasma protein, kidney cortex expression, splicing and transcript usage, and circulating immune-cell expression. The best estimate of each gene over the five layers is shown.</li>
+<li><strong>Tiers.</strong> A: colocalising estimate and a replicated increase in tumours. B: colocalising estimate. C: significant without colocalisation, or a somatic driver.</li>
+<li><strong>Direction.</strong> A higher level that raises risk suggests inhibition may protect; a higher level that lowers risk suggests the opposite. Somatic drivers are mostly loss-of-function tumour suppressors (VHL, PBRM1, BAP1, SETD2): they are not targets for inhibition.</li>
+<li><strong>Not independent findings.</strong> Genes of one locus share their variants; the decision pool takes one gene per 1 Mb window.</li></ul></div>
+{% for tier, title in [("A", "Tier A: colocalising, with a replicated tumour increase"), ("B", "Tier B: colocalising"), ("C", "Tier C: significant without colocalisation")] %}
+{% set rows = GG.mr | selectattr("tier", "equalto", tier) | list %}{% if rows %}
+<h3>{{ title }} ({{ rows | length }})</h3>
+<div class="tw"><table class="t25"><thead><tr><th>Gene</th><th>Layer</th><th class="num">OR per SD</th><th class="num">q</th><th>Direction</th><th>Replicated in tumour</th><th>Window</th><th>Evidence</th></tr></thead><tbody>
+{% for r in rows %}<tr{% if r.evidence_ids %} class="claim" data-evidence="{{ r.evidence_ids | evattr }}"{% endif %}><td><strong>{{ r.gene }}</strong></td><td>{{ r.layer }}</td><td class="num">{{ r["or"] }}</td><td class="num">{{ "%.1e" | format(r.q) }}</td><td>{{ r.direction }}</td><td>{{ "yes" if r.replicated else "no" }}</td><td class="small">{{ r.window or "—" }}</td><td>{{ r.evidence_ids | cite | safe }}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}{% endfor %}
+<p class="small">A row without a citation number is a gene that is not a node of the knowledge graph (a non-coding RNA or a pseudogene), so its estimate has no evidence record; it is in the Mendelian-randomisation result table of the repository.</p>
+<h3>Somatic drivers (context)</h3>
+<div class="tw"><table class="t25"><thead><tr><th>Gene</th><th>Recurrence</th><th class="num">q</th><th>Evidence</th></tr></thead><tbody>
+{% for r in GG.somatic %}<tr class="claim" data-evidence="{{ r.evidence_ids | evattr }}"><td><strong>{{ r.gene }}</strong></td><td>{{ r.direction }}</td><td class="num">{{ "%.1e" | format(r.q) }}</td><td>{{ r.evidence_ids | cite | safe }}</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="note bad"><strong>The pre-registered checks of this evidence were not met.</strong> The plasma positive control recovered 1 of the 3 published genes, and neither the kidney nor the immune layer agrees in sign with the plasma layer (Genetics tab). Read this list as hypotheses about the cause of the tumour, not as target evidence.</div>
+</section>
+
+<!-- ================================================================ B14 IN CLINICAL VALIDATION -->
+<section class="panel" id="tab-clinical" data-name="clinical">
+{{ plain('clinical') }}
+<h2>In clinical validation, backed by the omics</h2>
+{{ question('clinical') }}
+{% set CL = LS.clinical %}
+<p class="lede">The {{ CL.n }} genes on which a drug has been tried in ccRCC (Open Targets clinical precedence): {{ CL.n - CL.approved }} still in trials or stopped and the {{ CL.approved }} with an approved ccRCC drug, marked <span class="tag fic">approved</span> so you can see where validated targets fall. {{ CL.with_omics_increase }} of them rise in tumours at the RNA or protein level.</p>
+<div class="howbox"><h4>How to read this list</h4><ul>
+<li>Rows follow the <strong>convergence score</strong> (Convergence score tab), which includes the literature and whether a drug exists, so it favours genes like these. The <strong>data-only rank</strong> next to it leaves those two streams out and uses only the omics, replication, cell and tumour layers.</li>
+<li>Approved targets sit at a median rank of {{ CL.approved_median_rank | round | int }} on the full score and {{ CL.approved_median_rank_data_only | round | int }} on the data-only rank, against {{ CL.all_median_rank | round | int }} and {{ CL.all_median_rank_data_only | round | int }} for all {{ CL.n }}: several approved ccRCC drugs act on pathways whose genes change little between tumour and normal kidney (VEGF receptors, mTOR, immune checkpoints), so a gene in trials that ranks above them is not therefore a better target.</li>
+<li>Trials and drugs are counted from Open Targets clinical precedence in renal cell carcinoma: advanced trials (phase 2 and later) of drugs that act on at most a few targets; a gene enters with two or more of them or with an approved drug. The year is that of the first trial of any phase; * means that at least one trial of the gene has no start date.</li>
+<li>The drugs themselves are not named here: the Literature tab lists the drugs of the top genes, and the clinical-target benchmark of the Validation tab uses these same 75 genes.</li></ul></div>
+<div class="tw"><table class="sl"><thead><tr><th>Gene</th><th>Status</th><th class="num">Advanced trials</th><th class="num">Drugs</th><th class="num">First trial</th><th class="num">RNA log2FC</th><th class="num">Protein log2FC</th><th>Rises in tumours</th><th class="num">Convergence rank</th><th class="num">Data-only rank</th><th>Evidence</th></tr></thead><tbody>
+{% for r in CL.rows %}<tr{% if r.evidence_ids %} class="claim" data-evidence="{{ r.evidence_ids | evattr }}"{% endif %}><td><strong>{{ r.gene }}</strong></td><td>{% if r.approved %}<span class="tag fic">approved</span>{% else %}in trials or tried{% endif %}</td><td class="num">{{ r.trials }}</td><td class="num">{{ r.drugs }}</td><td class="num">{{ r.first_trial or "—" }}{% if r.date_incomplete %}*{% endif %}</td><td class="num">{{ r.rna_log2fc }}</td><td class="num">{{ r.protein_log2fc | fmt }}</td><td>{{ "yes" if r.omics_up else "no" }}</td><td class="num">{{ r.rank_convergence | fmt }}</td><td class="num">{{ r.rank_data_only | fmt }}</td><td>{{ r.evidence_ids | cite | safe }}</td></tr>{% endfor %}
+</tbody></table></div>
+</section>
+
+<!-- ================================================================ B14 DECISION POOL -->
+<section class="panel" id="tab-decision" data-name="decision">
+{{ plain('decision') }}
+<h2>Decision pool: targets to test first {{ q('decision') }}</h2>
+{{ question('decision') }}
+<p class="lede">Five genes from each of the four lists, twenty in all, chosen by a fixed rule from the stable group A of each list (filled from group B when it has fewer than five; one gene per genomic window in the genetics list). {{ DEC.n }} genes from a pool of {{ DEC.pool }}. <strong>No language-model orchestrator and no reviewer were run for ccRCC</strong>: the selection is the rule, the cards show the values each list measured and the proposed first experiment, and there are no written reasons or reviewer verdicts. The colitis atlas has both.</p>
+{{ legend() }}
+{% for B in DEC.blocks %}
+<h3 class="group" id="decision-{{ B.key }}">{{ B.title }}</h3>
+<div class="grid">
+{% for c in B.cards %}
+<div class="card cand sl-card{% if c.evidence_ids %} claim{% endif %}"{% if c.evidence_ids %} data-evidence="{{ c.evidence_ids | evattr }}"{% endif %}>
+  <h3>{{ loop.index }}. {{ c.gene }}</h3>
+  <div class="meta"><span class="tag">group {{ c.group }}{% if c.from_group_b %} (group A had fewer than five){% endif %}</span>
+  {% if c.row %}<span class="tag">{{ c.row.lineage }}</span><span class="tag">{{ c.row.track }}</span>{% endif %}</div>
+  {% if c.row %}<p class="small">{% for k, label in LS.criteria %}{% set v = c.row.criteria[k] %}<span class="nowrap"><i class="lt {{ v[0] }}" title="{{ (label ~ ': ' ~ v[1]) | e }}" aria-label="{{ (label ~ ': ' ~ v[0]) | e }}"></i> {{ label }}</span>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  <p class="small">RNA log2FC {{ c.row.log2fc }}; {{ c.row.papers }} ccRCC papers; in the top 10 in {{ c.row.stability }} of 6 scorings.{% if c.row.drugs %} Drug: {{ c.row.drugs[:90] }}.{% endif %}</p>
+  <p class="small"><strong>Proposed first experiment:</strong> {{ c.row.experiment }}</p>
+  {% else %}<p class="small">{{ c.genetic.direction }} ({{ c.genetic.layer }}): OR {{ c.genetic["or"] }} per SD, q {{ "%.1e" | format(c.genetic.q) }}{% if c.genetic.colocalises %}, colocalises{% endif %}. Window {{ c.genetic.window or "—" }}. {{ c.evidence_ids | cite | safe }}</p>
+  <p class="small">Germline evidence about the cause of the tumour, not about the target in an established tumour: no experiment is proposed.</p>{% endif %}
+  {% if c.row %}<p>{{ c.evidence_ids | cite | safe }}</p>{% endif %}
+</div>
+{% endfor %}
+</div>
+{% if B.not_chosen %}<p class="small"><strong>Also in group A, not chosen:</strong> {% for r in B.not_chosen %}{{ r.gene }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+{% endfor %}
+<h3>The orchestrator's free-form selection of the published run</h3>
+<p class="small">The published run of 2026-11-03 had an orchestrating language model choose ten candidates from the numeric ranking and the verified agent reports, before the decision pool existed. They are kept here as they were written; each sentence cites evidence records and passed the automatic checks.</p>
+<div class="grid">
+{% for t in f.targets %}{% set b = badges.get(t.gene, {}) %}
+<div class="card cand claim" data-evidence="{{ t.evidence_ids | evattr }}">
+  <h3>{{ loop.index }}. {{ t.gene }}</h3>
+  <div class="meta">
+    <span class="tag {{ {'target':'t','biomarker':'b','target_and_biomarker':'tb'}.get(t.category,'') }}">{{ t.category | replace("_"," ") }}</span>
+    {% if b.rank %}<span class="tag">rank {{ b.rank }}</span>{% endif %}
+    {% if b.cell_label %}<span class="tag">{{ b.cell_label }}{% if b.cell_share is not none %} {{ "%.0f" | format(b.cell_share * 100) }}%{% endif %}</span>{% endif %}
+    {% if b.drug %}<span class="tag fic">{{ b.drug }}</span>{% endif %}
+  </div>
+  <p>{{ t | statement_html | safe }} {{ t.evidence_ids | cite | safe }}</p>
+</div>
+{% endfor %}
+</div>
+<div class="howbox"><h4>How the pool was made, and what is missing</h4><ul>
+<li><strong>The pool</strong> is fixed by the data: group A of each list, the genes that stay among the first ten under every way of scoring (pre-registered in <code>evals/history.md</code> before any list was computed).</li>
+<li><strong>The rule</strong> is five genes per list, by stability and then points, so twenty in all (k = 20); there is no gene excluded for having a drug, because the repurposing list is about drugs.</li>
+<li><strong>Not done for ccRCC:</strong> the orchestrator that writes the reasons from five fixed questions (direction, cell, drug route, safety, first experiment), the reviewer agent that adds cited facts and a verdict, and the pre-registration of the chosen genes with predicted directions. Running them is a language-model step with a cost; until then this tab is the data side of the decision only.</li></ul></div>
+</section>
+
+<!-- ================================================================ B14 SURFACE AND TISSUE SAFETY -->
+<section class="panel" id="tab-surface" data-name="surface">
+{{ plain('surface') }}
+<h2>Which candidates can an antibody reach, and in which vital organs is the protein found?</h2>
+<p class="lede">Two annotation layers. The <strong>surfaceome</strong> says whether a protein sits on the cell surface (SURFY, Bausch-Fluck 2018, and the Cell Surface Protein Atlas, Bausch-Fluck 2015, with UniProt topology). The <strong>normal-tissue proteome</strong> says in how many vital organs the protein is measured and how tissue-restricted it is (GTEx proteome, Jiang 2020), next to HPA vital-organ RNA. They annotate candidates; <strong>they do not change the convergence score or any ranking</strong>. The surface layer predates the pre-registered-control rule of the colitis atlas, so its checks below are post hoc.</p>
+<div class="kpis">
+  <div class="kpi"><b>{{ "{:,}".format(SF.n_surfaceome) }}</b><span>proteins with a SURFY or CSPA entry</span></div>
+  <div class="kpi"><b>{{ SF.adc_calls.surface }} / {{ SF.adc_calls.secreted }}</b><span>of the {{ "{:,}".format(SF.adc_candidates) }} ADC and radioligand candidates are called surface / secreted</span></div>
+  <div class="kpi"><b>{{ "{:,}".format(SF.proteome_genes) }}</b><span>genes with a GTEx proteome record</span></div>
+  <div class="kpi"><b>{{ "{:,}".format(SF.proteome_enriched) }}</b><span>genes tissue-enriched in a vital organ (tissue-specificity score ≥ 4)</span></div>
+</div>
+<h3>Post hoc checks (not pre-registered)</h3>
+<div class="tw"><table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody>
+<tr><td>CA9, CD70 and ENPP3, with ADC or radioligand programmes in ccRCC, are called surface</td><td>{% for c in SF.ctrl1 %}{{ c.gene }}: {{ c.call }}{% if not loop.last %}; {% endif %}{% endfor %}</td></tr>
+<tr><td>At least 3 of ALB, APOA1, TNNT2 and MYH7 tissue-enriched (the colitis control 2)</td><td>{{ SF.ctrl2_enriched }} of 4: {% for c in SF.ctrl2 %}{{ c.gene }} {{ c.ts }} ({{ c.tissue }}){% if not loop.last %}; {% endif %}{% endfor %}</td></tr>
+</tbody></table></div>
+<p class="note">The second check gives the same 2 of 4 as the colitis atlas, where it was pre-registered and not met, because both atlases read the same GTEx proteome table: <code>ALB</code> and <code>APOA1</code> are plasma proteins present in every tissue through the blood, so their tissue-specificity score is not positive. The layer flags proteins that are restricted to a tissue and says nothing reliable about abundant blood proteins: read "not tissue-enriched" for a plasma protein as unvalidated.</p>
+<h3>The {{ SF.rows | length }} genes of the decision pool</h3>
+<div class="tw"><table><thead><tr><th>List</th><th>Gene</th><th>Surface call</th><th class="num">Vital organs with the protein (of {{ SF.organs }})</th><th class="num">Highest tissue-specificity</th><th>Tissue-enriched</th><th class="num">HPA vital-organ RNA (nTPM)</th></tr></thead><tbody>
+{% for r in SF.rows %}<tr{% if r.evidence_ids %} class="claim" data-evidence="{{ r.evidence_ids | evattr }}"{% endif %}><td>{{ r.list }}</td><td><strong>{{ r.gene }}</strong> {{ r.evidence_ids | cite | safe }}</td><td>{{ r.call or "—" }}</td><td class="num">{{ "—" if r.organs is none else r.organs }}</td><td class="num">{% if r.ts is none %}—{% else %}{{ r.ts }} ({{ r.tissue }}){% endif %}</td><td>{% if r.enriched is none %}—{% else %}{{ "yes" if r.enriched else "no" }}{% endif %}</td><td class="num">{% if r.rna is none %}—{% else %}{{ r.rna }} ({{ r.rna_tissue }}){% endif %}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="small">"unknown" means neither SURFY nor CSPA nor UniProt gives a call. A gene absent from the proteome has no GTEx measurement, which says nothing about its safety. The proteome of the kidney is not in the table: normal kidney is the organ of origin here, not a vital organ to avoid.</p>
+</section>

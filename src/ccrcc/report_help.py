@@ -7,6 +7,34 @@ biology but not this pipeline. Nothing here is computed; numbers always come fro
 
 HELP: dict[str, dict[str, str]] = {
     # ------------------------------------------------------------------ overview counters
+    "kpi_cohorts": {
+        "what": "Cohorts that compare tumour tissue with normal kidney: CPTAC discovery and confirmatory, TCGA-KIRC and the accepted GEO cohorts.",
+        "read": "Each cohort is a separate set of patients, run on its own platform. A change that repeats in several of them is less likely to be chance.",
+        "watch": "Some cohorts are small (GSE105261 has 9 tumours against 8 normals) and cannot reach significance on their own."},
+    "kpi_mr": {
+        "what": "Gene-by-layer tests of germline Mendelian randomisation: a gene is counted once in every layer where it has a genetic instrument. There are five layers: plasma protein, kidney expression, kidney splicing, kidney transcript usage and immune-cell expression.",
+        "read": "The test asks whether people who inherit a version that raises a gene's level develop ccRCC more or less often.",
+        "watch": "It is about what may start a tumour, not about what to attack in an established one. Several of its pre-registered checks did not pass."},
+    "shortlist": {
+        "what": "The first-in-class shortlist: genes that rise in ccRCC tumours, have 15 or fewer ccRCC papers and no drug in the clinic, with a traffic light for each criterion.",
+        "read": "Green meets the criterion, amber partly, red fails and grey was not measured. Group A genes stay among the first ten under every one of six ways of scoring, group B under at least one, group C never.",
+        "watch": "No gene meets every criterion: causal genetics and ccRCC literature are missing for most. These are hypotheses ranked by data, not validated targets."},
+    "known": {
+        "what": "Genes with established ccRCC biology (more than 15 papers) among the 100 with the most agreeing evidence, with a possible route for a drug and no drug in the clinic for any disease.",
+        "read": "The same traffic lights, groups and first experiments as the first-in-class shortlist.",
+        "watch": "Many papers mean that the biology is known, not that the gene is a good target."},
+    "repurposing": {
+        "what": "Genes that rise in ccRCC tumours and have a drug in the clinic for another disease, with no ccRCC trial.",
+        "read": "The druggable light reads the stage of the drug: green for approved or phase 4, amber for phase 2 or 3, red for earlier stages.",
+        "watch": "The drug may activate the gene instead of blocking it, or may have been made for cancer: each row needs a manual check before an experiment."},
+    "genetic": {
+        "what": "Genes whose inherited variation changes the risk of developing ccRCC (germline Mendelian randomisation) and genes recurrently mutated in tumours.",
+        "read": "Tier A: colocalising estimate with a replicated increase in tumours. Tier B: colocalising. Tier C: significant without colocalisation, or a somatic driver.",
+        "watch": "Germline risk says what may start a tumour, not what to attack in an established one. Genes of one locus are not independent findings."},
+    "decision": {
+        "what": "Twenty genes, five from each of the four lists, taken by a fixed rule from the stable group A of each list.",
+        "read": "Each card shows the values the list measured and the proposed first experiment. The ten candidates of the orchestrator of the published run are below.",
+        "watch": "No AI orchestrator or reviewer wrote reasons for these twenty genes: the selection is the rule. Running them is a language-model step with a cost."},
     "kpi_universe": {
         "what": "The number of human genes that received a score.",
         "read": "A gene is counted if it has an approved gene name and at least one measurement in the data.",

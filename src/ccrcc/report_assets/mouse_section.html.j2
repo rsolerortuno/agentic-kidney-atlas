@@ -1,0 +1,19 @@
+{% from "macros.j2" import q, plot, plain, question with context %}
+<h2>What do mouse models say about the kidney role of these genes?</h2>
+{% set MM = MO.m %}
+<p class="lede">The Mouse Genome Informatics genotype-phenotype annotations ({{ "{:,}".format(MM.single_gene_genotypes) }} single-gene genotypes) were filtered to {{ MM.terms_selected.kidney }} kidney-related terms (rule fixed beforehand, <code>{{ MM.preregistered_in }}</code>) and mapped to {{ "{:,}".format(MM.genes_with_a_human_ortholog) }} human orthologs. <strong>{{ MM.meaning | capitalize }}</strong></p>
+<div class="kpis">
+  <div class="kpi"><b>{{ "{:,}".format(MM.genes_with_a_kidney_phenotype) }}</b><span>genes with a kidney phenotype in a single-gene mouse model ({{ "%.1f" | format(100 * MM.background_rate) }} % of the {{ "{:,}".format(MM.genes_with_a_human_ortholog) }} orthologs, the background rate)</span></div>
+  <div class="kpi"><b>{{ MM.genes_with_kidney_neoplasia_phenotype }}</b><span>genes whose knockout shows kidney neoplasia ({{ MM.terms_selected.kidney_neoplasia }} terms: {{ MM.terms_selected.kidney_neoplasia_names | join("; ") }})</span></div>
+</div>
+<h3>Pre-registered positive control: Vhl has a kidney phenotype</h3>
+{% set V = MM.positive_control.genes.VHL %}
+<div class="tw"><table><thead><tr><th>Gene</th><th>Rule fixed beforehand</th><th>Result</th><th>Verdict</th></tr></thead><tbody>
+<tr><td><b>VHL</b></td><td>The mouse ortholog has at least one kidney-phenotype genotype</td><td>{{ V.kidney_genotypes }} kidney genotypes ({{ V.kidney_neoplasia_genotypes }} with neoplasia); {{ V.top_terms }}</td><td><span class="tag">{{ "met" if MM.positive_control.met else "not met" }}</span></td></tr>
+</tbody></table></div>
+<p class="small">Mouse Vhl knockouts are mostly lethal or tissue-restricted, so the layer finds a kidney phenotype for VHL but no neoplasia; that is a property of the mouse models, not a finding about the human gene.</p>
+<h3>The {{ MO.rows | length }} of the {{ MO.n_genes }} top convergence genes with a mouse kidney phenotype</h3>
+<div class="tw"><table><thead><tr><th>Gene</th><th class="num">Kidney genotypes</th><th class="num">With neoplasia</th><th>Top terms</th></tr></thead><tbody>
+{% for r in MO.rows %}<tr class="claim" data-evidence="{{ r.evidence_ids | evattr }}"><td><b>{{ r.gene }}</b> {{ r.evidence_ids | cite | safe }}</td><td class="num">{{ r.genotypes }}</td><td class="num">{{ r.neoplasia }}</td><td>{{ r.terms }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="small">A gene absent from this table has no kidney phenotype in MGI; that is not evidence of safety. A kidney phenotype in the mouse is safety and biology evidence about the organ, not evidence that the gene is a ccRCC target.</p>

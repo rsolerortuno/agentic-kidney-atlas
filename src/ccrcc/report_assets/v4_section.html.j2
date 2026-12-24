@@ -1,0 +1,18 @@
+{% from "macros.j2" import q, plot, plain, question with context %}
+<h2 id="v4">Convergence v4 beside v3</h2>
+{% set VV = V4.v %}
+<p class="lede">v3 is the published ranking that the agents interpreted, and it stays the headline. Block 13 adds <strong>v4</strong>, where <em>only</em> the replication component changes: the share of the cohorts that measured the gene (TCGA-KIRC and the four GEO cohorts, at least two) in which it changes significantly in the direction of the CPTAC reference. The definition and the weights were committed before any v4 ranking was computed (<code>{{ V4.pre }}</code>); no weight was changed (sha256 <code>{{ VV.weights.current_sha256[:12] }}…</code>, equal to the pinned one: {{ "yes" if VV.weights.unchanged else "no" }}), and v3 recomputed with the current code reproduces the published run exactly (top 100, same genes, same order, largest score difference {{ VV.v3_reproduction.top100_max_abs_score_difference }}).</p>
+<div class="kpis">
+  <div class="kpi"><b>{{ VV.displacement.top25_overlap }} / 25</b><span>of the v3 top 25 stay in the v4 top 25; {{ VV.displacement.top100_overlap }} / 100 in the top 100; Spearman {{ VV.displacement.spearman_convergence_all_genes }} over {{ "{:,}".format(VV.replication_component.genes) }} genes</span></div>
+  <div class="kpi"><b>{{ VV.replication_component.v3_positive | int }} → {{ VV.replication_component.v4_positive | int }}</b><span>genes with a positive replication component, v3 → v4</span></div>
+</div>
+<p><strong>Entered the top 25:</strong> {{ VV.displacement.entered_top25 | join(", ") }}. <strong>Left it:</strong> {{ VV.displacement.left_top25 | join(", ") }}. The target profile does not use replication and is identical; the biomarker profile changes for {{ "{:,}".format(VV.displacement.genes_whose_profile_score_changed.biomarker) }} genes.</p>
+<h3>Outcome benchmark, v3 against v4 (75 clinical targets)</h3>
+<div class="tw"><table><thead><tr><th>Ranking</th><th class="num">AUROC v3 → v4</th><th class="num">Targets in the top 100, v3 → v4</th><th class="num">Median rank v3 → v4</th></tr></thead><tbody>
+{% for b in V4.bench %}<tr><td>{{ b.label }}</td><td class="num">{{ b.auroc[0] }} → {{ b.auroc[1] }}</td><td class="num">{{ b.found[0] }} → {{ b.found[1] }} of {{ b.n }}</td><td class="num">{{ "{:,}".format(b.median[0]) }} → {{ "{:,}".format(b.median[1]) }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="note"><strong>v4 does not improve the benchmark.</strong> AUROC and median rank are worse in every ranking that uses replication (temporal holdout, convergence: AUROC {{ V4.holdout[0].auroc }} → {{ V4.holdout[1].auroc }}); the top-100 count gains one gene in two rankings, which with 75 targets is not a signal. Dropping the magnitude of v3 and counting cohorts costs discrimination ({{ "{:,}".format(VV.replication_component.v4_share_values["0.8"]) }} genes share the value 0.8), and no gene agrees in all five cohorts because GSE105261 has no significant gene. Reported as it came out; nothing was tuned.</p>
+<h3>The v4 top 25</h3>
+<div class="tw"><table><thead><tr><th class="num">v4 rank</th><th>Gene</th><th class="num">v3 rank</th><th class="num">Score v4</th><th class="num">Replication v3 → v4</th><th class="num">Cohorts agreeing / measuring</th></tr></thead><tbody>
+{% for r in V4.rows %}<tr class="claim" data-evidence="{{ r.evidence_ids | evattr }}"><td class="num">{{ r.rank }}</td><td><b>{{ r.gene }}</b> {{ r.evidence_ids | cite | safe }}</td><td class="num">{{ r.v3_rank }}</td><td class="num">{{ r.score }}</td><td class="num">{{ r.replication_v3 }} → {{ r.replication_v4 }}</td><td class="num">{{ r.cohorts_agree }} / {{ r.cohorts_tested }}</td></tr>
+{% endfor %}</tbody></table></div>

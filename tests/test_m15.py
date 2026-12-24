@@ -234,9 +234,8 @@ def test_mcp_config_passes_the_replicate_folder_to_the_servers():
 
 def test_overview_text_blocks_are_complete():
     from ccrcc.report_text import PLAIN, TOUR
-    tabs = {"candidates", "omics", "cells", "structure", "discovery", "viewer", "response", "adcimmune", "validation",
-            "literature", "network", "agents", "methods",
-            "pathways", "communication", "germline", "replication", "mouse", "v4"}      # B13-M71: the tabs of Block 13
+    tabs = {"candidates", "expression", "cells", "structure", "shortlist", "known", "repurposing", "genetic", "clinical", "decision", "surface",
+            "viewer", "response", "biologics", "pathways", "genetics", "splicing", "validation", "literature", "network", "agents", "methods"}   # B14: the 23 tabs of the colitis report
     assert set(PLAIN) == tabs and {t[0] for t in TOUR} == tabs
     assert not any("—" in v for v in PLAIN.values())
 
@@ -248,7 +247,19 @@ def test_section_menu_lists_every_tab_once():
     assert len(keys) == len(set(keys))
     assert set(keys) == {t[0] for t in TOUR} | {"overview"} == set(NAV_TEXT)
     tpl = Path(__file__).resolve().parents[1] / "src/ccrcc/report_assets/report.html.j2"
-    panels = set(re.findall(r'id="tab-([a-z0-9]+)"', tpl.read_text(encoding="utf-8")))
-    panels |= set(re.findall(r'id="tab-([a-z0-9]+)"', (tpl.parent / "block13_tabs.html.j2").read_text(encoding="utf-8")))   # B13-M71
-    panels |= {"agents", "viewer", "adcimmune", "response"}  # panels defined in included templates
-    assert set(keys) <= panels
+    panels = set()
+    for f in tpl.parent.glob("*.j2"):                                  # the panels are spread over the included templates
+        panels |= set(re.findall(r'id="tab-([a-z0-9]+)"', f.read_text(encoding="utf-8")))
+    assert set(keys) <= panels | {"agents"}
+
+
+def test_section_menu_is_the_one_of_the_colitis_report():
+    """B14: the navigation of the two atlases is identical (the colitis NAV of src/ucatlas/report_text.py, copied here)."""
+    from ccrcc.report_text import NAV
+    assert NAV == [
+        ("Start", [("Start here", ["overview"])]),
+        ("Findings", [("Target lists", ["shortlist", "known", "repurposing", "genetic", "clinical"]), ("Decision", ["decision"])]),
+        ("Evidence", [("Molecular data", ["expression", "pathways"]), ("Cells and tissue", ["cells", "viewer"]),
+                      ("Causal genetics", ["genetics", "splicing"]), ("Protein structure", ["structure"]), ("Surface and safety", ["surface"])]),
+        ("Clinical use", [("Patients and trials", ["response"]), ("Drug types", ["biologics"]), ("What is already known", ["literature", "network"])]),
+        ("Trust and methods", [("How genes are scored", ["candidates"]), ("Checks", ["validation"]), ("How the atlas was made", ["agents", "methods"])])]
