@@ -179,3 +179,27 @@ UniProt responses and one AlphaFold model (IGSF6) for genes that entered the ran
 offline) rebuilt every table and the graph from these inputs; it stops at final verification only when the selected
 run's narrative predates the data, as designed. `clean-run.log`, `clean-comparison.json`, `acceptance.json` and
 `runtime-hashes.json` still describe the earlier isolated clean execution and were not regenerated.
+
+## The analyses added by the review of Block 15 (2026-12-24)
+
+All of them read what Blocks 13 and 14 already built; none changes a published estimate. Run them from the repository root.
+
+```
+# The splicing rule: nothing but the text of the genetics light and the direction column of the genetics-first list may move.
+# BEFORE_DIR holds copies of lists_{first,known,repurposing,clinical,genetic}.parquet and lists_pool.json built at commit df2b418.
+uv run python -m ccrcc.lists
+uv run python scripts/b15_splicing_light_check.py BEFORE_DIR        # writes evals/block13/b15_splicing_light_ccrcc.json, exits 1 if the rule is broken
+
+# The plasma positive control against all renal cell carcinoma (GCST90320057: 527,287,388 bytes, MD5 6770641cf969a07ecb7fc371ddde9d40, from the EBI FTP;
+# put it in a new folder data/raw/gwas_all_rcc/ and refreeze the inventory with scripts/freeze_inputs_v4.py)
+uv run python -m ccrcc.second_outcome                               # writes evals/block13/b15_plasma_second_outcome_ccrcc.json
+
+# Sensitivity of the five Mendelian-randomisation layers to heterogeneity (random-effects IVW, Egger, weighted median, Steiger)
+uv run python -m ccrcc.qtl_sensitivity                              # writes evals/block13/b15_mr_sensitivity_ccrcc.json
+
+# The report is byte-reproducible: two renders have the same SHA-256, and the committed file equals a fresh render (tests/test_report_is_fresh.py)
+uv run python scripts/render.py
+uv run python scripts/validate_report.py
+```
+
+`scripts/verify_heldout_v4.py` of the held-out validation requires `config.yaml` and the scoring modules (`integrate.py`, `scores.py`, `outcomes.py`, `config.py`) to stay byte-identical to the audited main, so the specification of the second outcome is a constant of `second_outcome.py` and not a block of `config.yaml`.
