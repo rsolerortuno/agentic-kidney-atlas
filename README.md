@@ -235,7 +235,7 @@ The online report is published automatically from `reports/ccrcc_report.html` by
 - **Clinical gold sets are small**, and clinical targets are mostly druggable by construction.
 - **Agent text is not bit-for-bit repeatable.** Its outputs are saved and checked, and the checks have limits described in
   [docs/numeric-claims.md](docs/numeric-claims.md).
-- **No licence file yet.** Add one before reusing the code or the report.
+- **Licence.** Code under MIT ([LICENSE](LICENSE), identical to the colitis atlas); third-party data and bundled libraries keep their providers' terms.
 
 **Decisions made after seeing data** (not pre-registered, logged with their effect in
 [evals/history.md](evals/history.md)):
