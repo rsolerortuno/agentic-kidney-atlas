@@ -1,0 +1,190 @@
+{
+  "milestone": "B15-mr-sensitivity",
+  "date": "2026-12-24",
+  "atlas": "ccrcc",
+  "n_outcome": 752817,
+  "bootstrap": {
+    "draws": 1000,
+    "seed": 7
+  },
+  "preregistered_in": "evals/history.md, B15 pre-registration: the sensitivity of the Block 13 Mendelian-randomisation layers, before it was computed",
+  "layers": {
+    "plasma": {
+      "genes_tested": 1705,
+      "significant_q05": 14,
+      "with_2plus_instruments": 14,
+      "with_3plus_instruments": 12,
+      "heterogeneity_p05": 7,
+      "still_significant_with_random_effects": 2,
+      "fragile_to_heterogeneity": [
+        "CD70",
+        "CRELD1",
+        "F2",
+        "NID1",
+        "PIGR",
+        "TNFRSF10B",
+        "TYMP"
+      ],
+      "stay_significant_with_random_effects": [
+        "APOBR",
+        "LRP11"
+      ],
+      "egger_intercept_p_at_least_05": 12,
+      "weighted_median_same_sign_p05": 11,
+      "steiger_correct_direction": 14
+    },
+    "kidney_tissue_eqtl": {
+      "genes_tested": 571,
+      "significant_q05": 10,
+      "with_2plus_instruments": 1,
+      "with_3plus_instruments": 0,
+      "heterogeneity_p05": 1,
+      "still_significant_with_random_effects": 9,
+      "fragile_to_heterogeneity": [
+        "GPR17"
+      ],
+      "stay_significant_with_random_effects": [
+        "ATP6V1E2",
+        "CASP9",
+        "HEATR3",
+        "LINC02166",
+        "MAFTRR",
+        "PGAP3",
+        "PPIL3",
+        "TMEM163",
+        "ZNF606-AS1"
+      ],
+      "egger_intercept_p_at_least_05": 0,
+      "weighted_median_same_sign_p05": 0,
+      "steiger_correct_direction": 10
+    },
+    "kidney_tissue_sqtl": {
+      "genes_tested": 874,
+      "significant_q05": 21,
+      "with_2plus_instruments": 0,
+      "with_3plus_instruments": 0,
+      "heterogeneity_p05": 0,
+      "still_significant_with_random_effects": 21,
+      "fragile_to_heterogeneity": [],
+      "stay_significant_with_random_effects": [
+        "AKT1",
+        "ATXN2L",
+        "C9orf78",
+        "CFLAR",
+        "CRELD1",
+        "EIF3C",
+        "IRF5",
+        "LAMTOR4",
+        "LINC02532",
+        "MRPL27",
+        "NDUFAF6",
+        "NDUFAF8",
+        "NSUN5P1",
+        "NXF1",
+        "PGAP3",
+        "PMF1-BGLAP",
+        "PPIL3",
+        "RPL14",
+        "STARD3",
+        "SULT1A2",
+        "UMOD"
+      ],
+      "egger_intercept_p_at_least_05": 0,
+      "weighted_median_same_sign_p05": 0,
+      "steiger_correct_direction": 21
+    },
+    "kidney_tissue_tuqtl": {
+      "genes_tested": 717,
+      "significant_q05": 9,
+      "with_2plus_instruments": 0,
+      "with_3plus_instruments": 0,
+      "heterogeneity_p05": 0,
+      "still_significant_with_random_effects": 9,
+      "fragile_to_heterogeneity": [],
+      "stay_significant_with_random_effects": [
+        "EIF3C",
+        "GCAT",
+        "IRF5",
+        "NDUFAF8",
+        "NXF1",
+        "PMF1",
+        "PMF1-BGLAP",
+        "PPIL3",
+        "RPL14"
+      ],
+      "egger_intercept_p_at_least_05": 0,
+      "weighted_median_same_sign_p05": 0,
+      "steiger_correct_direction": 9
+    },
+    "immune_cell": {
+      "genes_tested": 4297,
+      "significant_q05": 19,
+      "with_2plus_instruments": 1,
+      "with_3plus_instruments": 0,
+      "heterogeneity_p05": 0,
+      "still_significant_with_random_effects": 18,
+      "fragile_to_heterogeneity": [],
+      "stay_significant_with_random_effects": [
+        "AGMAT",
+        "BRK1",
+        "CFLAR",
+        "CRELD1",
+        "DCAF4",
+        "DNAJC16",
+        "FANCD2OS",
+        "IRF5",
+        "LIMS2",
+        "MAD1L1",
+        "MAP2K1",
+        "MYO7B",
+        "PLA2G10CP",
+        "PPIL3",
+        "RPL14",
+        "SIVA1",
+        "STMN3",
+        "TMEM163"
+      ],
+      "egger_intercept_p_at_least_05": 0,
+      "weighted_median_same_sign_p05": 0,
+      "steiger_correct_direction": 19
+    }
+  },
+  "positive_controls": {
+    "TYMP": {
+      "plasma": {
+        "n": 4,
+        "q": 4.666370408029304e-05,
+        "het_p": 0.031927929686106325,
+        "q_random": 0.15878589482333041,
+        "p_fixed": 7.251750824007603e-08,
+        "p_random": 0.0016763320274603799
+      },
+      "immune_cell": {
+        "n": 1,
+        "q": 0.12099562579407615,
+        "het_p": null,
+        "q_random": 0.1258354508258392,
+        "p_fixed": 7.321122342671585e-05,
+        "p_random": 7.321122342671585e-05
+      }
+    },
+    "UMOD": {
+      "plasma": {
+        "n": 10,
+        "q": 0.8972470052977177,
+        "het_p": 0.013290639546302467,
+        "q_random": 0.9639111072058807,
+        "p_fixed": 0.5383061581280083,
+        "p_random": 0.6860537903693156
+      },
+      "kidney_tissue_sqtl": {
+        "n": 1,
+        "q": 0.035271297574254026,
+        "het_p": null,
+        "q_random": 0.035271297574254026,
+        "p_fixed": 0.0007264111628564902,
+        "p_random": 0.0007264111628564902
+      }
+    }
+  }
+}

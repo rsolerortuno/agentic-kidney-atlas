@@ -54,9 +54,13 @@ def germline_view() -> dict:
         ukb = int(st.loc[st["studyId"].str.startswith("UKB_PPP_EUR"), "nSamples"].max())
     except (OSError, ValueError, KeyError):
         ukb = None
+    p3, sens = "evals/block13/b15_mr_sensitivity_ccrcc.json", None            # B15: sensitivity of every layer to heterogeneity and pleiotropy, added after a review
+    if (ROOT / p3).exists():
+        m3 = _json(p3)
+        sens = {"rows": [{"label": LAYER_LABEL.get(n, n), **v} for n, v in m3["layers"].items() if "genes_tested" in v], "plasma": m3["layers"].get("plasma"), "controls": m3["positive_controls"]}
     p2 = "evals/block13/b15_plasma_second_outcome_ccrcc.json"                                   # B15: the same plasma layer against all renal cell carcinoma, beside the original verdict
     return {"s": s, "layers": layers, "rows": rows, "loci": loci, "plasma_controls": s["controls"], "k": s["controls_new_layers"], "power": s["power_vs_colitis"], "outcome": s["outcome"],
-            "second_outcome": _json(p2) if (ROOT / p2).exists() else None, "plasma_exposure_n": ukb}
+            "second_outcome": _json(p2) if (ROOT / p2).exists() else None, "plasma_exposure_n": ukb, "sensitivity": sens}
 
 
 def replication_view() -> dict:
