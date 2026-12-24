@@ -24,6 +24,7 @@ ATLAS = "ccrcc"
 N_OUTCOME = 14627 + 738190                                                    # the sample of the outcome GWAS (cases + controls), for the Steiger r2
 LAYERS = {name: (f"germline_mr_{name}.parquet", f"germline_mr_{name}_instruments.parquet") for name in ("plasma", "kidney_tissue_eqtl", "kidney_tissue_sqtl", "kidney_tissue_tuqtl", "immune_cell")}                                                     # layer -> (estimate table, instrument table) in data/processed
 POSITIVE_CONTROLS = ("TYMP", "UMOD", "USP28")
+LAYER_FILTER = {}                                                  # layers that share one table: layer -> the value of its `layer` column
 # ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 SUMMARY = ROOT / "evals" / "block13" / f"b15_mr_sensitivity_{ATLAS}.json"
 RNG_SEED, N_BOOT = 7, 1000
@@ -77,6 +78,8 @@ def layer_table(layer: str, st: pd.Series, rng) -> pd.DataFrame:
     """One row per gene of the layer: the published estimate and the sensitivity quantities, with q recomputed with the random-effects p."""
     est_f, ins_f = LAYERS[layer]
     r = pd.read_parquet(PROCESSED / est_f)
+    if layer in LAYER_FILTER:
+        r = r[r["layer"] == LAYER_FILTER[layer]]
     h = pd.read_parquet(PROCESSED / ins_f)
     hg = {k: d for k, d in h.groupby(["gene", "studyId"])}
     rows = []
