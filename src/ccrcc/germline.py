@@ -150,9 +150,9 @@ def run(write: bool = True, layers: list[str] | None = None) -> dict:
 
 def load(store=None) -> int:
     """One `germline_etiology_mr` evidence record per gene and layer. Its own predicate keeps it apart from target evidence."""
-    from .graph import GraphStore, evidence_id
+    from .graph import V4_BUILD_DATE, GraphStore, evidence_id
     store = store or GraphStore()
-    today = date.today().isoformat()
+    today = V4_BUILD_DATE
     n = 0
     with store.batch():
         store.add_node("DATASET:MR_GERMLINE_ETIOLOGY_CCRCC", "Dataset",

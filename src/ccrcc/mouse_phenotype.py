@@ -96,7 +96,7 @@ def run(write: bool = True, c: dict | None = None) -> dict:
 
 
 def load(store=None) -> int:
-    from .graph import GraphStore, evidence_id
+    from .graph import V4_BUILD_DATE, GraphStore, evidence_id
     store = store or GraphStore()
     d = pd.read_parquet(PROCESSED / "mouse_kidney.parquet")
     n = 0
@@ -109,7 +109,7 @@ def load(store=None) -> int:
             rec = {"gene": r.gene, "database": "MGI", "kidney_genotypes": r.kidney_genotypes, "kidney_neoplasia_genotypes": r.kidney_neoplasia_genotypes,
                    "top_terms": r.top_terms, "pmids": r.pmids.split(";") if r.pmids else [], "alleles": r.alleles.split(";") if r.alleles else [],
                    "meaning": "kidney phenotype of single-gene mouse models; not evidence that the gene is a ccRCC target"}
-            ev = store.add_evidence(evidence_id("mouse_kidney", r.gene), "mouse_kidney", "DATASET:MGI_KIDNEY", date.today().isoformat(), **rec)
+            ev = store.add_evidence(evidence_id("mouse_kidney", r.gene), "mouse_kidney", "DATASET:MGI_KIDNEY", V4_BUILD_DATE, **rec)
             store.add_claim(node["id"], "mouse_phenotype_in", "DATASET:MGI_KIDNEY", ev)
             n += 1
     return n

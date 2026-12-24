@@ -371,9 +371,9 @@ def run_communication(write: bool = True) -> dict:
 
 # ---------------------------------------------------------------- graph (run at B13-M70 only)
 def load(store=None) -> int:
-    from .graph import GraphStore, evidence_id
+    from .graph import V4_BUILD_DATE, GraphStore, evidence_id
     store = store or GraphStore()
-    today = date.today().isoformat()
+    today = V4_BUILD_DATE
     n = 0
     with store.batch():
         store.add_node("ANALYSIS:pathways", "Dataset", "Pathway (PROGENy) and TF (CollecTRI) activity, CPTAC and TCGA-KIRC")

@@ -1,8 +1,8 @@
 """B13-M70, ccRCC: load the Block 13 layers into the evidence graph and keep the v3 graph beside it, with both hashes.
 
 Every run starts from the frozen v3 copy (data/graph/kg_v3_frozen.sqlite, made the first time after checking its sha256 against the pinned one), so the result does not depend on how
-many times this script ran. The graph files are not tracked by git; the hashes are recorded in evals/block13/m70_kg_hashes_ccrcc.json. The evidence records carry the build date, so the v4 hash
-is the hash of this build and changes if the script is run on another day.
+many times this script ran. The graph files are not tracked by git; the hashes are recorded in evals/block13/m70_kg_hashes_ccrcc.json. The loaders write a fixed build date (V4_BUILD_DATE in graph.py), so running
+this script on another day gives the same file: tests/test_kg_hashes_v4.py compares a rebuild with the recorded hash.
   uv run python scripts/rebuild_graph_v4.py
 """
 import hashlib
