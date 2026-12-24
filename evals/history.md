@@ -474,3 +474,17 @@ between A and B. If B was meant, it is a new pre-registration, not an edit of th
 - What will be reported, whatever comes out: v3 and v4 side by side; overlap of the top 25 and top 100; the rank displacement of the genes the published report prioritises; Spearman correlation;
   the outcome benchmark under v4 with the tie-aware recall. If v4 is worse on a benchmark, that is what is written. No weight and no definition is tuned afterwards.
 - The v3 ranking stays the headline of the published report (the agents interpreted it); v4 is shown beside it.
+
+## 2026-12-24, B13-M70 result: ccRCC convergence v4 against v3 (`evals/block13/m70_convergence_v4_ccrcc.json`, computed after the pre-registration commit 72e00c9)
+Checks first: the pinned weights are unchanged (sha256 3860a01a...), and v3 recomputed with the current code reproduces the published run `runs/2026-11-03` exactly (top 100, same genes, same order,
+largest score difference 0.0). Nothing in `runs/` and nothing in `evals/results.json` was written.
+- The replication component: 3,580 genes are positive in v3 and 4,082 in v4; 15,079 genes have share 0. No gene agrees in all five cohorts, because GSE105261 (9 against 8) has no gene at
+  BH p < 0.05: a gene measured there cannot exceed 0.8, and the 34 genes at 1.0 are genes that platform does not measure. This is a consequence of the pre-registered definition, written here, not corrected.
+- Displacement: Spearman 0.993 over the 19,161 genes of the convergence; the top 25 share 20 genes and the top 100 share 80. Entered the top 25: ACY1, AGMAT, DDC, EPAS1, PFKP. Left it: CASR, SLC12A1,
+  SLC16A3, SLC47A2, SLC6A19. CA9, COXFA4L2, ALDOB and CD70 keep ranks 1 to 4. The target profile does not use replication and is identical (0 genes changed); the biomarker profile changes for 4,086 genes
+  (Spearman 0.98).
+- Outcome benchmark, v3 to v4 (AUROC, recall@100, median rank) on the 75 clinical targets: convergence 0.886, 4 of 75, 2442 to 0.858, 5 of 75, 3690; convergence without literature and tractability 0.696, 1 of 75,
+  4416 to 0.690, 2 of 75, 4702; biomarker profile 0.685 to 0.682, recall unchanged, median rank 5296 to 5432. Temporal holdout, convergence: AUROC 0.861 to 0.817, recall@100 0 of 6 to 1 of 6.
+- Reading: **v4 does not improve the benchmark.** AUROC and median rank are worse in every ranking that uses replication; recall@100 gains one gene in two rankings, which with 75 targets is not a signal.
+  Dropping the magnitude of v3 and counting cohorts costs discrimination (2,350 genes share the value 0.8). v3 therefore stays the headline ranking, as pre-registered, and v4 is reported beside it.
+  No weight and no definition was changed after seeing this.

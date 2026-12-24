@@ -47,7 +47,7 @@ def run_dir(day: str | None = None):
     return d
 
 
-def compute() -> pd.DataFrame:
+def compute(variant: str = "v3") -> pd.DataFrame:
     cfg = load()["convergence"]
     lw, sw = cfg["omics_layer_weights"], cfg["stream_weights"]
     t = pd.read_parquet(PROCESSED / "gene_universe.parquet")
@@ -70,7 +70,7 @@ def compute() -> pd.DataFrame:
     t["ot_genetic"] = t["gene"].map(ot["dt_genetic_association"]).fillna(0)
     t["ot_somatic"] = t["gene"].map(ot["dt_somatic_mutation"]).fillna(0)
     if cfg.get("version", 2) >= 3:
-        t = profile_scores(components(t))
+        t = profile_scores(components(t, variant))
     else:  # v2, kept so evals/history.md can be reproduced
         omics_raw = (lw["rna"] * t["rna_sig"] + lw["protein"] * t["protein_sig"] + lw["phospho"] * t["phospho_sig"]
                      + lw["concordance"] * t["concordant"])
