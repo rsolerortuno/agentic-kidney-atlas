@@ -235,7 +235,8 @@ def test_mcp_config_passes_the_replicate_folder_to_the_servers():
 def test_overview_text_blocks_are_complete():
     from ccrcc.report_text import PLAIN, TOUR
     tabs = {"candidates", "omics", "cells", "structure", "discovery", "viewer", "response", "adcimmune", "validation",
-            "literature", "network", "agents", "methods"}
+            "literature", "network", "agents", "methods",
+            "pathways", "communication", "germline", "replication", "mouse", "v4"}      # B13-M71: the tabs of Block 13
     assert set(PLAIN) == tabs and {t[0] for t in TOUR} == tabs
     assert not any("—" in v for v in PLAIN.values())
 
@@ -247,6 +248,7 @@ def test_section_menu_lists_every_tab_once():
     assert len(keys) == len(set(keys))
     assert set(keys) == {t[0] for t in TOUR} | {"overview"} == set(NAV_TEXT)
     tpl = Path(__file__).resolve().parents[1] / "src/ccrcc/report_assets/report.html.j2"
-    panels = set(re.findall(r'id="tab-([a-z]+)"', tpl.read_text(encoding="utf-8")))
+    panels = set(re.findall(r'id="tab-([a-z0-9]+)"', tpl.read_text(encoding="utf-8")))
+    panels |= set(re.findall(r'id="tab-([a-z0-9]+)"', (tpl.parent / "block13_tabs.html.j2").read_text(encoding="utf-8")))   # B13-M71
     panels |= {"agents", "viewer", "adcimmune", "response"}  # panels defined in included templates
     assert set(keys) <= panels

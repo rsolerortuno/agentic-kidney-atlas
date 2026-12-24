@@ -420,6 +420,7 @@ DepMap tests dependency in cell lines grown in normoxia; no candidate here is a 
 </section>
 
 {% include "new_tabs.html.j2" %}
+{% include "block13_tabs.html.j2" %}
 
 <section class="panel" id="tab-validation" data-name="validation">
 {{ plain('validation') }}
@@ -613,6 +614,11 @@ These checks do not constitute complete scientific validation.{% endif %}
 <li class="claim" data-evidence="{{ d.evidence_id }}"><strong>{{ d.slot_label }}</strong> <span class="tag">{{ d.classification }}</span> — {{ d.statement }} {{ [d.evidence_id] | cite | safe }}</li>
 {% endfor %}
 </ul>
+{% endif %}
+{% if parity_html %}
+<h2>Two atlases, slot by slot (Block 13)</h2>
+<p class="small">Generated from <code>docs/universal-core-parity.md</code>: where the colitis and ccRCC atlases are built the same way, where they differ and why, with the number next to every asymmetry, and the pre-registered controls that were not met.</p>
+{{ parity_html | safe }}
 {% endif %}
 <h2>Evidence ({{ evidence | length }} records cited)</h2>
 <div class="filters"><input class="search" id="esearch" type="search" placeholder="Filter evidence (gene, type, id)" aria-label="Filter evidence records"><span class="small" id="ecount"></span></div>

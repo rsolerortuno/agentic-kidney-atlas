@@ -18,6 +18,7 @@ from . import report_figures as F
 from . import report_figures_m15 as F15
 from .m15_tables import build as build_m15
 from .report_help import HELP
+from .report_block13 import communication_view, germline_view, mouse_view, parity_html, pathways_view, replication_view, v4_view
 from .report_text import PLAIN, NAV, NAV_TEXT
 from .graph import GraphStore, load_coverage_declarations
 from .paths import PROCESSED, REPORTS
@@ -30,7 +31,7 @@ def anchor(ev_id: str) -> str:
     return "ev-" + "".join(c if c.isalnum() else "-" for c in ev_id)
 
 
-def collect_ids(f: dict) -> list[str]:
+def collect_ids(f: dict, extra_ids: list[str] | None = None) -> list[str]:
     ids: list[str] = []
     for p in f["narrative"].get("summary", []):
         ids += p["evidence_ids"]
@@ -54,7 +55,7 @@ def collect_ids(f: dict) -> list[str]:
             for row in block:
                 ids += row.get("evidence_ids", [])
     ids += [d["evidence_id"] for d in load_coverage_declarations().values()]  # B13-M59: declared coverage gaps
-    return list(dict.fromkeys(ids))
+    return list(dict.fromkeys(ids + (extra_ids or [])))
 
 
 def evidence_view(e: dict) -> dict:
@@ -213,6 +214,22 @@ def evidence_view(e: dict) -> dict:
         detail = (f"{e['gene']}: dominant cell group {e['li2022_dominant_group']} in Li 2022 and {e['zhang2021_dominant_group']} in "
                   f"Zhang 2021; tumour-cell share {e['li2022_tumour_cell_share']} vs {e['zhang2021_tumour_cell_share']}; tumour vs tubule "
                   f"log2FC {e.get('li2022_tumour_vs_tubule_log2fc')} vs {e.get('zhang2021_tumour_vs_tubule_log2fc')}")
+    elif t == "pathway_activity" or t == "tf_activity":
+        detail = (f"{e['name']} ({'pathway' if t == 'pathway_activity' else 'transcription factor'}): up in {e['cohorts_up']} and down in {e['cohorts_down']} of the cohorts; "
+                  + "; ".join(f"{c} t {v['t']}, padj {v['padj']}" for c, v in e['per_cohort'].items()) + f" ({e['method']})")
+    elif t == "cell_communication":
+        detail = (f"{e['ligand']} to {e['receptor']}, {e['sender']} to {e['receiver']}: tumour score {e['score_tumor']}, normal {e['score_normal']}, log2 change {e['log2_change']} ({e['dataset']})")
+    elif t == "germline_etiology_mr":
+        detail = (f"{e['gene']} · {e['exposure']} ({e.get('tissue_or_cell')}) on ccRCC risk, aetiology slot: OR per SD {e['odds_ratio_per_sd']}, p {e['p']}, q {e['q']}, "
+                  f"{e['n_instruments']} instrument(s), {e['method']}" + ("" if "colocalises_with_kidney_cancer_gwas" not in e else f"; colocalises with a kidney-cancer GWAS signal: {'yes' if e['colocalises_with_kidney_cancer_gwas'] else 'no'}"))
+    elif t == "replication_cohorts":
+        detail = (f"{e['gene']}: measured by {e['cohorts_tested']} GEO cohorts, up in {e['cohorts_up_significant']} and down in {e['cohorts_down_significant']} at BH p < 0.05; mean log2FC {e['mean_log2fc']}; "
+                  + "; ".join(f"{c} {v['log2fc']} (p {v['padj']})" for c, v in e['per_cohort'].items()))
+    elif t == "mouse_kidney":
+        detail = (f"{e['gene']} · MGI mouse models: {e['kidney_genotypes']} kidney genotype(s), {e['kidney_neoplasia_genotypes']} with neoplasia; {e['top_terms']}; {e['meaning']}")
+    elif t == "convergence_v4":
+        detail = (f"{e['gene']}: convergence v4 rank {e['rank_v4']} (v3 rank {e['rank_v3']}), score {e['score_v4']}; replication component {e['replication_v3']} in v3 and {e['replication_v4']} in v4 "
+                  f"({e['cohorts_agreeing']} of {e['cohorts_measuring']} cohorts agree); {e['limit']}")
     elif t == "confirmatory_replication":
         detail = (f"{e['gene']} in the confirmatory CPTAC cohort: protein log2FC {e['protein_conf_log2fc']} (q {e['protein_conf_padj']}, "
                   f"{e['protein_conf_pairs']} pairs) vs {e['protein_discovery_log2fc']} in discovery; replicates: {e['protein_replicates']}"
@@ -270,7 +287,13 @@ def badges(f: dict) -> dict:
 def render(findings_path: Path, out: Path | None = None) -> Path:
     f = json.loads(findings_path.read_text(encoding="utf-8"))
     store = GraphStore()
-    ids = collect_ids(f)
+    PW, CM, GL, RP, MO, V4 = (pathways_view(), communication_view(), germline_view(), replication_view(),
+                              mouse_view([r["gene"] for r in f["convergence"]["ranking"][:25]]), v4_view())
+    b13_rows = PW["pathways"] + PW["tf_up"] + PW["tf_down"] + CM["rows"] + GL["rows"] + MO["rows"] + V4["rows"]
+    present = {e["evidence_id"] for e in store.get_evidence(list(dict.fromkeys(i for r in b13_rows for i in r["evidence_ids"])))}
+    for r in b13_rows:    # a row cites only records that exist in the graph
+        r["evidence_ids"] = [i for i in r["evidence_ids"] if i in present]
+    ids = collect_ids(f, [i for r in b13_rows for i in r["evidence_ids"]])
     records = {e["evidence_id"]: e for e in store.get_evidence(ids)}
     for eid, e in records.items():  # chunk evidence: attach sentence text for display
         if e["type"] == "provenance":
@@ -382,6 +405,7 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
         m15=m15, grade_caption=grade_caption, viewer_b64=gzip_b64(viewer_json), release=RELEASE,
         ab=build_agents_benchmark(),
         coverage_decls=list(load_coverage_declarations().values()),
+        P=PW, CM=CM, G=GL, RP=RP, MO=MO, V4=V4, parity_html=parity_html(),
         nav=NAV, nav_text=NAV_TEXT,
     )
     out = out or REPORTS / "ccrcc_report.html"

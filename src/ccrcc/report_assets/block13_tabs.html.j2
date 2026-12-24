@@ -1,0 +1,155 @@
+{% from "macros.j2" import q, plot, plain %}
+<!-- ================================================================ B13 PATHWAYS AND TRANSCRIPTION FACTORS -->
+<section class="panel" id="tab-pathways" data-name="pathways">
+{{ plain('pathways') }}
+<h2>Which signalling pathways and transcription factors are more active in the tumour?</h2>
+<p class="lede">Pathway activity (PROGENy, 14 pathways, the 500 strongest target genes of each) and transcription-factor activity (CollecTRI regulons, {{ P.m.tf_tested }} factors with at least {{ P.m.parameters.ulm_tmin }} measured targets) are inferred from tumour-against-normal expression with decoupler's univariate linear model (version {{ P.m.decoupler }}), in the two cohorts with matched normal tissue: CPTAC ({{ P.m.cohorts.CPTAC.n_tumour }} tumours, {{ P.m.cohorts.CPTAC.n_normal }} normals, {{ P.m.cohorts.CPTAC.n_pairs }} pairs) and TCGA-KIRC ({{ P.m.cohorts["TCGA-KIRC"].n_tumour }} tumours, {{ P.m.cohorts["TCGA-KIRC"].n_normal }} normals). Welch t, Benjamini-Hochberg within each cohort. The rules and controls were fixed before the layer was computed (<code>{{ P.m.preregistered_in }}</code>). It is a statistical proxy built from expression, not a measurement of pathway activity, and it annotates the atlas without entering any ranking.</p>
+<div class="kpis">
+  <div class="kpi"><b>2</b><span>cohorts, {{ P.m.pathways | length }} pathways and {{ P.m.tf_tested }} transcription factors tested</span></div>
+  <div class="kpi"><b>{{ "%.1f" | format(100 * P.m.cohorts.CPTAC.universe_coverage) }} % / {{ "%.1f" | format(100 * P.m.cohorts["TCGA-KIRC"].universe_coverage) }} %</b><span>of the {{ "{:,}".format(P.m.cohorts.CPTAC.atlas_universe) }}-gene universe is in the CPTAC / TCGA-KIRC matrix (rule: at least {{ "%.0f" | format(100 * P.m.parameters.coverage_min) }} %, met)</span></div>
+</div>
+<h3>Pre-registered controls: 3 of 3 met</h3>
+{% set C1 = P.controls["1_transcription_factors_HIF1A_EPAS1"] %}{% set C2 = P.controls["2_pathway_hypoxia"] %}{% set C3 = P.controls["3_pathway_angiogenesis_VEGF"] %}
+<div class="tw"><table><thead><tr><th>Control</th><th>Rule fixed beforehand</th><th>CPTAC (difference, adjusted p)</th><th>TCGA-KIRC (difference, adjusted p)</th><th class="num">Rank by mean t</th><th>Verdict</th></tr></thead><tbody>
+{% for i in C1["items"] %}<tr><td>TF {{ i.source }}</td><td>more active in the tumour in both cohorts</td><td>{{ i.per_cohort.CPTAC.diff }} ({{ "%.0e" | format(i.per_cohort.CPTAC.padj) }})</td><td>{{ i.per_cohort["TCGA-KIRC"].diff }} ({{ "%.0e" | format(i.per_cohort["TCGA-KIRC"].padj) }})</td><td class="num">{{ i.rank_by_mean_t }} of {{ i.sources_tested }}</td><td><span class="tag">{{ "met" if i.met else "not met" }}</span></td></tr>
+{% endfor %}{% for c, name in [(C2, "Hypoxia pathway"), (C3, "VEGF (angiogenesis) pathway")] %}<tr><td>{{ name }}</td><td>more active in the tumour in both cohorts</td><td>{{ c.per_cohort.CPTAC.diff }} ({{ "%.0e" | format(c.per_cohort.CPTAC.padj) }})</td><td>{{ c.per_cohort["TCGA-KIRC"].diff }} ({{ "%.0e" | format(c.per_cohort["TCGA-KIRC"].padj) }})</td><td class="num">{{ c.rank_by_mean_t }} of {{ c.sources_tested }}</td><td><span class="tag">{{ "met" if c.met else "not met" }}</span></td></tr>
+{% endfor %}</tbody></table></div>
+<h3>The 14 pathways</h3>
+<div class="tw"><table><thead><tr><th>Pathway</th><th class="num">Cohorts up / down</th><th class="num">Mean t</th><th>CPTAC (difference, adjusted p)</th><th>TCGA-KIRC (difference, adjusted p)</th></tr></thead><tbody>
+{% for r in P.pathways %}<tr class="claim" data-evidence="{{ r.evidence_ids | evattr }}"><td><b>{{ r.source }}</b> {{ r.evidence_ids | cite | safe }}</td><td class="num">{{ r.cohorts_up }} / {{ r.cohorts_down }}</td><td class="num">{{ r.mean_t }}</td><td>{{ r.per_cohort.CPTAC.diff }} ({{ "%.0e" | format(r.per_cohort.CPTAC.padj) }})</td><td>{{ r.per_cohort["TCGA-KIRC"].diff }} ({{ "%.0e" | format(r.per_cohort["TCGA-KIRC"].padj) }})</td></tr>
+{% endfor %}</tbody></table></div>
+<div class="grid two">
+<div><h3>Ten factors most active in the tumour</h3><div class="tw"><table><thead><tr><th>TF</th><th class="num">Mean t</th><th class="num">CPTAC diff</th><th class="num">TCGA diff</th></tr></thead><tbody>
+{% for r in P.tf_up %}<tr class="claim" data-evidence="{{ r.evidence_ids | evattr }}"><td><b>{{ r.source }}</b> {{ r.evidence_ids | cite | safe }}</td><td class="num">{{ r.mean_t }}</td><td class="num">{{ r.per_cohort.CPTAC.diff }}</td><td class="num">{{ r.per_cohort["TCGA-KIRC"].diff }}</td></tr>
+{% endfor %}</tbody></table></div></div>
+<div><h3>Ten factors most active in normal kidney</h3><div class="tw"><table><thead><tr><th>TF</th><th class="num">Mean t</th><th class="num">CPTAC diff</th><th class="num">TCGA diff</th></tr></thead><tbody>
+{% for r in P.tf_down %}<tr class="claim" data-evidence="{{ r.evidence_ids | evattr }}"><td><b>{{ r.source }}</b> {{ r.evidence_ids | cite | safe }}</td><td class="num">{{ r.mean_t }}</td><td class="num">{{ r.per_cohort.CPTAC.diff }}</td><td class="num">{{ r.per_cohort["TCGA-KIRC"].diff }}</td></tr>
+{% endfor %}</tbody></table></div></div>
+</div>
+<p class="small">With two cohorts "replicated" means the same direction in both. Factors are ranked by the mean of the two t statistics, so the most extreme ones are not necessarily the most biologically specific; they are the ones whose targets move together most consistently.</p>
+</section>
+
+<!-- ================================================================ B13 LIGAND-RECEPTOR COMMUNICATION -->
+<section class="panel" id="tab-communication" data-name="communication">
+{{ plain('communication') }}
+<h2>Which cell-to-cell signals differ between tumour and adjacent normal kidney?</h2>
+{% set M = CM.m %}
+<p class="lede">Curated ligand-receptor pairs (OmniPath, at least {{ M.parameters.min_sources }} resources; the receptor side must be a CellPhoneDB receptor) are scored per sender and receiver cell group as expression(ligand, sender) × expression(receptor, receiver), with both genes detected in at least {{ M.parameters.min_pct | int }} % of the cells involved and groups of at least {{ M.parameters.min_cells }} cells, in tumour and in adjacent normal tissue of the single-cell atlas. Fixed before the layer was computed (<code>{{ M.preregistered_in }}</code>). Declared differences from the colitis atlas: {% for d in M.declared_differences_from_colitis %}{{ d }}{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+<div class="kpis">
+  <div class="kpi"><b>{{ "{:,}".format(M.pairs_after_curation) }}</b><span>curated ligand-receptor pairs</span></div>
+  <div class="kpi"><b>{{ "{:,}".format(M.combinations_total) }}</b><span>pair × sender × receiver combinations; {{ "{:,}".format(M.combinations_with_tumour_score) }} with a tumour score</span></div>
+  <div class="kpi"><b>{{ M.cell_type_rule.groups_in_tumour_condition }} of {{ M.cell_type_rule.declared_in_sc_summary }}</b><span>cell groups take part in the tumour condition</span></div>
+</div>
+<h3>Pre-registered control: not met</h3>
+{% set K = M.control %}
+<div class="tw"><table><thead><tr><th>Rule fixed beforehand</th><th>Result</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>VEGFA → KDR (RCC to endothelial cells) is within the top {{ "%.0f" | format(100 * K.top_fraction) }} % of the combinations with a tumour score</td><td>tumour score {{ K.tumor_score }}, normal {{ K.normal_score }}; rank {{ "{:,}".format(K.rank) }} of {{ "{:,}".format(K.combinations_with_case_score) }} ({{ "%.1f" | format(100 * K.rank_fraction) }} %)</td><td><span class="tag" style="background:#b3402e;color:#fff">not met</span></td></tr>
+<tr><td>Every declared cell group takes part</td><td>{{ M.cell_type_rule.groups_in_tumour_condition }} of {{ M.cell_type_rule.declared_in_sc_summary }}: {{ M.cell_type_rule.declared_groups_missing | join(" and ") }} are missing, with {% for g, n in M.cell_type_rule.groups_below_min_cells.tumor.items() %}{{ g }} {{ n }}{% if not loop.last %} and {% endif %}{% endfor %} cells, under the {{ M.parameters.min_cells }}-cell rule</td><td><span class="tag" style="background:#b3402e;color:#fff">not met</span></td></tr>
+</tbody></table></div>
+<p class="note"><strong>The layer is reported as it came out; read it as unvalidated.</strong> Post hoc, and not the criterion: among the {{ K.best_sender_receiver_for_pair | join(" to ") }} combinations the pair ranks {{ M.control_post_hoc_context.rank_among_same_sender_receiver[0] }} of {{ M.control_post_hoc_context.rank_among_same_sender_receiver[1] }}, and the top scores are dominated by ubiquitous high-abundance ligands (MIF, APP, B2M), as expected from a product of mean expressions. The score favours abundance, not specificity.</p>
+<h3>The 15 combinations with the highest tumour score</h3>
+<div class="tw"><table><thead><tr><th>Ligand → receptor</th><th>Sender → receiver</th><th class="num">Tumour score</th><th class="num">Normal score</th><th class="num">log2 change</th></tr></thead><tbody>
+{% for r in CM.rows %}<tr class="claim" data-evidence="{{ r.evidence_ids | evattr }}"><td><b>{{ r.ligand }}</b> → <b>{{ r.receptor }}</b> {{ r.evidence_ids | cite | safe }}</td><td>{{ r.sender }} → {{ r.receiver }}</td><td class="num">{{ "{:,.0f}".format(r.tumor) }}</td><td class="num">{{ "{:,.0f}".format(r.normal) }}</td><td class="num">{{ r.log2_change }}</td></tr>
+{% endfor %}</tbody></table></div>
+</section>
+
+<!-- ================================================================ B13 GERMLINE AETIOLOGY -->
+<section class="panel" id="tab-germline" data-name="germline">
+{{ plain('germline') }}
+<h2>Does a genetically different level of a gene change the risk of developing ccRCC?</h2>
+<p class="lede">This is a <strong>new, separate slot</strong>: germline Mendelian randomisation estimates the lifelong inherited risk of <em>developing</em> a tumour, not the state of an established, VHL-inactivated tumour, so it does <strong>not</strong> feed the target ranking (the somatic target slot stays <code>not_applicable_construct</code>, see the coverage declarations). The outcome is the ccRCC GWAS GCST90320058 (Purdue 2024; {{ "{:,}".format(G.outcome.n_cases) }} cases, {{ "{:,}".format(G.outcome.n_controls) }} controls, European). It is run with the same engine as the colitis atlas (identical file), the same instrument rules (fine-mapped cis credible sets from Open Targets 26.09, p &lt; 5×10⁻⁸, MHC and palindromic variants out) and five exposures. Controls were fixed before any estimate existed.</p>
+<div class="kpis">{% for l in G.layers %}
+  <div class="kpi"><b>{{ "{:,}".format(l.genes_tested) }}</b><span>{{ "proteins" if l.name == "plasma" else "genes" }} tested, {{ l.label }}: {{ l.significant_q05 }} at q &lt; 0.05, {{ l.colocalising }} colocalise; {{ "{:,}".format(l.instruments_used) }} instruments from {{ "{:,}".format(l.studies_selected) }} studies (λ {{ l.lambda_inflation }})</span></div>{% endfor %}
+</div>
+<div class="note"><strong>Power.</strong> {{ G.power.reading[0] | upper }}{{ G.power.reading[1:] }}. Tissue donors: {{ G.power.tissue_donors.kidney_cortex_gtex_v10 }} in the kidney cortex against {{ G.power.tissue_donors.colon_gtex_v10 }} in the colon. Genes with an estimate in tissue eQTL: 571 in the kidney against 5,852 in the colon. {{ G.power.outcome_cases.note[0] | upper }}{{ G.power.outcome_cases.note[1:] }}.</div>
+<h3>Pre-registered controls, as they came out</h3>
+{% set PC = G.plasma_controls %}{% set K1 = G.k["K1_published_genes_reported_without_threshold"] %}{% set K2 = G.k["K2_sign_agreement_with_plasma"] %}{% set K3 = G.k["K3_splicing_overlaps_expression"] %}
+<div class="tw"><table><thead><tr><th>Control</th><th>Rule fixed beforehand</th><th>Result</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>Plasma, positive control</td><td>At least {{ PC.positive.required }} of TYMP, UMOD and USP28 recovered with the published sign and p &lt; 0.05</td><td>{{ PC.positive.recovered }} of 3: {% for i in PC.positive["items"] %}{{ i.gene }} {% if i.estimate %}OR {{ i.or_per_sd }}, p {{ "%.1e" | format(i.p) }}{% else %}no instrument{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}</td><td><span class="tag" style="background:#b3402e;color:#fff">not met</span></td></tr>
+<tr><td>Plasma, negative panel</td><td>No systematic signal among {{ PC.negative.panel_genes }} genes with no expected germline role</td><td>{{ PC.negative.with_an_estimate }} of {{ PC.negative.panel_genes }} testable, {{ PC.negative.p_below_alpha }} with p &lt; 0.05 (expected {{ PC.negative.expected_by_chance }}, binomial p {{ PC.negative.binomial_p_one_sided }})</td><td><span class="tag">met</span> <span class="small">(low power: {{ PC.negative.with_an_estimate }} testable)</span></td></tr>
+{% for name, c in K2.items() %}<tr><td>K2 · {{ "Kidney cortex eQTL" if name == "kidney_tissue_eqtl" else "Immune-cell eQTL" }} against plasma</td><td>Share of genes with the same sign as in the plasma layer above 50 % (one-sided exact p &lt; 0.05, at least 10 genes)</td><td>{{ c.same_sign }} of {{ c.genes_considered }} ({{ "%.0f" | format(100 * c.share) }} %), p {{ c.p_one_sided }}</td><td><span class="tag" style="background:#b3402e;color:#fff">not met</span></td></tr>
+{% endfor %}{% for name, c in K3.items() %}<tr><td>K3 · {{ "Kidney sQTL" if name == "kidney_tissue_sqtl" else "Kidney tuQTL" }} against expression</td><td>Genes significant in splicing over-represented among those significant in kidney expression (Fisher p &lt; 0.05), judged with at least 5 significant genes in each table</td><td>{{ c.significant_in_a }} and {{ c.significant_in_b }} significant among {{ c.genes_tested_in_both }} tested in both</td><td><span class="tag">not testable</span> <span class="small">(not a pass)</span></td></tr>
+{% endfor %}</tbody></table></div>
+<p class="small"><strong>K1, published genes, reported with no threshold</strong> (a gene absent from an 851-study layer is not a failure of the layer): {% for layer, items in K1.items() %}{{ "Kidney eQTL" if layer == "kidney_tissue_eqtl" else ("Kidney sQTL" if layer == "kidney_tissue_sqtl" else ("Kidney tuQTL" if layer == "kidney_tissue_tuqtl" else "Immune cells")) }}: {% for i in items if i.estimate %}{{ i.gene }} (OR {{ i.or_per_sd }}, q {{ "%.2g" | format(i.q) }}, {{ i.n_instruments }} instrument{{ "s" if i.n_instruments != 1 }}, {{ "published sign" if i.same_direction else "opposite sign" }}){% else %}none estimated{% endfor %}{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+<p class="note">The plasma layer reproduces the earlier run exactly. The positive control of the plasma layer was <strong>not met</strong>: UMOD has the published sign without significance and USP28 has no instrument; the paper of those controls used all renal cell carcinoma (29,020 cases), about twice this subtype GWAS. The two kidney K2 results mean that a sign-agreement between a tissue layer and the plasma layer is not shown here; no weight and no rule was changed afterwards.</p>
+<h3>Genes are not independent findings (post hoc, not pre-registered)</h3>
+<div class="tw"><table><thead><tr><th>Layer</th><th class="num">Significant genes</th><th class="num">Windows of 1 Mb</th><th class="num">Colocalising genes</th><th class="num">Windows of 1 Mb</th></tr></thead><tbody>
+{% for l in G.layers %}<tr><td>{{ l.label }}</td><td class="num">{{ l.loci.significant_q05 }}</td><td class="num">{{ l.loci.significant_windows_1mb }}</td><td class="num">{{ l.loci.colocalising }}</td><td class="num">{{ l.loci.colocalising_windows_1mb }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="small">Genes of one locus share their variants, so the count of genes overstates the number of independent findings, and a colocalising gene is not proof that it is the causal gene of its locus.</p>
+<h3>The strongest colocalising genes of each layer (up to six)</h3>
+<div class="tw"><table><thead><tr><th>Layer</th><th>Gene</th><th class="num">OR per SD</th><th class="num">q</th><th class="num">Instruments</th><th>Colocalises with</th><th class="num">H4</th></tr></thead><tbody>
+{% for r in G.rows %}<tr class="claim" data-evidence="{{ r.evidence_ids | evattr }}"><td>{{ r.label }}</td><td><b>{{ r.gene }}</b> {{ r.evidence_ids | cite | safe }}</td><td class="num">{{ r["or"] }}</td><td class="num">{{ "%.1e" | format(r.q) }}</td><td class="num">{{ r.n }}</td><td>{{ r.trait }}</td><td class="num">{{ r.h4 }}</td></tr>
+{% endfor %}</tbody></table></div>
+<div class="note"><strong>Limits.</strong> The immune-cell layer is circulating cells (several in vitro stimulation conditions), not the tumour microenvironment; no kidney cell-type single-cell eQTL exists in the sources checked (declared <code>unavailable_data</code>). A population-scale ccRCC survival or progression GWAS does not exist in the catalog either. Nothing in this tab feeds the convergence score or the target profile.</div>
+</section>
+
+<!-- ================================================================ B13 REPLICATION COHORTS -->
+<section class="panel" id="tab-replication" data-name="replication">
+{{ plain('replication') }}
+<h2>Does the tumour-against-normal signal hold in independent cohorts?</h2>
+<p class="lede">Besides TCGA-KIRC (used by the v3 replication stream), four public GEO cohorts of ccRCC against normal kidney were analysed with the same differential-expression function and Benjamini-Hochberg correction as the rest of the atlas. Cohorts, rule and positive control were fixed before any file was downloaded (<code>{{ RP.m.preregistered_in }}</code>). At least {{ RP.m.min_cohorts }} accepted cohorts were required; {{ RP.m.n_accepted }} were accepted.</p>
+<div class="kpis">
+  <div class="kpi"><b>{{ RP.m.n_accepted }}</b><span>accepted GEO cohorts (plus TCGA-KIRC)</span></div>
+  <div class="kpi"><b>{{ "{:,}".format(RP.m.genes_in_at_least_3_cohorts) }}</b><span>genes measured in at least 3 of the 4 GEO cohorts</span></div>
+</div>
+<h3>Pre-registered positive control: CA9 and NDUFA4L2 (now COXFA4L2) up in every accepted cohort</h3>
+<div class="tw"><table><thead><tr><th>Cohort</th><th class="num">Tumour / normal</th><th>Test</th><th class="num">Genes tested</th><th class="num">Significant (BH &lt; 0.05)</th>{% for g in RP.genes %}<th>{{ g }}{% if RP.evaluated_as[g] != g %} (as {{ RP.evaluated_as[g] }}){% endif %} log2FC (adj. p)</th>{% endfor %}</tr></thead><tbody>
+{% for r in RP.rows %}<tr><td><b>{{ r.cohort }}</b></td><td class="num">{{ r.tumour }} / {{ r.normal }}{% if r.matched_pairs %} ({{ r.matched_pairs }} pairs){% endif %}</td><td>{{ r.test }}</td><td class="num">{{ "{:,}".format(r.genes_tested) }}</td><td class="num">{{ "{:,}".format(r.significant_padj_005) }}</td>{% for g in RP.genes %}{% set c = r.control[g] %}<td>{% if c and c.present %}{{ c.log2fc }} ({{ "%.0e" | format(c.padj) }}) <span class="tag"{% if not c.met %} style="background:#b3402e;color:#fff"{% endif %}>{{ "met" if c.met else "not met" }}</span>{% else %}not present{% endif %}</td>{% endfor %}</tr>
+{% endfor %}</tbody></table></div>
+<p class="note"><strong>The control passes in {{ RP.passes }} of {{ RP.rows | length }} cohorts{% if RP.fails %} and fails in {% for r in RP.fails %}{{ r.cohort }} ({{ r.tumour }} tumours against {{ r.normal }} normals, {{ r.significant_padj_005 }} genes at BH p &lt; 0.05){% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</strong>: a failing cohort is reported and not removed, as the rule said. Genes are re-keyed to current HGNC symbols; NDUFA4L2 is evaluated as COXFA4L2.</p>
+<h3>Cohorts discarded, and why</h3>
+<ul class="roadmap">{% for k, v in RP.m.discarded.items() %}<li><strong>{{ k }}</strong>: {{ v }}.</li>{% endfor %}</ul>
+<p class="small">Independence: {{ RP.m.independence }}. The convergence v4 of this block replaces the TCGA-only replication component by the share of these five cohorts that agree in direction (tab Convergence v4).</p>
+</section>
+
+<!-- ================================================================ B13 MOUSE KIDNEY PHENOTYPE -->
+<section class="panel" id="tab-mouse" data-name="mouse">
+{{ plain('mouse') }}
+<h2>What do mouse models say about the kidney role of these genes?</h2>
+{% set MM = MO.m %}
+<p class="lede">The Mouse Genome Informatics genotype-phenotype annotations ({{ "{:,}".format(MM.single_gene_genotypes) }} single-gene genotypes) were filtered to {{ MM.terms_selected.kidney }} kidney-related terms (rule fixed beforehand, <code>{{ MM.preregistered_in }}</code>) and mapped to {{ "{:,}".format(MM.genes_with_a_human_ortholog) }} human orthologs. <strong>{{ MM.meaning | capitalize }}</strong></p>
+<div class="kpis">
+  <div class="kpi"><b>{{ "{:,}".format(MM.genes_with_a_kidney_phenotype) }}</b><span>genes with a kidney phenotype in a single-gene mouse model ({{ "%.1f" | format(100 * MM.background_rate) }} % of the {{ "{:,}".format(MM.genes_with_a_human_ortholog) }} orthologs, the background rate)</span></div>
+  <div class="kpi"><b>{{ MM.genes_with_kidney_neoplasia_phenotype }}</b><span>genes whose knockout shows kidney neoplasia ({{ MM.terms_selected.kidney_neoplasia }} terms: {{ MM.terms_selected.kidney_neoplasia_names | join("; ") }})</span></div>
+</div>
+<h3>Pre-registered positive control: Vhl has a kidney phenotype</h3>
+{% set V = MM.positive_control.genes.VHL %}
+<div class="tw"><table><thead><tr><th>Gene</th><th>Rule fixed beforehand</th><th>Result</th><th>Verdict</th></tr></thead><tbody>
+<tr><td><b>VHL</b></td><td>The mouse ortholog has at least one kidney-phenotype genotype</td><td>{{ V.kidney_genotypes }} kidney genotypes ({{ V.kidney_neoplasia_genotypes }} with neoplasia); {{ V.top_terms }}</td><td><span class="tag">{{ "met" if MM.positive_control.met else "not met" }}</span></td></tr>
+</tbody></table></div>
+<p class="small">Mouse Vhl knockouts are mostly lethal or tissue-restricted, so the layer finds a kidney phenotype for VHL but no neoplasia; that is a property of the mouse models, not a finding about the human gene.</p>
+<h3>The {{ MO.rows | length }} of the {{ MO.n_genes }} top convergence genes with a mouse kidney phenotype</h3>
+<div class="tw"><table><thead><tr><th>Gene</th><th class="num">Kidney genotypes</th><th class="num">With neoplasia</th><th>Top terms</th></tr></thead><tbody>
+{% for r in MO.rows %}<tr class="claim" data-evidence="{{ r.evidence_ids | evattr }}"><td><b>{{ r.gene }}</b> {{ r.evidence_ids | cite | safe }}</td><td class="num">{{ r.genotypes }}</td><td class="num">{{ r.neoplasia }}</td><td>{{ r.terms }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="small">A gene absent from this table has no kidney phenotype in MGI; that is not evidence of safety. A kidney phenotype in the mouse is safety and biology evidence about the organ, not evidence that the gene is a ccRCC target.</p>
+</section>
+
+<!-- ================================================================ B13 CONVERGENCE V4 AND TIES -->
+<section class="panel" id="tab-v4" data-name="v4">
+{{ plain('v4') }}
+<h2>Convergence v4 beside v3, and recall when genes are tied</h2>
+{% set VV = V4.v %}
+<p class="lede">v3 is the published ranking that the agents interpreted, and it stays the headline. Block 13 adds <strong>v4</strong>, where <em>only</em> the replication component changes: the share of the cohorts that measured the gene (TCGA-KIRC and the four GEO cohorts, at least two) in which it changes significantly in the direction of the CPTAC reference. The definition and the weights were committed before any v4 ranking was computed (<code>{{ V4.pre }}</code>); no weight was changed (sha256 <code>{{ VV.weights.current_sha256[:12] }}…</code>, equal to the pinned one: {{ "yes" if VV.weights.unchanged else "no" }}), and v3 recomputed with the current code reproduces the published run exactly (top 100, same genes, same order, largest score difference {{ VV.v3_reproduction.top100_max_abs_score_difference }}).</p>
+<div class="kpis">
+  <div class="kpi"><b>{{ VV.displacement.top25_overlap }} / 25</b><span>of the v3 top 25 stay in the v4 top 25; {{ VV.displacement.top100_overlap }} / 100 in the top 100; Spearman {{ VV.displacement.spearman_convergence_all_genes }} over {{ "{:,}".format(VV.replication_component.genes) }} genes</span></div>
+  <div class="kpi"><b>{{ VV.replication_component.v3_positive | int }} → {{ VV.replication_component.v4_positive | int }}</b><span>genes with a positive replication component, v3 → v4</span></div>
+</div>
+<p><strong>Entered the top 25:</strong> {{ VV.displacement.entered_top25 | join(", ") }}. <strong>Left it:</strong> {{ VV.displacement.left_top25 | join(", ") }}. The target profile does not use replication and is identical; the biomarker profile changes for {{ "{:,}".format(VV.displacement.genes_whose_profile_score_changed.biomarker) }} genes.</p>
+<h3>Outcome benchmark, v3 against v4 (75 clinical targets)</h3>
+<div class="tw"><table><thead><tr><th>Ranking</th><th class="num">AUROC v3 → v4</th><th class="num">Targets in the top 100, v3 → v4</th><th class="num">Median rank v3 → v4</th></tr></thead><tbody>
+{% for b in V4.bench %}<tr><td>{{ b.label }}</td><td class="num">{{ b.auroc[0] }} → {{ b.auroc[1] }}</td><td class="num">{{ b.found[0] }} → {{ b.found[1] }} of {{ b.n }}</td><td class="num">{{ "{:,}".format(b.median[0]) }} → {{ "{:,}".format(b.median[1]) }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="note"><strong>v4 does not improve the benchmark.</strong> AUROC and median rank are worse in every ranking that uses replication (temporal holdout, convergence: AUROC {{ V4.holdout[0].auroc }} → {{ V4.holdout[1].auroc }}); the top-100 count gains one gene in two rankings, which with 75 targets is not a signal. Dropping the magnitude of v3 and counting cohorts costs discrimination ({{ "{:,}".format(VV.replication_component.v4_share_values["0.8"]) }} genes share the value 0.8), and no gene agrees in all five cohorts because GSE105261 has no significant gene. Reported as it came out; nothing was tuned.</p>
+<h3>Recall at rank 100 when genes are tied</h3>
+<p class="small">The outcome benchmark breaks ties with one random draw, so wherever a block of tied genes straddles rank 100 the published recall is one value out of a range. The corrected figures are exact: the least and most favourable order of the tied genes, and the expected value and 95 % interval under a random order. The published figure is kept (<code>evals/results.json</code>, last committed {{ V4.published_date }}).</p>
+<div class="tw"><table><thead><tr><th>Ranking (75 clinical targets)</th><th class="num">Published</th><th class="num">Tied genes at rank 100</th><th class="num">Targets inside the tie</th><th class="num">Possible range</th><th class="num">Expected (95 % interval)</th></tr></thead><tbody>
+{% for t in V4.ties %}<tr><td>{{ t.label }}</td><td class="num">{{ t.published }}</td><td class="num">{{ "{:,}".format(t.tied) }}</td><td class="num">{{ t.gold_in_tie }}</td><td class="num">{{ t.range }}</td><td class="num">{{ t.expected }} ({{ t.interval }})</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="small">The published 1 of 75 for "convergence without literature and tractability" is exact: rank 100 is a single gene. The tie artifact is in the two binary tractability baselines: published 0 of 75, but with 5,301 and 3,968 genes tied at the top the same ranking could have scored anywhere from 0 to 72 or 53, and the expected value is about 1.4 of 75. The sentence "tractability alone recovers none of the clinical targets" rests on one draw.</p>
+<h3>The v4 top 25</h3>
+<div class="tw"><table><thead><tr><th class="num">v4 rank</th><th>Gene</th><th class="num">v3 rank</th><th class="num">Score v4</th><th class="num">Replication v3 → v4</th><th class="num">Cohorts agreeing / measuring</th></tr></thead><tbody>
+{% for r in V4.rows %}<tr class="claim" data-evidence="{{ r.evidence_ids | evattr }}"><td class="num">{{ r.rank }}</td><td><b>{{ r.gene }}</b> {{ r.evidence_ids | cite | safe }}</td><td class="num">{{ r.v3_rank }}</td><td class="num">{{ r.score }}</td><td class="num">{{ r.replication_v3 }} → {{ r.replication_v4 }}</td><td class="num">{{ r.cohorts_agree }} / {{ r.cohorts_tested }}</td></tr>
+{% endfor %}</tbody></table></div>
+</section>
