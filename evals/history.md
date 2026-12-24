@@ -329,3 +329,24 @@ Coverage, fixed here: for each cohort, the share of the atlas gene universe (`ge
 expression matrix given to the model must be at least 0.90. The share of network target genes found in the matrix is
 reported alongside.
 Not done here: loading the layer into `kg.sqlite` (frozen until B13-M70) and any use of it in a convergence stream.
+
+## 2026-12-24, B13-M62 pre-registration: ligand-receptor communication in ccRCC (written before the layer is computed)
+Method: the colitis atlas module (`pathways.communication`, M15) ported with the same parameters, now in `config.yaml`
+(`pathways.communication`). OmniPath ligand-receptor pairs reported by at least two resources, directed, with the receptor
+side annotated as a receptor in CellPhoneDB and the ligand side not (complexes use their least-expressed subunit). For
+every sender cell group, receiver cell group and pair: score = expression of the ligand in the sender x expression of the
+receptor in the receiver, kept only when both genes are expressed in at least 10 % of the cells involved and each group has
+at least 50 cells in that condition. Conditions: tumour vs adjacent normal (the 'interface' tissue is not used); the change
+is log2((tumour + 0.001) / (normal + 0.001)), as in colitis.
+Declared differences from colitis (not hidden): (1) the expression summary is the donor-averaged pseudobulk CPM already in
+`sc_celltype_expression.parquet`, divided by 100 to sit on the CP10K scale of colitis, instead of the mean CP10K per cell,
+because the cell-level matrix is not part of this milestone; (2) the condition axis is tumour / normal instead of inflamed /
+non-inflamed. The pair table `omnipath_ligrec.tsv` is the colitis file, copied unchanged (nothing is downloaded); it has no
+manifest entry in the colitis repository, so its sha256 and md5 are recorded in the output.
+Positive control, fixed here: the pair VEGFA -> KDR with sender 'RCC' (ccRCC tumour cell) and receiver 'Endothelial' must
+(a) pass the expression and cell-count filters with a positive tumour score, (b) have a higher score in tumour than in
+normal (log2 change > 0), and (c) rank within the top 5 % of all sender-receiver-pair combinations by tumour score. If it
+does not, the layer is reported as it came out and the author is asked; the threshold is not changed afterwards.
+Cell-type count rule, fixed here: every one of the 17 cell groups declared in `sc_summary.json` takes part in the tumour
+condition (as sender or receiver); any group left out by the 50-cell rule is listed.
+Not done here: loading into `kg.sqlite` (frozen until B13-M70).

@@ -182,3 +182,16 @@ pathways:
       file: extra/tcga_kirc_hiseqv2.gz
       tumor_suffix: "-01"
       normal_suffix: "-11"
+
+  communication:                # B13-M62 (2026-12-24); fixed before the layer was computed (evals/history.md)
+    ligrec_file: extra/omnipath_ligrec.tsv
+    expression_table: sc_celltype_expression.parquet
+    expression_column: pseudobulk_cpm   # donor-averaged pseudobulk CPM
+    cpm_to_cp10k: 100.0                 # CPM / 100 = CP10K, the scale colitis uses
+    condition_column: tissue
+    condition_case: tumor
+    condition_control: normal
+    min_pct: 10.0
+    min_cells: 50
+    min_sources: 2
+    control: {ligand: VEGFA, receptor: KDR, sender: RCC, receiver: Endothelial, top_fraction: 0.05}
