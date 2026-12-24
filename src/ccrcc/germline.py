@@ -17,7 +17,7 @@ from datetime import date
 import numpy as np
 import pandas as pd
 
-from . import qtl_mr
+from . import qtl_controls, qtl_mr
 from .paths import PROCESSED, RAW, ROOT
 
 SUMMARY = ROOT / "evals" / "block13" / "m65_germline_ccrcc.json"
@@ -52,6 +52,28 @@ def _outcome_sample(c: dict) -> dict:
     return {"n_total": int(n), "n_cases": int(cases), "n_controls": int(n - cases), "variants": variants,
             "variants_with_the_full_sample": full,
             "source": "maximum of the per-variant n_samples and n_cases columns of the GWAS file (the study table and the catalog do not give the split)"}
+
+
+def layer_controls(tables: dict[str, pd.DataFrame], ctl: dict) -> dict:
+    """The structural controls of the new layers, fixed in evals/history.md before any estimate existed.
+    K1 reports the published genes in every new layer without a threshold; K2 compares an expression layer with the plasma layer; K3 compares a
+    splicing layer with the tissue eQTL layer. A control that cannot be judged says so (`testable` false) and is never counted as met."""
+    plasma, eqtl = tables.get("plasma"), tables.get("kidney_tissue_eqtl")
+    out: dict = {"K1_published_genes_reported_without_threshold": {}, "K2_sign_agreement_with_plasma": {}, "K3_splicing_overlaps_expression": {}}
+    for name, t in tables.items():
+        if name != "plasma":
+            out["K1_published_genes_reported_without_threshold"][name] = qtl_mr.evaluate_positive(t, ctl["positive"], ctl["alpha"])["items"]
+    for name in ("kidney_tissue_eqtl", "immune_cell"):
+        if name in tables and plasma is not None:
+            out["K2_sign_agreement_with_plasma"][name] = qtl_controls.sign_agreement_control(tables[name], plasma, ctl["alpha"], 10)
+    for name in ("kidney_tissue_sqtl", "kidney_tissue_tuqtl"):
+        if name in tables and eqtl is not None:
+            out["K3_splicing_overlaps_expression"][name] = qtl_controls.overlap_control(tables[name], eqtl, ctl["alpha"], 5)
+    judged = [v for grp in ("K2_sign_agreement_with_plasma", "K3_splicing_overlaps_expression") for v in out[grp].values() if v.get("testable")]
+    out["judged"] = len(judged)
+    out["not_testable"] = [f"{grp}:{n}" for grp in ("K2_sign_agreement_with_plasma", "K3_splicing_overlaps_expression") for n, v in out[grp].items() if not v.get("testable")]
+    out["every_judged_control_met"] = all(v["met"] for v in judged) if judged else None
+    return out
 
 
 def power_context(c: dict, outcome: dict) -> dict:
@@ -106,6 +128,8 @@ def run(write: bool = True, layers: list[str] | None = None) -> dict:
                "engine_sha256": hashlib.sha256((ROOT / "src" / "ccrcc" / "qtl_mr.py").read_bytes()).hexdigest(),
                "outcome": outcome, "layers": out}
     summary["power_vs_colitis"] = power_context(c, outcome)
+    if len(tables) > 1:
+        summary["controls_new_layers"] = layer_controls(tables, ctl)
     if "plasma" in tables:
         t = tables["plasma"]
         summary["power_vs_colitis"]["plasma_proteins_tested"]["ccrcc"] = int(len(t))

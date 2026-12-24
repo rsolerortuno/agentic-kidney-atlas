@@ -45,3 +45,24 @@ def test_load_writes_etiology_evidence_with_its_own_predicate(tmp_path, monkeypa
     assert germline.load(store) == 1
     row = store.conn.execute("SELECT predicate FROM claims").fetchone()
     assert row[0] == "germline_risk_estimate_for"                  # not "causal_estimate_for": it is not target evidence
+
+
+def _tab(genes, q, beta, p=None, n=1):
+    return pd.DataFrame({"gene": genes, "q": q, "beta": beta, "p": p if p is not None else q, "n_instruments": n, "method": "Wald ratio",
+                         "se": 0.1, "or_per_sd": 1.1})
+
+
+def test_layer_controls_report_what_cannot_be_judged_and_never_count_it_as_met():
+    genes = [f"G{i}" for i in range(40)]
+    plasma = _tab(genes, [0.5] * 40, [0.2] * 40, p=[0.01] * 40)
+    tables = {"plasma": plasma,
+              "kidney_tissue_eqtl": _tab(genes, [0.5] * 40, [0.3] * 40, p=[0.2] * 40),                  # same sign as plasma: K2 met
+              "kidney_tissue_sqtl": _tab(genes[:3], [0.01] * 3, [0.1] * 3),                              # only 3 significant genes: K3 not testable
+              "immune_cell": _tab(genes[:4], [0.5] * 4, [0.1] * 4, p=[0.01] * 4)}                        # 4 genes: K2 not testable
+    r = germline.layer_controls(tables, {"positive": [{"gene": "TYMP", "direction": -1}], "alpha": 0.05})
+    assert r["K2_sign_agreement_with_plasma"]["kidney_tissue_eqtl"]["met"] is True
+    assert r["K3_splicing_overlaps_expression"]["kidney_tissue_sqtl"]["testable"] is False
+    assert r["K2_sign_agreement_with_plasma"]["immune_cell"]["testable"] is False
+    assert r["judged"] == 1 and sorted(r["not_testable"]) == ["K2_sign_agreement_with_plasma:immune_cell", "K3_splicing_overlaps_expression:kidney_tissue_sqtl"]
+    assert r["every_judged_control_met"] is True
+    assert set(r["K1_published_genes_reported_without_threshold"]) == {"kidney_tissue_eqtl", "kidney_tissue_sqtl", "immune_cell"}
