@@ -129,3 +129,6 @@ def test_genes_tied_on_tier_and_q_are_ordered_by_a_rule_that_prefers_the_gene_to
     t = pd.DataFrame({"gene": ["PMF1-BGLAP", "PMF1", "ABC", "ZZZ"], "tier": ["B", "B", "B", "A"], "kind": "germline MR", "q": [4.2e-16, 4.2e-16, 1e-9, 0.5]})
     assert L.order_genetic(t).gene.tolist() == ["ZZZ", "PMF1", "PMF1-BGLAP", "ABC"]          # tier first, then q, then a plain symbol before a hyphenated one
     assert L.order_genetic(t.iloc[::-1]).gene.tolist() == L.order_genetic(t).gene.tolist()    # the order does not depend on the input order
+    # a plain symbol goes before a hyphenated one even when the hyphenated one comes first alphabetically
+    u = pd.DataFrame({"gene": ["AAA-BBB", "ZZZ9"], "tier": ["B", "B"], "kind": "germline MR", "q": [1e-9, 1e-9]})
+    assert L.order_genetic(u).gene.tolist() == ["ZZZ9", "AAA-BBB"]

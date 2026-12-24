@@ -45,3 +45,16 @@ def test_a_layer_table_recomputes_q_with_random_effects_and_flags_what_heterogen
     s = Q.summarise(t)
     assert s["significant_q05"] == 2 and s["with_3plus_instruments"] == 2 and s["heterogeneity_p05"] == 1
     assert s["still_significant_with_random_effects"] == 1 and s["fragile_to_heterogeneity"] == ["GB"]
+
+
+def test_a_table_that_holds_two_layers_is_filtered_to_the_layer_that_is_asked_for(tmp_path, monkeypatch):
+    est = pd.DataFrame({"gene": ["GA", "GB"], "studyId": ["S1", "S2"], "layer": ["colon_tissue", "gut_cell"], "beta": [0.4, 0.4], "p": [1e-9, 1e-9], "q": [1e-6, 1e-6], "n_instruments": [3, 3]})
+    ins = pd.concat([_instruments([0.19, 0.20, 0.21], "GA", "S1"), _instruments([0.19, 0.20, 0.21], "GB", "S2")])
+    est.to_parquet(tmp_path / "est.parquet")
+    ins.to_parquet(tmp_path / "ins.parquet")
+    monkeypatch.setattr(Q, "PROCESSED", tmp_path)
+    monkeypatch.setattr(Q, "LAYERS", {"colon_tissue": ("est.parquet", "ins.parquet"), "gut_cell": ("est.parquet", "ins.parquet")})
+    monkeypatch.setattr(Q, "LAYER_FILTER", {"colon_tissue": "colon_tissue", "gut_cell": "gut_cell"})
+    st = pd.Series({"S1": 1000.0, "S2": 1000.0})
+    assert Q.layer_table("colon_tissue", st, np.random.default_rng(7)).gene.tolist() == ["GA"]
+    assert Q.layer_table("gut_cell", st, np.random.default_rng(7)).gene.tolist() == ["GB"]
