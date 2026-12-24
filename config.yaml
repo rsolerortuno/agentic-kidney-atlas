@@ -195,3 +195,68 @@ pathways:
     min_cells: 50
     min_sources: 2
     control: {ligand: VEGFA, receptor: KDR, sender: RCC, receiver: Endothelial, top_fraction: 0.05}
+
+qtl_mr:
+  # B13-M65 (2026-12-24): the same Mendelian-randomisation engine as the colitis atlas (src/ccrcc/qtl_mr.py is byte-identical to
+  # src/ucatlas/qtl_mr.py). Germline AETIOLOGY slot: which protein or transcript causes the risk of developing ccRCC. It is NOT a
+  # somatic-target slot, whose germline-MR classification stays not_applicable_construct (reproducibility/coverage_declarations.json).
+  open_targets: https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.09/output
+  p_instrument: 5.0e-8
+  mhc: ["6", 25000000, 34000000]
+  q_coloc: 0.05
+  coloc_trait_regex: "renal cell|kidney cancer|renal carcinoma|clear cell|kidney neoplasm"
+  coloc_cache: extra/ot_coloc_cache_ccrcc.json
+  outcome:
+    name: clear cell renal cell carcinoma (Purdue 2024, GCST90320058; European, GRCh38, SAIGE)
+    file: gwas/GCST90320058.tsv.gz
+    format: gwas_ssf
+    url: https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90320001-GCST90321000/GCST90320058/GCST90320058.tsv.gz
+    md5: d570db0decf89e52566ac3d7d514fc48
+    bytes: 524162821
+    n_total: 752817
+    log_odds: true
+  controls:                          # fixed before the layer was computed (evals/history.md, B13-M65)
+    positive:                        # Sajal et al., JNCI Cancer Spectrum 2026 (29,020 cases): TYMP and USP28 inversely, UMOD positively associated with RCC
+      - {gene: TYMP, direction: -1}
+      - {gene: UMOD, direction: 1}
+      - {gene: USP28, direction: -1}
+    positive_min: 2
+    alpha: 0.05
+    negative_panels:                 # Block 12 re-identification panels: genes without a documented drug (private files, only counts and a hash are reported)
+      - {atlas: ccrcc, path: "C:/Users/rafae/Documents/uc-graphrag/data/block12/panels/m51_panel_ccrcc.json"}
+      - {atlas: colitis, path: "C:/Users/rafae/Documents/uc-graphrag/data/block12/panels/m51_panel_uc.json"}
+  layers:
+    plasma:
+      kind: protein
+      exposure_kind: plasma pQTL (UKB-PPP, Olink)
+      extract: extra/ot_pqtl_credible_sets.parquet
+      select: [{id_prefix: UKB_PPP_EUR}]
+    kidney_tissue_eqtl:              # extract not built yet: needs the Open Targets credible_set pass (2.85 GB)
+      kind: tissue
+      exposure_kind: kidney cortex eQTL (GTEx v10, 106 donors)
+      z_from_p: true
+      extract: extra/ot_kidney_qtl_credible_sets.parquet
+      select: [{project: GTEx-v10, study_type: eqtl, id_prefix: gtex-v10_ge_, biosample: [UBERON_0001225], biosample_names: {UBERON_0001225: kidney cortex}}]
+    kidney_tissue_sqtl:
+      kind: tissue
+      exposure_kind: kidney cortex sQTL (GTEx v10)
+      z_from_p: true
+      extract: extra/ot_kidney_qtl_credible_sets.parquet
+      select: [{project: GTEx-v10, study_type: sqtl, biosample: [UBERON_0001225], biosample_names: {UBERON_0001225: kidney cortex}}]
+    kidney_tissue_tuqtl:
+      kind: tissue
+      exposure_kind: kidney cortex tuQTL (GTEx v10)
+      z_from_p: true
+      extract: extra/ot_kidney_qtl_credible_sets.parquet
+      select: [{project: GTEx-v10, study_type: tuqtl, biosample: [UBERON_0001225], biosample_names: {UBERON_0001225: kidney cortex}}]
+    immune_cell:                     # circulating immune cells, NOT the tumour microenvironment
+      kind: cell
+      exposure_kind: circulating immune-cell single-cell eQTL
+      z_from_p: true
+      extract: extra/ot_immune_sceqtl_credible_sets.parquet
+      select:
+        - {project: Cytoimmgen, study_type: sceqtl, label_regex: "cytoimmgen_ge_(.*)_ensg"}
+        - {project: OneK1K, study_type: sceqtl, label_regex: "onek1k_ge_(.*)_ensg"}
+        - {project: Nathan_2022, study_type: sceqtl, label_regex: "nathan_2022_ge_(.*)_ensg"}
+        - {project: Perez_2022, study_type: sceqtl, label_regex: "perez_2022_ge_(.*)_ensg"}
+        - {project: Randolph_2021, study_type: sceqtl, label_regex: "randolph_2021_ge_(.*)_ensg"}

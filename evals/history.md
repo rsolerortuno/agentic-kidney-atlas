@@ -350,3 +350,28 @@ does not, the layer is reported as it came out and the author is asked; the thre
 Cell-type count rule, fixed here: every one of the 17 cell groups declared in `sc_summary.json` takes part in the tumour
 condition (as sender or receiver); any group left out by the 50-cell rule is listed.
 Not done here: loading into `kg.sqlite` (frozen until B13-M70).
+
+## 2026-12-24, B13-M65 pre-registration: the germline aetiology slot of ccRCC (written before any M65 estimate exists)
+Slot, stated so it cannot be confused with another: which protein or transcript causes the RISK OF DEVELOPING ccRCC (aetiology). It is a
+new slot. The somatic therapeutic-target slot keeps its classification `not_applicable_construct` for germline MR, and nothing in this
+milestone feeds the target ranking.
+Engine: `src/ccrcc/qtl_mr.py`, byte-identical to the colitis `src/ucatlas/qtl_mr.py` (sha256 7174fe0a905edacf...), which reproduces the v3
+colitis plasma, colon-tissue and gut-cell estimates exactly (maximum absolute difference 0.0). Everything disease-specific is in `config.yaml`
+(`qtl_mr`). Outcome: GCST90320058 (Purdue 2024, ccRCC, European, n = 752,817, GRCh38, SAIGE), the single file downloaded in this milestone;
+its md5 d570db0decf89e52566ac3d7d514fc48 is verified after download. Exposure layers: plasma pQTL (UKB-PPP, the extract the colitis atlas
+uses, copied unchanged), kidney-cortex gene eQTL, sQTL and tuQTL (GTEx v10) and circulating immune-cell single-cell eQTL (five projects).
+Corrections to the objective, from the Open Targets 26.09 study table (counted before any estimate): kidney-cortex GENE-level eQTL studies are
+851 (the 3,755 'eqtl' studies of the tissue include exon and transcript traits that colitis does not use); sQTL 2,689 and tuQTL 1,415. The colitis
+colon-tissue layer has 14,534 gene-level studies, so the power asymmetry of the tissue layer is about 17 to 1 in studies and 106 vs 497 in donors.
+The immune-cell layer selects 41,102 studies. Only the plasma layer can be built now: the other four need one streaming pass over the Open
+Targets credible_set parts (200 parts, 2.85 GB), which is not run without the author's approval.
+Positive controls, fixed here: TYMP (higher level lowers risk), UMOD (higher level raises risk), USP28 (lowers risk), the directions published
+by Sajal et al., JNCI Cancer Spectrum 2026 (UKB-PPP plasma proteins, 29,020 RCC cases). A control is recovered when the plasma-layer estimate has
+the published sign and p < 0.05 (three pre-specified genes, so no multiplicity correction). At least 2 of 3 must be recovered. Declared
+difference: that paper used the all-RCC GWAS (29,020 cases); this layer uses the ccRCC subtype GWAS, which has fewer cases, so power is lower.
+Negative control, fixed here: the genes without a documented drug in the two Block 12 re-identification panels (20 ccRCC + 20 colitis = 40
+distinct genes; the 60 of the objective counts the three re-identification cells). Among those with a plasma estimate, the number with
+p < 0.05 must not exceed chance (one-sided exact binomial test against 0.05, p > 0.05 means no systematic signal). The gene lists are
+private; only counts and a SHA-256 of the sorted list are reported. A genomic-inflation lambda of the layer is reported without a threshold.
+If a control is not met the result is reported as it came out and the author is asked; nothing is tuned.
+Reported next to every estimate, not in a footnote: the number of instruments, the outcome sample, and the power gap to the colitis layer.
