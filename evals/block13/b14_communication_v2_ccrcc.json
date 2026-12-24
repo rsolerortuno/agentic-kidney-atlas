@@ -1,0 +1,159 @@
+{
+  "milestone": "B14",
+  "atlas": "ccrcc",
+  "date": "2026-12-24",
+  "preregistered_in": "evals/history.md, 'B14 pre-registration: a specificity-weighted communication score', before it was computed",
+  "method": "NATMI specificity weight (Hou 2020): (L_sender / sum of L over the groups of the condition) x (R_receiver / sum of R); same pairs, filters and conditions as the pre-registered scoring",
+  "note": "designed after the pre-registered control failed under the product of means; the verdict of the first scoring stays 'not met'; a pass here is not independent confirmation",
+  "combinations_with_tumour_weight": 11320,
+  "control": {
+    "pair": "VEGFA -> KDR (RCC -> Endothelial)",
+    "combinations_with_case_score": 11320,
+    "top_fraction": 0.05,
+    "present": true,
+    "tumor_score": 0.693,
+    "normal_score": 0.0,
+    "log2_change": 9.439,
+    "rank": 29,
+    "rank_fraction": 0.00256,
+    "best_sender_receiver_for_pair": [
+      "RCC",
+      "Endothelial"
+    ],
+    "met": true
+  },
+  "top_by_tumour_weight": [
+    {
+      "ligand": "SCT",
+      "receptor": "RAMP3",
+      "sender": "pDC",
+      "receiver": "Endothelial",
+      "tumor": 0.995,
+      "normal": 0.0
+    },
+    {
+      "ligand": "SCT",
+      "receptor": "RAMP2",
+      "sender": "pDC",
+      "receiver": "Endothelial",
+      "tumor": 0.9871,
+      "normal": 0.0
+    },
+    {
+      "ligand": "VEGFC",
+      "receptor": "FLT1",
+      "sender": "Endothelial",
+      "receiver": "Endothelial",
+      "tumor": 0.9713,
+      "normal": 0.0
+    },
+    {
+      "ligand": "COL1A2",
+      "receptor": "FLT4",
+      "sender": "Fibroblast",
+      "receiver": "Endothelial",
+      "tumor": 0.9684,
+      "normal": 0.7997
+    },
+    {
+      "ligand": "VEGFC",
+      "receptor": "KDR",
+      "sender": "Endothelial",
+      "receiver": "Endothelial",
+      "tumor": 0.9672,
+      "normal": 0.0
+    },
+    {
+      "ligand": "VEGFC",
+      "receptor": "FLT4",
+      "sender": "Endothelial",
+      "receiver": "Endothelial",
+      "tumor": 0.9599,
+      "normal": 0.0
+    },
+    {
+      "ligand": "COL1A1",
+      "receptor": "FLT4",
+      "sender": "Fibroblast",
+      "receiver": "Endothelial",
+      "tumor": 0.9503,
+      "normal": 0.786
+    },
+    {
+      "ligand": "DDC",
+      "receptor": "DRD4",
+      "sender": "RCC",
+      "receiver": "pDC",
+      "tumor": 0.9383,
+      "normal": 0.0
+    },
+    {
+      "ligand": "DLL4",
+      "receptor": "NOTCH3",
+      "sender": "Endothelial",
+      "receiver": "Fibroblast",
+      "tumor": 0.9333,
+      "normal": 0.8045
+    },
+    {
+      "ligand": "ANGPT1",
+      "receptor": "TEK",
+      "sender": "Fibroblast",
+      "receiver": "Endothelial",
+      "tumor": 0.9105,
+      "normal": 0.8566
+    },
+    {
+      "ligand": "JAG2",
+      "receptor": "NOTCH3",
+      "sender": "Endothelial",
+      "receiver": "Fibroblast",
+      "tumor": 0.883,
+      "normal": 0.0
+    },
+    {
+      "ligand": "NGF",
+      "receptor": "NTRK1",
+      "sender": "Fibroblast",
+      "receiver": "Mast",
+      "tumor": 0.8703,
+      "normal": 0.0
+    },
+    {
+      "ligand": "PGF",
+      "receptor": "FLT1_KDR",
+      "sender": "Fibroblast",
+      "receiver": "Endothelial",
+      "tumor": 0.8662,
+      "normal": 0.8198
+    },
+    {
+      "ligand": "PGF",
+      "receptor": "FLT1",
+      "sender": "Fibroblast",
+      "receiver": "Endothelial",
+      "tumor": 0.8587,
+      "normal": 0.7845
+    },
+    {
+      "ligand": "DLL1",
+      "receptor": "NOTCH3",
+      "sender": "Endothelial",
+      "receiver": "Fibroblast",
+      "tumor": 0.8401,
+      "normal": 0.0
+    }
+  ],
+  "control_post_hoc_context": {
+    "note": "post hoc, not the pre-registered criterion",
+    "rank_among_same_sender_receiver": [
+      3,
+      71
+    ],
+    "rank_among_case_only_combinations": [
+      18,
+      7382
+    ]
+  },
+  "reading": "specificity weights favour pairs whose ligand and receptor are each confined to one cell group, including weakly expressed ones from small groups (the top of the table has such pairs); they are not a measure of how much signal is sent"
+}

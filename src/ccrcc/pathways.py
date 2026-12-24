@@ -280,6 +280,52 @@ def communication(lr: pd.DataFrame | None = None, ann: pd.DataFrame | None = Non
     return w.sort_values(case, ascending=False, kind="stable").reset_index(drop=True)
 
 
+def communication_specificity(lr: pd.DataFrame | None = None, ann: pd.DataFrame | None = None, sh: pd.DataFrame | None = None, cfg: dict | None = None) -> pd.DataFrame:
+    """B14 (pre-registered in evals/history.md before it was computed): the NATMI specificity weight of every ligand-receptor, sender, receiver combination.
+
+    weight = (L_s / sum_g L_g) x (R_r / sum_g R_g) within one condition, where g runs over the cell groups of that condition that pass the 50-cell rule. Same pairs, same expression table, same
+    conditions and the same 10 % rule as `communication`, which stays the pre-registered scoring."""
+    cfg = cfg or _comm_cfg()
+    if lr is None:
+        lr = pd.read_csv(RAW / cfg["ligrec_file"], sep="\t")
+    if ann is None:
+        import decoupler as dc
+        ann = dc.op.resource("CellPhoneDB").drop_duplicates("genesymbol").set_index("genesymbol")
+    pairs = ligand_receptor_pairs(lr, ann, cfg["min_sources"])
+    sh = expression_table(cfg) if sh is None else sh
+    sh = sh[sh["n_cells"] >= cfg["min_cells"]]
+    mean = sh.pivot_table(index=["health", "cluster"], columns="gene", values="mean_cp10k", fill_value=0.0)
+    pct = sh.pivot_table(index=["health", "cluster"], columns="gene", values="pct_expressing", fill_value=0.0)
+    case, control, min_pct = cfg["condition_case"], cfg["condition_control"], cfg["min_pct"]
+
+    def level(genes: str, tab):
+        parts = genes.split("_")
+        return tab[parts].min(axis=1) if all(g in tab.columns for g in parts) else None
+
+    frames = []
+    for lig, rec in pairs.itertuples(index=False):
+        ml, mr, pl, pr = level(lig, mean), level(rec, mean), level(lig, pct), level(rec, pct)
+        if ml is None or mr is None:
+            continue
+        for h in (case, control):
+            if h not in ml.index.get_level_values(0):
+                continue
+            L, R, PL, PR = ml.loc[h], mr.loc[h], pl.loc[h], pr.loc[h]
+            snd, rcv = L[(PL >= min_pct) & (L > 0)], R[(PR >= min_pct) & (R > 0)]
+            if snd.empty or rcv.empty:
+                continue
+            ss, rr = np.meshgrid(snd.index.to_numpy(), rcv.index.to_numpy(), indexing="ij")
+            frames.append(pd.DataFrame({"ligand": lig, "receptor": rec, "sender": ss.ravel(), "receiver": rr.ravel(), "health": h,
+                                        "score": np.outer(snd.to_numpy() / L.sum(), rcv.to_numpy() / R.sum()).ravel()}))
+    d = pd.concat(frames, ignore_index=True)
+    w = d.pivot_table(index=["ligand", "receptor", "sender", "receiver"], columns="health", values="score", fill_value=0.0).reset_index()
+    for c in (case, control):
+        if c not in w.columns:
+            w[c] = 0.0
+    w["log2_change"] = np.log2((w[case] + 1e-3) / (w[control] + 1e-3))
+    return w.sort_values(case, ascending=False, kind="stable").reset_index(drop=True)
+
+
 def evaluate_communication_control(w: pd.DataFrame, ctl: dict, case: str, control: str) -> dict:
     """The pre-registered control: the pair must be present with a positive case score, higher in the case than in the
     control condition, and within the top `top_fraction` of every sender-receiver-pair combination by case score."""
@@ -423,6 +469,28 @@ def _load_communication(store, evidence_id, today: str) -> int:
                 store.add_claim(g["id"], "participates_in", nid, eid)
         n += 1
     return n
+
+
+def run_communication_specificity(write: bool = True) -> dict:
+    """B14: the specificity-weighted scoring and the same pre-registered control applied to it. Written to evals/block13/b14_communication_v2_ccrcc.json (not entered into the graph)."""
+    cfg = _comm_cfg()
+    w = communication_specificity(cfg=cfg)
+    case, control = cfg["condition_case"], cfg["condition_control"]
+    ctl = evaluate_communication_control(w, cfg["control"], case, control)
+    d = w[w[case] > 0]
+    out = {"milestone": "B14", "atlas": "ccrcc", "date": "2026-12-24", "preregistered_in": "evals/history.md, 'B14 pre-registration: a specificity-weighted communication score', before it was computed",
+           "method": "NATMI specificity weight (Hou 2020): (L_sender / sum of L over the groups of the condition) x (R_receiver / sum of R); same pairs, filters and conditions as the pre-registered scoring",
+           "note": "designed after the pre-registered control failed under the product of means; the verdict of the first scoring stays 'not met'; a pass here is not independent confirmation",
+           "combinations_with_tumour_weight": int(len(d)), "control": ctl,
+           "top_by_tumour_weight": [{"ligand": r.ligand, "receptor": r.receptor, "sender": r.sender, "receiver": r.receiver, case: round(float(getattr(r, case)), 4), control: round(float(getattr(r, control)), 4)}
+                                    for r in w.head(15).itertuples()],
+           "control_post_hoc_context": {k: v for k, v in post_hoc_context(w, cfg["control"], case, control).items() if k != "top_score_is_dominated_by"},
+           "reading": "specificity weights favour pairs whose ligand and receptor are each confined to one cell group, including weakly expressed ones from small groups (the top of the table has such pairs); they are not a measure of how much signal is sent"}
+    if write:
+        w.to_parquet(PROCESSED / "communication_specificity.parquet", index=False)
+        dest = ROOT / "evals" / "block13" / "b14_communication_v2_ccrcc.json"
+        dest.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return out
 
 
 if __name__ == "__main__":

@@ -33,7 +33,8 @@ def pathways_view() -> dict:
 def communication_view() -> dict:
     m = _json("evals/block13/m62_communication_ccrcc.json")
     rows = [{**r, "evidence_ids": [evidence_id("communication", r["ligand"], r["receptor"], r["sender"], r["receiver"])]} for r in m["top_by_tumour_score"][:15]]
-    return {"m": m, "rows": rows}
+    v2 = _json("evals/block13/b14_communication_v2_ccrcc.json")
+    return {"m": m, "rows": rows, "v2": v2}
 
 
 def germline_view() -> dict:
