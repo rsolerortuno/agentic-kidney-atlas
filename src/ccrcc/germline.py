@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 from datetime import date
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -28,8 +29,9 @@ def negative_genes(panels: list[dict]) -> dict:
     """Genes without a documented drug in the Block 12 panels (private files). Only counts and a hash leave this function."""
     genes, found = [], 0
     for p in panels:
+        path = Path(p["path"])
         try:
-            d = json.loads(open(p["path"], encoding="utf-8").read())
+            d = json.loads(open(path if path.is_absolute() else ROOT / path, encoding="utf-8").read())      # relative paths start at the repository root
         except OSError:
             continue
         found += 1
