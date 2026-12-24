@@ -37,15 +37,27 @@ def _clinical() -> dict:
             "all_median_rank": float(t.rank_convergence.median()), "all_median_rank_data_only": float(t.rank_data_only.median())}
 
 
+def _fragile() -> dict[tuple[str, str], float | None]:
+    """(gene, layer) -> the q of the estimate with a random-effects standard error, for the estimates that are fragile to heterogeneity (B15, qtl_sensitivity.py); empty when it was not run."""
+    out: dict = {}
+    for f in sorted(PROCESSED.glob("mr_sensitivity_b15_*.parquet")):
+        s = pd.read_parquet(f)
+        for x in s[s["fragile_to_heterogeneity"].fillna(False).astype(bool)].itertuples():
+            out[(x.gene, x.layer)] = float(x.q_random)
+    return out
+
+
 def _genetic() -> dict:
     t = pd.read_parquet(PROCESSED / "lists_genetic.parquet")
+    frag = _fragile()
     rows = []
     for r in t.itertuples():
         ids = [evidence_id("germline_etiology_mr", r.gene, r.layer)] if r.kind == "germline MR" else [evidence_id("somatic_recurrence", r.gene)]
         rows.append({"gene": r.gene, "kind": r.kind, "tier": r.tier, "layer": r.layer.replace("_", " "), "or": None if pd.isna(r.or_per_sd) else round(float(r.or_per_sd), 3), "q": float(r.q),
                      "colocalises": None if r.colocalises is None or pd.isna(r.colocalises) else bool(r.colocalises), "direction": r.direction,
                      "replicated": None if r.tumour_replicated_increase is None or pd.isna(r.tumour_replicated_increase) else bool(r.tumour_replicated_increase),
-                     "window": r.window if isinstance(r.window, str) else None, "evidence_ids": ids})
+                     "window": r.window if isinstance(r.window, str) else None, "evidence_ids": ids,
+                     "fragile_q": frag.get((r.gene, r.layer))})
     return {"rows": rows, "mr": [r for r in rows if r["kind"] == "germline MR"], "somatic": [r for r in rows if r["kind"] == "somatic driver"],
             "tiers": {g: sum(r["tier"] == g and r["kind"] == "germline MR" for r in rows) for g in "ABC"}}
 

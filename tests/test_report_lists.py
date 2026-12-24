@@ -1,5 +1,6 @@
 """B14: the report tabs built from the ccRCC lists compile, and what they show is the pool that the pre-registered rule took."""
 import json
+from pathlib import Path
 
 import pytest
 from jinja2 import Environment, FileSystemLoader
@@ -53,3 +54,9 @@ def test_the_surface_view_has_one_row_per_decision_gene_and_reports_the_post_hoc
     assert [(r["list"], r["gene"]) for r in s["rows"]] == pairs
     assert {c["gene"] for c in s["ctrl2"]} == {"ALB", "APOA1", "TNNT2", "MYH7"} and s["ctrl2_enriched"] == sum(bool(c["enriched"]) for c in s["ctrl2"])
     assert {c["gene"] for c in s["ctrl1"]} == {"CA9", "CD70", "ENPP3"}
+
+
+def test_the_genetics_first_rows_that_are_fragile_to_heterogeneity_are_flagged():
+    t = (Path(__file__).resolve().parents[1] / "reports" / "ccrcc_report.html").read_text(encoding="utf-8")
+    assert "fragile (q 0.16 with random effects)" in t                                       # TYMP, the recovered positive control
+    assert "fragile to heterogeneity between its instruments (q 0.16 with random effects)" in t    # and its decision card
