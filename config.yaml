@@ -260,3 +260,35 @@ qtl_mr:
         - {project: Nathan_2022, study_type: sceqtl, label_regex: "nathan_2022_ge_(.*)_ensg"}
         - {project: Perez_2022, study_type: sceqtl, label_regex: "perez_2022_ge_(.*)_ensg"}
         - {project: Randolph_2021, study_type: sceqtl, label_regex: "randolph_2021_ge_(.*)_ensg"}
+
+replication_cohorts:
+  # B13-M67 (2026-12-24): independent tumour-versus-normal cohorts, classified from the GEO sample annotation only. The controls and inclusion
+  # rules were fixed before the files were downloaded (evals/history.md, commit 89caf04); the per-cohort classification below was written after
+  # reading the sample annotation and before any expression value was analysed.
+  log2_if_max_above: 100            # a matrix on a linear scale (GSE53757: median 135, max 169,847) gets log2(x + 1); the others are already log2 (max <= 15.2)
+  alpha: 0.05
+  min_cohorts: 3
+  controls: ["CA9", "NDUFA4L2"]
+  cohorts:
+    GSE53757:                       # Affymetrix GPL570; 72 tumour / 72 normal; titles carry no shared patient key, so analysed unpaired (Welch)
+      matrix: geo/GSE53757_series_matrix.txt.gz
+      annotation: geo/GPL570.annot.gz
+      tumour: ["tissue: clear cell renal cell carcinoma"]
+      normal: ["tissue: normal kidney"]
+    GSE40435:                       # Illumina HT-12 v4 GPL10558; 101 patients, tumour and adjacent tissue, paired by 'patient N' in the title
+      matrix: geo/GSE40435_series_matrix.txt.gz
+      annotation: geo/GPL10558.annot.gz
+      tumour: ["tissue type: clear cell renal cell carcinoma"]
+      normal: ["tissue type: adjacent non-tumour renal tissue"]
+      pair_key: {source: title, regex: "patient (\\d+),"}
+    GSE105261:                      # Illumina GPL10558; primary ccRCC against normal renal tissue; 26 metastases and 1 'Benign tissue' sample excluded
+      matrix: geo/GSE105261_series_matrix.txt.gz
+      annotation: geo/GPL10558.annot.gz
+      tumour: ["tissue: Primary ccRCC tissue"]
+      normal: ["tissue: Normal renal tissue"]
+    GSE36895:                       # Affymetrix GPL570; ccRCC tumour against normal cortex, paired by patient id; mouse tumorgrafts excluded
+      matrix: geo/GSE36895_series_matrix.txt.gz
+      annotation: geo/GPL570.annot.gz
+      tumour: ["tissue: Clear-cell renal cell carcinoma (ccRCC) tumor"]
+      normal: ["tissue: Normal cortex"]
+      pair_key: {source: characteristics, regex: "patient id: (T\\d+)"}
