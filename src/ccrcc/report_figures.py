@@ -7,6 +7,7 @@ page re-themes fonts and grids from the CSS tokens (see report.html.j2: applyThe
 """
 from __future__ import annotations
 
+import hashlib
 import json
 
 import numpy as np
@@ -35,6 +36,22 @@ FONT = dict(family="system-ui, -apple-system, Segoe UI, sans-serif", size=12)
 CFG = {"displaylogo": False, "responsive": True, "modeBarButtonsToRemove": ["lasso2d", "select2d"]}
 
 
+_USED_IDS: dict[str, int] = {}
+
+
+def reset_ids() -> None:
+    """Forget the ids handed out so far (a new report, or a test, starts again)."""
+    _USED_IDS.clear()
+
+
+def _div_id(fig: go.Figure) -> str:
+    """A deterministic id from the content of the figure. Plotly's own is a random UUID, which changed about a hundred places of the report at every render; a figure
+    that appears twice gets a suffix, so no id is repeated."""
+    h = hashlib.sha1(fig.to_json().encode("utf-8")).hexdigest()[:16]
+    n = _USED_IDS[h] = _USED_IDS.get(h, 0) + 1
+    return f"fig-{h}" + (f"-{n}" if n > 1 else "")
+
+
 def _html(fig: go.Figure, height: int, title: str | None = None, top: int | None = None, **layout) -> str:
     fig.update_layout(height=height, template="plotly_white", font=FONT, paper_bgcolor="rgba(0,0,0,0)",
                       plot_bgcolor="rgba(0,0,0,0)", margin=dict(l=60, r=20, t=top or (44 if title else 16), b=48),
@@ -43,7 +60,7 @@ def _html(fig: go.Figure, height: int, title: str | None = None, top: int | None
                       **layout)
     fig.update_xaxes(gridcolor="rgba(137,135,129,.22)", zerolinecolor="rgba(137,135,129,.45)", automargin=True)
     fig.update_yaxes(gridcolor="rgba(137,135,129,.22)", zerolinecolor="rgba(137,135,129,.45)", automargin=True)
-    return fig.to_html(full_html=False, include_plotlyjs=False, config=CFG)
+    return fig.to_html(full_html=False, include_plotlyjs=False, config=CFG, div_id=_div_id(fig))
 
 
 # ------------------------------------------------------------------------------------------ omics

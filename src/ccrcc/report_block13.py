@@ -13,7 +13,7 @@ import re
 import pandas as pd
 
 from .graph import evidence_id
-from .paths import PROCESSED, ROOT
+from .paths import PROCESSED, RAW, ROOT
 
 LAYER_LABEL = {"plasma": "Plasma pQTL (UKB-PPP)", "kidney_tissue_eqtl": "Kidney cortex eQTL", "kidney_tissue_sqtl": "Kidney cortex sQTL", "kidney_tissue_tuqtl": "Kidney cortex tuQTL",
                "immune_cell": "Circulating immune-cell eQTL"}
@@ -49,9 +49,14 @@ def germline_view() -> dict:
             rows.append({"layer": name, "label": LAYER_LABEL.get(name, name), "gene": x.gene, "or": round(float(x.or_per_sd), 3), "q": float(f"{x.q:.2g}"), "n": int(x.n_instruments),
                          "trait": x.coloc_trait, "h4": None if pd.isna(x.coloc_h4) else round(float(x.coloc_h4), 3),
                          "evidence_ids": [evidence_id("germline_etiology_mr", x.gene, name)]})
+    try:       # the largest sample of the plasma exposure (UKB-PPP, UK Biobank participants), to bound its overlap with the outcome meta-analysis, which also contains UK Biobank
+        st = pd.read_parquet(RAW / "extra" / "ot_study.parquet", columns=["studyId", "nSamples"])
+        ukb = int(st.loc[st["studyId"].str.startswith("UKB_PPP_EUR"), "nSamples"].max())
+    except (OSError, ValueError, KeyError):
+        ukb = None
     p2 = "evals/block13/b15_plasma_second_outcome_ccrcc.json"                                   # B15: the same plasma layer against all renal cell carcinoma, beside the original verdict
     return {"s": s, "layers": layers, "rows": rows, "loci": loci, "plasma_controls": s["controls"], "k": s["controls_new_layers"], "power": s["power_vs_colitis"], "outcome": s["outcome"],
-            "second_outcome": _json(p2) if (ROOT / p2).exists() else None}
+            "second_outcome": _json(p2) if (ROOT / p2).exists() else None, "plasma_exposure_n": ukb}
 
 
 def replication_view() -> dict:
