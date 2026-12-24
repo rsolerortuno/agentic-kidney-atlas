@@ -2,7 +2,7 @@
 
 Designed AFTER the positive control of B13-M65 failed (1 of 3) and written down before any estimate existed (evals/history.md, "B15 pre-registration: a second
 outcome (all renal cell carcinoma, GCST90320057) for the plasma-pQTL positive control of ccRCC"). The engine is the one of B13-M65, unchanged (ccrcc.qtl_mr is
-byte-identical to the colitis one); only the outcome file changes, from `config.yaml: qtl_mr.second_outcome`. The original verdict is never replaced: this result is
+byte-identical to the colitis one); only the outcome file changes, from `SECOND_OUTCOME` below (not from `config.yaml`, which is a scoring file that stays byte-identical to the audited one). The original verdict is never replaced: this result is
 written beside it and labelled as an outcome chosen after the failure. Nothing here enters the lists, the lights, the convergence scores or the graph.
 
 Output: data/processed/second_outcome_plasma_mr.parquet (not named germline_mr_*, a pattern the lists read as layers) and the tracked summary
@@ -25,13 +25,18 @@ from .paths import PROCESSED, RAW, ROOT
 SUMMARY = ROOT / "evals" / "block13" / "b15_plasma_second_outcome_ccrcc.json"
 M65 = ROOT / "evals" / "block13" / "m65_germline_ccrcc.json"
 PREREGISTERED = "evals/history.md (this repository), commit 5f247fb, before the file was downloaded and before any estimate existed"
+SECOND_OUTCOME = {      # GWAS Catalog metadata read before the pre-registration: 25,890 European-ancestry cases and 743,585 controls (UK Biobank, FinnGen, BBJ); n_total is the largest per-variant n_samples of the file
+    "name": "kidney cancer, all renal cell carcinoma (Purdue 2024, GCST90320057; European; 25,890 cases and 743,585 controls)",
+    "file": "gwas_all_rcc/GCST90320057.tsv.gz", "format": "gwas_ssf", "log_odds": True, "n_total": 770648,
+    "url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90320001-GCST90321000/GCST90320057/GCST90320057.tsv.gz",
+    "md5": "6770641cf969a07ecb7fc371ddde9d40", "bytes": 527287388}
 LABEL = "an outcome chosen after the first positive control failed: not independent of the failure, and it does not replace the original verdict"
 
 
 def second_config(c: dict | None = None) -> dict:
     """The config of the engine with the second outcome in place of the first; the dictionary that is passed in is left as it is."""
     c = copy.deepcopy(c or qtl_mr.cfg())
-    c["outcome"] = dict(c["second_outcome"])
+    c["outcome"] = dict(SECOND_OUTCOME)
     return c
 
 

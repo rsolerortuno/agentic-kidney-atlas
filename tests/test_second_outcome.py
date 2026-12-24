@@ -6,10 +6,11 @@ from ccrcc import second_outcome as S
 
 
 def test_the_second_config_swaps_the_outcome_and_leaves_the_original_alone():
-    c = {"outcome": {"file": "gwas/a.tsv.gz", "md5": "1"}, "second_outcome": {"file": "gwas_all_rcc/b.tsv.gz", "md5": "2"}, "layers": {"plasma": {}}}
+    c = {"outcome": {"file": "gwas/a.tsv.gz", "md5": "1"}, "layers": {"plasma": {}}}
     c2 = S.second_config(c)
-    assert c2["outcome"] == {"file": "gwas_all_rcc/b.tsv.gz", "md5": "2"} and c2["layers"] == c["layers"]
+    assert c2["outcome"] == S.SECOND_OUTCOME and c2["outcome"]["file"] == "gwas_all_rcc/GCST90320057.tsv.gz" and c2["layers"] == c["layers"]
     assert c["outcome"] == {"file": "gwas/a.tsv.gz", "md5": "1"}                    # the original is not touched
+    assert S.SECOND_OUTCOME is not c2["outcome"]                                    # and the constant is copied, not shared
 
 
 def test_the_verdict_uses_the_words_of_the_pre_registration():

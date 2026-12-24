@@ -215,15 +215,6 @@ qtl_mr:
     bytes: 524162821
     n_total: 752817
     log_odds: true
-  second_outcome:                    # B15 (evals/history.md): the plasma layer against all renal cell carcinoma, chosen after the positive control failed; it never replaces the outcome above
-    name: kidney cancer, all renal cell carcinoma (Purdue 2024, GCST90320057; European; 25,890 cases and 743,585 controls)
-    file: gwas_all_rcc/GCST90320057.tsv.gz
-    format: gwas_ssf
-    url: https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90320001-GCST90321000/GCST90320057/GCST90320057.tsv.gz
-    md5: 6770641cf969a07ecb7fc371ddde9d40
-    bytes: 527287388
-    n_total: 770648                  # the largest per-variant n_samples of the file; the GWAS Catalog gives 25,890 cases and 743,585 controls (769,475)
-    log_odds: true
   controls:                          # fixed before the layer was computed (evals/history.md, B13-M65)
     positive:                        # Sajal et al., JNCI Cancer Spectrum 2026 (29,020 cases): TYMP and USP28 inversely, UMOD positively associated with RCC
       - {gene: TYMP, direction: -1}
