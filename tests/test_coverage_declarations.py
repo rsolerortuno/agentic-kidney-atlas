@@ -9,7 +9,7 @@ def test_registry_is_well_formed():
     data = json.loads((ROOT / "reproducibility" / "coverage_declarations.json").read_text(encoding="utf-8"))
     decls = data["declarations"]
     assert {d["slot"] for d in decls} == {"germline_mr_somatic_target", "germline_etiology_plasma", "germline_etiology_kidney_tissue", "germline_etiology_immune_cell",
-                                          "kidney_cell_sceqtl", "rcc_survival_progression_gwas"}
+                                          "kidney_cell_sceqtl", "rcc_survival_progression_gwas", "host_associated_microbiome"}
     for d in decls:
         assert d["evidence_id"] == graph.evidence_id("coverage_declaration", "ccrcc", d["slot"])
         assert d["classification"] in {"functional_real", "unavailable_data", "blocked_permissions", "not_implemented",

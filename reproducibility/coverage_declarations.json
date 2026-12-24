@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "milestone": "B13-M66",
+  "milestone": "B13-M66, B13-M69",
   "atlas": "ccrcc",
   "mondo_id": "MONDO:0005005",
   "audit_date": "2026-12-24",
@@ -101,6 +101,22 @@
       "audit_date": "2026-12-24",
       "reference": "GWAS Catalog REST API v2 and PubMed, searched 2026-12-24 (queries in evals/history.md)",
       "statement": "No population-scale GWAS of ccRCC survival or progression with public summary statistics was found on 2026-12-24. The GWAS Catalog lists 12 studies for renal cell carcinoma and 9 for kidney cancer, all of susceptibility, and none for survival or prognosis (queries 'renal cell carcinoma survival' and 'renal cell carcinoma prognosis' return 0). PubMed returns one germline GWAS of outcome, Diekstra et al. 2022 (Cancers, doi 10.3390/cancers14122838): 754 sunitinib-treated metastatic RCC patients (EuroTARGET 550, RIKEN 204), progression-free and overall survival. It is small, drug-specific, not in the catalog, and its summary statistics were not confirmed public; it cannot support an MR of target validity, so this slot is declared unavailable, not absent."
+    },
+    {
+      "evidence_id": "EV:coverage_declaration:cf9f72f9d743",
+      "type": "coverage_declaration",
+      "source": "COVERAGE_AUDIT:B13-M69",
+      "date": "2026-12-24",
+      "built_at": "2026-12-24",
+      "source_date": "2026-12-24",
+      "source_date_kind": "release_version",
+      "atlas": "ccrcc",
+      "slot": "host_associated_microbiome",
+      "slot_label": "Host-associated microbiome (gut or tumour; 16S rRNA or shotgun metagenomics)",
+      "classification": "not_implemented",
+      "audit_date": "2026-12-24",
+      "reference": "docs/coverage-terminal-states.md (M41, colitis repository); docs/universal-core-parity.md",
+      "statement": "No microbiome layer was implemented in this atlas. The slot is classified not_implemented in the M41 declaration of terminal states, which treats it as valid for both atlases and not as missing or access-restricted data; this milestone did not assess which public ccRCC microbiome datasets exist."
     }
   ]
 }
