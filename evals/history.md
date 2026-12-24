@@ -411,3 +411,21 @@ Requirement: at least 3 accepted independent cohorts. Independence is checked on
 cohorts cannot be excluded from the metadata and this is stated.
 Per gene the layer reports the cohorts tested and the number with a same-direction significant change; whether it feeds convergence is decided under the
 v4 rule recorded above (B13-M64 / M70), not here.
+
+## 2026-12-24, B13-M68 pre-registration: mouse kidney phenotype for ccRCC (written before any MGI genotype is read)
+Method: the colitis module (`mouse_models.py`) ported with its rules intact and its disease-specific part moved to `config.yaml`
+(`mouse_phenotype`). Only genotypes that alter ONE gene are used (exactly one marker with a human ortholog; Cre and reporter transgenes have none,
+so conditional knockouts count; double mutants do not), so a phenotype is attributed to that gene. Inputs are the three MGI tables the colitis atlas
+already holds (HMD human orthologs, PhenoGenoMP genotype-phenotype, MP vocabulary), copied unchanged; nothing is downloaded.
+What the disease-specific part is: the set of Mammalian Phenotype terms. The vocabulary has no hierarchy file here, so the rule is on term NAMES, fixed
+now: a KIDNEY term is a name containing 'kidney', the word 'renal', 'nephr', 'glomerul' or 'podocyte' (names with 'adrenal' are excluded, and a bare
+'cyst' is not enough because it also matches thymus and inguinal cysts); a KIDNEY NEOPLASIA term is a kidney term whose name also contains neoplas, tumor,
+tumour, carcinoma, cancer or adenoma (by the vocabulary this is 'increased kidney tumor incidence', 'increased renal carcinoma incidence' and
+'increased renal cystadenoma incidence'). Per gene the layer reports the number of single-gene genotypes with a kidney term, with a kidney neoplasia term,
+and the most frequent terms.
+What it means and does not: a kidney phenotype of a mouse knockout is biology and safety evidence (the gene matters for kidney structure or function); it is
+not evidence that the gene is a ccRCC target, and most alleles are loss of function, so a kidney-tumour term says the gene restrains kidney tumours when lost.
+Positive control, fixed here: Vhl (human VHL) has at least one single-gene genotype with a kidney term. A second figure is reported without a threshold:
+the share of genes with an MGI ortholog that have any kidney phenotype.
+Not done here: loading into `kg.sqlite` (frozen until B13-M70). The MCP tool answers from the graph; until M70 it says the layer is built and not yet loaded
+and returns no citable evidence_id, because a record absent from the graph cannot be cited.

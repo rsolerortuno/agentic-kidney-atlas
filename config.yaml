@@ -292,3 +292,12 @@ replication_cohorts:
       tumour: ["tissue: Clear-cell renal cell carcinoma (ccRCC) tumor"]
       normal: ["tissue: Normal cortex"]
       pair_key: {source: characteristics, regex: "patient id: (T\\d+)"}
+
+mouse_phenotype:
+  # B13-M68 (2026-12-24): disease-specific part of the mouse-phenotype module, fixed before any genotype was read (evals/history.md).
+  inputs_dir: extra                       # data/raw/extra/mgi_hmd_human.rpt, mgi_phenogenomp.rpt, mgi_voc_mp.rpt (copied unchanged from the colitis atlas)
+  kidney_term_regex: "kidney|\\brenal\\b|nephr|glomerul|podocyte"
+  exclude_term_regex: "adrenal"
+  neoplasia_term_regex: "neoplas|tumou?r|carcinom|cancer|adenoma"
+  controls: ["VHL"]
+  top_terms: 5
