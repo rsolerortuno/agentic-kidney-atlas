@@ -127,7 +127,7 @@ def run(write: bool = True, layers: list[str] | None = None) -> dict:
             r["instruments"].to_parquet(PROCESSED / f"germline_mr_{name}_instruments.parquet", index=False)
     summary = {"milestone": "B13-M65", "date": date.today().isoformat(), "atlas": "ccrcc", "preregistered_in": PREREGISTERED,
                "slot": "germline aetiology (risk of developing ccRCC); NOT the somatic therapeutic-target slot",
-               "engine_sha256": hashlib.sha256((ROOT / "src" / "ccrcc" / "qtl_mr.py").read_bytes()).hexdigest(),
+               "engine_sha256": hashlib.sha256((ROOT / "src" / "ccrcc" / "qtl_mr.py").read_bytes().replace(b"\r\n", b"\n")).hexdigest(),     # the same on every checkout, whatever its line endings
                "outcome": outcome, "layers": out}
     summary["power_vs_colitis"] = power_context(c, outcome)
     if len(tables) > 1:

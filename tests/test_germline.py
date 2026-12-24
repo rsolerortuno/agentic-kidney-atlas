@@ -9,7 +9,7 @@ from ccrcc import germline, qtl_mr
 
 def test_engine_is_the_colitis_file():
     """The two atlases must run the same code: the hash recorded in the summary is the one of the colitis engine at the time."""
-    assert hashlib.sha256((germline.ROOT / "src" / "ccrcc" / "qtl_mr.py").read_bytes()).hexdigest().startswith("7174fe0a905edacf")
+    assert hashlib.sha256((germline.ROOT / "src" / "ccrcc" / "qtl_mr.py").read_bytes().replace(b"\r\n", b"\n")).hexdigest().startswith("7174fe0a905edacf")   # line endings of the checkout do not matter
 
 
 def test_negative_genes_reads_only_genes_without_a_drug_and_reports_a_hash(tmp_path):
