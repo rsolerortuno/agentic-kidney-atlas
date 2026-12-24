@@ -25,7 +25,7 @@ Spec: [OBJETIVO.md](OBJETIVO.md). A milestone is closed only when its check pass
 | M16 Closing the gaps (confirmatory cohort, fifth agent, independent repeats, explanatory report) | passed | Confirmatory CPTAC cohort from the PDC (PDC000411 supplementary matrices): 79 % of discovery protein changes and 73 % of phosphosite changes replicate (rho 0.89 and 0.83); HK2 does not replicate, CA9 is not testable. New `agente-aplicado` (treatment, subtypes, ADC, immune, cell and confirmatory replication) with 6 new MCP tools and 6 new evidence types loaded by `kg_applied.py`. Repeat runs are independent: the run folder is cleaned at the start and `.mcp.json` passes `CCRCC_RUN_DIR` to the tool servers. Headless `/informe`: 118 statements, 0 unsupported, 0 stale; repeats 127 and 128; Jaccard 0.94, identical top four. Report: real Overview with guided tour and glossary, plain-words intro on every tab, help text on every panel. `uv run pytest`: 101 passed. Not done: pocket-score extension |
 
 ## Block 13: completing both atlases (2026-12-24)
-All branches are local and unpushed until the author approves B13-M72; the published run of 2026-11-03 is v3 and is frozen.
+Merged into `main` and pushed on 2026-12-24 with the author's approval (merge `6c2aaf0`); the published run of 2026-11-03 is v3 and is frozen.
 
 | Milestone | Commit | Status | Notes |
 |---|---|---|---|
@@ -40,10 +40,31 @@ All branches are local and unpushed until the author approves B13-M72; the publi
 | M69 parity table | `7860fad`, `29a6d67` | ✅ passed | Six controls not met and two not testable listed. |
 | M70 v4, ties and graph rebuild | `d186d5d`, `72e00c9` (pre-registration), `ad552cb`, `190e999` | ✅ passed | v3 reproduced exactly; v4 does not improve the benchmark; the 1 of 75 is exact, the tie artifact is in the binary tractability baselines. Graph v3 `70AA58EE...` kept, v4 `1C5A4E92...`. |
 | M71 report | `26d774a` | ✅ passed | Six new tabs; 554 claims, 0 external resources, 247 tests pass. |
-| M72 tags, merge, push | | ⏳ waiting for the author | `archive/v3-frozen` on `origin/main` (`327d66b`), merge, push, and pruning of `origin` branches (10 now). |
+| M72 tags, merge, push | `6c2aaf0` (merge), tag `archive/v3-frozen` (`38e1fe4`) | ✅ passed | Done on 2026-12-24 with the author's approval: tag, merge, push, and pruning of the `origin` branches (3 old ones remained until Block 15; `origin` has `main` only now). |
 
 ## Blockers / notes
 - M13 was run on Linux (cloud workspace). `.python-version` relaxed from 3.12.16 to 3.12 so any 3.12 patch release works; `scripts/run_informe.sh` and a `Makefile` added next to the PowerShell runner.
 - `CCRCC_RUN_DIR` redirects a whole `/informe` run (convergence, agents, verification, assembly, report) for replicate runs.
 - The original session folder path exceeded the Windows 260-character limit inside `.venv` (networkx import failures). The project was moved to `~\Documents\ccrcc-graphrag`. Enabling long paths is a system setting and was not touched.
 - ~~Blocker: headless Claude Code CLI not logged in~~ — resolved by the user (`/login`), 2026-10-31.
+
+## Block 14: report parity with the colitis atlas (2026-12-24)
+Merged into `main` and pushed on 2026-12-24 (merge `df2b418`).
+
+| Milestone | Commit | Status | Notes |
+|---|---|---|---|
+| Licence | `4993fd0` | ✅ passed | MIT code, CC BY 4.0 original outputs, `THIRD_PARTY_NOTICES.md`, `CITATION.cff`. |
+| Target lists and decision pool | `469369c`, `00d32bf` | ✅ passed | Five lists with nine lights and a pool of twenty genes, rules pre-registered before they were computed. No orchestrator or reviewer agent was run for ccRCC. |
+| Report restructured | `6f7a1a0`, `af01b53` | ✅ passed | The menu, 23 tabs, stylesheet and macros of the colitis report; 853 claims, 0 external resources. |
+| Corrected controls | `b2d8ab0`, `bf76864` | ⚠️ not independent | A corrected proteome control (4 of 4) and a specificity-weighted communication score (control met), both designed after the original controls failed; the original verdicts stay "not met". |
+| Deterministic arm at k = 20 | `50a98a1` | ✅ passed | 1 of 20 clinical targets; the ccRCC repository has no agent arm to extend. |
+
+## Block 15: review of the project (2026-12-24)
+On the local branch `b15/work`; not merged and not pushed, waiting for the author.
+
+| Milestone | Commit | Status | Notes |
+|---|---|---|---|
+| Splicing and the colour of the genetics light | `abdaa50` (pre-registration), `5c9e344` | ✅ passed | Splicing is a sentence in the text of the light, never its colour; scores, ranks, groups and the decision pool identical (`scripts/b15_splicing_light_check.py`). |
+| Second outcome for the plasma control | `5f247fb` (pre-registration), `bb5b74b`, `f819c56` | ⚠️ not met again | All renal cell carcinoma (GCST90320057): 1 of 3, as expected; shown beside the original verdict. |
+| Old branches | | ✅ passed | `codex/architecture-benchmark`, `feat/m47-coverage-declaration` and `m13-validation-robustness` deleted from `origin` after annotated `archive/...` tags were pushed. |
+| Review fixes | `5bc9d39`, `b1dfef7` (pre-registration), `e0c6096`, `9c063da` | ⚠️ finding | Plasma layer fragile to heterogeneity (2 of 14 significant proteins stay at q < 0.05 with random effects); sample overlap and the colocalisation rule written in the report; deterministic figure ids. |
