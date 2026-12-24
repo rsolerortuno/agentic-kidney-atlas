@@ -7,6 +7,30 @@ biology but not this pipeline. Nothing here is computed; numbers always come fro
 
 HELP: dict[str, dict[str, str]] = {
     # ------------------------------------------------------------------ overview counters
+    "pathway_bars": {
+        "what": "How active each of 14 signalling pathways is in tumours compared with normal kidney, inferred from the expression of their target genes (PROGENy), in two cohorts.",
+        "read": "A bar to the right means the pathway looks more active in the tumour, to the left more active in normal kidney. Each pathway has one bar per cohort; the hover shows the difference and the adjusted p.",
+        "watch": "It is a statistical proxy built from RNA, not a measurement of the pathway. Two cohorts that agree are not independent confirmation of a mechanism."},
+    "tf_bars": {
+        "what": "The ten transcription factors most active in tumours and the ten most active in normal kidney, inferred from how their target genes move (CollecTRI).",
+        "read": "Bars are the mean of the two cohorts' t statistics. Red: more active in the tumour; blue: more active in normal kidney; both only when q < 0.05 in both cohorts. Grey: not significant in both.",
+        "watch": "Factors with many known targets reach large t values more easily. The ranking says which targets move together, not which factor causes the change."},
+    "mr_plasma": {
+        "what": "Mendelian randomisation of 1,705 plasma proteins (UKB-PPP) on the risk of ccRCC: does a genetically higher level of the protein change risk?",
+        "read": "x is the log odds ratio of ccRCC per standard deviation of the protein, y is the strength of evidence (\u2212log10 p). Coloured dots pass q < 0.05, the 15 strongest are named.",
+        "watch": "The pre-registered positive control of this layer was not met (1 of 3 published genes). A significant gene is a hypothesis about what starts a tumour, not a target."},
+    "mr_kidney": {
+        "what": "The same test with the expression of 571 genes in the kidney cortex (GTEx v10, 106 donors) as the exposure.",
+        "read": "Same axes as the plasma figure. Most genes have a single instrument.",
+        "watch": "The kidney layer has far fewer genes and donors than the colon layer of the colitis atlas, so a gene that is absent here is not shown to be non-causal."},
+    "mr_agree": {
+        "what": "Do genetically higher plasma protein and genetically higher kidney expression push ccRCC risk the same way for the same gene?",
+        "read": "Each dot is a gene tested in both layers: x is its plasma estimate, y its kidney estimate (log OR per SD). Points in the top right and bottom left agree in sign.",
+        "watch": "The pre-registered sign-agreement control of the kidney layer was not met. Plasma levels and kidney expression need not move together."},
+    "mr_immune": {
+        "what": "The same test with expression in circulating immune cells (single-cell eQTL) as the exposure, 4,297 genes.",
+        "read": "Same axes as the plasma figure; each gene shows its best estimate over the cell types.",
+        "watch": "These are circulating cells under several stimulation conditions, not the cells of the tumour. The sign-agreement control was not met here either."},
     "kpi_cohorts": {
         "what": "Cohorts that compare tumour tissue with normal kidney: CPTAC discovery and confirmatory, TCGA-KIRC and the accepted GEO cohorts.",
         "read": "Each cohort is a separate set of patients, run on its own platform. A change that repeats in several of them is less likely to be chance.",

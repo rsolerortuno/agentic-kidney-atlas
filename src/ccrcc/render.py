@@ -350,6 +350,12 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
         "grade": F.grade_correlation(top_genes[:12] + [r["gene"] for r in cell["discovery_cards"] if r["track"] == "tumor"]),
         "lit_relations": lit1, "lit_years": lit2, "drug_stage": F.drug_stage(ranking),
     }
+    # ---- B14: the figures of the Pathways and Genetics tabs (same kinds as in the colitis report)
+    from . import report_figures_b14 as F14
+    figs.update({"pathway_bars": F14.pathway_bars(), "tf_bars": F14.tf_bars(),
+                 "mr_plasma": F14.mr_volcano("plasma", "Plasma protein"),
+                 "mr_kidney": F14.mr_volcano("kidney_tissue_eqtl", "Kidney cortex expression"),
+                 "mr_agree": F14.mr_agreement(), "mr_immune": F14.mr_volcano("immune_cell", "Immune-cell expression")})
     # ---- M13: validation layers, profiles, robustness, evaluation
     evals_p = PROCESSED.parents[1] / "evals" / "results.json"
     evals = json.loads(evals_p.read_text(encoding="utf-8")) if evals_p.exists() else {}

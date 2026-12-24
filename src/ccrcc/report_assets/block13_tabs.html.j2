@@ -18,6 +18,7 @@
 <div class="tw"><table><thead><tr><th>Pathway</th><th class="num">Cohorts up / down</th><th class="num">Mean t</th><th>CPTAC (difference, adjusted p)</th><th>TCGA-KIRC (difference, adjusted p)</th></tr></thead><tbody>
 {% for r in P.pathways %}<tr class="claim" data-evidence="{{ r.evidence_ids | evattr }}"><td><b>{{ r.source }}</b> {{ r.evidence_ids | cite | safe }}</td><td class="num">{{ r.cohorts_up }} / {{ r.cohorts_down }}</td><td class="num">{{ r.mean_t }}</td><td>{{ r.per_cohort.CPTAC.diff }} ({{ "%.0e" | format(r.per_cohort.CPTAC.padj) }})</td><td>{{ r.per_cohort["TCGA-KIRC"].diff }} ({{ "%.0e" | format(r.per_cohort["TCGA-KIRC"].padj) }})</td></tr>
 {% endfor %}</tbody></table></div>
+{{ plot('pathway_bars', figs.pathway_bars) }}
 <div class="grid two">
 <div><h3>Ten factors most active in the tumour</h3><div class="tw"><table><thead><tr><th>TF</th><th class="num">Mean t</th><th class="num">CPTAC diff</th><th class="num">TCGA diff</th></tr></thead><tbody>
 {% for r in P.tf_up %}<tr class="claim" data-evidence="{{ r.evidence_ids | evattr }}"><td><b>{{ r.source }}</b> {{ r.evidence_ids | cite | safe }}</td><td class="num">{{ r.mean_t }}</td><td class="num">{{ r.per_cohort.CPTAC.diff }}</td><td class="num">{{ r.per_cohort["TCGA-KIRC"].diff }}</td></tr>
@@ -26,6 +27,7 @@
 {% for r in P.tf_down %}<tr class="claim" data-evidence="{{ r.evidence_ids | evattr }}"><td><b>{{ r.source }}</b> {{ r.evidence_ids | cite | safe }}</td><td class="num">{{ r.mean_t }}</td><td class="num">{{ r.per_cohort.CPTAC.diff }}</td><td class="num">{{ r.per_cohort["TCGA-KIRC"].diff }}</td></tr>
 {% endfor %}</tbody></table></div></div>
 </div>
+{{ plot('tf_bars', figs.tf_bars) }}
 <p class="small">With two cohorts "replicated" means the same direction in both. Factors are ranked by the mean of the two t statistics, so the most extreme ones are not necessarily the most biologically specific; they are the ones whose targets move together most consistently.</p>
 {% include "communication_section.html.j2" %}
 </section>
@@ -54,6 +56,10 @@
 {% for l in G.layers if l.name not in SPL %}<tr><td>{{ l.label }}</td><td class="num">{{ l.loci.significant_q05 }}</td><td class="num">{{ l.loci.significant_windows_1mb }}</td><td class="num">{{ l.loci.colocalising }}</td><td class="num">{{ l.loci.colocalising_windows_1mb }}</td></tr>
 {% endfor %}</tbody></table></div>
 <p class="small">Genes of one locus share their variants, so the count of genes overstates the number of independent findings, and a colocalising gene is not proof that it is the causal gene of its locus.</p>
+<h3>Every gene tested, layer by layer</h3>
+<p class="small">Each dot is a gene. Red: a higher level raises ccRCC risk; blue: it lowers it; both only at q &lt; 0.05. Grey: not significant.</p>
+<div class="grid two">{{ plot('mr_plasma', figs.mr_plasma) }}{{ plot('mr_kidney', figs.mr_kidney) }}</div>
+<div class="grid two">{{ plot('mr_agree', figs.mr_agree) }}{{ plot('mr_immune', figs.mr_immune) }}</div>
 <h3>The strongest colocalising genes of each layer (up to six)</h3>
 <div class="tw"><table><thead><tr><th>Layer</th><th>Gene</th><th class="num">OR per SD</th><th class="num">q</th><th class="num">Instruments</th><th>Colocalises with</th><th class="num">H4</th></tr></thead><tbody>
 {% for r in G.rows if r.layer not in SPL %}<tr class="claim" data-evidence="{{ r.evidence_ids | evattr }}"><td>{{ r.label }}</td><td><b>{{ r.gene }}</b> {{ r.evidence_ids | cite | safe }}</td><td class="num">{{ r["or"] }}</td><td class="num">{{ "%.1e" | format(r.q) }}</td><td class="num">{{ r.n }}</td><td>{{ r.trait }}</td><td class="num">{{ r.h4 }}</td></tr>
