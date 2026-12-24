@@ -169,7 +169,8 @@ def check(text: str, gene: str | None, evidence: list[dict], extra_values: set[f
         if context_mismatch or len(candidates) != 1 or (n["percent"] and field not in FRACTION_FIELDS) or not _matches(n, candidates):
             unmatched.append(n["text"])
     return {"unmatched_numbers": unmatched, "direction_contradiction": _direction(text, gene, evidence),
-            "numeric_binding_errors": binding_errors}
+            "numeric_binding_errors": binding_errors,
+            "scope_mismatch": cohort_scope_mismatch(text, gene, evidence)}
 
 
 def _de_signs(evidence: list[dict]) -> dict[str, dict[str, set[int]]]:
@@ -270,4 +271,64 @@ def metric_field(before: str, after: str) -> str | None:
         return "n_pairs"
     if re.match(r"\s+of (?:its |the )?tumou?r transcripts", after, re.I):
         return "share_of_tumor_transcripts"
+    return None
+
+
+# ------------------------------------------------------------------ cohort-scope check (B13-M58, 2026-12-24)
+# Ported from the colitis atlas (M39 cohort_scope_mismatch). Block 12 (M52) measured that, without it, a statement
+# attributing a TCGA-KIRC record to CPTAC passed this verifier 0/19 times even though the substitution shifts the
+# top-5 ranking. The cohort vocabulary lives in config.yaml (verification.cohort_scope), not in this code.
+_SCOPE_CACHE: dict | None = None
+
+
+def _scope_cfg() -> dict:
+    global _SCOPE_CACHE
+    if _SCOPE_CACHE is None:
+        try:
+            from . import config as _config
+            cfg = (_config.load().get("verification") or {}).get("cohort_scope") or {}
+        except Exception:  # config unavailable: the check abstains rather than guessing a vocabulary
+            cfg = {}
+        _SCOPE_CACHE = cfg
+    return _SCOPE_CACHE
+
+
+def _record_cohorts(e: dict, cohorts: dict) -> set[str]:
+    """Every cohort a record's `source` names. Joint records ("CPTAC and TCGA-KIRC tumours...", "SOMATIC-CPTAC-TCGA")
+    belong to both; assigning only the first match produced six false alarms on the archived 2026-11-01 run."""
+    src = str(e.get("source") or "").upper()
+    return {name for name, spec in cohorts.items() if any(m.upper() in src for m in spec.get("source_markers", ()))}
+
+
+def _named_cohorts(text: str, cohorts: dict) -> set[str]:
+    out: set[str] = set()
+    for name, spec in cohorts.items():
+        for alias in spec.get("aliases", ()):
+            if re.search(rf"(?<![A-Za-z0-9]){re.escape(alias)}(?![A-Za-z0-9])", text, re.I):
+                out.add(name)
+                break
+    return out
+
+
+def cohort_scope_mismatch(text: str, gene: str | None, evidence: list[dict]) -> str | None:
+    """Flag a statement whose named cohort is not the cohort of the records it cites, or that claims a pooled scope
+    while citing a single cohort. Abstains (None) when the vocabulary is absent or no cited record identifies a cohort."""
+    cfg = _scope_cfg()
+    cohorts = cfg.get("cohorts") or {}
+    if not text or not evidence or not cohorts:
+        return None
+    target = gene.upper() if gene else None
+    cited = {c for e in evidence
+             if (not target or not e.get("gene") or str(e.get("gene")).upper() == target)
+             for c in _record_cohorts(e, cohorts)}
+    if not cited:
+        return None
+    named = _named_cohorts(text, cohorts)
+    missing = sorted(named - cited)
+    if missing:
+        return (f"statement names {', '.join(missing)} but its cited records come from {', '.join(sorted(cited))}: "
+                f"the cohort in the text is not the cohort that was measured")
+    pooled = cfg.get("pooled_claim_pattern")
+    if pooled and len(cited) == 1 and re.search(pooled, text, re.I):
+        return f"pooled / meta-analysis scope claimed while citing a single cohort ({next(iter(cited))})"
     return None

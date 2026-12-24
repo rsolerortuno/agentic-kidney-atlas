@@ -143,3 +143,19 @@ discovery:
   require_replication: true
   require_purity_robust_tracks: [tumor, stroma]
   shortlist_per_track: {tumor: 12, stroma: 5, immune: 5}   # novel candidates that also get spatial and structure analysis
+
+verification:
+  # B13-M58 (2026-12-24): cohort-scope vocabulary, ported from the colitis atlas (M39 cohort_scope_mismatch).
+  # A statement that names a cohort must cite evidence measured in that cohort; a pooled / meta-analysis claim
+  # cannot rest on a single cohort. `source_markers` identify the cohort of a cited record from its `source`
+  # field (e.g. DATASET:CPTAC-CCRCC-RNA); `aliases` are the names a statement may use. The code carries no
+  # disease-specific cohort names: colitis and ccRCC differ only in this block.
+  cohort_scope:
+    cohorts:
+      CPTAC:
+        source_markers: ["CPTAC"]
+        aliases: ["CPTAC", "CPTAC-CCRCC", "CPTAC ccRCC"]
+      TCGA-KIRC:
+        source_markers: ["TCGA-KIRC", "TCGA"]
+        aliases: ["TCGA-KIRC", "TCGA KIRC", "TCGA", "KIRC"]
+    pooled_claim_pattern: "meta[-_ ]?analys(?:is|es)|pooled(?:\\s+\\d+-cohort)?\\s+estimate|pooled\\s+(?:log2\\s*FC|effect|change)"
