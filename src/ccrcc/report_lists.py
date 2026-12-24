@@ -97,6 +97,22 @@ def surface_view(pairs: list[tuple[str, str]]) -> dict:
                       "enriched": None if p is None else bool(p["vital_protein_enriched"])})
     ctrl1 = [{"gene": g, "call": ads.at[g, "surface_call"] if g in ads.index else None} for g in ("CA9", "CD70", "ENPP3")]
     calls = ads.surface_call.value_counts().to_dict()
+    ctrl2v2 = corrected_control2()
     return {"rows": rows, "n_surfaceome": int(len(surf)), "adc_candidates": int(len(ads)), "adc_calls": {k: int(v) for k, v in calls.items()}, "proteome_genes": int(len(npro)),
-            "proteome_enriched": int(npro.vital_protein_enriched.fillna(False).astype(bool).sum()), "organs": int(npro.vital_protein_detected.max()), "ctrl1": ctrl1, "ctrl2": ctrl2,
+            "proteome_enriched": int(npro.vital_protein_enriched.fillna(False).astype(bool).sum()), "organs": int(npro.vital_protein_detected.max()), "ctrl1": ctrl1, "ctrl2": ctrl2, "ctrl2v2": ctrl2v2,
             "ctrl2_enriched": sum(bool(c["enriched"]) for c in ctrl2)}
+
+
+CORRECTED_CONTROL2 = ("CPS1", "CYP2E1", "SFTPB", "TNNT2")      # liver, liver, lung, heart: pre-registered in evals/history.md (B14) before it was computed
+
+
+def corrected_control2(required: int = 3) -> dict:
+    """B14: a corrected control 2, designed after the original failed (plasma proteins as liver controls): at least `required` of four tissue-restricted, non-plasma proteins are tissue-enriched."""
+    d = pd.read_parquet(PROCESSED / "normal_proteome.parquet").drop_duplicates("gene").set_index("gene")
+    items = []
+    for g in CORRECTED_CONTROL2:
+        p = d.loc[g] if g in d.index else None
+        items.append({"gene": g, "ts_max": None if p is None else round(float(p["vital_protein_ts_max"]), 2), "tissue": None if p is None else p["vital_protein_ts_tissue"],
+                      "enriched": bool(p["vital_protein_enriched"]) if p is not None else False})
+    n = sum(i["enriched"] for i in items)
+    return {"items": items, "enriched": n, "required": required, "met": n >= required}
