@@ -311,3 +311,189 @@ downloaded and that only IMmotion150 had enough patients; both were out of date.
 moves the ADC ranks that verified sentences cite and needs an agent re-run: 68 proteins called "surface" by the
 surfaceome rule (TNFRSF4, IL20RB, SIGLEC8 ...) get a surface score of 0 in the ADC screen, which still uses its own
 older location rule.
+
+## 2026-12-24, B13-M61 pre-registration: pathway and transcription-factor activity in ccRCC (written before the layer is computed)
+Method: the colitis atlas module (`pathways.py`, M15) ported with the same parameters, which now live in `config.yaml`
+(`pathways`). PROGENy (14 pathways, top 500 target genes) and CollecTRI transcription-factor activity are estimated per
+sample with the univariate linear model (decoupler 2.3.1 `ulm`, `tmin` 5) on gene-centred expression, then tumour vs
+normal with Welch's t test, Benjamini-Hochberg across sources inside each cohort, and the number of cohorts with a
+significant change in the same direction. Inputs already on disk: CPTAC ccRCC RNA (tumour vs normal) and TCGA-KIRC RNA
+(tumour `-01` vs adjacent normal `-11`), re-keyed on current HGNC symbols. No new file enters `data/raw/`; the two
+networks are read from OmniPath through decoupler and their SHA-256 is recorded in the output.
+Positive controls, fixed here: a control is met when the activity is higher in tumour than in normal with BH-adjusted
+p < 0.05 in BOTH cohorts. (1) the transcription factors HIF1A and EPAS1 (both must be met); (2) the PROGENy pathway
+Hypoxia; (3) the PROGENy pathway VEGF (angiogenesis). Rationale: VHL is inactivated in more than 90 % of ccRCC, which
+stabilises HIF. If a control is not met the layer is reported as it came out and the author is asked before it is
+published; it is not tuned.
+Coverage, fixed here: for each cohort, the share of the atlas gene universe (`gene_universe.parquet`) present in the
+expression matrix given to the model must be at least 0.90. The share of network target genes found in the matrix is
+reported alongside.
+Not done here: loading the layer into `kg.sqlite` (frozen until B13-M70) and any use of it in a convergence stream.
+
+## 2026-12-24, B13-M62 pre-registration: ligand-receptor communication in ccRCC (written before the layer is computed)
+Method: the colitis atlas module (`pathways.communication`, M15) ported with the same parameters, now in `config.yaml`
+(`pathways.communication`). OmniPath ligand-receptor pairs reported by at least two resources, directed, with the receptor
+side annotated as a receptor in CellPhoneDB and the ligand side not (complexes use their least-expressed subunit). For
+every sender cell group, receiver cell group and pair: score = expression of the ligand in the sender x expression of the
+receptor in the receiver, kept only when both genes are expressed in at least 10 % of the cells involved and each group has
+at least 50 cells in that condition. Conditions: tumour vs adjacent normal (the 'interface' tissue is not used); the change
+is log2((tumour + 0.001) / (normal + 0.001)), as in colitis.
+Declared differences from colitis (not hidden): (1) the expression summary is the donor-averaged pseudobulk CPM already in
+`sc_celltype_expression.parquet`, divided by 100 to sit on the CP10K scale of colitis, instead of the mean CP10K per cell,
+because the cell-level matrix is not part of this milestone; (2) the condition axis is tumour / normal instead of inflamed /
+non-inflamed. The pair table `omnipath_ligrec.tsv` is the colitis file, copied unchanged (nothing is downloaded); it has no
+manifest entry in the colitis repository, so its sha256 and md5 are recorded in the output.
+Positive control, fixed here: the pair VEGFA -> KDR with sender 'RCC' (ccRCC tumour cell) and receiver 'Endothelial' must
+(a) pass the expression and cell-count filters with a positive tumour score, (b) have a higher score in tumour than in
+normal (log2 change > 0), and (c) rank within the top 5 % of all sender-receiver-pair combinations by tumour score. If it
+does not, the layer is reported as it came out and the author is asked; the threshold is not changed afterwards.
+Cell-type count rule, fixed here: every one of the 17 cell groups declared in `sc_summary.json` takes part in the tumour
+condition (as sender or receiver); any group left out by the 50-cell rule is listed.
+Not done here: loading into `kg.sqlite` (frozen until B13-M70).
+
+## 2026-12-24, B13-M65 pre-registration: the germline aetiology slot of ccRCC (written before any M65 estimate exists)
+Slot, stated so it cannot be confused with another: which protein or transcript causes the RISK OF DEVELOPING ccRCC (aetiology). It is a
+new slot. The somatic therapeutic-target slot keeps its classification `not_applicable_construct` for germline MR, and nothing in this
+milestone feeds the target ranking.
+Engine: `src/ccrcc/qtl_mr.py`, byte-identical to the colitis `src/ucatlas/qtl_mr.py` (sha256 7174fe0a905edacf...), which reproduces the v3
+colitis plasma, colon-tissue and gut-cell estimates exactly (maximum absolute difference 0.0). Everything disease-specific is in `config.yaml`
+(`qtl_mr`). Outcome: GCST90320058 (Purdue 2024, ccRCC, European, n = 752,817, GRCh38, SAIGE), the single file downloaded in this milestone;
+its md5 d570db0decf89e52566ac3d7d514fc48 is verified after download. Exposure layers: plasma pQTL (UKB-PPP, the extract the colitis atlas
+uses, copied unchanged), kidney-cortex gene eQTL, sQTL and tuQTL (GTEx v10) and circulating immune-cell single-cell eQTL (five projects).
+Corrections to the objective, from the Open Targets 26.09 study table (counted before any estimate): kidney-cortex GENE-level eQTL studies are
+851 (the 3,755 'eqtl' studies of the tissue include exon and transcript traits that colitis does not use); sQTL 2,689 and tuQTL 1,415. The colitis
+colon-tissue layer has 14,534 gene-level studies, so the power asymmetry of the tissue layer is about 17 to 1 in studies and 106 vs 497 in donors.
+The immune-cell layer selects 41,102 studies. Only the plasma layer can be built now: the other four need one streaming pass over the Open
+Targets credible_set parts (200 parts, 2.85 GB), which is not run without the author's approval.
+Positive controls, fixed here: TYMP (higher level lowers risk), UMOD (higher level raises risk), USP28 (lowers risk), the directions published
+by Sajal et al., JNCI Cancer Spectrum 2026 (UKB-PPP plasma proteins, 29,020 RCC cases). A control is recovered when the plasma-layer estimate has
+the published sign and p < 0.05 (three pre-specified genes, so no multiplicity correction). At least 2 of 3 must be recovered. Declared
+difference: that paper used the all-RCC GWAS (29,020 cases); this layer uses the ccRCC subtype GWAS, which has fewer cases, so power is lower.
+Negative control, fixed here: the genes without a documented drug in the two Block 12 re-identification panels (20 ccRCC + 20 colitis = 40
+distinct genes; the 60 of the objective counts the three re-identification cells). Among those with a plasma estimate, the number with
+p < 0.05 must not exceed chance (one-sided exact binomial test against 0.05, p > 0.05 means no systematic signal). The gene lists are
+private; only counts and a SHA-256 of the sorted list are reported. A genomic-inflation lambda of the layer is reported without a threshold.
+If a control is not met the result is reported as it came out and the author is asked; nothing is tuned.
+Reported next to every estimate, not in a footnote: the number of instruments, the outcome sample, and the power gap to the colitis layer.
+
+## 2026-12-24, B13-M66 record of the searches behind the ccRCC `unavailable_data` declarations
+Each declaration that says data are unavailable rests on a search made on this date; the queries and what they returned are kept here.
+Population-scale ccRCC survival or progression GWAS: GWAS Catalog REST API v2 `studies?disease_trait=` returned 12 studies for 'renal cell carcinoma' and
+9 for 'kidney cancer' (all susceptibility) and 0 for 'renal cell carcinoma survival' and 'renal cell carcinoma prognosis'. PubMed, 2022 onwards: 'renal cell
+carcinoma genome-wide association survival summary statistics' returned one article, Diekstra et al. 2022 (doi 10.3390/cancers14122838), a GWAS meta-analysis of
+progression-free and overall survival in 754 sunitinib-treated metastatic RCC patients; 'kidney cancer prognosis GWAS overall survival germline variants'
+returned one irrelevant colorectal-cancer article. An earlier web search of the same day found no public summary statistics. Correction of an earlier statement:
+a survival GWAS does exist, but it is small, drug-specific, absent from the catalog and without confirmed public summary statistics; it cannot support an MR of
+target validity. The slot is therefore declared unavailable, not absent.
+Kidney cell-type single-cell eQTL: the Open Targets 26.09 study table has 7 sceqtl projects and none is renal; PubMed 2024 onwards 'single nucleus kidney expression
+quantitative trait loci cell type chromatin accessibility' returned three articles: a tandem-repeat immune-cell sc-eQTL study (doi 10.1038/s41586-026-10438-2), a
+skeletal-muscle snRNA/snATAC study (10.1038/s41588-026-02786-6) and Loeb et al. 2024 (10.1038/s41588-024-01904-6), a kidney-function GWAS with single-cell ATAC
+regulatory elements and no eQTL. The announced snMultiome kidney resource was not confirmed as peer-reviewed.
+
+## 2026-12-24, B13-M67 pre-registration: independent replication cohorts for ccRCC (written before any cohort is downloaded or analysed)
+Aim: the ccRCC atlas replicates only in TCGA-KIRC; the colitis atlas replicates in ten cohorts. Add independent tumour-versus-normal cohorts that
+use the same differential method as the CPTAC layer (`omics.differential`: paired t test with at least 10 matched pairs, otherwise Welch's t test;
+Benjamini-Hochberg within a cohort).
+Accession checks done on 2026-12-24 from GEO metadata only (no expression data read):
+ accepted GSE53757 (ccRCC tissue against matched normal kidney, Affymetrix GPL570, 72 pairs); GSE40435 (Czech ccRCC, tumour and adjacent tissue, Illumina
+ HT-12 v4 GPL10558, 101 pairs); GSE105261 (9 normal, 9 primary ccRCC and 26 metastases, GPL10558: metastases excluded); GSE36895 (primary ccRCC, normal
+ kidney cortex and mouse tumorgrafts, GPL570: tumorgrafts excluded, classification from the sample annotation).
+ discarded GSE167573 (TFE3-translocation RCC, a different tumour type, not ccRCC); E-MTAB-1980 (101 ccRCC samples with no normal tissue, so no
+ tumour-versus-normal contrast, and a possible overlap with the Czech cohort GSE40435); ICGC ccRCC (access and portal status not confirmed).
+Inputs to download, public, with sizes measured by HEAD request: the four series matrices (32.8, 49.2, 11.3 and 22.9 MB) and the two platform annotation
+tables GPL570 (8.5 MB) and GPL10558 (7.3 MB), about 132 MB in total. Their URL, UTC date, size and sha256 go to reproducibility/block13_inputs.json.
+Probe to gene: the HGNC symbol of the platform annotation, the probe with the highest mean expression kept when several map to one gene, then re-keyed on
+current HGNC symbols like every other ccRCC layer. Sample classification (tumour / normal / excluded) is read from the GEO sample annotation, never from the
+expression values; if a cohort cannot be classified unambiguously it is dropped with the reason written.
+Positive control, fixed here: CA9 and NDUFA4L2 must be higher in tumour than in normal, with BH-adjusted p < 0.05, in EVERY accepted cohort. A cohort where
+a control fails is reported as failing; it is not removed to make the control pass.
+Requirement: at least 3 accepted independent cohorts. Independence is checked on accession, institution and platform; overlapping patients between public
+cohorts cannot be excluded from the metadata and this is stated.
+Per gene the layer reports the cohorts tested and the number with a same-direction significant change; whether it feeds convergence is decided under the
+v4 rule recorded above (B13-M64 / M70), not here.
+
+## 2026-12-24, B13-M68 pre-registration: mouse kidney phenotype for ccRCC (written before any MGI genotype is read)
+Method: the colitis module (`mouse_models.py`) ported with its rules intact and its disease-specific part moved to `config.yaml`
+(`mouse_phenotype`). Only genotypes that alter ONE gene are used (exactly one marker with a human ortholog; Cre and reporter transgenes have none,
+so conditional knockouts count; double mutants do not), so a phenotype is attributed to that gene. Inputs are the three MGI tables the colitis atlas
+already holds (HMD human orthologs, PhenoGenoMP genotype-phenotype, MP vocabulary), copied unchanged; nothing is downloaded.
+What the disease-specific part is: the set of Mammalian Phenotype terms. The vocabulary has no hierarchy file here, so the rule is on term NAMES, fixed
+now: a KIDNEY term is a name containing 'kidney', the word 'renal', 'nephr', 'glomerul' or 'podocyte' (names with 'adrenal' are excluded, and a bare
+'cyst' is not enough because it also matches thymus and inguinal cysts); a KIDNEY NEOPLASIA term is a kidney term whose name also contains neoplas, tumor,
+tumour, carcinoma, cancer or adenoma (by the vocabulary this is 'increased kidney tumor incidence', 'increased renal carcinoma incidence' and
+'increased renal cystadenoma incidence'). Per gene the layer reports the number of single-gene genotypes with a kidney term, with a kidney neoplasia term,
+and the most frequent terms.
+What it means and does not: a kidney phenotype of a mouse knockout is biology and safety evidence (the gene matters for kidney structure or function); it is
+not evidence that the gene is a ccRCC target, and most alleles are loss of function, so a kidney-tumour term says the gene restrains kidney tumours when lost.
+Positive control, fixed here: Vhl (human VHL) has at least one single-gene genotype with a kidney term. A second figure is reported without a threshold:
+the share of genes with an MGI ortholog that have any kidney phenotype.
+Not done here: loading into `kg.sqlite` (frozen until B13-M70). The MCP tool answers from the graph; until M70 it says the layer is built and not yet loaded
+and returns no citable evidence_id, because a record absent from the graph cannot be cited.
+
+## 2026-12-24, B13-M65 pre-registration (second part): kidney-cortex eQTL, sQTL, tuQTL and circulating immune-cell sc-eQTL for the ccRCC aetiology slot (written before any estimate exists)
+Layers (same engine as colitis, sha256 7174fe0a905edacf..., same outcome GCST90320058 and same rules): `kidney_tissue_eqtl` (851 gene-level studies, GTEx v10 kidney cortex, 106
+donors), `kidney_tissue_sqtl` (2,689), `kidney_tissue_tuqtl` (1,415) and `immune_cell` (41,102 studies from Cytoimmgen, OneK1K, Nathan 2022, Perez 2022 and Randolph 2021; circulating
+immune cells, not the tumour microenvironment, and several are in vitro stimulation conditions). Their extracts come from the single Open Targets pass approved by the author.
+Controls, fixed here, all structural because the kidney layers are under-powered by construction (about 17 to 1 below colon in gene-level studies):
+ K1, published controls. For every new layer the estimates of TYMP, UMOD and USP28 are reported wherever they exist, with no pass or fail threshold: a gene absent from an
+ 851-study layer, or diluted by the Bonferroni factor of a cell layer, is not a failure of the layer.
+ K2, consistency with the plasma layer (kidney_tissue_eqtl and immune_cell only, because an eQTL and a pQTL of one gene should usually agree in sign). Among the genes with an
+ estimate in both the layer and the plasma layer and p < 0.05 in at least one, the share with the same sign exceeds 50 % (one-sided exact binomial, p < 0.05). It needs at
+ least 10 such genes; with fewer it is "not testable", reported as such and not counted as a pass.
+ K3, overlap with expression (kidney_tissue_sqtl and kidney_tissue_tuqtl): the genes significant at q < 0.05 are over-represented among those significant in kidney_tissue_eqtl
+ (one-sided Fisher, p < 0.05), judged only when each table has at least 5 significant genes; otherwise "not testable".
+Reported without a threshold next to every result: genes tested, genes at q < 0.05, colocalising genes, lambda, the number of studies and donors, and the colitis counterpart.
+The somatic target slot is untouched: nothing in these layers feeds the target ranking. If a control is not met the result is reported as it came out and the author is asked.
+
+## 2026-12-24, B13-M70 recall@100 as a range where a block of tied genes straddles the cut (`evals/block13/m70_recall_ties_ccrcc.json`)
+`outcomes.metrics` breaks ties with one random draw (seed 4), and the two binary tractability baselines add a fixed 1e-9 noise; wherever a tie block straddles rank 100 the published
+recall@100 is one draw out of a range. `outcomes.tie_range` states that range exactly: the least and the most favourable order of the tied genes, and the expected value and 95 % interval
+under a uniform random order (hypergeometric). `evals/results.json` is not rewritten (it is a Block 8 artifact); the published figure, with the date of its file, sits next to the range.
+Result as it came out. The current code reproduces every published recall@100 (so v3 is reproducible), and every published figure lies inside its range.
+- The objective of Block 13 named the published **1 of 75** as a tie artifact. It is not: that ranking (`convergence v3 without literature/tractability`) has a unique score at rank 100
+  (tie of size 1), so 1 of 75 is exact.
+- The tie artifact is in the **binary tractability baselines**, 7 of the 24 rankings in all: `predicted tractability alone` (5,301 genes tied at the cut, 72 of the 75 clinical targets inside the
+  tie, published 0 of 75) has a possible range of 0 to 72 and an expected value of 1.4 of 75 (1.8 %; 95 % interval 0 to 5.3 %); `predicted tractability without ligand history, alone`
+  (3,968 tied genes) has range 0 to 53 and expected 1.8 %. The same two rankings are tied in the temporal holdout (5,235 and 3,917 genes) and in the 33 CLEAR-CODE34 biomarkers.
+  `target profile without tractability` has a tie of 2 genes at the cut in the temporal holdout, and both orders give the same count.
+- Reading: the sentence that tractability alone recovers none of the clinical targets at rank 100 rests on one draw; the honest sentence is that, tied as they are, the 5,301 predicted-tractable
+  genes give about 1 to 2 of 75 at rank 100 by chance with a possible range of 0 to 72, so the binary baseline says nothing about ordering. No weight, no gold set and no published figure changed.
+
+## 2026-12-24, B13-M70 pre-registration: ccRCC convergence v4 (written and committed before any v4 ranking is computed)
+Decision taken by default, after the author asked to continue to the end ("sigue hasta terminar todo paso a paso") and reversible: option A of the M64 / M70 proposal above. The author did not choose
+between A and B. If B was meant, it is a new pre-registration, not an edit of this one.
+- Colitis: v4 equals v3 (Mendelian randomisation, surfaceome and normal-tissue proteome are evidence for the agents, not streams). Measured by recomputation in commit 962975e (top 100 identical,
+  16 of 16 pre-registered targets still in their pools, `kg.sqlite` CA780631... unchanged at that point).
+- ccRCC: only the `replication` component changes. v3: |TCGA log2FC| / cap x (TCGA padj < 0.05 and the sign of the CPTAC reference). v4: among TCGA-KIRC and the four accepted GEO cohorts
+  (GSE53757, GSE40435, GSE36895, GSE105261), the share of the cohorts in which the gene was measured that show padj < 0.05 with the sign of the same CPTAC reference as v3 (RNA if significant,
+  else protein; no reference gives 0). The denominator is the cohorts that measured the gene, because 6,534 genes are measured by only two of the four GEO cohorts (platform coverage) and a fixed
+  denominator would punish coverage; at least 2 measuring cohorts are needed, else 0. The magnitude factor of v3 is dropped: the proposal says "the share".
+- Weights: none is changed. The stream weights (omics 2.0, cnv 0.5, literature 1.0, genetics 2.0, tractability 0.5, dependency 1.0, replication 1.0), the omics layer weights and the profile weights
+  (including replication 1.5 in the biomarker profile) are pinned in `config.yaml` (`convergence_v4.v3_weights_sha256`, 3860a01a4900cbfb5c4f019dc3bd32162e93f2d1863bf579786e6eefababf2d9) and a test compares them. `c_replication` replaces v3's in
+  every place that uses it (the convergence and the profiles), because it is one component.
+- What will be reported, whatever comes out: v3 and v4 side by side; overlap of the top 25 and top 100; the rank displacement of the genes the published report prioritises; Spearman correlation;
+  the outcome benchmark under v4 with the tie-aware recall. If v4 is worse on a benchmark, that is what is written. No weight and no definition is tuned afterwards.
+- The v3 ranking stays the headline of the published report (the agents interpreted it); v4 is shown beside it.
+
+## 2026-12-24, B13-M70 result: ccRCC convergence v4 against v3 (`evals/block13/m70_convergence_v4_ccrcc.json`, computed after the pre-registration commit 72e00c9)
+Checks first: the pinned weights are unchanged (sha256 3860a01a...), and v3 recomputed with the current code reproduces the published run `runs/2026-11-03` exactly (top 100, same genes, same order,
+largest score difference 0.0). Nothing in `runs/` and nothing in `evals/results.json` was written.
+- The replication component: 3,580 genes are positive in v3 and 4,082 in v4; 15,079 genes have share 0. No gene agrees in all five cohorts, because GSE105261 (9 against 8) has no gene at
+  BH p < 0.05: a gene measured there cannot exceed 0.8, and the 34 genes at 1.0 are genes that platform does not measure. This is a consequence of the pre-registered definition, written here, not corrected.
+- Displacement: Spearman 0.993 over the 19,161 genes of the convergence; the top 25 share 20 genes and the top 100 share 80. Entered the top 25: ACY1, AGMAT, DDC, EPAS1, PFKP. Left it: CASR, SLC12A1,
+  SLC16A3, SLC47A2, SLC6A19. CA9, COXFA4L2, ALDOB and CD70 keep ranks 1 to 4. The target profile does not use replication and is identical (0 genes changed); the biomarker profile changes for 4,086 genes
+  (Spearman 0.98).
+- Outcome benchmark, v3 to v4 (AUROC, recall@100, median rank) on the 75 clinical targets: convergence 0.886, 4 of 75, 2442 to 0.858, 5 of 75, 3690; convergence without literature and tractability 0.696, 1 of 75,
+  4416 to 0.690, 2 of 75, 4702; biomarker profile 0.685 to 0.682, recall unchanged, median rank 5296 to 5432. Temporal holdout, convergence: AUROC 0.861 to 0.817, recall@100 0 of 6 to 1 of 6.
+- Reading: **v4 does not improve the benchmark.** AUROC and median rank are worse in every ranking that uses replication; recall@100 gains one gene in two rankings, which with 75 targets is not a signal.
+  Dropping the magnitude of v3 and counting cohorts costs discrimination (2,350 genes share the value 0.8). v3 therefore stays the headline ranking, as pre-registered, and v4 is reported beside it.
+  No weight and no definition was changed after seeing this.
+
+## 2026-12-24, B13 closure of the ccRCC atlas (what entered, what did not pass, what is still open)
+State at this date: local branches only, nothing pushed; the published run `2026-11-03` and its graph `70AA58EE...` are untouched and kept beside v4.
+- **Entered, with its control:** pathway and TF activity (met), ligand-receptor communication (NOT met), germline aetiology with five exposures (plasma NOT met, K2 NOT met twice, K3 not testable twice),
+  four replication cohorts (met in 3 of 4), mouse kidney phenotype (met), the cohort-scope check in the verifier (met).
+- **v4:** replication component only; v3 reproduced exactly; the benchmark is not better (AUROC 0.886 to 0.858), so v3 stays the headline. The objective's premise that the published 1 of 75 was a tie artifact was checked and is
+  not right for that ranking; the artifact is in the binary tractability baselines (see the section above).
+- **Open, for the author:** the push and the pruning of `origin` branches (10 now, the objective asks for fewer than 5); the Block 12 commit `98a8bbc` (README and licence proposal) lives only on the stale local `main` line and is superseded by `12a4b46`;
+  `reproducibility.py` still reports the Block 13 inputs as unlisted and `config.yaml`, `uv.lock` and `raw/manifest.json` as changed, by design, until a v4 inventory replaces the frozen one.

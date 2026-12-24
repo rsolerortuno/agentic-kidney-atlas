@@ -1,0 +1,918 @@
+{
+  "milestone": "B13-M65",
+  "date": "2026-12-24",
+  "atlas": "ccrcc",
+  "preregistered_in": "evals/history.md (this repository), commit fd1395c, before any estimate existed",
+  "slot": "germline aetiology (risk of developing ccRCC); NOT the somatic therapeutic-target slot",
+  "engine_sha256": "7174fe0a905edacf0ee0b6dd4ba7079a2a0135b38d7f38c2b9df0a4c7431cae0",
+  "outcome": {
+    "name": "clear cell renal cell carcinoma (Purdue 2024, GCST90320058; European, GRCh38, SAIGE)",
+    "md5": "d570db0decf89e52566ac3d7d514fc48",
+    "n_total": 752817,
+    "n_cases": 14627,
+    "n_controls": 738190,
+    "variants": 13682870,
+    "variants_with_the_full_sample": 7328662,
+    "source": "maximum of the per-variant n_samples and n_cases columns of the GWAS file (the study table and the catalog do not give the split)"
+  },
+  "layers": {
+    "plasma": {
+      "status": "ok",
+      "exposure_kind": "plasma pQTL (UKB-PPP, Olink)",
+      "studies_selected": 2953,
+      "credible_sets": 13581,
+      "instruments_used": 8752,
+      "genes_tested": 1705,
+      "significant_q05": 14,
+      "colocalising": 3,
+      "lambda_inflation": 1.327,
+      "top": [
+        {
+          "gene": "APOBR",
+          "or_per_sd": 0.929,
+          "p": 5.43e-08,
+          "q": 4.67e-05,
+          "n_instruments": 11,
+          "colocalises": false
+        },
+        {
+          "gene": "TYMP",
+          "or_per_sd": 0.415,
+          "p": 7.25e-08,
+          "q": 4.67e-05,
+          "n_instruments": 4,
+          "colocalises": true
+        },
+        {
+          "gene": "CRELD1",
+          "or_per_sd": 1.187,
+          "p": 8.21e-08,
+          "q": 4.67e-05,
+          "n_instruments": 4,
+          "colocalises": false
+        },
+        {
+          "gene": "PIGR",
+          "or_per_sd": 0.359,
+          "p": 5.74e-07,
+          "q": 0.000245,
+          "n_instruments": 3,
+          "colocalises": true
+        },
+        {
+          "gene": "F2",
+          "or_per_sd": 0.584,
+          "p": 1.44e-06,
+          "q": 0.000491,
+          "n_instruments": 14,
+          "colocalises": false
+        },
+        {
+          "gene": "LRP11",
+          "or_per_sd": 0.716,
+          "p": 1.97e-06,
+          "q": 0.000559,
+          "n_instruments": 9,
+          "colocalises": false
+        },
+        {
+          "gene": "CD70",
+          "or_per_sd": 0.786,
+          "p": 8.11e-06,
+          "q": 0.00198,
+          "n_instruments": 4,
+          "colocalises": false
+        },
+        {
+          "gene": "TNFRSF10B",
+          "or_per_sd": 0.755,
+          "p": 1.55e-05,
+          "q": 0.00331,
+          "n_instruments": 5,
+          "colocalises": true
+        },
+        {
+          "gene": "HEG1",
+          "or_per_sd": 1.597,
+          "p": 0.000135,
+          "q": 0.0257,
+          "n_instruments": 4,
+          "colocalises": false
+        },
+        {
+          "gene": "NID1",
+          "or_per_sd": 1.853,
+          "p": 0.000166,
+          "q": 0.0283,
+          "n_instruments": 5,
+          "colocalises": false
+        },
+        {
+          "gene": "PRSS8",
+          "or_per_sd": 1.696,
+          "p": 0.000212,
+          "q": 0.0328,
+          "n_instruments": 2,
+          "colocalises": false
+        },
+        {
+          "gene": "CHMP1A",
+          "or_per_sd": 2.256,
+          "p": 0.00032,
+          "q": 0.0422,
+          "n_instruments": 2,
+          "colocalises": false
+        },
+        {
+          "gene": "LBP",
+          "or_per_sd": 2.278,
+          "p": 0.000321,
+          "q": 0.0422,
+          "n_instruments": 9,
+          "colocalises": false
+        },
+        {
+          "gene": "CDA",
+          "or_per_sd": 1.141,
+          "p": 0.000389,
+          "q": 0.0474,
+          "n_instruments": 7,
+          "colocalises": false
+        },
+        {
+          "gene": "TYRO3",
+          "or_per_sd": 1.113,
+          "p": 0.000487,
+          "q": 0.0554,
+          "n_instruments": 29,
+          "colocalises": null
+        }
+      ]
+    },
+    "kidney_tissue_eqtl": {
+      "status": "ok",
+      "exposure_kind": "kidney cortex eQTL (GTEx v10, 106 donors)",
+      "studies_selected": 851,
+      "credible_sets": 770,
+      "instruments_used": 579,
+      "genes_tested": 571,
+      "significant_q05": 10,
+      "colocalising": 2,
+      "lambda_inflation": 1.36,
+      "top": [
+        {
+          "gene": "HEATR3",
+          "or_per_sd": 1.137,
+          "p": 1.51e-09,
+          "q": 8.61e-07,
+          "n_instruments": 1,
+          "colocalises": true
+        },
+        {
+          "gene": "CASP9",
+          "or_per_sd": 0.881,
+          "p": 4.89e-08,
+          "q": 1.4e-05,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "PGAP3",
+          "or_per_sd": 0.872,
+          "p": 5.36e-06,
+          "q": 0.000789,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "PPIL3",
+          "or_per_sd": 1.092,
+          "p": 6.81e-06,
+          "q": 0.000789,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "GPR17",
+          "or_per_sd": 1.064,
+          "p": 6.91e-06,
+          "q": 0.000789,
+          "n_instruments": 2,
+          "colocalises": true
+        },
+        {
+          "gene": "LINC02166",
+          "or_per_sd": 0.888,
+          "p": 0.000142,
+          "q": 0.0135,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "MAFTRR",
+          "or_per_sd": 0.921,
+          "p": 0.000231,
+          "q": 0.0178,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "TMEM163",
+          "or_per_sd": 1.065,
+          "p": 0.00025,
+          "q": 0.0178,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "ATP6V1E2",
+          "or_per_sd": 1.103,
+          "p": 0.000383,
+          "q": 0.0243,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "ZNF606-AS1",
+          "or_per_sd": 1.085,
+          "p": 0.000519,
+          "q": 0.0296,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "AMH",
+          "or_per_sd": 1.05,
+          "p": 0.00119,
+          "q": 0.0618,
+          "n_instruments": 1,
+          "colocalises": null
+        },
+        {
+          "gene": "RFT1",
+          "or_per_sd": 0.922,
+          "p": 0.00134,
+          "q": 0.0637,
+          "n_instruments": 1,
+          "colocalises": null
+        },
+        {
+          "gene": "ZSCAN21",
+          "or_per_sd": 0.931,
+          "p": 0.00178,
+          "q": 0.0783,
+          "n_instruments": 1,
+          "colocalises": null
+        },
+        {
+          "gene": "RPS26",
+          "or_per_sd": 0.968,
+          "p": 0.00212,
+          "q": 0.0863,
+          "n_instruments": 1,
+          "colocalises": null
+        },
+        {
+          "gene": "POLI",
+          "or_per_sd": 0.894,
+          "p": 0.0025,
+          "q": 0.0952,
+          "n_instruments": 1,
+          "colocalises": null
+        }
+      ]
+    },
+    "kidney_tissue_sqtl": {
+      "status": "ok",
+      "exposure_kind": "kidney cortex sQTL (GTEx v10)",
+      "studies_selected": 2689,
+      "credible_sets": 2233,
+      "instruments_used": 1684,
+      "genes_tested": 874,
+      "significant_q05": 21,
+      "colocalising": 2,
+      "lambda_inflation": 1.297,
+      "top": [
+        {
+          "gene": "PMF1-BGLAP",
+          "or_per_sd": 1.117,
+          "p": 1.2e-18,
+          "q": 1.04e-15,
+          "n_instruments": 1,
+          "colocalises": true
+        },
+        {
+          "gene": "IRF5",
+          "or_per_sd": 0.89,
+          "p": 9.14e-12,
+          "q": 4e-09,
+          "n_instruments": 1,
+          "colocalises": true
+        },
+        {
+          "gene": "AKT1",
+          "or_per_sd": 1.194,
+          "p": 1.58e-10,
+          "q": 4.08e-08,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "CRELD1",
+          "or_per_sd": 0.895,
+          "p": 1.87e-10,
+          "q": 4.08e-08,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "RPL14",
+          "or_per_sd": 0.887,
+          "p": 1.09e-08,
+          "q": 1.91e-06,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "STARD3",
+          "or_per_sd": 1.079,
+          "p": 5.36e-06,
+          "q": 0.000781,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "CFLAR",
+          "or_per_sd": 1.078,
+          "p": 1.37e-05,
+          "q": 0.00171,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "PGAP3",
+          "or_per_sd": 0.931,
+          "p": 1.61e-05,
+          "q": 0.00176,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "PPIL3",
+          "or_per_sd": 0.939,
+          "p": 5.76e-05,
+          "q": 0.0056,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "ATXN2L",
+          "or_per_sd": 0.953,
+          "p": 8.05e-05,
+          "q": 0.00704,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "EIF3C",
+          "or_per_sd": 1.06,
+          "p": 0.000114,
+          "q": 0.00909,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "LINC02532",
+          "or_per_sd": 0.935,
+          "p": 0.000192,
+          "q": 0.014,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "NXF1",
+          "or_per_sd": 0.947,
+          "p": 0.000531,
+          "q": 0.0317,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "NSUN5P1",
+          "or_per_sd": 0.952,
+          "p": 0.000549,
+          "q": 0.0317,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "NDUFAF8",
+          "or_per_sd": 1.042,
+          "p": 0.000556,
+          "q": 0.0317,
+          "n_instruments": 1,
+          "colocalises": false
+        }
+      ]
+    },
+    "kidney_tissue_tuqtl": {
+      "status": "ok",
+      "exposure_kind": "kidney cortex tuQTL (GTEx v10)",
+      "studies_selected": 1415,
+      "credible_sets": 1064,
+      "instruments_used": 841,
+      "genes_tested": 717,
+      "significant_q05": 9,
+      "colocalising": 3,
+      "lambda_inflation": 1.391,
+      "top": [
+        {
+          "gene": "PMF1-BGLAP",
+          "or_per_sd": 1.122,
+          "p": 1.2e-18,
+          "q": 4.29e-16,
+          "n_instruments": 1,
+          "colocalises": true
+        },
+        {
+          "gene": "PMF1",
+          "or_per_sd": 1.121,
+          "p": 1.2e-18,
+          "q": 4.29e-16,
+          "n_instruments": 1,
+          "colocalises": true
+        },
+        {
+          "gene": "RPL14",
+          "or_per_sd": 1.121,
+          "p": 7.72e-09,
+          "q": 1.84e-06,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "IRF5",
+          "or_per_sd": 0.942,
+          "p": 7.85e-07,
+          "q": 0.000141,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "GCAT",
+          "or_per_sd": 1.07,
+          "p": 6.6e-06,
+          "q": 0.000814,
+          "n_instruments": 1,
+          "colocalises": true
+        },
+        {
+          "gene": "PPIL3",
+          "or_per_sd": 0.935,
+          "p": 6.81e-06,
+          "q": 0.000814,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "EIF3C",
+          "or_per_sd": 0.939,
+          "p": 0.000114,
+          "q": 0.0117,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "NXF1",
+          "or_per_sd": 1.066,
+          "p": 0.00033,
+          "q": 0.0296,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "NDUFAF8",
+          "or_per_sd": 0.96,
+          "p": 0.000556,
+          "q": 0.0443,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "ARPC5L",
+          "or_per_sd": 1.069,
+          "p": 0.000977,
+          "q": 0.07,
+          "n_instruments": 1,
+          "colocalises": null
+        },
+        {
+          "gene": "CCT3",
+          "or_per_sd": 0.939,
+          "p": 0.00108,
+          "q": 0.0701,
+          "n_instruments": 1,
+          "colocalises": null
+        },
+        {
+          "gene": "RPS26",
+          "or_per_sd": 1.091,
+          "p": 0.00212,
+          "q": 0.124,
+          "n_instruments": 1,
+          "colocalises": null
+        },
+        {
+          "gene": "SPATA33",
+          "or_per_sd": 0.928,
+          "p": 0.00226,
+          "q": 0.124,
+          "n_instruments": 1,
+          "colocalises": null
+        },
+        {
+          "gene": "RFT1",
+          "or_per_sd": 0.924,
+          "p": 0.00255,
+          "q": 0.131,
+          "n_instruments": 1,
+          "colocalises": null
+        },
+        {
+          "gene": "GAK",
+          "or_per_sd": 1.053,
+          "p": 0.00377,
+          "q": 0.18,
+          "n_instruments": 1,
+          "colocalises": null
+        }
+      ]
+    },
+    "immune_cell": {
+      "status": "ok",
+      "exposure_kind": "circulating immune-cell single-cell eQTL",
+      "studies_selected": 41102,
+      "credible_sets": 38477,
+      "instruments_used": 23353,
+      "genes_tested": 4297,
+      "significant_q05": 19,
+      "colocalising": 11,
+      "lambda_inflation": 1.562,
+      "top": [
+        {
+          "gene": "IRF5",
+          "or_per_sd": 0.866,
+          "p": 2.2e-12,
+          "q": 9.44e-09,
+          "n_instruments": 1,
+          "colocalises": true
+        },
+        {
+          "gene": "DCAF4",
+          "or_per_sd": 1.406,
+          "p": 1.8e-11,
+          "q": 3.87e-08,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "FANCD2OS",
+          "or_per_sd": 0.811,
+          "p": 6.29e-11,
+          "q": 9.02e-08,
+          "n_instruments": 1,
+          "colocalises": true
+        },
+        {
+          "gene": "LIMS2",
+          "or_per_sd": 1.341,
+          "p": 2.5e-10,
+          "q": 2.68e-07,
+          "n_instruments": 1,
+          "colocalises": true
+        },
+        {
+          "gene": "SIVA1",
+          "or_per_sd": 1.925,
+          "p": 4.51e-10,
+          "q": 3.87e-07,
+          "n_instruments": 1,
+          "colocalises": true
+        },
+        {
+          "gene": "DNAJC16",
+          "or_per_sd": 0.765,
+          "p": 3e-09,
+          "q": 1.93e-06,
+          "n_instruments": 1,
+          "colocalises": true
+        },
+        {
+          "gene": "RPL14",
+          "or_per_sd": 0.794,
+          "p": 3.14e-09,
+          "q": 1.93e-06,
+          "n_instruments": 1,
+          "colocalises": true
+        },
+        {
+          "gene": "CRELD1",
+          "or_per_sd": 1.159,
+          "p": 5.82e-09,
+          "q": 3.13e-06,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "AGMAT",
+          "or_per_sd": 0.76,
+          "p": 6.54e-08,
+          "q": 3.12e-05,
+          "n_instruments": 1,
+          "colocalises": true
+        },
+        {
+          "gene": "STMN3",
+          "or_per_sd": 1.113,
+          "p": 1.69e-07,
+          "q": 7.28e-05,
+          "n_instruments": 1,
+          "colocalises": true
+        },
+        {
+          "gene": "MYO7B",
+          "or_per_sd": 1.145,
+          "p": 1.56e-06,
+          "q": 0.00061,
+          "n_instruments": 1,
+          "colocalises": true
+        },
+        {
+          "gene": "MAP2K1",
+          "or_per_sd": 0.82,
+          "p": 2.12e-06,
+          "q": 0.00076,
+          "n_instruments": 1,
+          "colocalises": true
+        },
+        {
+          "gene": "BRK1",
+          "or_per_sd": 0.709,
+          "p": 1.34e-05,
+          "q": 0.00444,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "MAD1L1",
+          "or_per_sd": 1.212,
+          "p": 2.71e-05,
+          "q": 0.00832,
+          "n_instruments": 1,
+          "colocalises": false
+        },
+        {
+          "gene": "SGO1-AS1",
+          "or_per_sd": 1.075,
+          "p": 4.61e-05,
+          "q": 0.0132,
+          "n_instruments": 2,
+          "colocalises": false
+        }
+      ]
+    }
+  },
+  "power_vs_colitis": {
+    "outcome_cases": {
+      "ccrcc": 14627,
+      "colitis_de_lange_2017": {
+        "nSamples": 45975,
+        "nCases": 12366,
+        "nControls": 33609
+      },
+      "paper_of_the_positive_controls": 29020,
+      "note": "the positive controls come from an all-RCC GWAS (29,020 cases); this layer uses the ccRCC subtype (14,627 cases), about half"
+    },
+    "plasma_proteins_tested": {
+      "ccrcc": 1705,
+      "colitis": 1693,
+      "note": "same UKB-PPP extract and the same engine; the number of proteins with an instrument in the outcome differs by outcome coverage"
+    },
+    "tissue_donors": {
+      "kidney_cortex_gtex_v10": 106,
+      "colon_gtex_v10": 497,
+      "colon_cedar": 286
+    },
+    "gene_level_studies_in_the_tissue_layer": {
+      "ccrcc_kidney_cortex_eqtl_sqtl_tuqtl": {
+        "kidney_tissue_eqtl": 851,
+        "kidney_tissue_sqtl": 2689,
+        "kidney_tissue_tuqtl": 1415
+      },
+      "colitis_colon_eqtl_sqtl_tuqtl": {
+        "eqtl": 14534,
+        "sqtl": 31891,
+        "tuqtl": 16313
+      }
+    },
+    "reading": "the tissue layers of ccRCC are under-powered relative to colitis (about 17 to 1 in gene-level eQTL studies), so fewer instruments and less significance are expected and must not be read as absence of causal genes"
+  },
+  "controls_new_layers": {
+    "K1_published_genes_reported_without_threshold": {
+      "kidney_tissue_eqtl": [
+        {
+          "gene": "TYMP",
+          "published_direction": -1,
+          "estimate": false,
+          "recovered": false
+        },
+        {
+          "gene": "UMOD",
+          "published_direction": 1,
+          "estimate": false,
+          "recovered": false
+        },
+        {
+          "gene": "USP28",
+          "published_direction": -1,
+          "estimate": false,
+          "recovered": false
+        }
+      ],
+      "kidney_tissue_sqtl": [
+        {
+          "gene": "TYMP",
+          "published_direction": -1,
+          "estimate": false,
+          "recovered": false
+        },
+        {
+          "gene": "UMOD",
+          "published_direction": 1,
+          "estimate": true,
+          "n_instruments": 1,
+          "method": "Wald ratio",
+          "beta": 0.0689,
+          "se": 0.0204,
+          "or_per_sd": 1.071,
+          "p": 0.000726,
+          "q": 0.0353,
+          "same_direction": true,
+          "recovered": true
+        },
+        {
+          "gene": "USP28",
+          "published_direction": -1,
+          "estimate": false,
+          "recovered": false
+        }
+      ],
+      "kidney_tissue_tuqtl": [
+        {
+          "gene": "TYMP",
+          "published_direction": -1,
+          "estimate": false,
+          "recovered": false
+        },
+        {
+          "gene": "UMOD",
+          "published_direction": 1,
+          "estimate": false,
+          "recovered": false
+        },
+        {
+          "gene": "USP28",
+          "published_direction": -1,
+          "estimate": false,
+          "recovered": false
+        }
+      ],
+      "immune_cell": [
+        {
+          "gene": "TYMP",
+          "published_direction": -1,
+          "estimate": true,
+          "n_instruments": 1,
+          "method": "Wald ratio",
+          "beta": -0.1092,
+          "se": 0.0275,
+          "or_per_sd": 0.897,
+          "p": 0.000732,
+          "q": 0.121,
+          "same_direction": true,
+          "recovered": true
+        },
+        {
+          "gene": "UMOD",
+          "published_direction": 1,
+          "estimate": false,
+          "recovered": false
+        },
+        {
+          "gene": "USP28",
+          "published_direction": -1,
+          "estimate": false,
+          "recovered": false
+        }
+      ]
+    },
+    "K2_sign_agreement_with_plasma": {
+      "kidney_tissue_eqtl": {
+        "genes_considered": 11,
+        "same_sign": 7,
+        "share": 0.636,
+        "p_one_sided": 0.274,
+        "testable": true,
+        "met": false
+      },
+      "immune_cell": {
+        "genes_considered": 56,
+        "same_sign": 32,
+        "share": 0.571,
+        "p_one_sided": 0.175,
+        "testable": true,
+        "met": false
+      }
+    },
+    "K3_splicing_overlaps_expression": {
+      "kidney_tissue_sqtl": {
+        "genes_tested_in_both": 126,
+        "significant_in_a": 2,
+        "significant_in_b": 4,
+        "significant_in_both": 2,
+        "testable": false,
+        "met": null,
+        "reason": "fewer than 5 significant genes in one of the tables"
+      },
+      "kidney_tissue_tuqtl": {
+        "genes_tested_in_both": 106,
+        "significant_in_a": 1,
+        "significant_in_b": 1,
+        "significant_in_both": 1,
+        "testable": false,
+        "met": null,
+        "reason": "fewer than 5 significant genes in one of the tables"
+      }
+    },
+    "judged": 2,
+    "not_testable": [
+      "K3_splicing_overlaps_expression:kidney_tissue_sqtl",
+      "K3_splicing_overlaps_expression:kidney_tissue_tuqtl"
+    ],
+    "every_judged_control_met": false
+  },
+  "controls": {
+    "positive": {
+      "items": [
+        {
+          "gene": "TYMP",
+          "published_direction": -1,
+          "estimate": true,
+          "n_instruments": 4,
+          "method": "IVW",
+          "beta": -0.8799,
+          "se": 0.1634,
+          "or_per_sd": 0.415,
+          "p": 7.25e-08,
+          "q": 4.67e-05,
+          "same_direction": true,
+          "recovered": true
+        },
+        {
+          "gene": "UMOD",
+          "published_direction": 1,
+          "estimate": true,
+          "n_instruments": 10,
+          "method": "IVW",
+          "beta": 0.0342,
+          "se": 0.0556,
+          "or_per_sd": 1.035,
+          "p": 0.538,
+          "q": 0.897,
+          "same_direction": true,
+          "recovered": false
+        },
+        {
+          "gene": "USP28",
+          "published_direction": -1,
+          "estimate": false,
+          "recovered": false
+        }
+      ],
+      "recovered": 1,
+      "required": 2,
+      "met": false
+    },
+    "negative": {
+      "genes_in_panel": 40,
+      "with_an_estimate": 5,
+      "p_below_alpha": 1,
+      "expected_by_chance": 0.25,
+      "binomial_p_one_sided": 0.2262,
+      "no_systematic_signal": true,
+      "panel_genes": 40,
+      "panel_files_found": 2,
+      "panel_sha256": "be4cf9273e9438488888e2b56efa95b3cbf8e135395a0c424aa13a982ac1b1a8"
+    }
+  }
+}

@@ -24,6 +24,24 @@ Spec: [OBJETIVO.md](OBJETIVO.md). A milestone is closed only when its check pass
 | M15 Unified update (maintenance + new analyses + report redesign) | passed | Treatment response (IMmotion150, Choueiri 2016; both published signatures reproduce), genetic and ccA/ccB subtypes (ccB HR 2.30 in TCGA), ADC suitability, immune profile, second single-cell dataset (Zhang 2021), disambiguated literature counts and ChEMBL chemical matter in discovery (58 first-in-class), selective dependency needs 3 lines (post-hoc, logged). Report: light matte page, a ? button on every panel, plain-language text, Tissue viewer with H&E. Headless `/informe`: 97 statements, 0 unsupported, 0 stale; replicates 101 and 97 statements, 0 unsupported; Jaccard 0.84. Report valid (429 claims, 1,570 evidence ids). `uv run pytest`: 95 passed. Not done: confirmatory-cohort replication (PDC returned 503), pocket-score extension, agent narration of the new tabs |
 | M16 Closing the gaps (confirmatory cohort, fifth agent, independent repeats, explanatory report) | passed | Confirmatory CPTAC cohort from the PDC (PDC000411 supplementary matrices): 79 % of discovery protein changes and 73 % of phosphosite changes replicate (rho 0.89 and 0.83); HK2 does not replicate, CA9 is not testable. New `agente-aplicado` (treatment, subtypes, ADC, immune, cell and confirmatory replication) with 6 new MCP tools and 6 new evidence types loaded by `kg_applied.py`. Repeat runs are independent: the run folder is cleaned at the start and `.mcp.json` passes `CCRCC_RUN_DIR` to the tool servers. Headless `/informe`: 118 statements, 0 unsupported, 0 stale; repeats 127 and 128; Jaccard 0.94, identical top four. Report: real Overview with guided tour and glossary, plain-words intro on every tab, help text on every panel. `uv run pytest`: 101 passed. Not done: pocket-score extension |
 
+## Block 13: completing both atlases (2026-12-24)
+All branches are local and unpushed until the author approves B13-M72; the published run of 2026-11-03 is v3 and is frozen.
+
+| Milestone | Commit | Status | Notes |
+|---|---|---|---|
+| M58 cohort-scope check in the verifier | `3060c76` | ✅ passed | Stale substitutions caught 0 of 19 to 19 of 19; other modes unchanged. |
+| M59, M66 coverage declarations in the report | `38a7aa9`, `ec173e4` | ✅ passed | Seven declarations; the germline kidney and immune slots moved to `functional_real` after M65. |
+| M60 licence | `12a4b46` | ✅ passed | MIT, copied unchanged from the colitis atlas. |
+| M61 pathway and TF activity | `c71561e` (pre-registration), `aff4bee` | ✅ passed | 3 of 3 controls met (HIF1A, EPAS1, Hypoxia, VEGF). |
+| M62 ligand-receptor communication | `1f99d29`, `479a41f` | ⚠️ control not met | VEGFA to KDR at rank 2,309 of 11,320 (20 %) against a 5 % rule; 15 of 17 cell groups take part. |
+| M65 germline aetiology slot | `fd1395c`, `aff5130`, `03142e4`, `7f7c715`, `6920197` | ⚠️ controls not met | Plasma 1 of 3 (TYMP); K2 not met twice; K3 not testable twice; 8,164 estimates in five layers. |
+| M67 replication cohorts | `89caf04`, `83a970a`, `ddf0cb4`, `21d000a` | ⚠️ control met in 3 of 4 | GSE105261 (9 against 8) has no gene at BH p < 0.05. |
+| M68 mouse kidney phenotype | `10f7828`, `d04b679` | ✅ passed | Vhl control met (4 kidney genotypes). |
+| M69 parity table | `7860fad`, `29a6d67` | ✅ passed | Six controls not met and two not testable listed. |
+| M70 v4, ties and graph rebuild | `d186d5d`, `72e00c9` (pre-registration), `ad552cb`, `190e999` | ✅ passed | v3 reproduced exactly; v4 does not improve the benchmark; the 1 of 75 is exact, the tie artifact is in the binary tractability baselines. Graph v3 `70AA58EE...` kept, v4 `1C5A4E92...`. |
+| M71 report | `26d774a` | ✅ passed | Six new tabs; 554 claims, 0 external resources, 247 tests pass. |
+| M72 tags, merge, push | | ⏳ waiting for the author | `archive/v3-frozen` on `origin/main` (`327d66b`), merge, push, and pruning of `origin` branches (10 now). |
+
 ## Blockers / notes
 - M13 was run on Linux (cloud workspace). `.python-version` relaxed from 3.12.16 to 3.12 so any 3.12 patch release works; `scripts/run_informe.sh` and a `Makefile` added next to the PowerShell runner.
 - `CCRCC_RUN_DIR` redirects a whole `/informe` run (convergence, agents, verification, assembly, report) for replicate runs.

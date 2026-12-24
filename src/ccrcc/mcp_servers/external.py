@@ -81,6 +81,31 @@ def disease_top_targets(n: int = 25) -> list[dict]:
                    "evidence_id": existing(evidence_id("open_targets_assoc", r.ensembl))} for r in ot.itertuples()])
 
 
+@mcp.tool()
+def mouse_phenotype(gene: str) -> dict:
+    """Mouse models (MGI): single-gene genotypes (conditional knockouts included) with a kidney phenotype, and among them kidney tumour
+    terms. This is biology and safety evidence about the gene's role in the kidney in the mouse, not evidence that it is a ccRCC target; most
+    alleles are loss of function. Cite the evidence_id. No evidence_id means the record is not in the graph (the layer was built but is not
+    loaded until the graph is rebuilt), and then the numbers cannot be cited."""
+    g = canonical_gene(gene)
+    eid = existing(evidence_id("mouse_kidney", g))
+    path = PROCESSED / "mouse_kidney.parquet"
+    if not path.exists():
+        return {"gene": g, "message": "the mouse kidney-phenotype layer has not been built"}
+    d = pd.read_parquet(path)
+    r = d[d["gene"] == g]
+    if r.empty:
+        return {"gene": g, "message": "no kidney phenotype recorded in MGI for a single-gene mouse model, which includes genes never tested in the kidney",
+                "evidence_id": None}
+    r = r.iloc[0]
+    out = {"gene": g, "kidney_genotypes": int(r["kidney_genotypes"]), "kidney_neoplasia_genotypes": int(r["kidney_neoplasia_genotypes"]),
+           "top_terms": r["top_terms"], "evidence_id": eid}
+    if eid is None:
+        out["citable"] = False
+        out["message"] = "built but not yet loaded into the graph (frozen until the rebuild), so this record has no evidence_id and cannot be cited"
+    return clean(out)
+
+
 if __name__ == "__main__":
     load()
     mcp.run()

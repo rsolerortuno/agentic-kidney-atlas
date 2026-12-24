@@ -14,7 +14,7 @@ import pandas as pd
 from .config import load
 from .graph import GraphStore, evidence_id
 from .literature_entities import resolve_gene
-from .paths import LITERATURE, PROCESSED, RUNS
+from .paths import LITERATURE, PROCESSED, ROOT, RUNS
 from .scores import components, profile_scores
 
 
@@ -47,7 +47,7 @@ def run_dir(day: str | None = None):
     return d
 
 
-def compute() -> pd.DataFrame:
+def compute(variant: str = "v3") -> pd.DataFrame:
     cfg = load()["convergence"]
     lw, sw = cfg["omics_layer_weights"], cfg["stream_weights"]
     t = pd.read_parquet(PROCESSED / "gene_universe.parquet")
@@ -70,7 +70,7 @@ def compute() -> pd.DataFrame:
     t["ot_genetic"] = t["gene"].map(ot["dt_genetic_association"]).fillna(0)
     t["ot_somatic"] = t["gene"].map(ot["dt_somatic_mutation"]).fillna(0)
     if cfg.get("version", 2) >= 3:
-        t = profile_scores(components(t))
+        t = profile_scores(components(t, variant))
     else:  # v2, kept so evals/history.md can be reproduced
         omics_raw = (lw["rna"] * t["rna_sig"] + lw["protein"] * t["protein_sig"] + lw["phospho"] * t["phospho_sig"]
                      + lw["concordance"] * t["concordant"])
@@ -204,4 +204,24 @@ def write(n: int | None = None, day: str | None = None) -> dict:
     return {"path": str(path), "top10": [r["gene"] for r in ranking[:10]], "universe": len(t),
             "ranking_evidence_ids": ranking_ids,
             **{f"{k}_top10": [r["gene"] for r in v[:10]] for k, v in profiles.items()}}
+
+
+def load_v4(store: GraphStore | None = None) -> int:
+    """B13-M70: one `convergence_v4` evidence per gene of the v4 top 100 (`evals/block13/m70_convergence_v4_ccrcc.json`), carrying its v3 rank. The ids are their own, so no v3 record is replaced."""
+    store = store or GraphStore()
+    rec = json.loads((ROOT / "evals" / "block13" / "m70_convergence_v4_ccrcc.json").read_text(encoding="utf-8"))
+    n = 0
+    with store.batch():
+        store.add_node("ANALYSIS:convergence_v4", "Dataset", "Convergence v4 (only the replication component changes; pre-registered in evals/history.md, commit 72e00c9)")
+        for r in rec["top100_v4"]:
+            node = store.resolve(r["gene"])
+            if not node or node["type"] != "Gene":
+                continue
+            ev = store.add_evidence(evidence_id("convergence_v4", r["gene"]), "convergence_v4", "ANALYSIS:convergence_v4", rec["date"],
+                                    gene=r["gene"], rank_v4=r["rank"], rank_v3=r["v3_rank"], score_v4=r["score"], replication_v3=r["replication_v3"], replication_v4=r["replication_v4"],
+                                    cohorts_measuring=r["cohorts_tested"], cohorts_agreeing=r["cohorts_agree"],
+                                    limit="v3 stays the headline ranking: v4 did not improve the outcome benchmark (AUROC 0.886 to 0.858 on the 75 clinical targets)")
+            store.add_claim(node["id"], "ranked_in_convergence_v4", "ANALYSIS:convergence_v4", ev)
+            n += 1
+    return n
 

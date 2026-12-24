@@ -82,8 +82,10 @@ def tractability_table() -> pd.DataFrame:
     return out
 
 
-def components(t: pd.DataFrame) -> pd.DataFrame:
-    """Add every v3 component (all in [0, 1]) to the gene universe table `t` (one row per HGNC symbol)."""
+def components(t: pd.DataFrame, variant: str = "v3") -> pd.DataFrame:
+    """Add every v3 component (all in [0, 1]) to the gene universe table `t` (one row per HGNC symbol).
+
+    `variant="v4"` (B13-M70) replaces only `c_replication`, see `replication_v4`; the default leaves v3 exactly as published."""
     cfg = load()["convergence"]
     caps, lw, thr = cfg["omics_caps"], cfg["omics_layer_weights"], load()["omics"]
     t = t.copy().set_index("gene", drop=False)
@@ -217,7 +219,30 @@ def components(t: pd.DataFrame) -> pd.DataFrame:
                                                                   index=rho.index)))
     else:
         t["c_measurable"] = 0.0
+    if variant == "v4":
+        t["c_replication_v3"] = t["c_replication"].to_numpy(float)
+        for col, v in replication_v4(t).items():
+            t[col] = v.to_numpy()
     return t.reset_index(drop=True)
+
+
+def replication_v4(t: pd.DataFrame) -> pd.DataFrame:
+    """B13-M70 (pre-registered in evals/history.md, commit 72e00c9): the share of the cohorts that measured the gene, among TCGA-KIRC and the accepted GEO cohorts, in which it changes
+    significantly in the direction of the CPTAC reference used by v3 (RNA if significant, else protein). At least `min_cohorts_tested` measuring cohorts are needed, else 0; no reference gives 0.
+    `t` is indexed by gene symbol."""
+    cfg = load()["convergence_v4"]["replication"]
+    ref = np.sign(t["rna_log2fc"].where(t["rna_sig"], t["protein_log2fc"].where(t["protein_sig"])).to_numpy(float))
+    tested, agree = np.zeros(len(t)), np.zeros(len(t))
+    for name in cfg["cohorts"]:
+        d = _by_symbol(PROCESSED / ("layer_tcga.parquet" if name == "TCGA-KIRC" else f"replication_cohort_{name}.parquet"))
+        if not len(d):
+            continue
+        lfc, p = _map(t.index, d["log2fc"]), _map(t.index, d["padj"])
+        ok = ~np.isnan(lfc) & ~np.isnan(p)
+        tested += ok
+        agree += ok & (p < cfg["padj"]) & ~np.isnan(ref) & (ref != 0) & (np.sign(lfc) == ref)
+    share = np.where((tested >= cfg["min_cohorts_tested"]) & ~np.isnan(ref), agree / np.maximum(tested, 1), 0.0)
+    return pd.DataFrame({"c_replication": share, "replication_cohorts_tested": tested.astype(int), "replication_cohorts_agree": agree.astype(int)}, index=t.index)
 
 
 def profile_scores(t: pd.DataFrame) -> pd.DataFrame:

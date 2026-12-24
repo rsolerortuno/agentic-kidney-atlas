@@ -190,3 +190,55 @@ def run(t: pd.DataFrame) -> dict:
             out[key]["predicted tractability without ligand history, alone"] = metrics(t, "tractability_no_ligand_only", gold, exclude=excl)
     out["clinical_table"] = clin.assign(first_trial=clin["first_trial"].dt.date.astype(str)).to_dict("records")
     return out
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# B13-M70: recall at a cut that falls inside a block of tied genes.
+#
+# `metrics()` above breaks ties with one random draw (and `tractability_only` adds a fixed 1e-9 noise), so when a block of tied genes straddles the cut at rank 100 the published
+# recall is one value out of many possible ones. `tie_range` states the whole range for that cut: the least and the most favourable order of the tied genes, and the
+# expected value and 95 % interval under a uniform random order (exact hypergeometric). `evals/results.json` is not rewritten; the corrected figures are in
+# `evals/block13/m70_recall_ties_ccrcc.json`, next to the published ones with their date.
+# ---------------------------------------------------------------------------------------------------------------------
+def tie_range(score, gold, k: int = 100, decimals: int = 9) -> dict:
+    from scipy.stats import hypergeom
+    s = np.round(np.asarray(score, float), decimals)
+    g = np.asarray(gold, bool)
+    n = int(g.sum())
+    if n == 0 or len(s) < k:
+        return {"k": k, "n_gold": n, "recall_min": None, "recall_max": None, "recall_expected": None}
+    at_cut = np.sort(s)[::-1][k - 1]                       # score of the gene that holds rank k
+    above, tied = s > at_cut, s == at_cut
+    a, ga, b, gb = int(above.sum()), int((above & g).sum()), int(tied.sum()), int((tied & g).sum())
+    m = k - a                                              # places that remain for the tied block (always <= b)
+    lo, hi = max(0, m - (b - gb)), min(gb, m)
+    h = hypergeom(M=b, n=gb, N=m)
+    f = lambda x: round((ga + float(x)) / n, 4)
+    return {"k": k, "n_gold": n, "score_at_the_cut": float(at_cut), "genes_above_the_tie": a, "gold_above_the_tie": ga, "tied_genes_at_the_cut": b, "gold_in_the_tie": gb,
+            "places_left_for_the_tie": m, "tie_straddles_the_cut": bool(b > m), "recall_min": f(lo), "recall_max": f(hi), "recall_expected": f(m * gb / b),
+            "recall_p025": f(h.ppf(0.025)), "recall_p975": f(h.ppf(0.975)), "gold_found_min": ga + lo, "gold_found_max": ga + hi}
+
+
+def tie_report(t: pd.DataFrame, k: int = 100) -> dict:
+    """The rankings of `run()`, each with its tie range at rank `k`. The binary tractability baselines are evaluated on the noise-free column."""
+    from .config import load
+    clin = clinical_targets()
+    allc, hold = set(clin["gene"]), set(clin.loc[clin["holdout"], "gene"])
+    pre, bio = allc - hold, set(clearcode34())
+    t = t.copy()
+    sw, wt = load()["convergence"]["stream_weights"], load()["profiles"]["target"]
+    t["score_data_only"] = t["score"] - t["c_literature"] * sw["literature"] - t["c_tractability"] * sw["tractability"]
+    t["score_target_no_tractability"] = t["score_target"] - wt.get("tractability_predicted", 0) * t["c_tractability_predicted"]
+    cols = {"target profile": "score_target", "biomarker profile": "score_biomarker", "convergence v3 (incl. literature + drugs)": "score",
+            "convergence v3 without literature/tractability": "score_data_only", "target profile without tractability": "score_target_no_tractability",
+            "predicted tractability alone": "c_tractability_predicted"}
+    if "c_tractability_predicted_no_ligand" in t:
+        w_tr = wt.get("tractability_predicted", 0)
+        t["score_target_no_ligand"] = t["score_target"] - w_tr * t["c_tractability_predicted"] + w_tr * t["c_tractability_predicted_no_ligand"]
+        cols["target profile, tractability without ligand history"] = "score_target_no_ligand"
+        cols["predicted tractability without ligand history, alone"] = "c_tractability_predicted_no_ligand"
+    out = {}
+    for key, gold, excl in (("clinical_targets", allc, set()), ("temporal_holdout", hold, pre), ("clearcode34", bio, set())):
+        d = t[~t["gene"].isin(excl)]
+        out[key] = {label: tie_range(d[col].to_numpy(float), d["gene"].isin(gold).to_numpy(), k) for label, col in cols.items()}
+    return out

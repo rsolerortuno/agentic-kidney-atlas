@@ -5,6 +5,12 @@ Written for someone who knows a little biology but not this pipeline. Nothing he
 
 PLAIN: dict[str, str] = {
     "candidates": "This tab ranks every gene by how many separate lines of evidence point to it. A gene scores high when different kinds of data agree: it changes in tumours, a copy-number change really moves its product, papers support it, genetics point to it, the protein looks druggable, cancer cells depend on it, and a second patient cohort sees the same change. The table lists the top 25 and the plots show where each score comes from.",
+    "pathways": "Instead of looking at one gene at a time, this tab asks which whole signalling programmes are switched on in the tumour. It infers the activity of 14 pathways and of hundreds of transcription factors (the proteins that switch genes on) from how their target genes move, in two separate cohorts. It is a statistical proxy, not a measurement, and it annotates the atlas without changing any ranking.",
+    "communication": "Cells talk to each other by releasing a signal (a ligand) that a neighbouring cell receives with a receptor. This tab scores those pairs between the cell types of the tumour and of the adjacent normal kidney. It was built, but its own check (a well-known tumour-to-vessel signal should rank near the top) was not met, so read it as unvalidated.",
+    "germline": "Some people are born with DNA differences that make a gene more or less active all their life. If those people develop kidney cancer more or less often, the gene is more likely a cause of the cancer. That tells us about what starts a tumour, not about what to attack in a tumour that already exists, so it is kept apart from the target ranking. Several of its checks did not pass, and each is stated.",
+    "replication": "A change that shows up in one study can be chance or a quirk of that study. This tab repeats the tumour-against-normal comparison in four other public cohorts, run on different platforms, and says in how many of them the known marker genes CA9 and COXFA4L2 rise as expected.",
+    "mouse": "Mice with one gene switched off show what that gene does in the kidney. This tab lists, for the top genes, whether such mice have kidney problems. It is evidence about the organ, and a safety flag, not evidence that the gene is a cancer target.",
+    "v4": "The first ranking (v3) is the one published and interpreted. This tab shows a second version (v4) where only one ingredient, the replication evidence, is recomputed from five cohorts instead of one, decided before looking. It did not improve the checks and v3 stays the headline. It also corrects how recall is reported when many genes tie.",
     "omics": "This tab is the starting point of the whole analysis. It compares tumour tissue with healthy kidney tissue taken from the same patients, for RNA, protein and phosphorylation (the on and off switches on proteins). A gene that is much higher in tumours is a possible drug target or marker. A gene that is much lower is usually a kidney gene that the tumour has lost.",
     "cells": "A tumour sample is a mix of cancer cells, blood vessels, connective tissue and immune cells. A gene that looks high in the mix may be made by any of them. This tab uses single-cell data to say which cell makes each gene, and tissue maps to say where in the tumour it sits and what is next to it. That matters because a drug aimed at a gene made by blood-vessel cells is a different drug from one aimed at cancer cells.",
     "structure": "Explore candidate protein shapes predicted by AlphaFold and their detected cavities, alongside experimental molecular-glue complexes. Grey shows the protein and red marks the selected residues. Pocket scores summarize structural features; they do not predict binding or degradation. Experimental degron annotations are shown separately.",
@@ -25,6 +31,12 @@ TOUR: list[tuple[str, str, str]] = [
     ("cells", "Cells & space", "Which cell makes each gene, and what sits next to it in the tissue? Repeated in a second dataset."),
     ("structure", "Structure & MGD", "Do the proteins have pockets a small molecule could use? A heuristic, shown with its validation."),
     ("discovery", "Discovery", "Which genes are new, undrugged and still safe? The first-in-class screen with all its filters."),
+    ("pathways", "Pathways & TFs", "Which signalling pathways and transcription factors are more active in the tumour? Two cohorts, with their controls."),
+    ("communication", "Cell communication", "Which cell-to-cell signals differ between tumour and adjacent normal kidney? Built, and its control was not met."),
+    ("germline", "Germline aetiology", "Does a genetically different level of a gene change the risk of developing ccRCC? Five exposures, with their controls; not a target slot."),
+    ("replication", "Replication cohorts", "Does the tumour-against-normal signal hold in four independent public cohorts?"),
+    ("mouse", "Mouse kidney phenotype", "What do single-gene mouse models say about the kidney role of a gene?"),
+    ("v4", "Convergence v4 & ties", "v4 beside v3 with its benchmark, and recall at rank 100 when genes are tied."),
     ("viewer", "Tissue viewer", "Real tissue with its H&E picture. Pick a gene, click a spot, see its neighbours."),
     ("response", "Treatment & subtypes", "Do genes track response to immunotherapy or sunitinib, or differ with VHL, PBRM1, BAP1, SETD2 and ccA/ccB?"),
     ("adcimmune", "ADC & immune", "Which proteins suit antibody-drug conjugates or radioligands, and which genes belong to the immune microenvironment?"),
@@ -40,11 +52,11 @@ TOUR: list[tuple[str, str, str]] = [
 NAV: list[tuple[str, list[tuple[str, list[str]]]]] = [
     ("Start", [("Start here", ["overview"])]),
     ("Findings", [("Ranking", ["candidates"]), ("New targets", ["discovery"])]),
-    ("Evidence", [("Molecular data", ["omics"]), ("Cells and tissue", ["cells", "viewer"]),
-                  ("Protein structure", ["structure"])]),
+    ("Evidence", [("Molecular data", ["omics", "pathways"]), ("Cells and tissue", ["cells", "viewer", "communication"]),
+                  ("Causal genetics", ["germline"]), ("Replication and animal models", ["replication", "mouse"]), ("Protein structure", ["structure"])]),
     ("Clinical use", [("Patients and trials", ["response"]), ("Drug types", ["adcimmune"]),
                       ("What is already known", ["literature", "network"])]),
-    ("Trust and methods", [("Checks", ["validation"]), ("How the atlas was made", ["agents", "methods"])]),
+    ("Trust and methods", [("Checks", ["validation", "v4"]), ("How the atlas was made", ["agents", "methods"])]),
 ]
 NAV_TEXT: dict[str, tuple[str, str]] = {"overview": ("Overview", "What the atlas is, how it was built and a guided tour.")}
 NAV_TEXT.update({k: (title, text) for k, title, text in TOUR})

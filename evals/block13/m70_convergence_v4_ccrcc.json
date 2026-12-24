@@ -1,0 +1,1754 @@
+{
+  "milestone": "B13-M70",
+  "atlas": "ccrcc",
+  "date": "2026-12-24",
+  "preregistered_in": "evals/history.md, commit 72e00c9fab19",
+  "weights": {
+    "pinned_sha256": "3860a01a4900cbfb5c4f019dc3bd32162e93f2d1863bf579786e6eefababf2d9",
+    "current_sha256": "3860a01a4900cbfb5c4f019dc3bd32162e93f2d1863bf579786e6eefababf2d9",
+    "unchanged": true
+  },
+  "v3_reproduction": {
+    "published_run": "runs/2026-11-03",
+    "top100_same_genes_same_order": true,
+    "top100_max_abs_score_difference": 0.0
+  },
+  "replication_component": {
+    "genes": 19161,
+    "v3_positive": 3580,
+    "v4_positive": 4082,
+    "v4_share_values": {
+      "0.0": 15079,
+      "0.2": 202,
+      "0.25": 2,
+      "0.333": 48,
+      "0.4": 421,
+      "0.5": 22,
+      "0.6": 888,
+      "0.667": 108,
+      "0.75": 7,
+      "0.8": 2350,
+      "1.0": 34
+    },
+    "genes_measured_by_at_least_two_cohorts": 18785,
+    "genes_in_all_five_cohorts_and_agreeing_in_all": 0
+  },
+  "displacement": {
+    "spearman_convergence_all_genes": 0.993,
+    "spearman_profiles": {
+      "target": 1.0,
+      "biomarker": 0.98
+    },
+    "genes_whose_profile_score_changed": {
+      "target": 0,
+      "biomarker": 4086
+    },
+    "top25_overlap": 20,
+    "top100_overlap": 80,
+    "entered_top25": [
+      "ACY1",
+      "AGMAT",
+      "DDC",
+      "EPAS1",
+      "PFKP"
+    ],
+    "left_top25": [
+      "CASR",
+      "SLC12A1",
+      "SLC16A3",
+      "SLC47A2",
+      "SLC6A19"
+    ],
+    "v3_top25_in_v4": [
+      {
+        "gene": "CA9",
+        "v3_rank": 1,
+        "v4_rank": 1
+      },
+      {
+        "gene": "COXFA4L2",
+        "v3_rank": 2,
+        "v4_rank": 2
+      },
+      {
+        "gene": "ALDOB",
+        "v3_rank": 3,
+        "v4_rank": 3
+      },
+      {
+        "gene": "CD70",
+        "v3_rank": 4,
+        "v4_rank": 4
+      },
+      {
+        "gene": "SLC22A8",
+        "v3_rank": 5,
+        "v4_rank": 6
+      },
+      {
+        "gene": "SCARB1",
+        "v3_rank": 6,
+        "v4_rank": 8
+      },
+      {
+        "gene": "PIGR",
+        "v3_rank": 7,
+        "v4_rank": 7
+      },
+      {
+        "gene": "NNMT",
+        "v3_rank": 8,
+        "v4_rank": 9
+      },
+      {
+        "gene": "UMOD",
+        "v3_rank": 9,
+        "v4_rank": 10
+      },
+      {
+        "gene": "FABP1",
+        "v3_rank": 10,
+        "v4_rank": 22
+      },
+      {
+        "gene": "NPHS2",
+        "v3_rank": 11,
+        "v4_rank": 13
+      },
+      {
+        "gene": "MT1G",
+        "v3_rank": 12,
+        "v4_rank": 14
+      },
+      {
+        "gene": "HILPDA",
+        "v3_rank": 13,
+        "v4_rank": 17
+      },
+      {
+        "gene": "ABAT",
+        "v3_rank": 14,
+        "v4_rank": 5
+      },
+      {
+        "gene": "ENO2",
+        "v3_rank": 15,
+        "v4_rank": 15
+      },
+      {
+        "gene": "FCER1G",
+        "v3_rank": 16,
+        "v4_rank": 12
+      },
+      {
+        "gene": "SLC16A3",
+        "v3_rank": 17,
+        "v4_rank": 26
+      },
+      {
+        "gene": "VHL",
+        "v3_rank": 18,
+        "v4_rank": 20
+      },
+      {
+        "gene": "SLC12A1",
+        "v3_rank": 19,
+        "v4_rank": 30
+      },
+      {
+        "gene": "SLC22A6",
+        "v3_rank": 20,
+        "v4_rank": 21
+      },
+      {
+        "gene": "CASR",
+        "v3_rank": 21,
+        "v4_rank": 31
+      },
+      {
+        "gene": "PLIN2",
+        "v3_rank": 22,
+        "v4_rank": 23
+      },
+      {
+        "gene": "TYROBP",
+        "v3_rank": 23,
+        "v4_rank": 24
+      },
+      {
+        "gene": "SLC6A19",
+        "v3_rank": 24,
+        "v4_rank": 27
+      },
+      {
+        "gene": "SLC47A2",
+        "v3_rank": 25,
+        "v4_rank": 34
+      }
+    ]
+  },
+  "benchmark_v3": {
+    "clinical_targets": {
+      "target profile": {
+        "auroc": 0.895,
+        "recall_at_100": 0.173,
+        "recall_at_500": 0.24,
+        "median_rank": 1688,
+        "n_gold": 75,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          13,
+          13
+        ]
+      },
+      "biomarker profile": {
+        "auroc": 0.685,
+        "recall_at_100": 0.04,
+        "recall_at_500": 0.107,
+        "median_rank": 5296,
+        "n_gold": 75,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          3,
+          3
+        ]
+      },
+      "convergence v3 (incl. literature + drugs)": {
+        "auroc": 0.886,
+        "recall_at_100": 0.053,
+        "recall_at_500": 0.173,
+        "median_rank": 2442,
+        "n_gold": 75,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          4,
+          4
+        ]
+      },
+      "convergence v3 without literature/tractability": {
+        "auroc": 0.696,
+        "recall_at_100": 0.013,
+        "recall_at_500": 0.12,
+        "median_rank": 4416,
+        "n_gold": 75,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          1,
+          1
+        ]
+      },
+      "target profile without tractability": {
+        "auroc": 0.717,
+        "recall_at_100": 0.107,
+        "recall_at_500": 0.2,
+        "median_rank": 4089,
+        "n_gold": 75,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          8,
+          8
+        ]
+      },
+      "predicted tractability alone": {
+        "auroc": 0.857,
+        "recall_at_100": 0.0,
+        "recall_at_500": 0.133,
+        "median_rank": 2660,
+        "n_gold": 75,
+        "tied_genes_at_the_cut": 5301,
+        "tie_straddles_the_cut": true,
+        "gold_found_at_100_min_max": [
+          0,
+          72
+        ]
+      },
+      "target profile, tractability without ligand history": {
+        "auroc": 0.797,
+        "recall_at_100": 0.147,
+        "recall_at_500": 0.28,
+        "median_rank": 1273,
+        "n_gold": 75,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          11,
+          11
+        ]
+      },
+      "predicted tractability without ligand history, alone": {
+        "auroc": 0.774,
+        "recall_at_100": 0.0,
+        "recall_at_500": 0.12,
+        "median_rank": 2533,
+        "n_gold": 75,
+        "tied_genes_at_the_cut": 3968,
+        "tie_straddles_the_cut": true,
+        "gold_found_at_100_min_max": [
+          0,
+          53
+        ]
+      }
+    },
+    "temporal_holdout": {
+      "target profile": {
+        "auroc": 0.886,
+        "recall_at_100": 0.167,
+        "recall_at_500": 0.167,
+        "median_rank": 2198,
+        "n_gold": 6,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          1,
+          1
+        ]
+      },
+      "biomarker profile": {
+        "auroc": 0.668,
+        "recall_at_100": 0.0,
+        "recall_at_500": 0.167,
+        "median_rank": 6977,
+        "n_gold": 6,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          0,
+          0
+        ]
+      },
+      "convergence v3 (incl. literature + drugs)": {
+        "auroc": 0.861,
+        "recall_at_100": 0.0,
+        "recall_at_500": 0.167,
+        "median_rank": 3027,
+        "n_gold": 6,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          0,
+          0
+        ]
+      },
+      "convergence v3 without literature/tractability": {
+        "auroc": 0.628,
+        "recall_at_100": 0.0,
+        "recall_at_500": 0.167,
+        "median_rank": 7657,
+        "n_gold": 6,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          0,
+          0
+        ]
+      },
+      "target profile without tractability": {
+        "auroc": 0.643,
+        "recall_at_100": 0.167,
+        "recall_at_500": 0.167,
+        "median_rank": 6602,
+        "n_gold": 6,
+        "tied_genes_at_the_cut": 2,
+        "tie_straddles_the_cut": true,
+        "gold_found_at_100_min_max": [
+          1,
+          1
+        ]
+      },
+      "predicted tractability alone": {
+        "auroc": 0.847,
+        "recall_at_100": 0.0,
+        "recall_at_500": 0.0,
+        "median_rank": 2669,
+        "n_gold": 6,
+        "tied_genes_at_the_cut": 5235,
+        "tie_straddles_the_cut": true,
+        "gold_found_at_100_min_max": [
+          0,
+          6
+        ]
+      },
+      "target profile, tractability without ligand history": {
+        "auroc": 0.666,
+        "recall_at_100": 0.0,
+        "recall_at_500": 0.167,
+        "median_rank": 5657,
+        "n_gold": 6,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          0,
+          0
+        ]
+      },
+      "predicted tractability without ligand history, alone": {
+        "auroc": 0.555,
+        "recall_at_100": 0.0,
+        "recall_at_500": 0.0,
+        "median_rank": 8811,
+        "n_gold": 6,
+        "tied_genes_at_the_cut": 3917,
+        "tie_straddles_the_cut": true,
+        "gold_found_at_100_min_max": [
+          0,
+          2
+        ]
+      }
+    },
+    "clearcode34": {
+      "target profile": {
+        "auroc": 0.713,
+        "recall_at_100": 0.061,
+        "recall_at_500": 0.182,
+        "median_rank": 4598,
+        "n_gold": 33,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          2,
+          2
+        ]
+      },
+      "biomarker profile": {
+        "auroc": 0.739,
+        "recall_at_100": 0.0,
+        "recall_at_500": 0.03,
+        "median_rank": 4256,
+        "n_gold": 33,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          0,
+          0
+        ]
+      },
+      "convergence v3 (incl. literature + drugs)": {
+        "auroc": 0.701,
+        "recall_at_100": 0.03,
+        "recall_at_500": 0.061,
+        "median_rank": 3999,
+        "n_gold": 33,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          1,
+          1
+        ]
+      },
+      "convergence v3 without literature/tractability": {
+        "auroc": 0.644,
+        "recall_at_100": 0.0,
+        "recall_at_500": 0.061,
+        "median_rank": 5140,
+        "n_gold": 33,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          0,
+          0
+        ]
+      },
+      "biomarker profile without prognosis": {
+        "auroc": 0.686,
+        "recall_at_100": 0.0,
+        "recall_at_500": 0.061,
+        "median_rank": 5507,
+        "n_gold": 33,
+        "tied_genes_at_the_cut": null,
+        "tie_straddles_the_cut": null,
+        "gold_found_at_100_min_max": [
+          null,
+          null
+        ]
+      }
+    }
+  },
+  "benchmark_v4": {
+    "clinical_targets": {
+      "target profile": {
+        "auroc": 0.895,
+        "recall_at_100": 0.173,
+        "recall_at_500": 0.24,
+        "median_rank": 1688,
+        "n_gold": 75,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          13,
+          13
+        ]
+      },
+      "biomarker profile": {
+        "auroc": 0.682,
+        "recall_at_100": 0.04,
+        "recall_at_500": 0.093,
+        "median_rank": 5432,
+        "n_gold": 75,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          3,
+          3
+        ]
+      },
+      "convergence v3 (incl. literature + drugs)": {
+        "auroc": 0.858,
+        "recall_at_100": 0.067,
+        "recall_at_500": 0.173,
+        "median_rank": 3690,
+        "n_gold": 75,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          5,
+          5
+        ]
+      },
+      "convergence v3 without literature/tractability": {
+        "auroc": 0.69,
+        "recall_at_100": 0.027,
+        "recall_at_500": 0.107,
+        "median_rank": 4702,
+        "n_gold": 75,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          2,
+          2
+        ]
+      },
+      "target profile without tractability": {
+        "auroc": 0.717,
+        "recall_at_100": 0.107,
+        "recall_at_500": 0.2,
+        "median_rank": 4089,
+        "n_gold": 75,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          8,
+          8
+        ]
+      },
+      "predicted tractability alone": {
+        "auroc": 0.849,
+        "recall_at_100": 0.053,
+        "recall_at_500": 0.12,
+        "median_rank": 2387,
+        "n_gold": 75,
+        "tied_genes_at_the_cut": 5301,
+        "tie_straddles_the_cut": true,
+        "gold_found_at_100_min_max": [
+          0,
+          72
+        ]
+      },
+      "target profile, tractability without ligand history": {
+        "auroc": 0.797,
+        "recall_at_100": 0.147,
+        "recall_at_500": 0.28,
+        "median_rank": 1273,
+        "n_gold": 75,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          11,
+          11
+        ]
+      },
+      "predicted tractability without ligand history, alone": {
+        "auroc": 0.759,
+        "recall_at_100": 0.04,
+        "recall_at_500": 0.12,
+        "median_rank": 2897,
+        "n_gold": 75,
+        "tied_genes_at_the_cut": 3968,
+        "tie_straddles_the_cut": true,
+        "gold_found_at_100_min_max": [
+          0,
+          53
+        ]
+      }
+    },
+    "temporal_holdout": {
+      "target profile": {
+        "auroc": 0.886,
+        "recall_at_100": 0.167,
+        "recall_at_500": 0.167,
+        "median_rank": 2198,
+        "n_gold": 6,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          1,
+          1
+        ]
+      },
+      "biomarker profile": {
+        "auroc": 0.648,
+        "recall_at_100": 0.0,
+        "recall_at_500": 0.167,
+        "median_rank": 7499,
+        "n_gold": 6,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          0,
+          0
+        ]
+      },
+      "convergence v3 (incl. literature + drugs)": {
+        "auroc": 0.817,
+        "recall_at_100": 0.167,
+        "recall_at_500": 0.167,
+        "median_rank": 4079,
+        "n_gold": 6,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          1,
+          1
+        ]
+      },
+      "convergence v3 without literature/tractability": {
+        "auroc": 0.626,
+        "recall_at_100": 0.0,
+        "recall_at_500": 0.167,
+        "median_rank": 7669,
+        "n_gold": 6,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          0,
+          0
+        ]
+      },
+      "target profile without tractability": {
+        "auroc": 0.643,
+        "recall_at_100": 0.167,
+        "recall_at_500": 0.167,
+        "median_rank": 6602,
+        "n_gold": 6,
+        "tied_genes_at_the_cut": 2,
+        "tie_straddles_the_cut": true,
+        "gold_found_at_100_min_max": [
+          1,
+          1
+        ]
+      },
+      "predicted tractability alone": {
+        "auroc": 0.837,
+        "recall_at_100": 0.0,
+        "recall_at_500": 0.167,
+        "median_rank": 3632,
+        "n_gold": 6,
+        "tied_genes_at_the_cut": 5235,
+        "tie_straddles_the_cut": true,
+        "gold_found_at_100_min_max": [
+          0,
+          6
+        ]
+      },
+      "target profile, tractability without ligand history": {
+        "auroc": 0.666,
+        "recall_at_100": 0.0,
+        "recall_at_500": 0.167,
+        "median_rank": 5657,
+        "n_gold": 6,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          0,
+          0
+        ]
+      },
+      "predicted tractability without ligand history, alone": {
+        "auroc": 0.463,
+        "recall_at_100": 0.0,
+        "recall_at_500": 0.167,
+        "median_rank": 12586,
+        "n_gold": 6,
+        "tied_genes_at_the_cut": 3917,
+        "tie_straddles_the_cut": true,
+        "gold_found_at_100_min_max": [
+          0,
+          2
+        ]
+      }
+    },
+    "clearcode34": {
+      "target profile": {
+        "auroc": 0.713,
+        "recall_at_100": 0.061,
+        "recall_at_500": 0.182,
+        "median_rank": 4144,
+        "n_gold": 33,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          2,
+          2
+        ]
+      },
+      "biomarker profile": {
+        "auroc": 0.729,
+        "recall_at_100": 0.0,
+        "recall_at_500": 0.091,
+        "median_rank": 4787,
+        "n_gold": 33,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          0,
+          0
+        ]
+      },
+      "convergence v3 (incl. literature + drugs)": {
+        "auroc": 0.693,
+        "recall_at_100": 0.03,
+        "recall_at_500": 0.061,
+        "median_rank": 4562,
+        "n_gold": 33,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          1,
+          1
+        ]
+      },
+      "convergence v3 without literature/tractability": {
+        "auroc": 0.645,
+        "recall_at_100": 0.03,
+        "recall_at_500": 0.091,
+        "median_rank": 5262,
+        "n_gold": 33,
+        "tied_genes_at_the_cut": 1,
+        "tie_straddles_the_cut": false,
+        "gold_found_at_100_min_max": [
+          1,
+          1
+        ]
+      },
+      "biomarker profile without prognosis": {
+        "auroc": 0.683,
+        "recall_at_100": 0.0,
+        "recall_at_500": 0.0,
+        "median_rank": 5793,
+        "n_gold": 33,
+        "tied_genes_at_the_cut": null,
+        "tie_straddles_the_cut": null,
+        "gold_found_at_100_min_max": [
+          null,
+          null
+        ]
+      }
+    }
+  },
+  "top100_v4": [
+    {
+      "rank": 1,
+      "gene": "CA9",
+      "score": 4.3197,
+      "v3_rank": 1,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 2,
+      "gene": "COXFA4L2",
+      "score": 4.3,
+      "v3_rank": 2,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 3,
+      "gene": "ALDOB",
+      "score": 4.0206,
+      "v3_rank": 3,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 4,
+      "gene": "CD70",
+      "score": 4.0143,
+      "v3_rank": 4,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 5,
+      "gene": "ABAT",
+      "score": 3.9712,
+      "v3_rank": 14,
+      "replication_v3": 0.607,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 6,
+      "gene": "SLC22A8",
+      "score": 3.9667,
+      "v3_rank": 5,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 7,
+      "gene": "PIGR",
+      "score": 3.9393,
+      "v3_rank": 7,
+      "replication_v3": 0.93,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 8,
+      "gene": "SCARB1",
+      "score": 3.9078,
+      "v3_rank": 6,
+      "replication_v3": 0.997,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 9,
+      "gene": "NNMT",
+      "score": 3.7643,
+      "v3_rank": 8,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 10,
+      "gene": "UMOD",
+      "score": 3.7643,
+      "v3_rank": 9,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 11,
+      "gene": "EPAS1",
+      "score": 3.7202,
+      "v3_rank": 39,
+      "replication_v3": 0.115,
+      "replication_v4": 0.6,
+      "cohorts_tested": 5,
+      "cohorts_agree": 3
+    },
+    {
+      "rank": 12,
+      "gene": "FCER1G",
+      "score": 3.7201,
+      "v3_rank": 16,
+      "replication_v3": 0.688,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 13,
+      "gene": "NPHS2",
+      "score": 3.7167,
+      "v3_rank": 11,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 14,
+      "gene": "MT1G",
+      "score": 3.7072,
+      "v3_rank": 12,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 15,
+      "gene": "ENO2",
+      "score": 3.6782,
+      "v3_rank": 15,
+      "replication_v3": 0.771,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 16,
+      "gene": "AGMAT",
+      "score": 3.6655,
+      "v3_rank": 45,
+      "replication_v3": 0.328,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 17,
+      "gene": "HILPDA",
+      "score": 3.5939,
+      "v3_rank": 13,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 18,
+      "gene": "DDC",
+      "score": 3.5616,
+      "v3_rank": 73,
+      "replication_v3": 0.0,
+      "replication_v4": 0.6,
+      "cohorts_tested": 5,
+      "cohorts_agree": 3
+    },
+    {
+      "rank": 19,
+      "gene": "PFKP",
+      "score": 3.5475,
+      "v3_rank": 32,
+      "replication_v3": 0.544,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 20,
+      "gene": "VHL",
+      "score": 3.5434,
+      "v3_rank": 18,
+      "replication_v3": 0.0,
+      "replication_v4": 0.0,
+      "cohorts_tested": 5,
+      "cohorts_agree": 0
+    },
+    {
+      "rank": 21,
+      "gene": "SLC22A6",
+      "score": 3.5179,
+      "v3_rank": 20,
+      "replication_v3": 0.767,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 22,
+      "gene": "FABP1",
+      "score": 3.5167,
+      "v3_rank": 10,
+      "replication_v3": 1.0,
+      "replication_v4": 0.6,
+      "cohorts_tested": 5,
+      "cohorts_agree": 3
+    },
+    {
+      "rank": 23,
+      "gene": "PLIN2",
+      "score": 3.4901,
+      "v3_rank": 22,
+      "replication_v3": 0.73,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 24,
+      "gene": "TYROBP",
+      "score": 3.484,
+      "v3_rank": 23,
+      "replication_v3": 0.716,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 25,
+      "gene": "ACY1",
+      "score": 3.4178,
+      "v3_rank": 29,
+      "replication_v3": 0.492,
+      "replication_v4": 0.6,
+      "cohorts_tested": 5,
+      "cohorts_agree": 3
+    },
+    {
+      "rank": 26,
+      "gene": "SLC16A3",
+      "score": 3.3972,
+      "v3_rank": 17,
+      "replication_v3": 0.823,
+      "replication_v4": 0.667,
+      "cohorts_tested": 3,
+      "cohorts_agree": 2
+    },
+    {
+      "rank": 27,
+      "gene": "SLC6A19",
+      "score": 3.3825,
+      "v3_rank": 24,
+      "replication_v3": 0.805,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 28,
+      "gene": "MT1X",
+      "score": 3.3803,
+      "v3_rank": 61,
+      "replication_v3": 0.459,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 29,
+      "gene": "TNFRSF10B",
+      "score": 3.3187,
+      "v3_rank": 93,
+      "replication_v3": 0.334,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 30,
+      "gene": "SLC12A1",
+      "score": 3.3,
+      "v3_rank": 19,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 31,
+      "gene": "CASR",
+      "score": 3.2318,
+      "v3_rank": 21,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 32,
+      "gene": "MME",
+      "score": 3.2134,
+      "v3_rank": 142,
+      "replication_v3": 0.0,
+      "replication_v4": 0.6,
+      "cohorts_tested": 5,
+      "cohorts_agree": 3
+    },
+    {
+      "rank": 33,
+      "gene": "TP53",
+      "score": 3.2128,
+      "v3_rank": 41,
+      "replication_v3": 0.0,
+      "replication_v4": 0.0,
+      "cohorts_tested": 5,
+      "cohorts_agree": 0
+    },
+    {
+      "rank": 34,
+      "gene": "SLC47A2",
+      "score": 3.1823,
+      "v3_rank": 25,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 35,
+      "gene": "CHL1",
+      "score": 3.1636,
+      "v3_rank": 27,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 36,
+      "gene": "SETD2",
+      "score": 3.1619,
+      "v3_rank": 50,
+      "replication_v3": 0.0,
+      "replication_v4": 0.0,
+      "cohorts_tested": 5,
+      "cohorts_agree": 0
+    },
+    {
+      "rank": 37,
+      "gene": "PAH",
+      "score": 3.1463,
+      "v3_rank": 26,
+      "replication_v3": 0.893,
+      "replication_v4": 0.667,
+      "cohorts_tested": 3,
+      "cohorts_agree": 2
+    },
+    {
+      "rank": 38,
+      "gene": "DPEP1",
+      "score": 3.1113,
+      "v3_rank": 28,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 39,
+      "gene": "PTH1R",
+      "score": 3.1092,
+      "v3_rank": 49,
+      "replication_v3": 0.855,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 40,
+      "gene": "GRAMD4",
+      "score": 3.1049,
+      "v3_rank": 132,
+      "replication_v3": 0.332,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 41,
+      "gene": "ENPP3",
+      "score": 3.0997,
+      "v3_rank": 30,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 42,
+      "gene": "AQP2",
+      "score": 3.0947,
+      "v3_rank": 31,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 43,
+      "gene": "FGF1",
+      "score": 3.0895,
+      "v3_rank": 34,
+      "replication_v3": 0.97,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 44,
+      "gene": "SLC22A12",
+      "score": 3.0888,
+      "v3_rank": 79,
+      "replication_v3": 0.632,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 45,
+      "gene": "MTOR",
+      "score": 3.0883,
+      "v3_rank": 57,
+      "replication_v3": 0.0,
+      "replication_v4": 0.0,
+      "cohorts_tested": 5,
+      "cohorts_agree": 0
+    },
+    {
+      "rank": 46,
+      "gene": "PBRM1",
+      "score": 3.0866,
+      "v3_rank": 58,
+      "replication_v3": 0.0,
+      "replication_v4": 0.0,
+      "cohorts_tested": 3,
+      "cohorts_agree": 0
+    },
+    {
+      "rank": 47,
+      "gene": "TYMP",
+      "score": 3.0831,
+      "v3_rank": 65,
+      "replication_v3": 0.722,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 48,
+      "gene": "SMIM24",
+      "score": 3.081,
+      "v3_rank": 148,
+      "replication_v3": 0.296,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 49,
+      "gene": "USP2",
+      "score": 3.0772,
+      "v3_rank": 52,
+      "replication_v3": 0.634,
+      "replication_v4": 0.6,
+      "cohorts_tested": 5,
+      "cohorts_agree": 3
+    },
+    {
+      "rank": 50,
+      "gene": "PSAT1",
+      "score": 3.0769,
+      "v3_rank": 62,
+      "replication_v3": 0.743,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 51,
+      "gene": "SLC34A1",
+      "score": 3.0723,
+      "v3_rank": 33,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 52,
+      "gene": "SLC5A2",
+      "score": 3.0503,
+      "v3_rank": 35,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 53,
+      "gene": "S100A2",
+      "score": 3.0501,
+      "v3_rank": 36,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 54,
+      "gene": "SLC13A3",
+      "score": 3.05,
+      "v3_rank": 37,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 55,
+      "gene": "SLC7A8",
+      "score": 3.05,
+      "v3_rank": 47,
+      "replication_v3": 0.93,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 56,
+      "gene": "FBP1",
+      "score": 3.0424,
+      "v3_rank": 97,
+      "replication_v3": 0.552,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 57,
+      "gene": "ENPP6",
+      "score": 3.0345,
+      "v3_rank": 40,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 58,
+      "gene": "SLC2A1",
+      "score": 3.0179,
+      "v3_rank": 114,
+      "replication_v3": 0.474,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 59,
+      "gene": "PCK1",
+      "score": 3.0122,
+      "v3_rank": 69,
+      "replication_v3": 0.77,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 60,
+      "gene": "FABP6",
+      "score": 3.0116,
+      "v3_rank": 42,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 61,
+      "gene": "PTEN",
+      "score": 3.0104,
+      "v3_rank": 63,
+      "replication_v3": 0.0,
+      "replication_v4": 0.0,
+      "cohorts_tested": 5,
+      "cohorts_agree": 0
+    },
+    {
+      "rank": 62,
+      "gene": "XPNPEP2",
+      "score": 3.0033,
+      "v3_rank": 43,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 63,
+      "gene": "CCND1",
+      "score": 3.0024,
+      "v3_rank": 107,
+      "replication_v3": 0.535,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 64,
+      "gene": "HSD11B2",
+      "score": 2.9995,
+      "v3_rank": 44,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 65,
+      "gene": "SLC12A3",
+      "score": 2.9929,
+      "v3_rank": 46,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 66,
+      "gene": "FABP7",
+      "score": 2.9724,
+      "v3_rank": 48,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 67,
+      "gene": "CXCR4",
+      "score": 2.9601,
+      "v3_rank": 80,
+      "replication_v3": 0.759,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 68,
+      "gene": "HPD",
+      "score": 2.9566,
+      "v3_rank": 51,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 69,
+      "gene": "ALDH6A1",
+      "score": 2.9516,
+      "v3_rank": 94,
+      "replication_v3": 0.701,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 70,
+      "gene": "KCNQ1",
+      "score": 2.9322,
+      "v3_rank": 123,
+      "replication_v3": 0.528,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 71,
+      "gene": "SLC36A2",
+      "score": 2.9167,
+      "v3_rank": 38,
+      "replication_v3": 1.0,
+      "replication_v4": 0.667,
+      "cohorts_tested": 3,
+      "cohorts_agree": 2
+    },
+    {
+      "rank": 72,
+      "gene": "CYP17A1",
+      "score": 2.9057,
+      "v3_rank": 53,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 73,
+      "gene": "ADH6",
+      "score": 2.9049,
+      "v3_rank": 150,
+      "replication_v3": 0.467,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 74,
+      "gene": "HK2",
+      "score": 2.8999,
+      "v3_rank": 55,
+      "replication_v3": 0.994,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 75,
+      "gene": "DIO1",
+      "score": 2.8884,
+      "v3_rank": 56,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 76,
+      "gene": "MT1H",
+      "score": 2.8774,
+      "v3_rank": 59,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 77,
+      "gene": "SAP30",
+      "score": 2.8767,
+      "v3_rank": 110,
+      "replication_v3": 0.636,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 78,
+      "gene": "EPCAM",
+      "score": 2.8637,
+      "v3_rank": 74,
+      "replication_v3": 0.888,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 79,
+      "gene": "PVALB",
+      "score": 2.8433,
+      "v3_rank": 60,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 80,
+      "gene": "IGFBP3",
+      "score": 2.8336,
+      "v3_rank": 84,
+      "replication_v3": 0.863,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 81,
+      "gene": "ATP1A1",
+      "score": 2.8293,
+      "v3_rank": 121,
+      "replication_v3": 0.64,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 82,
+      "gene": "PDK1",
+      "score": 2.8135,
+      "v3_rank": 162,
+      "replication_v3": 0.474,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 83,
+      "gene": "PNCK",
+      "score": 2.8074,
+      "v3_rank": 64,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 84,
+      "gene": "LOX",
+      "score": 2.8066,
+      "v3_rank": 68,
+      "replication_v3": 0.983,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 85,
+      "gene": "COL23A1",
+      "score": 2.7966,
+      "v3_rank": 67,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 86,
+      "gene": "ABCB1",
+      "score": 2.796,
+      "v3_rank": 174,
+      "replication_v3": 0.447,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 87,
+      "gene": "SLC44A4",
+      "score": 2.7944,
+      "v3_rank": 115,
+      "replication_v3": 0.692,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 88,
+      "gene": "ADSS1",
+      "score": 2.7939,
+      "v3_rank": 131,
+      "replication_v3": 0.443,
+      "replication_v4": 0.6,
+      "cohorts_tested": 5,
+      "cohorts_agree": 3
+    },
+    {
+      "rank": 89,
+      "gene": "SPDL1",
+      "score": 2.7839,
+      "v3_rank": 306,
+      "replication_v3": 0.134,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 90,
+      "gene": "CDK1",
+      "score": 2.7826,
+      "v3_rank": 289,
+      "replication_v3": 0.175,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 91,
+      "gene": "FABP5",
+      "score": 2.7809,
+      "v3_rank": 160,
+      "replication_v3": 0.516,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 92,
+      "gene": "ANGPTL4",
+      "score": 2.7762,
+      "v3_rank": 70,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 93,
+      "gene": "ITGB2",
+      "score": 2.7739,
+      "v3_rank": 130,
+      "replication_v3": 0.667,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 94,
+      "gene": "LAD1",
+      "score": 2.769,
+      "v3_rank": 71,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 95,
+      "gene": "SLC13A2",
+      "score": 2.7643,
+      "v3_rank": 72,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 96,
+      "gene": "SFRP1",
+      "score": 2.7491,
+      "v3_rank": 75,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 97,
+      "gene": "IDO1",
+      "score": 2.7451,
+      "v3_rank": 76,
+      "replication_v3": 1.0,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 98,
+      "gene": "DAO",
+      "score": 2.7312,
+      "v3_rank": 170,
+      "replication_v3": 0.535,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 99,
+      "gene": "MCAM",
+      "score": 2.7281,
+      "v3_rank": 169,
+      "replication_v3": 0.543,
+      "replication_v4": 0.8,
+      "cohorts_tested": 5,
+      "cohorts_agree": 4
+    },
+    {
+      "rank": 100,
+      "gene": "SLC23A1",
+      "score": 2.7276,
+      "v3_rank": 302,
+      "replication_v3": 0.0,
+      "replication_v4": 0.6,
+      "cohorts_tested": 5,
+      "cohorts_agree": 3
+    }
+  ]
+}

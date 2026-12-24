@@ -37,12 +37,22 @@ CREATE INDEX IF NOT EXISTS ix_nodes_type ON nodes(type);
 """
 
 NODE_TYPES = {"Gene", "Protein", "Pathway", "Drug", "Disease", "Dataset", "Publication", "Chunk", "Concept",
-              "CellType", "Pocket"}
+              "CellType", "Pocket", "PathwayActivity", "CellCommunication"}
 
 
 def evidence_id(ev_type: str, *parts) -> str:
     h = hashlib.sha1("|".join(map(str, parts)).encode()).hexdigest()[:12]
     return f"EV:{ev_type}:{h}"
+
+
+def load_coverage_declarations(root: Path | None = None) -> dict[str, dict]:
+    """Load read-only coverage_declaration provenance records without modifying kg.sqlite (B13-M59)."""
+    from .paths import ROOT
+    p = (root or ROOT) / "reproducibility" / "coverage_declarations.json"
+    if not p.is_file():
+        return {}
+    data = json.loads(p.read_text(encoding="utf-8"))
+    return {d["evidence_id"]: dict(d) for d in data.get("declarations", []) if d.get("evidence_id")}
 
 
 class GraphStore:
@@ -142,7 +152,13 @@ class GraphStore:
         if not ids:
             return []
         q = ",".join("?" * len(ids))
-        return [self._evidence(r) for r in self.conn.execute(f"SELECT * FROM evidence WHERE id IN ({q})", ids)]
+        rows = [self._evidence(r) for r in self.conn.execute(f"SELECT * FROM evidence WHERE id IN ({q})", ids)]
+        found = {r["evidence_id"] for r in rows}
+        missing = [i for i in dict.fromkeys(ids) if i not in found and i.startswith("EV:coverage_declaration:")]
+        if missing:
+            decls = load_coverage_declarations()
+            rows += [dict(decls[i]) for i in missing if i in decls]
+        return rows
 
     def evidence_for(self, node_id: str, limit: int = 100) -> list[dict]:
         claims = self.claims_for(node_id, limit=limit)

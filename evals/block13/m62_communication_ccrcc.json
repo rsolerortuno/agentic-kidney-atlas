@@ -1,0 +1,225 @@
+{
+  "milestone": "B13-M62",
+  "date": "2026-12-24",
+  "atlas": "ccrcc",
+  "decoupler": "2.3.1",
+  "preregistered_in": "evals/history.md (this repository), commit 1f99d29, before the layer was computed",
+  "method": "OmniPath ligand-receptor pairs (>= 2 resources; receptor side a CellPhoneDB receptor, ligand side not); score = expression(ligand, sender) x expression(receptor, receiver); both genes in >= 10.0 % of the cells involved; groups with >= 50 cells; tumor vs normal",
+  "parameters": {
+    "min_pct": 10.0,
+    "min_cells": 50,
+    "min_sources": 2,
+    "expression_column": "pseudobulk_cpm",
+    "cpm_to_cp10k": 100.0,
+    "condition_case": "tumor",
+    "condition_control": "normal"
+  },
+  "declared_differences_from_colitis": [
+    "expression summary: donor-averaged pseudobulk CPM / 100 (ccRCC) instead of mean CP10K per cell (colitis)",
+    "condition axis: tumour vs adjacent normal (ccRCC) instead of inflamed vs non-inflamed (colitis); the interface tissue is not used"
+  ],
+  "inputs": {
+    "ligand_receptor_file": {
+      "path": "data/raw/extra/omnipath_ligrec.tsv",
+      "bytes": 1039295,
+      "sha256": "34a47801e4bdb259cf6ea8f4c0bcf8662ba068fbf4ff54d97a78d67babbecb0d",
+      "md5": "ba7c9b2d39e7b70cc0eb337439dbf089",
+      "provenance": "copied unchanged from the colitis atlas data/raw/extra/omnipath_ligrec.tsv; no manifest entry exists upstream"
+    },
+    "cellphonedb_receptor_annotation": {
+      "rows": 2402,
+      "retrieved_via": "decoupler -> OmniPath web service (read only)"
+    }
+  },
+  "pairs_after_curation": 4135,
+  "combinations_total": 13877,
+  "combinations_with_tumour_score": 11320,
+  "cell_type_rule": {
+    "declared_in_sc_summary": 17,
+    "groups_in_tumour_condition": 15,
+    "declared_groups_missing": [
+      "Epi_other",
+      "PT"
+    ],
+    "groups_below_min_cells": {
+      "tumor": {
+        "PT": 39,
+        "Epi_other": 18
+      },
+      "normal": {
+        "RCC": 26,
+        "pDC": 12,
+        "Mast": 11,
+        "Treg": 35,
+        "Plasma": 20
+      }
+    },
+    "met": false,
+    "every_missing_group_is_below_min_cells": true
+  },
+  "control": {
+    "pair": "VEGFA -> KDR (RCC -> Endothelial)",
+    "combinations_with_case_score": 11320,
+    "top_fraction": 0.05,
+    "present": true,
+    "tumor_score": 18.921,
+    "normal_score": 0.0,
+    "log2_change": 14.208,
+    "rank": 2309,
+    "rank_fraction": 0.20398,
+    "best_sender_receiver_for_pair": [
+      "RCC",
+      "Endothelial"
+    ],
+    "met": false
+  },
+  "control_post_hoc_context": {
+    "note": "post hoc, not the pre-registered criterion",
+    "rank_among_same_sender_receiver": [
+      25,
+      71
+    ],
+    "rank_among_case_only_combinations": [
+      1169,
+      7382
+    ],
+    "top_score_is_dominated_by": "ubiquitous high-abundance ligands (MIF, APP, B2M ...), as expected from a product of mean expressions"
+  },
+  "top_by_tumour_score": [
+    {
+      "ligand": "MIF",
+      "receptor": "CD74",
+      "sender": "RCC",
+      "receiver": "cDC",
+      "tumor": 24232.15,
+      "normal": 0.0,
+      "log2_change": 24.53
+    },
+    {
+      "ligand": "MIF",
+      "receptor": "CD74",
+      "sender": "RCC",
+      "receiver": "Macrophage",
+      "tumor": 14887.23,
+      "normal": 0.0,
+      "log2_change": 23.83
+    },
+    {
+      "ligand": "APP",
+      "receptor": "CD74",
+      "sender": "Endothelial",
+      "receiver": "cDC",
+      "tumor": 11715.32,
+      "normal": 5190.45,
+      "log2_change": 1.17
+    },
+    {
+      "ligand": "MIF",
+      "receptor": "CD74",
+      "sender": "RCC",
+      "receiver": "pDC",
+      "tumor": 10344.94,
+      "normal": 0.0,
+      "log2_change": 23.3
+    },
+    {
+      "ligand": "MIF",
+      "receptor": "CD74",
+      "sender": "RCC",
+      "receiver": "B",
+      "tumor": 9971.47,
+      "normal": 0.0,
+      "log2_change": 23.25
+    },
+    {
+      "ligand": "APP",
+      "receptor": "CD74",
+      "sender": "Endothelial",
+      "receiver": "Macrophage",
+      "tumor": 7197.41,
+      "normal": 2080.02,
+      "log2_change": 1.79
+    },
+    {
+      "ligand": "APP",
+      "receptor": "CD74",
+      "sender": "Endothelial",
+      "receiver": "pDC",
+      "tumor": 5001.38,
+      "normal": 0.0,
+      "log2_change": 22.25
+    },
+    {
+      "ligand": "APP",
+      "receptor": "CD74",
+      "sender": "Endothelial",
+      "receiver": "B",
+      "tumor": 4820.83,
+      "normal": 2985.78,
+      "log2_change": 0.69
+    },
+    {
+      "ligand": "MIF",
+      "receptor": "CD74",
+      "sender": "RCC",
+      "receiver": "Monocyte",
+      "tumor": 4811.53,
+      "normal": 0.0,
+      "log2_change": 22.2
+    },
+    {
+      "ligand": "MIF",
+      "receptor": "CD74",
+      "sender": "Fibroblast",
+      "receiver": "cDC",
+      "tumor": 4447.82,
+      "normal": 2566.55,
+      "log2_change": 0.79
+    },
+    {
+      "ligand": "MIF",
+      "receptor": "CD74",
+      "sender": "RCC",
+      "receiver": "Endothelial",
+      "tumor": 3551.01,
+      "normal": 0.0,
+      "log2_change": 21.76
+    },
+    {
+      "ligand": "MIF",
+      "receptor": "CD74",
+      "sender": "Treg",
+      "receiver": "cDC",
+      "tumor": 2933.28,
+      "normal": 0.0,
+      "log2_change": 21.48
+    },
+    {
+      "ligand": "APP",
+      "receptor": "CD74",
+      "sender": "pDC",
+      "receiver": "cDC",
+      "tumor": 2928.73,
+      "normal": 0.0,
+      "log2_change": 21.48
+    },
+    {
+      "ligand": "MIF",
+      "receptor": "CD74",
+      "sender": "Macrophage",
+      "receiver": "cDC",
+      "tumor": 2872.27,
+      "normal": 894.9,
+      "log2_change": 1.68
+    },
+    {
+      "ligand": "MIF",
+      "receptor": "CD74",
+      "sender": "CD8_T",
+      "receiver": "cDC",
+      "tumor": 2865.93,
+      "normal": 1603.0,
+      "log2_change": 0.84
+    }
+  ]
+}
