@@ -159,3 +159,26 @@ verification:
         source_markers: ["TCGA-KIRC", "TCGA"]
         aliases: ["TCGA-KIRC", "TCGA KIRC", "TCGA", "KIRC"]
     pooled_claim_pattern: "meta[-_ ]?analys(?:is|es)|pooled(?:\\s+\\d+-cohort)?\\s+estimate|pooled\\s+(?:log2\\s*FC|effect|change)"
+
+pathways:
+  # B13-M61 (2026-12-24): pathway and transcription-factor activity, ported from the colitis atlas (M15). Same method,
+  # same parameters; only the cohorts differ. PROGENy (top-N target genes) and CollecTRI activities per sample with
+  # decoupler's univariate linear model on gene-centred expression; tumour vs normal with Welch's t; BH within a cohort.
+  progeny_top: 500
+  ulm_tmin: 5
+  fdr: 0.05
+  coverage_min: 0.90            # share of the atlas gene universe that must be present in each cohort's matrix
+  controls:                     # fixed before the layer was computed (evals/history.md, commit c71561e)
+    transcription_factors: ["HIF1A", "EPAS1"]
+    pathway_hypoxia: "Hypoxia"
+    pathway_angiogenesis: "VEGF"
+  cohorts:
+    CPTAC:
+      kind: cptac_cct
+      tumor: HS_CPTAC_CCRCC_RNAseq_fpkm_log2_Tumor.cct
+      normal: HS_CPTAC_CCRCC_RNAseq_fpkm_log2_Normal.cct
+    TCGA-KIRC:
+      kind: xena_matrix
+      file: extra/tcga_kirc_hiseqv2.gz
+      tumor_suffix: "-01"
+      normal_suffix: "-11"

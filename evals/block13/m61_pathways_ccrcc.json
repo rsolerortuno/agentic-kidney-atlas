@@ -1,0 +1,843 @@
+{
+  "milestone": "B13-M61",
+  "date": "2026-12-24",
+  "atlas": "ccrcc",
+  "decoupler": "2.3.1",
+  "preregistered_in": "evals/history.md (this repository), commit c71561e, before the layer was computed",
+  "method": "decoupler ulm (tmin 5) on gene-centred expression; tumour vs normal Welch t; BH across sources per cohort",
+  "parameters": {
+    "progeny_top": 500,
+    "ulm_tmin": 5,
+    "fdr": 0.05,
+    "coverage_min": 0.9
+  },
+  "networks": {
+    "progeny": {
+      "edges": 6463,
+      "sources": 14,
+      "sha256": "00009ee0adb0b84b899c3bf217eccb15fb3f54f88c49612b611ca96e2dd3d575"
+    },
+    "collectri": {
+      "edges": 42990,
+      "sources": 1185,
+      "sha256": "e1e56dcb52282216e4cac5fa352186ce931a9ead7fb15f08343a084d9e9116b4"
+    },
+    "retrieved_via": "decoupler -> OmniPath web service (read only; nothing is written to data/raw)"
+  },
+  "cohorts": {
+    "CPTAC": {
+      "n_tumour": 110,
+      "n_normal": 75,
+      "n_pairs": 75,
+      "genes_in_matrix": 19264,
+      "genes_dropped_missing": 0,
+      "atlas_universe": 19161,
+      "atlas_universe_in_matrix": 19089,
+      "universe_coverage": 0.9962,
+      "progeny_target_coverage": 0.9845,
+      "collectri_target_coverage": 0.9844
+    },
+    "TCGA-KIRC": {
+      "n_tumour": 533,
+      "n_normal": 72,
+      "n_pairs": 72,
+      "genes_in_matrix": 20486,
+      "genes_dropped_missing": 0,
+      "atlas_universe": 19161,
+      "atlas_universe_in_matrix": 18479,
+      "universe_coverage": 0.9644,
+      "progeny_target_coverage": 0.9856,
+      "collectri_target_coverage": 0.9837
+    }
+  },
+  "coverage_rule_met": true,
+  "controls": {
+    "1_transcription_factors_HIF1A_EPAS1": {
+      "items": [
+        {
+          "source": "HIF1A",
+          "per_cohort": {
+            "CPTAC": {
+              "diff": 6.3833,
+              "t": 13.77,
+              "padj": 1.49e-29
+            },
+            "TCGA-KIRC": {
+              "diff": 3.1106,
+              "t": 12.71,
+              "padj": 3.08e-24
+            }
+          },
+          "met": true,
+          "rank_by_mean_t": 175,
+          "sources_tested": 771
+        },
+        {
+          "source": "EPAS1",
+          "per_cohort": {
+            "CPTAC": {
+              "diff": 6.3936,
+              "t": 21.74,
+              "padj": 3.88e-51
+            },
+            "TCGA-KIRC": {
+              "diff": 3.4184,
+              "t": 24.13,
+              "padj": 9.16e-57
+            }
+          },
+          "met": true,
+          "rank_by_mean_t": 39,
+          "sources_tested": 771
+        }
+      ],
+      "met": true
+    },
+    "2_pathway_hypoxia": {
+      "source": "Hypoxia",
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 27.257,
+          "t": 34.23,
+          "padj": 9.72e-68
+        },
+        "TCGA-KIRC": {
+          "diff": 13.7346,
+          "t": 36.81,
+          "padj": 5.95e-72
+        }
+      },
+      "met": true,
+      "rank_by_mean_t": 1,
+      "sources_tested": 14
+    },
+    "3_pathway_angiogenesis_VEGF": {
+      "source": "VEGF",
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 3.4208,
+          "t": 18.61,
+          "padj": 2.46e-43
+        },
+        "TCGA-KIRC": {
+          "diff": 3.5241,
+          "t": 26.02,
+          "padj": 3.29e-51
+        }
+      },
+      "met": true,
+      "rank_by_mean_t": 3,
+      "sources_tested": 14
+    },
+    "all_met": true
+  },
+  "pathways": [
+    {
+      "source": "Hypoxia",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 35.52,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 27.257,
+          "t": 34.23,
+          "padj": 9.72e-68
+        },
+        "TCGA-KIRC": {
+          "diff": 13.7346,
+          "t": 36.81,
+          "padj": 5.95e-72
+        }
+      }
+    },
+    {
+      "source": "JAK-STAT",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 24.69,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 22.0228,
+          "t": 26.09,
+          "padj": 5.89e-59
+        },
+        "TCGA-KIRC": {
+          "diff": 9.578,
+          "t": 23.28,
+          "padj": 3.37e-50
+        }
+      }
+    },
+    {
+      "source": "VEGF",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 22.32,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 3.4208,
+          "t": 18.61,
+          "padj": 2.46e-43
+        },
+        "TCGA-KIRC": {
+          "diff": 3.5241,
+          "t": 26.02,
+          "padj": 3.29e-51
+        }
+      }
+    },
+    {
+      "source": "Androgen",
+      "cohorts_up": 0,
+      "cohorts_down": 2,
+      "mean_t": -17.51,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": -3.1802,
+          "t": -12.95,
+          "padj": 5.91e-27
+        },
+        "TCGA-KIRC": {
+          "diff": -3.261,
+          "t": -22.08,
+          "padj": 1.54e-50
+        }
+      }
+    },
+    {
+      "source": "NFkB",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 15.61,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 16.4029,
+          "t": 15.9,
+          "padj": 1.53e-33
+        },
+        "TCGA-KIRC": {
+          "diff": 8.9663,
+          "t": 15.33,
+          "padj": 2.85e-28
+        }
+      }
+    },
+    {
+      "source": "TNFa",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 14.2,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 14.3548,
+          "t": 15.02,
+          "padj": 3.24e-31
+        },
+        "TCGA-KIRC": {
+          "diff": 7.4654,
+          "t": 13.38,
+          "padj": 4.06e-24
+        }
+      }
+    },
+    {
+      "source": "p53",
+      "cohorts_up": 0,
+      "cohorts_down": 2,
+      "mean_t": -11.63,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": -3.2288,
+          "t": -9.85,
+          "padj": 4.49e-18
+        },
+        "TCGA-KIRC": {
+          "diff": -3.1151,
+          "t": -13.41,
+          "padj": 2.23e-26
+        }
+      }
+    },
+    {
+      "source": "WNT",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 9.59,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 2.6428,
+          "t": 14.58,
+          "padj": 8.2e-31
+        },
+        "TCGA-KIRC": {
+          "diff": 0.5717,
+          "t": 4.6,
+          "padj": 1.07e-05
+        }
+      }
+    },
+    {
+      "source": "Estrogen",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 9.45,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 1.0167,
+          "t": 5.48,
+          "padj": 1.54e-07
+        },
+        "TCGA-KIRC": {
+          "diff": 2.213,
+          "t": 13.43,
+          "padj": 4.06e-24
+        }
+      }
+    },
+    {
+      "source": "MAPK",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 8.97,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 5.6493,
+          "t": 8.48,
+          "padj": 2.14e-14
+        },
+        "TCGA-KIRC": {
+          "diff": 3.413,
+          "t": 9.45,
+          "padj": 1.05e-15
+        }
+      }
+    },
+    {
+      "source": "EGFR",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 8.73,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 4.4866,
+          "t": 6.42,
+          "padj": 2.01e-09
+        },
+        "TCGA-KIRC": {
+          "diff": 4.1574,
+          "t": 11.04,
+          "padj": 1.92e-19
+        }
+      }
+    },
+    {
+      "source": "TGFb",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 8.28,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 4.1523,
+          "t": 6.93,
+          "padj": 8.8e-11
+        },
+        "TCGA-KIRC": {
+          "diff": 3.4326,
+          "t": 9.63,
+          "padj": 4.04e-17
+        }
+      }
+    },
+    {
+      "source": "PI3K",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 7.47,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 3.7595,
+          "t": 9.33,
+          "padj": 6e-17
+        },
+        "TCGA-KIRC": {
+          "diff": 1.41,
+          "t": 5.61,
+          "padj": 1.23e-07
+        }
+      }
+    },
+    {
+      "source": "Trail",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 5.68,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 0.5572,
+          "t": 3.52,
+          "padj": 0.000556
+        },
+        "TCGA-KIRC": {
+          "diff": 1.3574,
+          "t": 7.85,
+          "padj": 3.7e-12
+        }
+      }
+    }
+  ],
+  "tf_top_up": [
+    {
+      "source": "HDGF",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 44.94,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 5.8401,
+          "t": 39.88,
+          "padj": 4.92e-79
+        },
+        "TCGA-KIRC": {
+          "diff": 3.1704,
+          "t": 50.0,
+          "padj": 1.89e-95
+        }
+      }
+    },
+    {
+      "source": "UTF1",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 37.8,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 5.7462,
+          "t": 35.87,
+          "padj": 5.15e-71
+        },
+        "TCGA-KIRC": {
+          "diff": 3.8449,
+          "t": 39.74,
+          "padj": 1.06e-72
+        }
+      }
+    },
+    {
+      "source": "NR1H2",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 33.08,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 7.2077,
+          "t": 37.55,
+          "padj": 4.88e-84
+        },
+        "TCGA-KIRC": {
+          "diff": 3.2202,
+          "t": 28.61,
+          "padj": 8.49e-52
+        }
+      }
+    },
+    {
+      "source": "PHF20",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 32.39,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 2.6059,
+          "t": 35.85,
+          "padj": 1.89e-75
+        },
+        "TCGA-KIRC": {
+          "diff": 1.7953,
+          "t": 28.93,
+          "padj": 3.63e-60
+        }
+      }
+    },
+    {
+      "source": "BRD4",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 30.51,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 3.5439,
+          "t": 27.6,
+          "padj": 4.72e-62
+        },
+        "TCGA-KIRC": {
+          "diff": 2.6156,
+          "t": 33.41,
+          "padj": 5.63e-65
+        }
+      }
+    },
+    {
+      "source": "MYCN",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 29.67,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 4.098,
+          "t": 30.41,
+          "padj": 1.32e-64
+        },
+        "TCGA-KIRC": {
+          "diff": 2.9457,
+          "t": 28.93,
+          "padj": 2.16e-57
+        }
+      }
+    },
+    {
+      "source": "TFDP1",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 29.39,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 6.2238,
+          "t": 34.88,
+          "padj": 2.26e-77
+        },
+        "TCGA-KIRC": {
+          "diff": 3.6284,
+          "t": 23.91,
+          "padj": 2.53e-43
+        }
+      }
+    },
+    {
+      "source": "NKX6-3",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 28.43,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 2.7194,
+          "t": 37.06,
+          "padj": 2.15e-79
+        },
+        "TCGA-KIRC": {
+          "diff": 1.1535,
+          "t": 19.79,
+          "padj": 3.76e-37
+        }
+      }
+    },
+    {
+      "source": "ZFX",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 28.12,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 4.8696,
+          "t": 32.21,
+          "padj": 7.82e-74
+        },
+        "TCGA-KIRC": {
+          "diff": 1.9543,
+          "t": 24.02,
+          "padj": 1.01e-41
+        }
+      }
+    },
+    {
+      "source": "SRSF2",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 26.8,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 4.3467,
+          "t": 26.37,
+          "padj": 1.14e-62
+        },
+        "TCGA-KIRC": {
+          "diff": 3.1156,
+          "t": 27.23,
+          "padj": 2.12e-47
+        }
+      }
+    },
+    {
+      "source": "PIN1",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 26.51,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 4.8066,
+          "t": 28.71,
+          "padj": 6.05e-68
+        },
+        "TCGA-KIRC": {
+          "diff": 1.9951,
+          "t": 24.32,
+          "padj": 1.15e-48
+        }
+      }
+    },
+    {
+      "source": "ZNF395",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 25.95,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 2.6859,
+          "t": 23.93,
+          "padj": 3.47e-53
+        },
+        "TCGA-KIRC": {
+          "diff": 1.732,
+          "t": 27.96,
+          "padj": 5.99e-58
+        }
+      }
+    },
+    {
+      "source": "NR2C2",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 25.4,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 4.4409,
+          "t": 22.89,
+          "padj": 1.77e-54
+        },
+        "TCGA-KIRC": {
+          "diff": 3.3006,
+          "t": 27.91,
+          "padj": 4.8e-57
+        }
+      }
+    },
+    {
+      "source": "TFAP2D",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 25.34,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 2.5277,
+          "t": 28.93,
+          "padj": 6.53e-65
+        },
+        "TCGA-KIRC": {
+          "diff": 2.1033,
+          "t": 21.76,
+          "padj": 1.92e-41
+        }
+      }
+    },
+    {
+      "source": "BACH1",
+      "cohorts_up": 2,
+      "cohorts_down": 0,
+      "mean_t": 25.22,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": 4.1568,
+          "t": 31.97,
+          "padj": 2.31e-74
+        },
+        "TCGA-KIRC": {
+          "diff": 2.0641,
+          "t": 18.47,
+          "padj": 3.22e-34
+        }
+      }
+    }
+  ],
+  "tf_top_down": [
+    {
+      "source": "DLX1",
+      "cohorts_up": 0,
+      "cohorts_down": 2,
+      "mean_t": -35.34,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": -4.9455,
+          "t": -40.46,
+          "padj": 2.05e-88
+        },
+        "TCGA-KIRC": {
+          "diff": -4.5167,
+          "t": -30.23,
+          "padj": 1.11e-54
+        }
+      }
+    },
+    {
+      "source": "HIC1",
+      "cohorts_up": 0,
+      "cohorts_down": 2,
+      "mean_t": -33.53,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": -4.2927,
+          "t": -27.35,
+          "padj": 1.74e-61
+        },
+        "TCGA-KIRC": {
+          "diff": -2.8512,
+          "t": -39.7,
+          "padj": 2.51e-88
+        }
+      }
+    },
+    {
+      "source": "GTF2IRD1",
+      "cohorts_up": 0,
+      "cohorts_down": 2,
+      "mean_t": -31.51,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": -3.3865,
+          "t": -30.66,
+          "padj": 4.6e-70
+        },
+        "TCGA-KIRC": {
+          "diff": -2.5628,
+          "t": -32.35,
+          "padj": 5.2e-58
+        }
+      }
+    },
+    {
+      "source": "RFX3",
+      "cohorts_up": 0,
+      "cohorts_down": 2,
+      "mean_t": -28.11,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": -2.3567,
+          "t": -29.02,
+          "padj": 3.49e-68
+        },
+        "TCGA-KIRC": {
+          "diff": -1.9066,
+          "t": -27.21,
+          "padj": 8.9e-52
+        }
+      }
+    },
+    {
+      "source": "LMO4",
+      "cohorts_up": 0,
+      "cohorts_down": 2,
+      "mean_t": -28.09,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": -2.3314,
+          "t": -29.77,
+          "padj": 2.65e-70
+        },
+        "TCGA-KIRC": {
+          "diff": -2.6039,
+          "t": -26.42,
+          "padj": 4.64e-51
+        }
+      }
+    },
+    {
+      "source": "PAWR",
+      "cohorts_up": 0,
+      "cohorts_down": 2,
+      "mean_t": -27.9,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": -4.3663,
+          "t": -27.25,
+          "padj": 1.19e-64
+        },
+        "TCGA-KIRC": {
+          "diff": -2.041,
+          "t": -28.55,
+          "padj": 1.76e-62
+        }
+      }
+    },
+    {
+      "source": "FOXI1",
+      "cohorts_up": 0,
+      "cohorts_down": 2,
+      "mean_t": -27.57,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": -5.6449,
+          "t": -30.6,
+          "padj": 2.28e-71
+        },
+        "TCGA-KIRC": {
+          "diff": -3.6889,
+          "t": -24.55,
+          "padj": 5.38e-45
+        }
+      }
+    },
+    {
+      "source": "TRERF1",
+      "cohorts_up": 0,
+      "cohorts_down": 2,
+      "mean_t": -26.79,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": -5.3033,
+          "t": -27.61,
+          "padj": 1.18e-65
+        },
+        "TCGA-KIRC": {
+          "diff": -3.4605,
+          "t": -25.96,
+          "padj": 4.55e-53
+        }
+      }
+    },
+    {
+      "source": "SIX4",
+      "cohorts_up": 0,
+      "cohorts_down": 2,
+      "mean_t": -26.49,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": -2.1699,
+          "t": -31.05,
+          "padj": 4.6e-70
+        },
+        "TCGA-KIRC": {
+          "diff": -1.4539,
+          "t": -21.93,
+          "padj": 7.81e-43
+        }
+      }
+    },
+    {
+      "source": "GRHL2",
+      "cohorts_up": 0,
+      "cohorts_down": 2,
+      "mean_t": -24.74,
+      "per_cohort": {
+        "CPTAC": {
+          "diff": -4.7472,
+          "t": -21.7,
+          "padj": 3.79e-51
+        },
+        "TCGA-KIRC": {
+          "diff": -3.9325,
+          "t": -27.78,
+          "padj": 2.97e-62
+        }
+      }
+    }
+  ],
+  "tf_tested": 771
+}

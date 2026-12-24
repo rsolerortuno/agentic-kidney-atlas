@@ -37,7 +37,7 @@ CREATE INDEX IF NOT EXISTS ix_nodes_type ON nodes(type);
 """
 
 NODE_TYPES = {"Gene", "Protein", "Pathway", "Drug", "Disease", "Dataset", "Publication", "Chunk", "Concept",
-              "CellType", "Pocket"}
+              "CellType", "Pocket", "PathwayActivity", "CellCommunication"}
 
 
 def evidence_id(ev_type: str, *parts) -> str:
