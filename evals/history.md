@@ -389,3 +389,25 @@ Kidney cell-type single-cell eQTL: the Open Targets 26.09 study table has 7 sceq
 quantitative trait loci cell type chromatin accessibility' returned three articles: a tandem-repeat immune-cell sc-eQTL study (doi 10.1038/s41586-026-10438-2), a
 skeletal-muscle snRNA/snATAC study (10.1038/s41588-026-02786-6) and Loeb et al. 2024 (10.1038/s41588-024-01904-6), a kidney-function GWAS with single-cell ATAC
 regulatory elements and no eQTL. The announced snMultiome kidney resource was not confirmed as peer-reviewed.
+
+## 2026-12-24, B13-M67 pre-registration: independent replication cohorts for ccRCC (written before any cohort is downloaded or analysed)
+Aim: the ccRCC atlas replicates only in TCGA-KIRC; the colitis atlas replicates in ten cohorts. Add independent tumour-versus-normal cohorts that
+use the same differential method as the CPTAC layer (`omics.differential`: paired t test with at least 10 matched pairs, otherwise Welch's t test;
+Benjamini-Hochberg within a cohort).
+Accession checks done on 2026-12-24 from GEO metadata only (no expression data read):
+ accepted GSE53757 (ccRCC tissue against matched normal kidney, Affymetrix GPL570, 72 pairs); GSE40435 (Czech ccRCC, tumour and adjacent tissue, Illumina
+ HT-12 v4 GPL10558, 101 pairs); GSE105261 (9 normal, 9 primary ccRCC and 26 metastases, GPL10558: metastases excluded); GSE36895 (primary ccRCC, normal
+ kidney cortex and mouse tumorgrafts, GPL570: tumorgrafts excluded, classification from the sample annotation).
+ discarded GSE167573 (TFE3-translocation RCC, a different tumour type, not ccRCC); E-MTAB-1980 (101 ccRCC samples with no normal tissue, so no
+ tumour-versus-normal contrast, and a possible overlap with the Czech cohort GSE40435); ICGC ccRCC (access and portal status not confirmed).
+Inputs to download, public, with sizes measured by HEAD request: the four series matrices (32.8, 49.2, 11.3 and 22.9 MB) and the two platform annotation
+tables GPL570 (8.5 MB) and GPL10558 (7.3 MB), about 132 MB in total. Their URL, UTC date, size and sha256 go to reproducibility/block13_inputs.json.
+Probe to gene: the HGNC symbol of the platform annotation, the probe with the highest mean expression kept when several map to one gene, then re-keyed on
+current HGNC symbols like every other ccRCC layer. Sample classification (tumour / normal / excluded) is read from the GEO sample annotation, never from the
+expression values; if a cohort cannot be classified unambiguously it is dropped with the reason written.
+Positive control, fixed here: CA9 and NDUFA4L2 must be higher in tumour than in normal, with BH-adjusted p < 0.05, in EVERY accepted cohort. A cohort where
+a control fails is reported as failing; it is not removed to make the control pass.
+Requirement: at least 3 accepted independent cohorts. Independence is checked on accession, institution and platform; overlapping patients between public
+cohorts cannot be excluded from the metadata and this is stated.
+Per gene the layer reports the cohorts tested and the number with a same-direction significant change; whether it feeds convergence is decided under the
+v4 rule recorded above (B13-M64 / M70), not here.
