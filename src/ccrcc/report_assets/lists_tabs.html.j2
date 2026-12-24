@@ -49,7 +49,7 @@ table.sl td.c .lt{cursor:help}
 <h2>First-in-class shortlist: candidates for experimental validation {{ q('shortlist') }}</h2>
 {{ question('shortlist') }}
 {% set GA = LS.summary.lists.first.groups %}
-<p class="lede">The {{ LS.first | length }} first-in-class genes: they rise in ccRCC tumours, have 15 or fewer ccRCC papers and no clinical drug, look druggable, stay low in vital organs and replicate in TCGA (<a href="#screen">how they were found</a>). Each has a light per criterion, a group (A: {{ GA.A }}, B: {{ GA.B }}, C: {{ GA.C }}) and a proposed first experiment.</p>
+<p class="lede">The {{ LS.first | length }} first-in-class genes: they rise in ccRCC tumours, have 15 or fewer ccRCC papers and no clinical drug, look druggable, stay low in vital organs and replicate in TCGA, and, for tumour and stroma genes, hold at 100 % tumour purity (<a href="#screen">how they were found</a>). Each has a light per criterion, a group (A: {{ GA.A }}, B: {{ GA.B }}, C: {{ GA.C }}) and a proposed first experiment.</p>
 {{ legend() }}
 {{ criteria_box("The criteria") }}
 {{ groups_box() }}
@@ -93,7 +93,7 @@ table.sl td.c .lt{cursor:help}
 <h2>Repurposing: existing drugs never tried in ccRCC {{ q('repurposing') }}</h2>
 {{ question('repurposing') }}
 {% set GR = LS.summary.lists.repurposing.groups %}
-<p class="lede">The first-in-class shortlist asks for targets with no drug at all. This page asks the other question: which genes that rise in ccRCC already have a <strong>drug</strong> in the clinic for another disease and have no ccRCC trial. {{ LS.repurposing | length }} genes (group A: {{ GR.A }}, B: {{ GR.B }}, C: {{ GR.C }}); the 75 genes with a ccRCC trial are on the In clinical validation page.</p>
+<p class="lede">The first-in-class shortlist asks for targets with no drug at all. This page asks the other question: which genes that rise in ccRCC already have a <strong>drug</strong> in the clinic for another disease and are not among the genes with a ccRCC trial. {{ LS.repurposing | length }} genes (group A: {{ GR.A }}, B: {{ GR.B }}, C: {{ GR.C }}); the 75 genes with a ccRCC trial record (two or more phase 2 or later trials, or an approved drug) are on the In clinical validation page.</p>
 {{ legend() }}
 <div class="howbox"><h4>How this list differs from the First-in-class shortlist</h4><ul>
 <li>The <strong>druggable</strong> light reads the stage of the drug: green for an approved drug or phase 4, amber for phase 2 or 3, red for earlier stages or a withdrawn drug.</li>
@@ -119,7 +119,7 @@ table.sl td.c .lt{cursor:help}
 <div class="howbox"><h4>How the list is built</h4><ul>
 <li><strong>Germline MR.</strong> The same engine as the colitis atlas, the Purdue 2024 ccRCC GWAS (14,627 cases) and five exposures: plasma protein, kidney cortex expression, splicing and transcript usage, and circulating immune-cell expression. The best estimate of each gene over the five layers is shown.</li>
 <li><strong>Tiers.</strong> A: colocalising estimate and a replicated increase in tumours. B: colocalising estimate. C: significant without colocalisation, or a somatic driver.</li>
-<li><strong>Direction.</strong> A higher level that raises risk suggests inhibition may protect; a higher level that lowers risk suggests the opposite. Somatic drivers are mostly loss-of-function tumour suppressors (VHL, PBRM1, BAP1, SETD2): they are not targets for inhibition.</li>
+<li><strong>Direction.</strong> A higher level that raises risk suggests inhibition may protect; a higher level that lowers risk suggests the opposite. Most somatic drivers are loss-of-function tumour suppressors (VHL, PBRM1, BAP1, SETD2, KDM5C): they are not targets for inhibition; MTOR is the exception, an activating mutation in a gene whose inhibitors are already in use.</li>
 <li><strong>Not independent findings.</strong> Genes of one locus share their variants; the decision pool takes one gene per 1 Mb window.</li></ul></div>
 {% for tier, title in [("A", "Tier A: colocalising, with a replicated tumour increase"), ("B", "Tier B: colocalising"), ("C", "Tier C: significant without colocalisation")] %}
 {% set rows = GG.mr | selectattr("tier", "equalto", tier) | list %}{% if rows %}
@@ -144,7 +144,7 @@ table.sl td.c .lt{cursor:help}
 <p class="lede">The {{ CL.n }} genes on which a drug has been tried in ccRCC (Open Targets clinical precedence): {{ CL.n - CL.approved }} still in trials or stopped and the {{ CL.approved }} with an approved ccRCC drug, marked <span class="tag fic">approved</span> so you can see where validated targets fall. {{ CL.with_omics_increase }} of them rise in tumours at the RNA or protein level.</p>
 <div class="howbox"><h4>How to read this list</h4><ul>
 <li>Rows follow the <strong>convergence score</strong> (Convergence score tab), which includes the literature and whether a drug exists, so it favours genes like these. The <strong>data-only rank</strong> next to it leaves those two streams out and uses only the omics, replication, cell and tumour layers.</li>
-<li>Approved targets sit at a median rank of {{ CL.approved_median_rank | round | int }} on the full score and {{ CL.approved_median_rank_data_only | round | int }} on the data-only rank, against {{ CL.all_median_rank | round | int }} and {{ CL.all_median_rank_data_only | round | int }} for all {{ CL.n }}: several approved ccRCC drugs act on pathways whose genes change little between tumour and normal kidney (VEGF receptors, mTOR, immune checkpoints), so a gene in trials that ranks above them is not therefore a better target.</li>
+<li>Approved targets sit at a median rank of {{ CL.approved_median_rank | round | int }} on the full score and {{ CL.approved_median_rank_data_only | round | int }} on the data-only rank, against {{ CL.all_median_rank | round | int }} and {{ CL.all_median_rank_data_only | round | int }} for all {{ CL.n }}: approved ccRCC drugs act on blood-vessel, kinase and immune-checkpoint targets whose change between tumour and normal kidney is mixed (some rise, some fall; see the RNA log2FC column), and an effective drug need not target the gene that changes most, so a gene in trials that ranks above them is not therefore a better target.</li>
 <li>Trials and drugs are counted from Open Targets clinical precedence in renal cell carcinoma: advanced trials (phase 2 and later) of drugs that act on at most a few targets; a gene enters with two or more of them or with an approved drug. The year is that of the first trial of any phase; * means that at least one trial of the gene has no start date.</li>
 <li>The drugs themselves are not named here: the Literature tab lists the drugs of the top genes, and the clinical-target benchmark of the Validation tab uses these same 75 genes.</li></ul></div>
 <div class="tw"><table class="sl"><thead><tr><th>Gene</th><th>Status</th><th class="num">Advanced trials</th><th class="num">Drugs</th><th class="num">First trial</th><th class="num">RNA log2FC</th><th class="num">Protein log2FC</th><th>Rises in tumours</th><th class="num">Convergence rank</th><th class="num">Data-only rank</th><th>Evidence</th></tr></thead><tbody>
