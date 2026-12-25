@@ -5,7 +5,7 @@ removed, a constant moved by one or doubled, a bool flipped), runs the given tes
 equivalent changes (a rounding digit, a default argument, a comparison that cannot matter); the others are the checks that a test is missing. The file is written back byte for byte after
 every run; the probe refuses to start when the module has uncommitted changes or when the tests do not pass on the unchanged module (a mistyped test path would otherwise make every change look caught).
 
-    python scripts/mutation_probe.py src/ucatlas/qtl_mr.py harmonise,per_study tests/test_qtl_mr.py,tests/test_qtl_mr_engine.py --max 120 --seed 1
+    python scripts/mutation_probe.py src/<package>/qtl_mr.py harmonise,per_study tests/test_qtl_mr_engine.py --max 120 --seed 1
 
 Run it from the repository root. Do not run it on the scoring files that the held-out validation pins by hash (integrate, profiles, evaluate, config, scores, outcomes): the probe restores them,
 but they are not to be edited at all.

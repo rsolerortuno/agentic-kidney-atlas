@@ -41,3 +41,15 @@ def test_the_probe_refuses_to_start_when_the_tests_do_not_exist_or_fail(tmp_path
     with pytest.raises(SystemExit, match="do not pass"):
         mp.probe(Path("toy.py"), ["pick"], ["no_such_test_file.py"], max_mutants=5, timeout=60)
     assert (tmp_path / "toy.py").read_text(encoding="utf-8") == "def pick(a, b):\n    return a + b\n"
+
+
+def test_the_commands_of_the_reproduction_guide_name_files_that_exist():
+    root = Path(__file__).resolve().parents[1]
+    guide = (root / "docs" / "reproduction.md").read_text(encoding="utf-8")
+    commands = [line for line in guide.splitlines() if "uv run python scripts/mutation_probe.py" in line]
+    assert commands
+    for line in commands:
+        module, _functions, tests = line.split("scripts/mutation_probe.py", 1)[1].split()[:3]
+        assert (root / module).is_file(), module
+        for name in tests.split(","):
+            assert (root / name).is_file(), name

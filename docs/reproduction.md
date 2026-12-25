@@ -219,5 +219,5 @@ The independent re-implementation audit of the estimators of both atlases is `sc
 How strong are the tests of the statistical code? `scripts/mutation_probe.py` changes one operator, constant or Boolean at a time inside named functions and runs their tests; a change that no test notices is a survivor (many are equivalent changes). The numbers of the entries of 2026-12-25 in `evals/history.md` come from it.
 
 ```
-uv run python scripts/mutation_probe.py src/ccrcc/qtl_mr.py harmonise,per_study,summarise tests/test_qtl_mr.py,tests/test_qtl_mr_engine.py --max 120 --seed 1
+uv run python scripts/mutation_probe.py src/ccrcc/qtl_mr.py harmonise,per_study,summarise tests/test_qtl_mr_engine.py,tests/test_germline.py --max 120 --seed 1
 ```
