@@ -60,7 +60,7 @@ Merged into `main` and pushed on 2026-12-24 (merge `df2b418`).
 | Deterministic arm at k = 20 | `50a98a1` | ✅ passed | 1 of 20 clinical targets; the ccRCC repository has no agent arm to extend. |
 
 ## Block 15: review of the project (2026-12-24)
-On the local branch `b15/work`; not merged and not pushed, waiting for the author.
+Merged into `main` and pushed on 2026-12-25 with the author's approval (merge commit "Merge Block 15 into main"); developed on the branch `b15/work`.
 
 | Milestone | Commit | Status | Notes |
 |---|---|---|---|
