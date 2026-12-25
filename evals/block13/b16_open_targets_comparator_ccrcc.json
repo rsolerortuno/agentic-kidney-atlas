@@ -1,0 +1,262 @@
+{
+  "milestone": "B16",
+  "date": "2026-12-25",
+  "atlas": "ccrcc",
+  "preregistered_in": "evals/history.md (this repository), commit 1cf2f3212996 and its amendment 1 (cd6238b), before the comparators were computed",
+  "label": "post hoc comparator asked for by the reviewer simulation; c2 and c3 are the two components of the genetics stream of the profiles, not an independent resource",
+  "n_gold": 75,
+  "universe": 19161,
+  "source": "data/processed/external_ot_associations.parquet, the table that feeds the engine",
+  "scores": {
+    "target profile": {
+      "column": "score_target",
+      "auroc": 0.895,
+      "auroc_ci95": [
+        0.87,
+        0.919
+      ],
+      "recall_at_20": {
+        "k": 20,
+        "n_gold": 75,
+        "score_at_the_cut": 3.101408842,
+        "genes_above_the_tie": 19,
+        "gold_above_the_tie": 1,
+        "tied_genes_at_the_cut": 1,
+        "gold_in_the_tie": 0,
+        "places_left_for_the_tie": 1,
+        "tie_straddles_the_cut": false,
+        "recall_min": 0.0133,
+        "recall_max": 0.0133,
+        "recall_expected": 0.0133,
+        "recall_p025": 0.0133,
+        "recall_p975": 0.0133,
+        "gold_found_min": 1,
+        "gold_found_max": 1
+      },
+      "recall_at_100": {
+        "k": 100,
+        "n_gold": 75,
+        "score_at_the_cut": 2.378029563,
+        "genes_above_the_tie": 99,
+        "gold_above_the_tie": 13,
+        "tied_genes_at_the_cut": 1,
+        "gold_in_the_tie": 0,
+        "places_left_for_the_tie": 1,
+        "tie_straddles_the_cut": false,
+        "recall_min": 0.1733,
+        "recall_max": 0.1733,
+        "recall_expected": 0.1733,
+        "recall_p025": 0.1733,
+        "recall_p975": 0.1733,
+        "gold_found_min": 13,
+        "gold_found_max": 13
+      },
+      "genes_with_a_record": 12193,
+      "distinct_scores": 9734,
+      "genes": 19161
+    },
+    "target profile, tractability without ligand history": {
+      "column": "score_target_no_ligand",
+      "auroc": 0.797,
+      "auroc_ci95": [
+        0.737,
+        0.853
+      ],
+      "recall_at_20": {
+        "k": 20,
+        "n_gold": 75,
+        "score_at_the_cut": 3.0,
+        "genes_above_the_tie": 19,
+        "gold_above_the_tie": 2,
+        "tied_genes_at_the_cut": 1,
+        "gold_in_the_tie": 0,
+        "places_left_for_the_tie": 1,
+        "tie_straddles_the_cut": false,
+        "recall_min": 0.0267,
+        "recall_max": 0.0267,
+        "recall_expected": 0.0267,
+        "recall_p025": 0.0267,
+        "recall_p975": 0.0267,
+        "gold_found_min": 2,
+        "gold_found_max": 2
+      },
+      "recall_at_100": {
+        "k": 100,
+        "n_gold": 75,
+        "score_at_the_cut": 2.314955694,
+        "genes_above_the_tie": 99,
+        "gold_above_the_tie": 11,
+        "tied_genes_at_the_cut": 1,
+        "gold_in_the_tie": 0,
+        "places_left_for_the_tie": 1,
+        "tie_straddles_the_cut": false,
+        "recall_min": 0.1467,
+        "recall_max": 0.1467,
+        "recall_expected": 0.1467,
+        "recall_p025": 0.1467,
+        "recall_p975": 0.1467,
+        "gold_found_min": 11,
+        "gold_found_max": 11
+      },
+      "genes_with_a_record": 11687,
+      "distinct_scores": 9735,
+      "genes": 19161
+    },
+    "Open Targets overall association (c1, circular: contains known drugs)": {
+      "column": "ot_score",
+      "auroc": 0.833,
+      "auroc_ci95": [
+        0.785,
+        0.883
+      ],
+      "recall_at_20": {
+        "k": 20,
+        "n_gold": 75,
+        "score_at_the_cut": 0.439159243,
+        "genes_above_the_tie": 19,
+        "gold_above_the_tie": 4,
+        "tied_genes_at_the_cut": 1,
+        "gold_in_the_tie": 0,
+        "places_left_for_the_tie": 1,
+        "tie_straddles_the_cut": false,
+        "recall_min": 0.0533,
+        "recall_max": 0.0533,
+        "recall_expected": 0.0533,
+        "recall_p025": 0.0533,
+        "recall_p975": 0.0533,
+        "gold_found_min": 4,
+        "gold_found_max": 4
+      },
+      "recall_at_100": {
+        "k": 100,
+        "n_gold": 75,
+        "score_at_the_cut": 0.301696095,
+        "genes_above_the_tie": 99,
+        "gold_above_the_tie": 16,
+        "tied_genes_at_the_cut": 1,
+        "gold_in_the_tie": 0,
+        "places_left_for_the_tie": 1,
+        "tie_straddles_the_cut": false,
+        "recall_min": 0.2133,
+        "recall_max": 0.2133,
+        "recall_expected": 0.2133,
+        "recall_p025": 0.2133,
+        "recall_p975": 0.2133,
+        "gold_found_min": 16,
+        "gold_found_max": 16
+      },
+      "genes_with_a_record": 1998,
+      "distinct_scores": 1665,
+      "genes": 19161
+    },
+    "Open Targets genetic association alone (c2)": {
+      "column": "ot_genetic",
+      "auroc": 0.517,
+      "auroc_ci95": [
+        0.497,
+        0.544
+      ],
+      "recall_at_20": {
+        "k": 20,
+        "n_gold": 75,
+        "score_at_the_cut": 0.547137718,
+        "genes_above_the_tie": 18,
+        "gold_above_the_tie": 1,
+        "tied_genes_at_the_cut": 2,
+        "gold_in_the_tie": 0,
+        "places_left_for_the_tie": 2,
+        "tie_straddles_the_cut": false,
+        "recall_min": 0.0133,
+        "recall_max": 0.0133,
+        "recall_expected": 0.0133,
+        "recall_p025": 0.0133,
+        "recall_p975": 0.0133,
+        "gold_found_min": 1,
+        "gold_found_max": 1
+      },
+      "recall_at_100": {
+        "k": 100,
+        "n_gold": 75,
+        "score_at_the_cut": 0.062207916,
+        "genes_above_the_tie": 99,
+        "gold_above_the_tie": 3,
+        "tied_genes_at_the_cut": 1,
+        "gold_in_the_tie": 0,
+        "places_left_for_the_tie": 1,
+        "tie_straddles_the_cut": false,
+        "recall_min": 0.04,
+        "recall_max": 0.04,
+        "recall_expected": 0.04,
+        "recall_p025": 0.04,
+        "recall_p975": 0.04,
+        "gold_found_min": 3,
+        "gold_found_max": 3
+      },
+      "genes_with_a_record": 126,
+      "distinct_scores": 126,
+      "genes": 19161
+    },
+    "Open Targets somatic mutation alone (c3)": {
+      "column": "ot_somatic",
+      "auroc": 0.609,
+      "auroc_ci95": [
+        0.556,
+        0.656
+      ],
+      "recall_at_20": {
+        "k": 20,
+        "n_gold": 75,
+        "score_at_the_cut": 0.455948098,
+        "genes_above_the_tie": 11,
+        "gold_above_the_tie": 1,
+        "tied_genes_at_the_cut": 397,
+        "gold_in_the_tie": 11,
+        "places_left_for_the_tie": 9,
+        "tie_straddles_the_cut": true,
+        "recall_min": 0.0133,
+        "recall_max": 0.1333,
+        "recall_expected": 0.0167,
+        "recall_p025": 0.0133,
+        "recall_p975": 0.0267,
+        "gold_found_min": 1,
+        "gold_found_max": 10
+      },
+      "recall_at_100": {
+        "k": 100,
+        "n_gold": 75,
+        "score_at_the_cut": 0.455948098,
+        "genes_above_the_tie": 11,
+        "gold_above_the_tie": 1,
+        "tied_genes_at_the_cut": 397,
+        "gold_in_the_tie": 11,
+        "places_left_for_the_tie": 89,
+        "tie_straddles_the_cut": true,
+        "recall_min": 0.0133,
+        "recall_max": 0.16,
+        "recall_expected": 0.0462,
+        "recall_p025": 0.0133,
+        "recall_p975": 0.08,
+        "gold_found_min": 1,
+        "gold_found_max": 12
+      },
+      "genes_with_a_record": 719,
+      "distinct_scores": 49,
+      "genes": 19161
+    }
+  },
+  "check_against_the_archived_evaluation": {
+    "archived_auroc": 0.895,
+    "archived_ci95": [
+      0.87,
+      0.919
+    ],
+    "recomputed_auroc": 0.895,
+    "recomputed_ci95": [
+      0.87,
+      0.919
+    ],
+    "equal": true
+  },
+  "not_computed": "average precision (amendment 1: the repository has no tie-aware average precision)",
+  "reading": "reported whatever it is; nothing here changes a score, a list or the graph"
+}

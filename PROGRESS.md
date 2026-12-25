@@ -69,3 +69,10 @@ Merged into `main` and pushed on 2026-12-25 with the author's approval (merge co
 | Decision pool correction | | ✅ passed | A tie of tier and q is broken by a plain symbol before a hyphenated one: PMF1 replaces its read-through PMF1-BGLAP in the genetics pool, nothing else changes. |
 | Old branches | | ✅ passed | `codex/architecture-benchmark`, `feat/m47-coverage-declaration` and `m13-validation-robustness` deleted from `origin` after annotated `archive/...` tags were pushed. |
 | Review fixes | `5bc9d39`, `b1dfef7` (pre-registration), `e0c6096`, `9c063da`, `4da3ae0`, `e414438` | ⚠️ finding | Plasma layer fragile to heterogeneity (2 of 14 significant proteins stay at q < 0.05 with random effects); sample overlap and the colocalisation rule written in the report; deterministic figure ids. |
+
+## Block 16: a public comparator (2026-12-25)
+On the local branch `b16/work`; not merged and not pushed, waiting for the author.
+
+| Milestone | Commit | Status | Notes |
+|---|---|---|---|
+| Open Targets comparator | `1cf2f32` (pre-registration), `cd6238b` (amendment), *(this commit)* | ⚠️ finding | The circular overall score has AUROC 0.833; the components of the genetics stream reach 0.517 and 0.609, against 0.797 for the profile without ligand history; no average precision in this repository. |
