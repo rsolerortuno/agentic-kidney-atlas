@@ -62,10 +62,13 @@ def test_the_exact_binomial_p_is_the_tail_of_a_fair_coin():
 
 
 def test_the_alpha_is_a_strict_threshold():
-    pub = [{"gene": "A", "region": "", "beta": 1.0, "p": 0.0, "cis_beta": 1.0, "cis_p": 0.05}, {"gene": "B", "region": "", "beta": 1.0, "p": 0.0, "cis_beta": 1.0, "cis_p": 0.0499}]
-    ours = pd.DataFrame([{"gene": "A", "beta": 1.0, "se": 1.0, "p": 0.05, "q": 0.05, "n_instruments": 2}, {"gene": "B", "beta": 1.0, "se": 1.0, "p": 0.0499, "q": 0.0499, "n_instruments": 2}])
+    pub = [{"gene": g, "region": "", "beta": 1.0, "p": 0.0, "cis_beta": 1.0, "cis_p": c} for g, c in (("A", 0.05), ("B", 0.0499), ("C", 0.5))]
+    ours = pd.DataFrame([{"gene": "A", "beta": 1.0, "se": 1.0, "p": 0.05, "q": 0.05, "n_instruments": 2}, {"gene": "B", "beta": 1.0, "se": 1.0, "p": 0.0499, "q": 0.0499, "n_instruments": 2},
+                         {"gene": "C", "beta": -1.0, "se": 1.0, "p": 0.05, "q": 0.05, "n_instruments": 2}])
     c = P.compare(ours, pub)
-    assert c["nominal_p"]["n"] == 1 and c["significant_q"]["genes"] == ["B"] and c["published_cis_p_below_alpha"]["published"] == 1
+    assert c["nominal_p"] == {"n": 1, "same_sign": ["B"], "opposite_sign": []}                       # p = 0.05 is not below 0.05, whatever the sign
+    assert c["significant_q"] == {"genes": ["B"], "same_sign": ["B"]}
+    assert c["published_cis_p_below_alpha"]["published"] == 1
 
 
 # ---- the stored table of the publication
