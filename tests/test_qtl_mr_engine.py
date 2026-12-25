@@ -1,4 +1,4 @@
-"""B16 review: the statistics of the shared Mendelian-randomisation engine (ccrcc.qtl_mr, byte-identical in the renal repository), on synthetic data with hand-computed answers.
+"""B16 review: the statistics of the shared Mendelian-randomisation engine (ccrcc.qtl_mr, byte-identical in the colitis repository), on synthetic data with hand-computed answers.
 
 A mutation probe (evals/history.md, 2026-12-25) caught only 42 of 90 changes in the engine with the earlier tests; these are the tests that it asked for. The regression of the
 engine against the v3 estimates stays in scripts/qtl_mr_regression.py."""
