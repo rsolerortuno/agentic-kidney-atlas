@@ -76,7 +76,6 @@ def discovery_block(store: GraphStore, st: dict, sc: dict) -> dict:
     d = pd.read_parquet(PROCESSED / "discovery_candidates.parquet")
     summ = _read("discovery_summary.json")
     pockets = {r["gene"]: r["pockets"][0] for r in st["results"] if r["modeled"] and r["pockets"] and not r.get("control")}
-    sc_t = {t["gene"]: t for t in sc["targets"] if t["measured"]}
 
     def valid(ids):
         return store.check_evidence_ids(list(dict.fromkeys(ids)))["valid"]
