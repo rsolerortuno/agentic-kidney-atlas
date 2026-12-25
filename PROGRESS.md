@@ -82,7 +82,7 @@ Merged into `main` and pushed on 2026-12-25 with the author's approval (merge co
 | README and reproduction guide | `456f318`, `3a233ef` | ✅ passed | The README gives the verifier detection rate for all reversed directions (28%) beside the 74% of expression sentences and says that the cohort guard had to be ported; the reproduction guide describes the Block 16 analyses. |
 
 ## Block 17: the plasma layer against a published list (2026-12-25)
-On the local branch `b17/work`; not merged and not pushed, waiting for the author.
+Merged into `main` and pushed on 2026-12-25 with the author's approval (merge commit "Merge Block 17 into main"); developed on the branch `b17/work`.
 
 | Milestone | Commit | Status | Notes |
 |---|---|---|---|
