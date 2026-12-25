@@ -71,7 +71,7 @@ Merged into `main` and pushed on 2026-12-25 with the author's approval (merge co
 | Review fixes | `5bc9d39`, `b1dfef7` (pre-registration), `e0c6096`, `9c063da`, `4da3ae0`, `e414438` | ⚠️ finding | Plasma layer fragile to heterogeneity (2 of 14 significant proteins stay at q < 0.05 with random effects); sample overlap and the colocalisation rule written in the report; deterministic figure ids. |
 
 ## Block 16: a public comparator (2026-12-25)
-On the local branch `b16/work`; not merged and not pushed, waiting for the author.
+Merged into `main` and pushed on 2026-12-25 with the author's approval (merge commit "Merge Block 16 into main"); developed on the branch `b16/work`.
 
 | Milestone | Commit | Status | Notes |
 |---|---|---|---|
