@@ -123,7 +123,7 @@ class Mutate(ast.NodeTransformer):
 
 def probe(module: Path, funcs: list[str], tests: list[str], max_mutants: int = 120, seed: int = 1, timeout: int = 180) -> tuple[int, list[tuple]]:
     """Returns (number caught, survivors); each survivor is (line, column, kind, node type)."""
-    if subprocess.run(["git", "diff", "--quiet", "--", str(module)]).returncode != 0:
+    if subprocess.run(["git", "diff", "--quiet", "--", str(module)], check=False).returncode != 0:
         raise SystemExit(f"{module} has uncommitted changes: commit or stash them first")
     original = module.read_bytes()
     digest = hashlib.sha256(original).hexdigest()
@@ -145,7 +145,7 @@ def probe(module: Path, funcs: list[str], tests: list[str], max_mutants: int = 1
                 continue
             module.write_text(ast.unparse(tree), encoding="utf-8", newline="\n")
             try:
-                r = subprocess.run([sys.executable, "-B", "-m", "pytest", *tests, "-x", "-q", "-p", "no:cacheprovider"], capture_output=True, text=True, timeout=timeout,
+                r = subprocess.run([sys.executable, "-B", "-m", "pytest", *tests, "-x", "-q", "-p", "no:cacheprovider"], capture_output=True, text=True, timeout=timeout, check=False,
                                    env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
                 noticed = r.returncode != 0
             except subprocess.TimeoutExpired:

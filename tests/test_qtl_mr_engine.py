@@ -37,13 +37,13 @@ def test_trans_variants_and_unknown_studies_are_dropped_and_a_missing_flag_count
     out = _instruments([_ext(studyLocusId="cis"), _ext(studyLocusId="trans", isTransQtl=True), _ext(studyLocusId="nan", isTransQtl=None),
                         _ext(studyLocusId="other", studyId="S2"), _ext(studyLocusId="unknown", studyId="S9")])
     assert sorted(out["studyLocusId"]) == ["cis", "nan", "other"]
-    assert dict(zip(out["studyLocusId"], out["gene"])) == {"cis": "G1", "nan": "G1", "other": "G2"}
+    assert dict(zip(out["studyLocusId"], out["gene"], strict=True)) == {"cis": "G1", "nan": "G1", "other": "G2"}
 
 
 def test_the_standard_error_of_the_exposure_is_beta_over_z_and_a_zero_z_is_dropped():
     out = _instruments([_ext(studyLocusId="pos", beta=0.2, zScore=4.0), _ext(studyLocusId="neg", beta=-0.3, zScore=-6.0), _ext(studyLocusId="zero", beta=0.2, zScore=0.0),
                         _ext(studyLocusId="nanz", beta=0.2, zScore=np.nan)])
-    se = dict(zip(out["studyLocusId"], out["se"]))
+    se = dict(zip(out["studyLocusId"], out["se"], strict=True))
     assert set(se) == {"pos", "neg"} and abs(se["pos"] - 0.05) < 1e-12 and abs(se["neg"] - 0.05) < 1e-12      # a missing z-score is dropped unless it is filled from p
 
 
