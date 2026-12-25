@@ -221,3 +221,13 @@ How strong are the tests of the statistical code? `scripts/mutation_probe.py` ch
 ```
 uv run python scripts/mutation_probe.py src/ccrcc/qtl_mr.py harmonise,per_study,summarise tests/test_qtl_mr_engine.py,tests/test_germline.py --max 120 --seed 1
 ```
+
+## The analysis added in Block 17 (2026-12-25)
+
+The comparison of the plasma layer with the 33 proteins of Table 2 of Sajal et al. 2026 (post hoc) needs the two plasma tables that the Block 13 and Block 15 analyses write (`data/processed/germline_mr_plasma.parquet` and `data/processed/second_outcome_plasma_mr.parquet`) and the stored table `evals/block13/b17_sajal2026_table2.json` (the rows as printed in the paper, with their hash):
+
+```
+uv run python -m ccrcc.published_plasma      # writes evals/block13/b17_published_plasma_ccrcc.json
+```
+
+The tests (`tests/test_published_plasma.py`) read the stored table and result and need no data.
