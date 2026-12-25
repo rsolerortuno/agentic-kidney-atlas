@@ -231,6 +231,7 @@ The online report is published automatically from `reports/ccrcc_report.html` by
 **Block 16 (2026-12-25): an Open Targets comparator.**
 
 - **Open Targets association as a comparator of the target profile (post hoc).** The overall score is circular (it contains the known-drug datatype that defines the clinical labels): AUROC 0.833 and 16 of 75 clinical targets in the top 100, against 0.895 and 13 for the target profile. The two datatypes that are not circular, which are the components of the genetics stream, reach AUROC 0.517 (germline) and 0.609 (somatic), far below the profile without ligand history (0.797). The average precision is not computed in this repository (`evals/block13/b16_open_targets_comparator_ccrcc.json`, `evals/history.md`).
+- **Which stream carries the target profile (ablation, post hoc).** Without predicted tractability the AUROC of the profile falls from 0.895 to 0.717; no other stream lowers it below the interval of the full profile (`evals/block13/b16_ablation_ccrcc.json`).
 
 **Decisions made after seeing data** (not pre-registered, logged with their effect in
 [evals/history.md](evals/history.md)):

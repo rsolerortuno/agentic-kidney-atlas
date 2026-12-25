@@ -76,3 +76,4 @@ On the local branch `b16/work`; not merged and not pushed, waiting for the autho
 | Milestone | Commit | Status | Notes |
 |---|---|---|---|
 | Open Targets comparator | `1cf2f32` (pre-registration), `cd6238b` (amendment), *(this commit)* | ⚠️ finding | The circular overall score has AUROC 0.833; the components of the genetics stream reach 0.517 and 0.609, against 0.797 for the profile without ligand history; no average precision in this repository. |
+| Ablation of the target profile | `d351e01` (pre-registration), *(this commit)* | ✅ passed | Only predicted tractability carries the AUROC (0.895 to 0.717 without it); no average precision in this repository. |
