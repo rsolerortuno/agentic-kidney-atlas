@@ -5,6 +5,7 @@ Everything is read from the tables that `ccrcc.lists` wrote and from the tracked
 from __future__ import annotations
 
 import json
+import re
 
 import numpy as np
 import pandas as pd
@@ -16,10 +17,20 @@ from .paths import PROCESSED
 TITLES = {"first": "First-in-class shortlist", "known": "Well known in ccRCC, no drug yet", "repurposing": "Repurposing", "genetic": "Genetics first"}
 
 
+def flag_fragile(criteria: dict, gene: str, fragile: dict) -> dict:
+    """B15: the text of a genetics light that rests on an estimate that the sensitivity analysis flagged as fragile to heterogeneity says so (the colour and the points do not change)."""
+    g = criteria.get("genetics")
+    m = re.search(r"germline MR \(([a-z_]+)\)", g[1]) if g else None
+    if m and fragile.get((gene, m.group(1))) is not None:
+        criteria = {**criteria, "genetics": [g[0], f"{g[1]}; fragile to heterogeneity between its instruments (q {fragile[(gene, m.group(1))]:.2f} with random effects)"]}
+    return criteria
+
+
 def _list_rows(key: str) -> list[dict]:
     t = pd.read_parquet(PROCESSED / f"lists_{key}.parquet")
+    frag = _fragile()
     return [{"rank": int(r.rank), "group": r.group, "stability": int(r.stability), "best_rank": int(r.best_rank), "worst_rank": int(r.worst_rank), "gene": r.gene, "lineage": r.cell_family,
-             "track": r.track, "log2fc": round(float(r.rna_log2fc), 2), "papers": int(r.ccrcc_papers), "criteria": json.loads(r.criteria), "experiment": r.experiment,
+             "track": r.track, "log2fc": round(float(r.rna_log2fc), 2), "papers": int(r.ccrcc_papers), "criteria": flag_fragile(json.loads(r.criteria), r.gene, frag), "experiment": r.experiment,
              "drugs": r.drugs, "stage": r.drug_stage if isinstance(r.drug_stage, str) else None, "score": int(r.score),
              "evidence_ids": [evidence_id("discovery", r.gene)]} for r in t.itertuples()]
 
@@ -37,15 +48,27 @@ def _clinical() -> dict:
             "all_median_rank": float(t.rank_convergence.median()), "all_median_rank_data_only": float(t.rank_data_only.median())}
 
 
+def _fragile() -> dict[tuple[str, str], float | None]:
+    """(gene, layer) -> the q of the estimate with a random-effects standard error, for the estimates that are fragile to heterogeneity (B15, qtl_sensitivity.py); empty when it was not run."""
+    out: dict = {}
+    for f in sorted(PROCESSED.glob("mr_sensitivity_b15_*.parquet")):
+        s = pd.read_parquet(f)
+        for x in s[s["fragile_to_heterogeneity"].fillna(False).astype(bool)].itertuples():
+            out[(x.gene, x.layer)] = float(x.q_random)
+    return out
+
+
 def _genetic() -> dict:
     t = pd.read_parquet(PROCESSED / "lists_genetic.parquet")
+    frag = _fragile()
     rows = []
     for r in t.itertuples():
         ids = [evidence_id("germline_etiology_mr", r.gene, r.layer)] if r.kind == "germline MR" else [evidence_id("somatic_recurrence", r.gene)]
         rows.append({"gene": r.gene, "kind": r.kind, "tier": r.tier, "layer": r.layer.replace("_", " "), "or": None if pd.isna(r.or_per_sd) else round(float(r.or_per_sd), 3), "q": float(r.q),
                      "colocalises": None if r.colocalises is None or pd.isna(r.colocalises) else bool(r.colocalises), "direction": r.direction,
                      "replicated": None if r.tumour_replicated_increase is None or pd.isna(r.tumour_replicated_increase) else bool(r.tumour_replicated_increase),
-                     "window": r.window if isinstance(r.window, str) else None, "evidence_ids": ids})
+                     "window": r.window if isinstance(r.window, str) else None, "evidence_ids": ids,
+                     "fragile_q": frag.get((r.gene, r.layer))})
     return {"rows": rows, "mr": [r for r in rows if r["kind"] == "germline MR"], "somatic": [r for r in rows if r["kind"] == "somatic driver"],
             "tiers": {g: sum(r["tier"] == g and r["kind"] == "germline MR" for r in rows) for g in "ABC"}}
 
