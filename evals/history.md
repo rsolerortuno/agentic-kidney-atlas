@@ -605,3 +605,6 @@ A scratch probe (not part of the repository) changed one operator, one constant 
 
 ## 2026-12-25, mutation probe of the ported cohort-scope guard (post hoc, no analysis changed)
 The same probe was applied to the guard that Block 13 ported from the colitis verifier (`ccrcc.semantic`: `_record_cohorts`, `_named_cohorts`, `cohort_scope_mismatch`, `_scope_cfg`) because its 19 of 19 detection and its 0 of 19 false flags are results of the paper. The tests of `tests/test_cohort_scope.py` caught 14 of 17 changes; the three survivors are the conditions that choose which cited records belong to the gene of the statement (a `not` before the gene test and the `or` of the three cases), which the 19-gene panel never contradicts. No test was added and no result moved.
+
+## 2026-12-25, the statement-sabotage experiment of Table 3 is replayed by a test (no analysis changed)
+The same replay for the renal verifier (118 statements of the archived run, seed 7): `tests/test_verifier_sabotage_replay.py` checks that the stored counts of `evals/verifier_sabotage.json` are the published ones (numbers 72 of 72, directions 15 of 54 and 14 of 19 where the statement cites significant omics_de evidence, genes 105 of 105, evidence 105 of 105) and, in a checkout with the knowledge graph, runs the experiment again: the replay on the version 4 graph gives exactly the stored counts.
