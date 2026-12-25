@@ -1,0 +1,1206 @@
+{
+  "milestone": "B17 (post hoc)",
+  "date": "2026-12-25",
+  "atlas": "ccrcc",
+  "label": "post hoc comparison, not a validation: the same outcome GWAS and the same family of exposure data as the publication, other instrument sets, and a list of proteins that is conditioned on association with a risk factor",
+  "preregistered_in": "evals/history.md (this repository), entry 'B17 (post hoc)': the rule was written after an informal first look at the result",
+  "published": {
+    "citation": "Sajal IH, Song AJ, Brown KM, Machiela MJ, Kraft P, Chanock S, Purdue MP, Dutta D. Integrative analysis prioritizes proteins associated with renal cell carcinoma and its risk factors. JNCI Cancer Spectrum 2026;10(5):pkag074",
+    "doi": "10.1093/jncics/pkag074",
+    "pmid": "42439544",
+    "pmcid": "PMC13619313",
+    "rows_sha256": "7350c961c041ef3fa40c8c82c5dadfb5a2ef97b5404efa56affc2e835cbce976",
+    "rows": 33
+  },
+  "outcomes": {
+    "first": "clear cell renal cell carcinoma (Purdue 2024, GCST90320058; 14,627 cases), the outcome of B13-M65",
+    "second": "all renal cell carcinoma (Purdue 2024, GCST90320057; 25,890 cases), the second outcome of B15"
+  },
+  "inputs_sha256": {
+    "first": "cfba184b9a6392bc3c8d8b30cf1ee86ea5aa02a6649f658e20056aa9b1e5fa40",
+    "second": "96c985c11e7d8c8cf7fad04e2497643ac5383a69377c7f3006b95c4dedaa546a"
+  },
+  "genes_significant_in_the_first_outcome_and_in_the_published_list": [
+    "CDA",
+    "CRELD1",
+    "TYMP"
+  ],
+  "first": {
+    "published": 33,
+    "with_estimate": 29,
+    "without_estimate": [
+      "EDA2R",
+      "PDCD6",
+      "SCGN",
+      "USP28"
+    ],
+    "same_sign": {
+      "k": 18,
+      "n": 29,
+      "one_sided_binomial_p": 0.132465448230505
+    },
+    "nominal_p": {
+      "n": 10,
+      "same_sign": [
+        "AAMDC",
+        "ANGPTL7",
+        "CDA",
+        "CRELD1",
+        "ERBB4",
+        "KLK1",
+        "PXN",
+        "TYMP"
+      ],
+      "opposite_sign": [
+        "OBP2B",
+        "TNFRSF6B"
+      ]
+    },
+    "significant_q": {
+      "genes": [
+        "CDA",
+        "CRELD1",
+        "TYMP"
+      ],
+      "same_sign": [
+        "CDA",
+        "CRELD1",
+        "TYMP"
+      ]
+    },
+    "opposite_sign": [
+      {
+        "gene": "CD1C",
+        "published_beta": -0.06,
+        "published_cis_p": 0.87,
+        "beta": 0.330844,
+        "p": 0.55187,
+        "n_instruments": 3
+      },
+      {
+        "gene": "CLEC4C",
+        "published_beta": -0.09,
+        "published_cis_p": null,
+        "beta": 0.0133845,
+        "p": 0.563111,
+        "n_instruments": 4
+      },
+      {
+        "gene": "CRH",
+        "published_beta": -0.05,
+        "published_cis_p": 0.31,
+        "beta": 0.158099,
+        "p": 0.38294,
+        "n_instruments": 11
+      },
+      {
+        "gene": "CTSE",
+        "published_beta": 0.11,
+        "published_cis_p": null,
+        "beta": -0.286037,
+        "p": 0.554584,
+        "n_instruments": 4
+      },
+      {
+        "gene": "ENPP6",
+        "published_beta": -0.06,
+        "published_cis_p": 0.83,
+        "beta": 0.0237169,
+        "p": 0.734832,
+        "n_instruments": 8
+      },
+      {
+        "gene": "GZMA",
+        "published_beta": -0.29,
+        "published_cis_p": 0.54,
+        "beta": 0.0426677,
+        "p": 0.871833,
+        "n_instruments": 2
+      },
+      {
+        "gene": "OBP2B",
+        "published_beta": 0.05,
+        "published_cis_p": 0.00018,
+        "beta": -0.449371,
+        "p": 0.0449897,
+        "n_instruments": 2
+      },
+      {
+        "gene": "PILRA",
+        "published_beta": 0.04,
+        "published_cis_p": 1.5e-07,
+        "beta": -0.0376238,
+        "p": 0.148987,
+        "n_instruments": 16
+      },
+      {
+        "gene": "PILRB",
+        "published_beta": 0.03,
+        "published_cis_p": 0.0046,
+        "beta": -0.0771729,
+        "p": 0.353199,
+        "n_instruments": 12
+      },
+      {
+        "gene": "SELE",
+        "published_beta": 0.04,
+        "published_cis_p": 0.87,
+        "beta": -0.173195,
+        "p": 0.515884,
+        "n_instruments": 4
+      },
+      {
+        "gene": "TNFRSF6B",
+        "published_beta": 0.22,
+        "published_cis_p": 9.900000000000001e-14,
+        "beta": -0.182731,
+        "p": 0.021451,
+        "n_instruments": 8
+      }
+    ],
+    "published_cis_p_below_alpha": {
+      "published": 17,
+      "with_estimate": 15,
+      "without_estimate": [
+        "PDCD6",
+        "USP28"
+      ],
+      "same_sign": {
+        "k": 11,
+        "n": 15,
+        "one_sided_binomial_p": 0.05923461914062499
+      },
+      "opposite_sign": [
+        "OBP2B",
+        "PILRA",
+        "PILRB",
+        "TNFRSF6B"
+      ]
+    },
+    "rows": [
+      {
+        "gene": "AAMDC",
+        "published_beta": -0.04,
+        "published_cis_p": 0.00048,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.0433831,
+        "se": 0.0135604,
+        "p": 0.00137783,
+        "q": 0.0757805,
+        "n_instruments": 10,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "ANGPTL7",
+        "published_beta": -0.07,
+        "published_cis_p": 0.01,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.173392,
+        "se": 0.0663168,
+        "p": 0.00893315,
+        "q": 0.212647,
+        "n_instruments": 3,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "APOL1",
+        "published_beta": -0.05,
+        "published_cis_p": 0.21,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": -0.00239673,
+        "se": 0.0784692,
+        "p": 0.975634,
+        "q": 0.993848,
+        "n_instruments": 4,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "CA4",
+        "published_beta": -0.07,
+        "published_cis_p": 0.03,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.229265,
+        "se": 0.237325,
+        "p": 0.334025,
+        "q": 0.819305,
+        "n_instruments": 10,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "CD1C",
+        "published_beta": -0.06,
+        "published_cis_p": 0.87,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": 0.330844,
+        "se": 0.556078,
+        "p": 0.55187,
+        "q": 0.901282,
+        "n_instruments": 3,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "CDA",
+        "published_beta": 0.07,
+        "published_cis_p": 2.4999999999999998e-06,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": 0.132299,
+        "se": 0.0372963,
+        "p": 0.000389303,
+        "q": 0.0474116,
+        "n_instruments": 7,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "CDH5",
+        "published_beta": -0.04,
+        "published_cis_p": 0.32,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": -0.189925,
+        "se": 0.123773,
+        "p": 0.124916,
+        "q": 0.647359,
+        "n_instruments": 7,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "CLEC4C",
+        "published_beta": -0.09,
+        "published_cis_p": null,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": 0.0133845,
+        "se": 0.0231474,
+        "p": 0.563111,
+        "q": 0.904824,
+        "n_instruments": 4,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "CRELD1",
+        "published_beta": 0.07,
+        "published_cis_p": 7.299999999999999e-11,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": 0.17138,
+        "se": 0.0319593,
+        "p": 8.21062e-08,
+        "q": 4.66637e-05,
+        "n_instruments": 4,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "CRH",
+        "published_beta": -0.05,
+        "published_cis_p": 0.31,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": 0.158099,
+        "se": 0.181203,
+        "p": 0.38294,
+        "q": 0.834926,
+        "n_instruments": 11,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "CTSE",
+        "published_beta": 0.11,
+        "published_cis_p": null,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": -0.286037,
+        "se": 0.484066,
+        "p": 0.554584,
+        "q": 0.901884,
+        "n_instruments": 4,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "EDA2R",
+        "published_beta": -0.37,
+        "published_cis_p": null,
+        "in_cis_subset": false,
+        "has_estimate": false
+      },
+      {
+        "gene": "ENPP6",
+        "published_beta": -0.06,
+        "published_cis_p": 0.83,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": 0.0237169,
+        "se": 0.0700223,
+        "p": 0.734832,
+        "q": 0.943782,
+        "n_instruments": 8,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "ERBB4",
+        "published_beta": -0.08,
+        "published_cis_p": 0.03,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.214056,
+        "se": 0.0648135,
+        "p": 0.000957784,
+        "q": 0.0696987,
+        "n_instruments": 13,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "GZMA",
+        "published_beta": -0.29,
+        "published_cis_p": 0.54,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": 0.0426677,
+        "se": 0.264473,
+        "p": 0.871833,
+        "q": 0.977265,
+        "n_instruments": 2,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "IGFBP6",
+        "published_beta": 0.15,
+        "published_cis_p": 0.62,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": 0.552763,
+        "se": 0.489301,
+        "p": 0.258603,
+        "q": 0.783159,
+        "n_instruments": 3,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "IL17C",
+        "published_beta": -0.18,
+        "published_cis_p": 0.02,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.194185,
+        "se": 0.1489,
+        "p": 0.192188,
+        "q": 0.726489,
+        "n_instruments": 2,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "KLK1",
+        "published_beta": -0.03,
+        "published_cis_p": 0.19,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": -0.0742859,
+        "se": 0.023645,
+        "p": 0.00167959,
+        "q": 0.0809766,
+        "n_instruments": 8,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "OBP2B",
+        "published_beta": 0.05,
+        "published_cis_p": 0.00018,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.449371,
+        "se": 0.224153,
+        "p": 0.0449897,
+        "q": 0.462093,
+        "n_instruments": 2,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "PDCD6",
+        "published_beta": -0.04,
+        "published_cis_p": 3.6e-06,
+        "in_cis_subset": true,
+        "has_estimate": false
+      },
+      {
+        "gene": "PILRA",
+        "published_beta": 0.04,
+        "published_cis_p": 1.5e-07,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.0376238,
+        "se": 0.0260712,
+        "p": 0.148987,
+        "q": 0.697866,
+        "n_instruments": 16,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "PILRB",
+        "published_beta": 0.03,
+        "published_cis_p": 0.0046,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.0771729,
+        "se": 0.0831244,
+        "p": 0.353199,
+        "q": 0.822035,
+        "n_instruments": 12,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "PXN",
+        "published_beta": -0.05,
+        "published_cis_p": 0.0009400000000000001,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.118163,
+        "se": 0.0342454,
+        "p": 0.000559578,
+        "q": 0.0561224,
+        "n_instruments": 9,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "RBP2",
+        "published_beta": -0.16,
+        "published_cis_p": 0.88,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": -0.459591,
+        "se": 0.329392,
+        "p": 0.162935,
+        "q": 0.719102,
+        "n_instruments": 1,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "SCGN",
+        "published_beta": -0.15,
+        "published_cis_p": 0.51,
+        "in_cis_subset": false,
+        "has_estimate": false
+      },
+      {
+        "gene": "SELE",
+        "published_beta": 0.04,
+        "published_cis_p": 0.87,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": -0.173195,
+        "se": 0.266575,
+        "p": 0.515884,
+        "q": 0.890157,
+        "n_instruments": 4,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "TEK",
+        "published_beta": -0.04,
+        "published_cis_p": 0.06,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": -0.114092,
+        "se": 0.0738126,
+        "p": 0.122177,
+        "q": 0.642935,
+        "n_instruments": 7,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "TFF3",
+        "published_beta": -0.07,
+        "published_cis_p": 0.95,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": -0.0922858,
+        "se": 0.100858,
+        "p": 0.36019,
+        "q": 0.830225,
+        "n_instruments": 2,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "TNFRSF6B",
+        "published_beta": 0.22,
+        "published_cis_p": 9.900000000000001e-14,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.182731,
+        "se": 0.0794498,
+        "p": 0.021451,
+        "q": 0.329495,
+        "n_instruments": 8,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "TYMP",
+        "published_beta": -0.17,
+        "published_cis_p": 4.9e-08,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.879945,
+        "se": 0.163412,
+        "p": 7.25175e-08,
+        "q": 4.66637e-05,
+        "n_instruments": 4,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "UMOD",
+        "published_beta": 0.05,
+        "published_cis_p": 1.3e-08,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": 0.0342122,
+        "se": 0.0555956,
+        "p": 0.538306,
+        "q": 0.897247,
+        "n_instruments": 10,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "USP28",
+        "published_beta": -0.31,
+        "published_cis_p": 4.1e-05,
+        "in_cis_subset": true,
+        "has_estimate": false
+      },
+      {
+        "gene": "VASN",
+        "published_beta": -0.06,
+        "published_cis_p": 0.02,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.0827022,
+        "se": 0.0710962,
+        "p": 0.244731,
+        "q": 0.774225,
+        "n_instruments": 5,
+        "same_sign": true,
+        "opposite_sign": false
+      }
+    ]
+  },
+  "second": {
+    "published": 33,
+    "with_estimate": 29,
+    "without_estimate": [
+      "EDA2R",
+      "PDCD6",
+      "SCGN",
+      "USP28"
+    ],
+    "same_sign": {
+      "k": 18,
+      "n": 29,
+      "one_sided_binomial_p": 0.132465448230505
+    },
+    "nominal_p": {
+      "n": 9,
+      "same_sign": [
+        "AAMDC",
+        "ANGPTL7",
+        "CDA",
+        "CRELD1",
+        "IL17C",
+        "KLK1",
+        "PXN",
+        "TYMP"
+      ],
+      "opposite_sign": [
+        "OBP2B"
+      ]
+    },
+    "significant_q": {
+      "genes": [
+        "CDA",
+        "CRELD1",
+        "TYMP"
+      ],
+      "same_sign": [
+        "CDA",
+        "CRELD1",
+        "TYMP"
+      ]
+    },
+    "opposite_sign": [
+      {
+        "gene": "CLEC4C",
+        "published_beta": -0.09,
+        "published_cis_p": null,
+        "beta": 0.00436144,
+        "p": 0.808398,
+        "n_instruments": 4
+      },
+      {
+        "gene": "CRH",
+        "published_beta": -0.05,
+        "published_cis_p": 0.31,
+        "beta": 0.0056305,
+        "p": 0.968202,
+        "n_instruments": 11
+      },
+      {
+        "gene": "CTSE",
+        "published_beta": 0.11,
+        "published_cis_p": null,
+        "beta": -0.0405408,
+        "p": 0.913933,
+        "n_instruments": 4
+      },
+      {
+        "gene": "ENPP6",
+        "published_beta": -0.06,
+        "published_cis_p": 0.83,
+        "beta": 0.0508464,
+        "p": 0.349036,
+        "n_instruments": 8
+      },
+      {
+        "gene": "GZMA",
+        "published_beta": -0.29,
+        "published_cis_p": 0.54,
+        "beta": 0.0703242,
+        "p": 0.732789,
+        "n_instruments": 2
+      },
+      {
+        "gene": "OBP2B",
+        "published_beta": 0.05,
+        "published_cis_p": 0.00018,
+        "beta": -0.414839,
+        "p": 0.0170893,
+        "n_instruments": 2
+      },
+      {
+        "gene": "PILRA",
+        "published_beta": 0.04,
+        "published_cis_p": 1.5e-07,
+        "beta": -0.015207,
+        "p": 0.452263,
+        "n_instruments": 16
+      },
+      {
+        "gene": "PILRB",
+        "published_beta": 0.03,
+        "published_cis_p": 0.0046,
+        "beta": -0.0219643,
+        "p": 0.733142,
+        "n_instruments": 12
+      },
+      {
+        "gene": "RBP2",
+        "published_beta": -0.16,
+        "published_cis_p": 0.88,
+        "beta": 0.00274869,
+        "p": 0.990789,
+        "n_instruments": 1
+      },
+      {
+        "gene": "SELE",
+        "published_beta": 0.04,
+        "published_cis_p": 0.87,
+        "beta": -0.074374,
+        "p": 0.718069,
+        "n_instruments": 3
+      },
+      {
+        "gene": "TNFRSF6B",
+        "published_beta": 0.22,
+        "published_cis_p": 9.900000000000001e-14,
+        "beta": -0.0920314,
+        "p": 0.108627,
+        "n_instruments": 9
+      }
+    ],
+    "published_cis_p_below_alpha": {
+      "published": 17,
+      "with_estimate": 15,
+      "without_estimate": [
+        "PDCD6",
+        "USP28"
+      ],
+      "same_sign": {
+        "k": 11,
+        "n": 15,
+        "one_sided_binomial_p": 0.05923461914062499
+      },
+      "opposite_sign": [
+        "OBP2B",
+        "PILRA",
+        "PILRB",
+        "TNFRSF6B"
+      ]
+    },
+    "rows": [
+      {
+        "gene": "AAMDC",
+        "published_beta": -0.04,
+        "published_cis_p": 0.00048,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.0265458,
+        "se": 0.0104314,
+        "p": 0.0109346,
+        "q": 0.248434,
+        "n_instruments": 10,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "ANGPTL7",
+        "published_beta": -0.07,
+        "published_cis_p": 0.01,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.12273,
+        "se": 0.0510841,
+        "p": 0.0162828,
+        "q": 0.287606,
+        "n_instruments": 3,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "APOL1",
+        "published_beta": -0.05,
+        "published_cis_p": 0.21,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": -0.0904545,
+        "se": 0.0612589,
+        "p": 0.139785,
+        "q": 0.617082,
+        "n_instruments": 4,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "CA4",
+        "published_beta": -0.07,
+        "published_cis_p": 0.03,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.341022,
+        "se": 0.183527,
+        "p": 0.063147,
+        "q": 0.485031,
+        "n_instruments": 11,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "CD1C",
+        "published_beta": -0.06,
+        "published_cis_p": 0.87,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": -0.323847,
+        "se": 0.434888,
+        "p": 0.456473,
+        "q": 0.868942,
+        "n_instruments": 4,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "CDA",
+        "published_beta": 0.07,
+        "published_cis_p": 2.4999999999999998e-06,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": 0.133648,
+        "se": 0.0303846,
+        "p": 1.08976e-05,
+        "q": 0.0023212,
+        "n_instruments": 7,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "CDH5",
+        "published_beta": -0.04,
+        "published_cis_p": 0.32,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": -0.139655,
+        "se": 0.100451,
+        "p": 0.164446,
+        "q": 0.628066,
+        "n_instruments": 7,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "CLEC4C",
+        "published_beta": -0.09,
+        "published_cis_p": null,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": 0.00436144,
+        "se": 0.0179858,
+        "p": 0.808398,
+        "q": 0.972131,
+        "n_instruments": 4,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "CRELD1",
+        "published_beta": 0.07,
+        "published_cis_p": 7.299999999999999e-11,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": 0.117112,
+        "se": 0.0253964,
+        "p": 4.00032e-06,
+        "q": 0.00124448,
+        "n_instruments": 4,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "CRH",
+        "published_beta": -0.05,
+        "published_cis_p": 0.31,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": 0.0056305,
+        "se": 0.141245,
+        "p": 0.968202,
+        "q": 0.996022,
+        "n_instruments": 11,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "CTSE",
+        "published_beta": 0.11,
+        "published_cis_p": null,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": -0.0405408,
+        "se": 0.375105,
+        "p": 0.913933,
+        "q": 0.988705,
+        "n_instruments": 4,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "EDA2R",
+        "published_beta": -0.37,
+        "published_cis_p": null,
+        "in_cis_subset": false,
+        "has_estimate": false
+      },
+      {
+        "gene": "ENPP6",
+        "published_beta": -0.06,
+        "published_cis_p": 0.83,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": 0.0508464,
+        "se": 0.0542964,
+        "p": 0.349036,
+        "q": 0.811638,
+        "n_instruments": 8,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "ERBB4",
+        "published_beta": -0.08,
+        "published_cis_p": 0.03,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.0918923,
+        "se": 0.04972,
+        "p": 0.0645743,
+        "q": 0.485031,
+        "n_instruments": 13,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "GZMA",
+        "published_beta": -0.29,
+        "published_cis_p": 0.54,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": 0.0703242,
+        "se": 0.205976,
+        "p": 0.732789,
+        "q": 0.94356,
+        "n_instruments": 2,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "IGFBP6",
+        "published_beta": 0.15,
+        "published_cis_p": 0.62,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": 0.694888,
+        "se": 0.374747,
+        "p": 0.063698,
+        "q": 0.485031,
+        "n_instruments": 3,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "IL17C",
+        "published_beta": -0.18,
+        "published_cis_p": 0.02,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.259281,
+        "se": 0.119831,
+        "p": 0.0304862,
+        "q": 0.350513,
+        "n_instruments": 2,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "KLK1",
+        "published_beta": -0.03,
+        "published_cis_p": 0.19,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": -0.0382969,
+        "se": 0.0171582,
+        "p": 0.0256159,
+        "q": 0.333202,
+        "n_instruments": 8,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "OBP2B",
+        "published_beta": 0.05,
+        "published_cis_p": 0.00018,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.414839,
+        "se": 0.173953,
+        "p": 0.0170893,
+        "q": 0.288919,
+        "n_instruments": 2,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "PDCD6",
+        "published_beta": -0.04,
+        "published_cis_p": 3.6e-06,
+        "in_cis_subset": true,
+        "has_estimate": false
+      },
+      {
+        "gene": "PILRA",
+        "published_beta": 0.04,
+        "published_cis_p": 1.5e-07,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.015207,
+        "se": 0.0202316,
+        "p": 0.452263,
+        "q": 0.868942,
+        "n_instruments": 16,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "PILRB",
+        "published_beta": 0.03,
+        "published_cis_p": 0.0046,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.0219643,
+        "se": 0.064421,
+        "p": 0.733142,
+        "q": 0.94356,
+        "n_instruments": 12,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "PXN",
+        "published_beta": -0.05,
+        "published_cis_p": 0.0009400000000000001,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.0790366,
+        "se": 0.0264124,
+        "p": 0.00276792,
+        "q": 0.112299,
+        "n_instruments": 9,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "RBP2",
+        "published_beta": -0.16,
+        "published_cis_p": 0.88,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": 0.00274869,
+        "se": 0.238105,
+        "p": 0.990789,
+        "q": 0.999293,
+        "n_instruments": 1,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "SCGN",
+        "published_beta": -0.15,
+        "published_cis_p": 0.51,
+        "in_cis_subset": false,
+        "has_estimate": false
+      },
+      {
+        "gene": "SELE",
+        "published_beta": 0.04,
+        "published_cis_p": 0.87,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": -0.074374,
+        "se": 0.205999,
+        "p": 0.718069,
+        "q": 0.937314,
+        "n_instruments": 3,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "TEK",
+        "published_beta": -0.04,
+        "published_cis_p": 0.06,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": -0.0548437,
+        "se": 0.0575162,
+        "p": 0.340319,
+        "q": 0.809457,
+        "n_instruments": 7,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "TFF3",
+        "published_beta": -0.07,
+        "published_cis_p": 0.95,
+        "in_cis_subset": false,
+        "has_estimate": true,
+        "beta": -0.0403041,
+        "se": 0.0797465,
+        "p": 0.613276,
+        "q": 0.90651,
+        "n_instruments": 2,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "TNFRSF6B",
+        "published_beta": 0.22,
+        "published_cis_p": 9.900000000000001e-14,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.0920314,
+        "se": 0.057362,
+        "p": 0.108627,
+        "q": 0.568113,
+        "n_instruments": 9,
+        "same_sign": false,
+        "opposite_sign": true
+      },
+      {
+        "gene": "TYMP",
+        "published_beta": -0.17,
+        "published_cis_p": 4.9e-08,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.731861,
+        "se": 0.126025,
+        "p": 6.35004e-09,
+        "q": 1.08205e-05,
+        "n_instruments": 4,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "UMOD",
+        "published_beta": 0.05,
+        "published_cis_p": 1.3e-08,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": 0.0778238,
+        "se": 0.0456759,
+        "p": 0.0884137,
+        "q": 0.525797,
+        "n_instruments": 10,
+        "same_sign": true,
+        "opposite_sign": false
+      },
+      {
+        "gene": "USP28",
+        "published_beta": -0.31,
+        "published_cis_p": 4.1e-05,
+        "in_cis_subset": true,
+        "has_estimate": false
+      },
+      {
+        "gene": "VASN",
+        "published_beta": -0.06,
+        "published_cis_p": 0.02,
+        "in_cis_subset": true,
+        "has_estimate": true,
+        "beta": -0.0827489,
+        "se": 0.055392,
+        "p": 0.135208,
+        "q": 0.617082,
+        "n_instruments": 5,
+        "same_sign": true,
+        "opposite_sign": false
+      }
+    ]
+  },
+  "not_done": "no other layer, no re-estimation with the published instruments; nothing enters the lists, the lights, the convergence scores or the graph"
+}
