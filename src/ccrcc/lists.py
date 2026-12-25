@@ -333,7 +333,6 @@ def genetic_table(d: pd.DataFrame) -> pd.DataFrame:
         for g in w["genes"]:
             window[g] = f"chr{w['chrom']}:{w['start'] / 1e6:.2f}-{w['end'] / 1e6:.2f} Mb"
     rows = []
-    rep = pd.read_parquet(PROCESSED / "replication_multi.parquet").set_index("gene")
     mut = pd.read_parquet(PROCESSED / "layer_mutations.parquet").set_index("gene")
     disc = d.set_index("gene")
     for x in mr.itertuples():

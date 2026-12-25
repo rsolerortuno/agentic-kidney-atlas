@@ -203,3 +203,21 @@ uv run python scripts/validate_report.py
 ```
 
 `scripts/verify_heldout_v4.py` of the held-out validation requires `config.yaml` and the scoring modules (`integrate.py`, `scores.py`, `outcomes.py`, `config.py`) to stay byte-identical to the audited main, so the specification of the second outcome is a constant of `second_outcome.py` and not a block of `config.yaml`.
+
+## The analyses added in Block 16 (2026-12-25)
+
+Post hoc, labelled as such in `evals/history.md`; they read what Blocks 13 to 15 already built and change no published estimate. A second run reproduces the tracked summaries byte for byte. Run them from the repository root.
+
+```
+# Open Targets association (overall, genetic, somatic) as a comparator of the target profile, and the ablation of the target profile by stream
+uv run python -m ccrcc.ot_comparator                                # writes evals/block13/b16_open_targets_comparator_ccrcc.json
+uv run python -m ccrcc.target_ablation                              # writes evals/block13/b16_ablation_ccrcc.json
+```
+
+The independent re-implementation audit of the estimators of both atlases is `scripts/estimator_audit_b16.py` of the colitis repository (it needs scikit-learn and statsmodels).
+
+How strong are the tests of the statistical code? `scripts/mutation_probe.py` changes one operator, constant or Boolean at a time inside named functions and runs their tests; a change that no test notices is a survivor (many are equivalent changes). The numbers of the entries of 2026-12-25 in `evals/history.md` come from it.
+
+```
+uv run python scripts/mutation_probe.py src/ccrcc/qtl_mr.py harmonise,per_study,summarise tests/test_qtl_mr_engine.py,tests/test_germline.py --max 120 --seed 1
+```

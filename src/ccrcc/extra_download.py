@@ -167,7 +167,6 @@ def _pdc_confirmatory() -> None:
     f = next(x for x in r["data"]["filesPerStudy"] if x["file_name"].startswith("Supplementary_Processed_Proteomic_Data"))
     zpath = EXTRA / "pdc000411_supplementary_processed.zip"
     _get(f["signedUrl"]["url"], zpath)
-    base = zpath.stem.replace("pdc000411_supplementary_processed", "")
     with zipfile.ZipFile(zpath) as z:
         root = next(n for n in z.namelist() if n.endswith("/") and "__MACOSX" not in n and n.count("/") == 1)
         for n in names:

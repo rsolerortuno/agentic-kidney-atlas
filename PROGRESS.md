@@ -69,3 +69,14 @@ Merged into `main` and pushed on 2026-12-25 with the author's approval (merge co
 | Decision pool correction | | ✅ passed | A tie of tier and q is broken by a plain symbol before a hyphenated one: PMF1 replaces its read-through PMF1-BGLAP in the genetics pool, nothing else changes. |
 | Old branches | | ✅ passed | `codex/architecture-benchmark`, `feat/m47-coverage-declaration` and `m13-validation-robustness` deleted from `origin` after annotated `archive/...` tags were pushed. |
 | Review fixes | `5bc9d39`, `b1dfef7` (pre-registration), `e0c6096`, `9c063da`, `4da3ae0`, `e414438` | ⚠️ finding | Plasma layer fragile to heterogeneity (2 of 14 significant proteins stay at q < 0.05 with random effects); sample overlap and the colocalisation rule written in the report; deterministic figure ids. |
+
+## Block 16: a public comparator (2026-12-25)
+Merged into `main` and pushed on 2026-12-25 with the author's approval (merge commit "Merge Block 16 into main"); developed on the branch `b16/work`.
+
+| Milestone | Commit | Status | Notes |
+|---|---|---|---|
+| Open Targets comparator | `1cf2f32` (pre-registration), `cd6238b` (amendment), `9dba259` | ⚠️ finding | The circular overall score has AUROC 0.833; the components of the genetics stream reach 0.517 and 0.609, against 0.797 for the profile without ligand history; no average precision in this repository. |
+| Ablation of the target profile | `d351e01` (pre-registration), `dbe2778` | ✅ passed | Only predicted tractability carries the AUROC (0.895 to 0.717 without it); no average precision in this repository. |
+| Hygiene and portability | `a62f252`, `54d65d8` | ✅ passed | Three unused variables removed and a test against mutable defaults; the frozen suite of the v2 architecture benchmark is marked `-text`, because a fresh clone on Windows with `core.autocrlf=true` changed its bytes and failed the hash test. |
+| Tests asked for by a mutation probe | `6b4d7bf`, `c659ff6`, `a60d1da`, `8876565`, `74f18c4`, `ccf500a`, `3c343f2`, `26cecf2`, `fe78cf5` | ✅ passed | `scripts/mutation_probe.py`; the run functions of the comparator and the ablation, the MR-Egger and weighted-median code and the shared engine are tested against worked answers (eight renal modules or function groups: 354 of 394 single changes caught, among them the engine 90/90, the cohort-scope guard 14/17, the tumour-versus-normal statistics 21/29, the replication summary 18/18 and the layer statistics 92/110); no result moved. |
+| README and reproduction guide | `456f318`, `3a233ef` | ✅ passed | The README gives the verifier detection rate for all reversed directions (28%) beside the 74% of expression sentences and says that the cohort guard had to be ported; the reproduction guide describes the Block 16 analyses. |

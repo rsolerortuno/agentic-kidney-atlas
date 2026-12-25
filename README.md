@@ -18,9 +18,10 @@ For a second route through the data, compare **CD70** and **ENPP3** with the bio
 
 ## How well did the ranking hold up?
 
-- **Known targets.** Across 75 clinical kidney cancer targets, the target profile scored 0.90 AUROC versus 0.86 for predicted tractability alone.
+- **Known targets.** Across 75 clinical kidney cancer targets, the target profile scored 0.90 AUROC versus 0.86 for predicted tractability alone. Leaving one stream out at a time, only predicted tractability carries that AUROC (0.90 falls to 0.72 without it). The overall Open Targets association scores 0.83, but it contains the known-drug evidence that defines the labels.
 - **Later trials.** Only one of six targets first trialled from 2016 onwards appeared in the top 100. Removing ligand history lowered AUROC from 0.89 to 0.67. Three of the six targets belonged to the PARP family.
-- **Agent checks.** Automated rules flagged none of 118 statements. When we deliberately reversed expression directions, the verifier caught 74% of those changes.
+- **Agent checks.** Automated rules flagged none of 118 statements. When we deliberately reversed directions, the verifier caught 74% of the changes in sentences that cite expression evidence (14 of 19) but only 28% of all reversals (15 of 54), because literature and treatment sentences are not direction-checked.
+- **A guard that had to be ported.** The check against a silently swapped cohort, built for the colitis atlas, caught 0 of 19 swapped-cohort statements here until it was ported; after the port it caught 19 of 19 and flagged none of the 19 honest citations.
 
 [Full evaluation](evals/results.md) · [Limits of the checks](docs/numeric-claims.md) · [Single agent vs team](benchmarks/architecture_pipeline/README.md)
 

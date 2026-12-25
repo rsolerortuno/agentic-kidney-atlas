@@ -228,6 +228,11 @@ The online report is published automatically from `reports/ccrcc_report.html` by
 - **A correction to the decision pool.** Genes of one locus can tie on tier and q (PMF1 and its read-through transcript PMF1-BGLAP share their instrument) and the B14 rule did not say how to break the tie, so the read-through represented the locus. Ties are now broken by a plain symbol before a hyphenated one, then alphabetically (`order_genetic`); exactly one gene of the twenty changes, PMF1 for PMF1-BGLAP, and nothing else (`evals/history.md`, B15 correction).
 - **Old branches.** `codex/architecture-benchmark`, `feat/m47-coverage-declaration` and `m13-validation-robustness` were deleted from origin after annotated tags `archive/<branch>` were pushed at their tips; origin has `main` only.
 
+**Block 16 (2026-12-25): an Open Targets comparator.**
+
+- **Open Targets association as a comparator of the target profile (post hoc).** The overall score is circular (it contains the known-drug datatype that defines the clinical labels): AUROC 0.833 and 16 of 75 clinical targets in the top 100, against 0.895 and 13 for the target profile. The two datatypes that are not circular, which are the components of the genetics stream, reach AUROC 0.517 (germline) and 0.609 (somatic), far below the profile without ligand history (0.797). The average precision is not computed in this repository (`evals/block13/b16_open_targets_comparator_ccrcc.json`, `evals/history.md`).
+- **Which stream carries the target profile (ablation, post hoc).** Without predicted tractability the AUROC of the profile falls from 0.895 to 0.717; no other stream lowers it below the interval of the full profile (`evals/block13/b16_ablation_ccrcc.json`).
+
 **Decisions made after seeing data** (not pre-registered, logged with their effect in
 [evals/history.md](evals/history.md)):
 
