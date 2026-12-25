@@ -27,3 +27,17 @@ def test_the_probe_catches_what_a_test_checks_misses_what_it_does_not_and_restor
     caught, survivors = mp.probe(Path("toy.py"), ["pick"], ["test_toy.py"], max_mutants=20, seed=1, timeout=60)
     assert (tmp_path / "toy.py").read_bytes() == before                           # restored byte for byte
     assert caught == 2 and [kind for _, _, kind, _ in survivors] == ["cmp"]        # the two arithmetic changes are caught; a > b becomes a >= b and no test notices because it never has a == b
+
+
+def test_the_probe_refuses_to_start_when_the_tests_do_not_exist_or_fail(tmp_path, monkeypatch):
+    import pytest
+
+    mp = _load()
+    (tmp_path / "toy.py").write_text("def pick(a, b):\n    return a + b\n", encoding="utf-8")
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "add", "."], cwd=tmp_path, check=True)
+    subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "toy"], cwd=tmp_path, check=True)
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(SystemExit, match="do not pass"):
+        mp.probe(Path("toy.py"), ["pick"], ["no_such_test_file.py"], max_mutants=5, timeout=60)
+    assert (tmp_path / "toy.py").read_text(encoding="utf-8") == "def pick(a, b):\n    return a + b\n"

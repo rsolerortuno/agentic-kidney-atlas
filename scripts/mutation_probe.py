@@ -3,7 +3,7 @@
 It changes one operator, one numeric constant or one Boolean at a time inside the named functions of a module (+ and -, * and /, < and <=, > and >=, == and !=, and and or, `not`
 removed, a constant moved by one or doubled, a bool flipped), runs the given tests after each change and reports the changes that no test noticed (the survivors). Many survivors are
 equivalent changes (a rounding digit, a default argument, a comparison that cannot matter); the others are the checks that a test is missing. The file is written back byte for byte after
-every run and the probe refuses to start when the module has uncommitted changes.
+every run; the probe refuses to start when the module has uncommitted changes or when the tests do not pass on the unchanged module (a mistyped test path would otherwise make every change look caught).
 
     python scripts/mutation_probe.py src/ucatlas/qtl_mr.py harmonise,per_study tests/test_qtl_mr.py,tests/test_qtl_mr_engine.py --max 120 --seed 1
 
@@ -125,6 +125,10 @@ def probe(module: Path, funcs: list[str], tests: list[str], max_mutants: int = 1
     """Returns (number caught, survivors); each survivor is (line, column, kind, node type)."""
     if subprocess.run(["git", "diff", "--quiet", "--", str(module)], check=False).returncode != 0:
         raise SystemExit(f"{module} has uncommitted changes: commit or stash them first")
+    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+    base = subprocess.run([sys.executable, "-B", "-m", "pytest", *tests, "-x", "-q", "-p", "no:cacheprovider"], capture_output=True, text=True, timeout=timeout * 3, check=False, env=env)
+    if base.returncode != 0:      # a mistyped test path or a failing test would make every change look caught
+        raise SystemExit(f"the tests do not pass on the unchanged module (pytest exit code {base.returncode}); nothing was probed:\n" + "\n".join(base.stdout.splitlines()[-8:]))
     original = module.read_bytes()
     digest = hashlib.sha256(original).hexdigest()
     src = original.decode("utf-8")
@@ -145,8 +149,7 @@ def probe(module: Path, funcs: list[str], tests: list[str], max_mutants: int = 1
                 continue
             module.write_text(ast.unparse(tree), encoding="utf-8", newline="\n")
             try:
-                r = subprocess.run([sys.executable, "-B", "-m", "pytest", *tests, "-x", "-q", "-p", "no:cacheprovider"], capture_output=True, text=True, timeout=timeout, check=False,
-                                   env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+                r = subprocess.run([sys.executable, "-B", "-m", "pytest", *tests, "-x", "-q", "-p", "no:cacheprovider"], capture_output=True, text=True, timeout=timeout, check=False, env=env)
                 noticed = r.returncode != 0
             except subprocess.TimeoutExpired:
                 noticed = True
