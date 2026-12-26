@@ -1,8 +1,8 @@
 # Preserve existing source formatting; CRLF is intentional in legacy source.
 * whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 # Frozen legacy CRLF blobs use -text to preserve their bytes without a rewrite.
-# Generated HTML contains intentional template/vendor trailing whitespace.
-reports/*.html whitespace=-blank-at-eol
+# Generated HTML contains intentional template/vendor trailing whitespace. It is also marked generated, so that its 23 MB do not make HTML the language of the repository on GitHub.
+reports/*.html whitespace=-blank-at-eol linguist-generated=true
 config.yaml -text
 uv.lock text eol=crlf
 reproducibility/*.json text eol=lf
