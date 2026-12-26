@@ -32,6 +32,7 @@ def test_the_reply_and_the_gene_lookup_are_unchanged_without_the_variable(monkey
     monkeypatch.delenv("ATLAS_FAULT_SPEC", raising=False)
     sample = {"gene": "CA9", "log2fc": 6.31, "evidence_id": "EV:omics_de:1234567890ab", "note": "CAIX / G250 / PD-L1 / HIF-2alpha unchanged when blinding is off"}
     assert serve(sample) is sample
+    monkeypatch.setattr(common, "resolve_gene", lambda s: {"CAIX": "CA9"}.get(s.strip().upper()))     # the HGNC lookup: a clean checkout has no table
     assert common.canonical_gene("CAIX") == "CA9" and common.canonical_gene("GENE_00001") == "GENE_00001"
 
 
