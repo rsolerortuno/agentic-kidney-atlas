@@ -2,7 +2,7 @@
 
 Spec: [OBJETIVO.md](OBJETIVO.md). A milestone is closed only when its check passes; evidence is recorded below.
 
-**Current milestone:** M0-M16 passed (M16: confirmatory cohort, fifth agent, independent repeats, explanatory report)
+**Current milestone:** Block 17 (2026-12-25), merged into `main`. M0-M16 are the first table below; the sections after it follow in date order, Blocks 13 to 17.
 
 | Milestone | Status | Evidence |
 |---|---|---|
