@@ -35,4 +35,4 @@ Python computes the statistics and builds an evidence graph. Five specialist age
 
 **Research limits.** These public-data analyses generate hypotheses. The project has not tested its candidates in the laboratory or in patients.
 
-[Change history](evals/history.md) · [Licence](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Ulcerative colitis atlas](https://github.com/rsolerortuno/agentic-colitis-atlas)
+[Change history](evals/history.md) · [Licence: MIT for code](LICENSE), [CC BY 4.0 for reports and documents](THIRD_PARTY_NOTICES.md#licence-of-the-original-material) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Ulcerative colitis atlas](https://github.com/rsolerortuno/agentic-colitis-atlas)
