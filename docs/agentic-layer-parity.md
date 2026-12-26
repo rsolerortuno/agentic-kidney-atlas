@@ -13,8 +13,8 @@ The page is generated from `docs/agentic-layer-contract.json` by `scripts/agenti
 | Analysis agents | 6 | 6 |
 | Support roles | 4 | 1 |
 | Specialist MCP servers | 5 | 5 |
-| MCP tools | 42 | 46 |
-| Commands | 4 | 2 |
+| MCP tools | 43 | 46 |
+| Commands | 4 | 4 |
 | Pipeline steps built | 14 of 14 | 6 of 14 |
 | Audit modules built | 10 of 10 | 2 of 10 |
 
@@ -62,7 +62,7 @@ Each row is a question the agents can ask; a cell lists the tools and their serv
 | Cancer-cell-line dependency (DepMap CRISPR) | `not_applicable_construct` | `depmap_dependency` · `omics-mcp` | Colitis: Cancer-cell-line screens do not model colitis. |
 | Cell-line drug response (PRISM) | `not_applicable_construct` | `drug_response` · `omics-mcp` | Colitis: Cell-line drug screens describe cancer cells. |
 | Phosphorylation and kinase activity | `unavailable_data` | `phosphosites`, `kinase_activity` · `omics-mcp` | Colitis: No public UC mucosal phosphoproteome exists (a declared gap). |
-| Protein in normal organs (safety) | `not_implemented` | `normal_tissue_protein` · `omics-mcp` | Colitis: The graph holds normal_tissue_proteome records (12,485) but no tool exposes them. |
+| Protein in normal organs (safety) | `normal_tissue_protein` · `expression-mcp` | `normal_tissue_protein` · `omics-mcp` | Same tool (GTEx proteome, vital organs) on the expression server in colitis and the omics server in ccRCC. |
 | Cell type, spatial context and discovery screen | `celltype_expression`, `spatial_context`, `discovery_profile`, `novel_targets` · `cell-mcp` | `celltype_expression`, `spatial_context`, `discovery_profile`, `novel_targets` · `cell-mcp` | same |
 | Neutrophil genes | `neutrophil_genes` · `cell-mcp` | `not_applicable_construct` | ccRCC: Neutrophil influx is a feature of inflamed mucosa. |
 | Tumour cell against normal proximal tubule | `not_applicable_construct` | `tumor_cell_vs_proximal_tubule` · `cell-mcp` | Colitis: A tumour-cell contrast. |
@@ -89,8 +89,8 @@ Each row is a question the agents can ask; a cell lists the tools and their serv
 |---|---|---|---|
 | Team analysis command | `informe` | `informe` | same |
 | Single-agent analysis command | `informe_single` | `informe_single` | same |
-| Team command with a front page of exactly 20 targets | `informe_k20` | `not_implemented` | ccRCC: The k = 20 front-page commands exist for colitis; ccRCC has only the published-run design. |
-| Single-agent command with a front page of exactly 20 targets | `informe_single_k20` | `not_implemented` | ccRCC: The k = 20 front-page commands exist for colitis; ccRCC has only the published-run design. |
+| Team command with a front page of exactly 20 targets | `informe_k20` | `informe_k20` | same |
+| Single-agent command with a front page of exactly 20 targets | `informe_single_k20` | `informe_single_k20` | same |
 
 ## Steps of the analysis command
 

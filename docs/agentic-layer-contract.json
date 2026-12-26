@@ -457,9 +457,15 @@
         {
           "id": "tool.normal_proteome",
           "title": "Protein in normal organs (safety)",
+          "note": "Same tool (GTEx proteome, vital organs) on the expression server in colitis and the omics server in ccRCC.",
           "colitis": {
-            "state": "not_implemented",
-            "reason": "The graph holds normal_tissue_proteome records (12,485) but no tool exposes them."
+            "state": "functional_real",
+            "tools": [
+              [
+                "expression-mcp",
+                "normal_tissue_protein"
+              ]
+            ]
           },
           "ccrcc": {
             "state": "functional_real",
@@ -1040,8 +1046,8 @@
             "command": "informe_k20"
           },
           "ccrcc": {
-            "state": "not_implemented",
-            "reason": "The k = 20 front-page commands exist for colitis; ccRCC has only the published-run design."
+            "state": "functional_real",
+            "command": "informe_k20"
           }
         },
         {
@@ -1052,8 +1058,8 @@
             "command": "informe_single_k20"
           },
           "ccrcc": {
-            "state": "not_implemented",
-            "reason": "The k = 20 front-page commands exist for colitis; ccRCC has only the published-run design."
+            "state": "functional_real",
+            "command": "informe_single_k20"
           }
         }
       ]

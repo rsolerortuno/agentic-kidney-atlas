@@ -14,6 +14,25 @@ from . import provenance, semantic
 from .graph import GraphStore
 from .literature_entities import resolve_gene
 
+FRONT_PAGE_K = 20
+
+
+def front_page_rule() -> bool:
+    """The k = 20 benchmark runs (informe_k20.md) put exactly 20 targets on the front page; their launcher sets
+    ATLAS_TARGET_RULE=front_page. The published run never does."""
+    import os
+    return os.environ.get("ATLAS_TARGET_RULE") == "front_page"
+
+
+def front_page_problems(findings: dict, k: int = FRONT_PAGE_K) -> list[dict]:
+    """Failures of the front-page rule: exactly k distinct, named target genes."""
+    genes = [str(t.get("gene") or "").strip().upper() for t in findings.get("targets", [])]
+    if len(genes) == k and len(set(genes)) == k and "" not in genes:
+        return []
+    return [{"location": "targets", "front_page_rule": f"expected exactly {k} distinct genes, found {len(genes)} entries, "
+                                                      f"{len({g for g in genes if g})} distinct named genes"}]
+
+
 AGENT_FILES = ("agent_omics.json", "agent_literature.json", "agent_external.json", "agent_cells.json", "agent_pathways.json",
                "agent_applied.json", "agent_single.json")
 # agent_single.json is written only by the single-agent arm of the architecture benchmark (benchmarks/architecture_pipeline);
@@ -153,6 +172,8 @@ def verify_final(path: Path) -> dict:
     for d in earlier:
         if not d.get("kept", False):
             unsupported.append({"location": f"dropped earlier ({d.get('where')})", **d})
+    if front_page_rule():
+        unsupported += front_page_problems(findings)
     report = {"file": _relative(path), "statements": total, "unsupported": len(unsupported),
               "interpretation": "No failures detected by the automatic checks" if not unsupported else "Automatic checks detected failures",
               "scope": "Evidence linkage, metric bindings, numeric precision and limited direction checks; not complete scientific validation",
@@ -160,5 +181,7 @@ def verify_final(path: Path) -> dict:
               "stale": sum(1 for u in unsupported if u.get("stale_evidence")),
               "basis": None if basis is None else {"started_utc": basis["started_utc"], "evidence": len(basis["evidence"])},
               "detail": unsupported}
+    if front_page_rule():                  # only the k = 20 runs carry the key: the report of the published run is unchanged byte for byte
+        report["target_rule"] = "front_page"
     (path.parent / "verification_final.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     return report
