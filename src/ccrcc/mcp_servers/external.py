@@ -2,15 +2,14 @@
 from __future__ import annotations
 
 import pandas as pd
-from mcp.server.fastmcp import FastMCP
 
 from .. import external as ext
 from ..config import load
 from ..graph import evidence_id
 from ..paths import AGENT_CACHE, PROCESSED, RAW
-from .common import canonical_gene, clean, existing, store
+from .common import AuditedServer, canonical_gene, clean, existing, store
 
-mcp = FastMCP("external-mcp")
+mcp = AuditedServer("external-mcp")
 ext.WRITE_ROOT = AGENT_CACHE   # agent lookups never write into the frozen input tree (data/cache)
 
 

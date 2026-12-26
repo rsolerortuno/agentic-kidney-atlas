@@ -7,13 +7,12 @@ from __future__ import annotations
 from functools import lru_cache
 
 import pandas as pd
-from mcp.server.fastmcp import FastMCP
 
 from ..graph import evidence_id
 from ..paths import PROCESSED
-from .common import canonical_gene, clean, store
+from .common import AuditedServer, canonical_gene, clean, store
 
-mcp = FastMCP("pathway-mcp")
+mcp = AuditedServer("pathway-mcp")
 
 
 def _rec(ev_id: str) -> dict | None:

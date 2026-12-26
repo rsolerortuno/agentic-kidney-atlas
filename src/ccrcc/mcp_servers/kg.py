@@ -4,14 +4,13 @@ from __future__ import annotations
 import json
 import os
 
-from mcp.server.fastmcp import FastMCP
 
 from ..graph import evidence_id
 from ..paths import RUNS
 from ..search import search_chunks
-from .common import canonical_gene, clean, store
+from .common import AuditedServer, canonical_gene, clean, store
 
-mcp = FastMCP("kg-mcp")
+mcp = AuditedServer("kg-mcp")
 
 
 def _resolve(entity: str) -> dict | None:

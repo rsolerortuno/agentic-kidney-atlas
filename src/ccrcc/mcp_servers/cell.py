@@ -5,13 +5,12 @@ import json
 from functools import lru_cache
 
 import pandas as pd
-from mcp.server.fastmcp import FastMCP
 
 from ..graph import evidence_id
 from ..paths import PROCESSED
-from .common import applied_record, canonical_gene, clean, existing
+from .common import AuditedServer, applied_record, canonical_gene, clean, existing
 
-mcp = FastMCP("cell-mcp")
+mcp = AuditedServer("cell-mcp")
 
 
 @lru_cache(maxsize=1)

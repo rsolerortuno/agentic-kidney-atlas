@@ -16,7 +16,7 @@ The page is generated from `docs/agentic-layer-contract.json` by `scripts/agenti
 | MCP tools | 43 | 46 |
 | Commands | 4 | 4 |
 | Pipeline steps built | 14 of 14 | 6 of 14 |
-| Audit modules built | 10 of 10 | 2 of 10 |
+| Audit modules built | 10 of 10 | 4 of 10 |
 
 ## Specialist agents and support roles
 
@@ -119,8 +119,8 @@ Read from `.claude/commands/informe.md`; a step is present when the command runs
 |---|---|---|---|
 | Deterministic semantic checks (numbers, direction, gene, cohort scope) | `semantic` | `semantic` | same |
 | Verifier sabotage test | `sabotage` | `sabotage` | same |
-| Six-mode tool fault injection | `fault_injection` | `not_implemented` | ccRCC: The colitis audit was run on ccRCC from the colitis repository (Block 12, M52) but is not built into the ccRCC code. |
-| Epistemic blinding of gene and drug names | `blinding` | `not_implemented` | ccRCC: Not built for ccRCC. |
+| Six-mode tool fault injection | `fault_injection` | `fault_injection` | same |
+| Epistemic blinding of gene and drug names | `blinding` | `blinding` | same |
 | Claim reading check and its measurement | `claim_check` | `not_implemented` | ccRCC: Not built for ccRCC. |
 | Expert review and its measurement | `expert_review` | `not_implemented` | ccRCC: Not built for ccRCC. |
 | Verbatim PubMed quote registry | `pubmed_quotes` | `not_implemented` | ccRCC: Not built for ccRCC. |
