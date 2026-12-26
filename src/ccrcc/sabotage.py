@@ -119,3 +119,11 @@ def run(run_dir: Path, seed: int = 7, out_path: Path | None = None) -> dict:
     from .paths import ROOT
     (out_path or ROOT / "evals" / "verifier_sabotage.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     return res
+
+
+if __name__ == "__main__":
+    import sys
+    from .paths import RUNS
+    r = run(RUNS / (sys.argv[1] if len(sys.argv) > 1 else "2026-11-03"))
+    print(json.dumps({k: {x: v[x] for x in ("applied", "caught", "rate")} for k, v in r["corruptions"].items()}, indent=1))
+    print("direction with DE evidence:", r["corruptions"]["direction"]["rate_with_de_evidence"])

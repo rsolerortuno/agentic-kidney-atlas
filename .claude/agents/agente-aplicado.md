@@ -68,3 +68,21 @@ not replicate in another cohort, no selective dependency, no difference between 
 immune or stromal cells rather than tumour cells, a safety concern in vital organs). The orchestrator checks that every
 key finding reaches the report. Output must be valid JSON: write it with a single Write call, then Read the file back
 once and fix it if it does not parse.
+
+Every claim needs its own record. A reading check (src/ccrcc/claim_check.py) splits each finding into its claims and checks each one
+against the records the finding cites; a claim that no cited record supports is reported in the report as not in the evidence. So cite,
+in the same finding, a record for every assertion of fact:
+- a drug name, its stage or its indication: the gene's `open_targets_drug` record (`evidence_for(gene, "open_targets_drug")`), a PRISM
+  compound record (`prism_response`) or a trial arm of `treatment_response`; if no record names the drug, leave it out.
+- a comparison with other genes ("the strongest", "the only", "the fewest", "top", "first"): the record that states the rank or the score
+  within a named set (`analysis_ranking`, `convergence_v4`, `immune_profile`, `adc_profile`), worded as the record states it; never a
+  comparison from memory or from the order of the list you were given.
+- a cohort ("in TCGA-KIRC", "in the confirmatory cohort", "in both cohorts"): a record of that cohort for the gene (`tcga_de`,
+  `confirmatory_replication`, ...); a CPTAC record does not support a claim about TCGA-KIRC.
+- the cell that makes a transcript, or what surrounds it in situ: the gene's single-cell (`sc_celltype_expression`) or spatial
+  (`spatial_expresser`, `spatial_summary`) record.
+- a result of another analysis of this atlas (dependency, survival, copy number, mutation recurrence, purity, Mendelian randomisation,
+  pathway or transcription-factor activity): that analysis's record for the gene.
+- something a paper says: the verbatim `literature_relation` sentence, or the sentence's own evidence id from `search_literature` when the
+  claim comes from another sentence of the abstract.
+If no record supports a claim, leave it out or write it plainly as your interpretation ("this suggests ..."); never as a fact.

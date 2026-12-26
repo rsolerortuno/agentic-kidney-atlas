@@ -11,12 +11,12 @@ The page is generated from `docs/agentic-layer-contract.json` by `scripts/agenti
 | | Colitis | ccRCC |
 |---|---|---|
 | Analysis agents | 6 | 6 |
-| Support roles | 4 | 1 |
+| Support roles | 4 | 2 |
 | Specialist MCP servers | 5 | 5 |
 | MCP tools | 43 | 46 |
 | Commands | 4 | 4 |
-| Pipeline steps built | 14 of 14 | 6 of 14 |
-| Audit modules built | 10 of 10 | 4 of 10 |
+| Pipeline steps built | 14 of 14 | 10 of 14 |
+| Audit modules built | 10 of 10 | 5 of 10 |
 
 ## Specialist agents and support roles
 
@@ -31,7 +31,7 @@ The analysis agents each write one `agent_*.json` of findings; the support roles
 | Pathway and cell-signalling specialist | `agente-vias` | `agente-vias` | ccRCC reads two cohorts (CPTAC, TCGA-KIRC) against eight in colitis, and its communication layer is unvalidated. |
 | Translational specialist (treatment response, biomarkers, new targets) | `agente-aplicado` | `agente-aplicado` | In ccRCC it also reads tumour subtypes, antibody-drug-conjugate suitability and the immune environment. |
 | Literature relation extractor | `extractor-relaciones` | `extractor-relaciones` | same |
-| Claim reader (checks each claim against the evidence it cites) | `lector-afirmaciones` | `not_implemented` | ccRCC: The reading check of claims is built only for colitis (claim_check.py). |
+| Claim reader (checks each claim against the evidence it cites) | `lector-afirmaciones` | `lector-afirmaciones` | same |
 | Expert reviewer of the summary and the decision | `revisor-experto` | `not_implemented` | ccRCC: ccRCC has no language-model decision or reviewer: its decision tab takes five genes per list by a fixed rule. |
 | Literature classifier for the shortlist | `clasificador-literatura` | `not_implemented` | ccRCC: The ccRCC literature light counts verbatim-validated relations and papers; no classifier agent. |
 
@@ -102,15 +102,15 @@ Read from `.claude/commands/informe.md`; a step is present when the command runs
 | Decision pool of the targets to test first | `-m <pkg>.decision` | `not_implemented` | ccRCC: No orchestrator decision in ccRCC: the decision tab takes five genes per list by a fixed rule. |
 | First-pass capture of every output before any repair | `docs/first-pass.md` | `not_implemented` | ccRCC: The first-pass capture protocol is a colitis document; ccRCC has no counterpart. |
 | Verification of the specialists' findings | `scripts/verify.py agents` | `scripts/verify.py agents` | same |
-| Reading check of the specialists' findings | `claim_check prepare-agents` | `not_implemented` | ccRCC: No claim reader for ccRCC. |
+| Reading check of the specialists' findings | `claim_check prepare-agents` | `claim_check prepare-agents` | same |
 | Coverage of the specialists' key findings | `scripts/coverage.py` | `scripts/coverage.py` | same |
 | Expert review of the summary and the decision | `expert_review prepare` | `not_implemented` | ccRCC: No expert reviewer for ccRCC. |
 | Registration of verbatim PubMed quotes | `pubmed_quotes` | `not_implemented` | ccRCC: No PubMed quote registry for ccRCC. |
-| Reading check of the narrative | `claim_check prepare-narrative` | `not_implemented` | ccRCC: No claim reader for ccRCC. |
+| Reading check of the narrative | `claim_check prepare-narrative` | `claim_check prepare-narrative` | same |
 | Assembly of the run | `scripts/assemble.py` | `scripts/assemble.py` | same |
 | Final verification | `scripts/verify.py final` | `scripts/verify.py final` | same |
-| Final reading check for the report | `claim_check summarize` | `not_implemented` | ccRCC: No claim reader for ccRCC. |
-| Verifier sabotage test on the run | `-m <pkg>.sabotage` | `not_implemented` | ccRCC: The ccRCC sabotage test (sabotage.py) runs as an evaluation, not as a step of the command. |
+| Final reading check for the report | `claim_check summarize` | `claim_check summarize` | same |
+| Verifier sabotage test on the run | `-m <pkg>.sabotage` | `-m <pkg>.sabotage` | same |
 | Rendering of the report | `scripts/render.py` | `scripts/render.py` | same |
 
 ## Audit modules
@@ -121,7 +121,7 @@ Read from `.claude/commands/informe.md`; a step is present when the command runs
 | Verifier sabotage test | `sabotage` | `sabotage` | same |
 | Six-mode tool fault injection | `fault_injection` | `fault_injection` | same |
 | Epistemic blinding of gene and drug names | `blinding` | `blinding` | same |
-| Claim reading check and its measurement | `claim_check` | `not_implemented` | ccRCC: Not built for ccRCC. |
+| Claim reading check and its measurement | `claim_check` | `claim_check` | same |
 | Expert review and its measurement | `expert_review` | `not_implemented` | ccRCC: Not built for ccRCC. |
 | Verbatim PubMed quote registry | `pubmed_quotes` | `not_implemented` | ccRCC: Not built for ccRCC. |
 | Decision rule checked by the final verification | `decision` | `not_implemented` | ccRCC: Not built for ccRCC. |

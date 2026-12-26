@@ -419,8 +419,12 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
     degradation_data = build_degradation()
     from .candidate_evidence import build as build_candidate_evidence
     from .protein_viewer import build as build_protein_viewer, gzip_b64, script_json
+    cc_p = ROOT / "evals" / "claim_check.json"       # reader subagent, claims against cited evidence (only after a run is summarized)
+    claim_check = json.loads(cc_p.read_text(encoding="utf-8")) if cc_p.exists() else None
+    if claim_check and claim_check.get("run") != findings_path.parent.name:
+        claim_check = None
     html_out = tpl.render(
-        degradation=degradation_data,
+        degradation=degradation_data, claim_check=claim_check,
         candidate_evidence=build_candidate_evidence(cand),
         protein_b64=gzip_b64(script_json(build_protein_viewer(references=degradation_data["references"]))),
         protein_library_js=(ASSETS / "3Dmol-min.js").read_text(encoding="utf-8"),

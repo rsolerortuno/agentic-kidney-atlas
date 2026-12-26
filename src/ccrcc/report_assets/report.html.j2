@@ -416,7 +416,8 @@ Models: orchestrator — {{ f.models.orchestrator }}; agents — {{ f.models.age
 All statistics are computed by deterministic Python code; the LLMs only chose what to query and wrote the interpretive text.
 {% if verification %}Automatic checks: {{ verification.statements }} retained statements checked; {{ verification.unsupported }} failures, including rejected inputs.
 {% if verification.unsupported == 0 %}No failures detected by the automatic checks.{% endif %}
-These checks do not constitute complete scientific validation.{% endif %}
+These checks do not constitute complete scientific validation.{% endif %}{% if claim_check %}
+Reading check: a reader subagent split the {{ claim_check.statements }} statements into {{ claim_check.claims }} claims about data or papers and checked each against the evidence the statement cites (quotes verified verbatim): {{ claim_check.claims_contradicted }} are contradicted by their own evidence and {{ claim_check.claims_not_in_evidence }} are not in the evidence cited. On the {{ claim_check.sabotage.flipped }} direction-flipped copies of the sabotage test the reader caught {{ claim_check.sabotage.caught_by_reader }} (the deterministic checks {{ claim_check.sabotage.caught_by_deterministic_checks }}). The reader is a language model: its verdicts are a review aid and do not change the stored evidence.{% endif %}
 {% for name, a in f.agent_findings.items() %} Agent {{ name }}: {{ a.findings | length }} verified findings.{% endfor %}</p>
 <h2>Limitations</h2>
 <ul>{% for l in f.narrative.limitations %}<li>{{ l.text }}</li>{% endfor %}</ul>
