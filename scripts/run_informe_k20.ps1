@@ -1,13 +1,16 @@
-# One benchmark run of the agent arms at k = 20 on ccRCC (the design of the colitis arms of B15). Headless, with the Claude Code
-# subscription login, one run at a time (never two claude -p at once):
-#   scripts/run_informe_k20.ps1 -Run 2026-12-27_k20team1 -Mode team
-#   scripts/run_informe_k20.ps1 -Run 2026-12-27_k20single -Mode single
+# One run of Block 18 v2 on ccRCC: an agent arm at k = 20 (the design of the colitis arms of B15) or the complete /informe run (X3 of the pre-registration in evals/history.md).
+# Headless, with the Claude Code subscription login, one run at a time (never two claude -p at once):
+#   scripts/run_informe_k20.ps1 -Run 2026-12-26_v2k20team1 -Mode team
+#   scripts/run_informe_k20.ps1 -Run 2026-12-26_v2k20single -Mode single
+#   scripts/run_informe_k20.ps1 -Run 2026-12-26_v2decision1 -Mode full       # the whole /informe with the decision, the reading checks and the expert review, no render step
 # CCRCC_RUN_DIR isolates the run in runs/<Run> (the MCP servers of .mcp.json and the scripts read it), so the published run,
 # runs/.current and the published report are not touched. Pre-register the design in evals/history.md before the first run.
 param(
   [Parameter(Mandatory = $true)][ValidatePattern('^\d{4}-\d{2}-\d{2}_[A-Za-z0-9]+$')][string]$Run,
-  [ValidateSet('team', 'single')][string]$Mode = 'team',
-  [string]$Model = 'claude-sonnet-5-5'           # the orchestrator: write the model in the pre-registration, it is not a default of the design
+  [ValidateSet('team', 'single', 'full')][string]$Mode = 'team',
+  [string]$Model = 'claude-sonnet-5-5',          # the orchestrator: write the model in the pre-registration, it is not a default of the design
+  [double]$MaxBudgetUsd = 0,                     # --max-budget-usd of the call; 0 = the cap of the pre-registration for the mode (team 15, single 10, full 60)
+  [string]$Prompt = ''                           # test only: replaces the command with a prompt (a smoke test of the permissions); the run is not a run of the design
 )
 $ErrorActionPreference = "Stop"
 Set-Location (Split-Path -Parent $PSScriptRoot)
@@ -23,19 +26,39 @@ $runDir = Join-Path "runs" $Run
 if (Test-Path $runDir) { throw "$runDir already exists: a run folder is never reused" }
 New-Item -ItemType Directory -Path $runDir | Out-Null
 $env:CCRCC_RUN_DIR = $Run
-$env:ATLAS_TARGET_RULE = "front_page"     # verify.py final then also requires exactly 20 distinct target genes
-# integrate.py rewrites records of the shared graph (same ids, new date), so the graph file would no longer have the audited SHA-256: the isolation by
+if ($Mode -eq "full") { Remove-Item Env:ATLAS_TARGET_RULE -ErrorAction SilentlyContinue }    # the decision rule of decision.py applies to a complete run
+else { $env:ATLAS_TARGET_RULE = "front_page" }                                               # verify.py final then also requires exactly 20 distinct target genes
+# integrate.py rewrites records of the shared graph (same ids, new date) and the PubMed quote registry adds records, so the graph file would no longer have the audited SHA-256: the isolation by
 # CCRCC_RUN_DIR covers the run folder and the MCP servers, not that file. The launcher puts the exact bytes back when the run ends.
 $graph = Join-Path (Get-Location) "data/graph/kg.sqlite"
 $graphBefore = (Get-FileHash $graph -Algorithm SHA256).Hash
 $graphCopy = "$graph.before_$Run"
 Copy-Item $graph $graphCopy
+# step 6 of /informe runs `python -m ccrcc.sabotage`, which writes the published evals/verifier_sabotage.json: the file of the published run is put back and the new one is kept under the run's name
+$sab = Join-Path (Get-Location) "evals/verifier_sabotage.json"
+$sabCopy = "$sab.before_$Run"
+if ($Mode -eq "full") { Copy-Item $sab $sabCopy }
 $tools = "mcp__omics-mcp,mcp__kg-mcp,mcp__external-mcp,mcp__cell-mcp,mcp__pathway-mcp,Bash(uv run python scripts/*),PowerShell(uv run python scripts/*),Read,Write,Edit"
-if ($Mode -eq "team") { $cmd = "/informe_k20"; $allowed = "$tools,Agent,Task" } else { $cmd = "/informe_single_k20"; $allowed = $tools }
-& $claude -p $cmd --model $Model --mcp-config .mcp.json --allowedTools $allowed --output-format json | Out-File -Encoding utf8 (Join-Path $runDir "session.json")
+if ($Mode -eq "team") { $cmd = "/informe_k20"; $allowed = "$tools,Agent,Task"; $cap = 15 }
+elseif ($Mode -eq "single") { $cmd = "/informe_single_k20"; $allowed = $tools; $cap = 10 }
+else {
+  $cmd = "/informe Do not run step 7 (rendering): the published report must not be overwritten; after step 6 reply with the run folder path."
+  $allowed = "$tools,Bash(uv run python -m ccrcc.*),PowerShell(uv run python -m ccrcc.*),Agent,Task"; $cap = 60
+}
+if ($Prompt -ne "") { $cmd = $Prompt; $allowed = "$tools,Bash(uv run python -m ccrcc.*),PowerShell(uv run python -m ccrcc.*),Agent,Task" }
+if ($MaxBudgetUsd -gt 0) { $cap = $MaxBudgetUsd }
+& $claude -p $cmd --model $Model --mcp-config .mcp.json --allowedTools $allowed --max-budget-usd $cap --output-format json | Out-File -Encoding utf8 (Join-Path $runDir "session.json")
 $code = $LASTEXITCODE
 Copy-Item -Force $graphCopy $graph
 Remove-Item $graphCopy
 if ((Get-FileHash $graph -Algorithm SHA256).Hash -ne $graphBefore) { throw "the graph file was not restored" }
 "graph restored: $graphBefore"
+if ($Mode -eq "full") {
+  if ((Get-FileHash $sab -Algorithm SHA256).Hash -ne (Get-FileHash $sabCopy -Algorithm SHA256).Hash) {
+    Copy-Item -Force $sab (Join-Path (Get-Location) "evals/block13/${Run}_verifier_sabotage.json")
+    Copy-Item -Force $sabCopy $sab
+    "the sabotage result of the run is in evals/block13/${Run}_verifier_sabotage.json; evals/verifier_sabotage.json is the published one again"
+  }
+  Remove-Item $sabCopy
+}
 "exit=$code"
