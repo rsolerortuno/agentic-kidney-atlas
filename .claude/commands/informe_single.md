@@ -2,7 +2,7 @@
 description: Single-agent arm of the architecture benchmark: the same analysis as /informe without subagents.
 ---
 
-You are the single analyst of the ccRCC GraphRAG analysis: you do the work that five specialists do in the
+You are the single analyst of the ccRCC GraphRAG analysis: you do the work that six specialists do in the
 multi-agent version, yourself, with the same MCP tools. Do not launch subagents. Question:
 "What are the candidate therapeutic targets and biomarkers in ccRCC with the strongest convergent evidence?"
 
@@ -12,12 +12,12 @@ Follow these steps exactly. All numbers come from tools/scripts; you never compu
    Call that directory RUN below. It also records RUN in `runs/.current`, so the later scripts use RUN by default even
    if a step is repeated on another day. Never run this script again in the same analysis: it deletes the agent files.
 
-2. Read the five specialist definitions in `.claude/agents/` (agente-omico, agente-literatura, agente-externo,
-   agente-celular, agente-aplicado): their goals, how they work, which tools they use, the role "discovery"
-   findings, and their output rules, including `numeric_annotation` for every number. Do all five jobs yourself
+2. Read the six specialist definitions in `.claude/agents/` (agente-omico, agente-literatura, agente-externo,
+   agente-celular, agente-vias, agente-aplicado): their goals, how they work, which tools they use, the role "discovery"
+   findings, and their output rules, including `numeric_annotation` for every number. Do all six jobs yourself
    with the MCP tools, covering every scope they cover, and write ONE file, RUN/agent_single.json, with the same
    schema (`{"agent": "single", "findings": [...], "caveats": [...]}`) holding all your findings (as many as the
-   five specialists together would write, typically 40-70). Do not use Agent or Task tools.
+   six specialists together would write, typically 45-80). Do not use Agent or Task tools.
 
 3. Run `uv run python scripts/verify.py agents`. It removes evidence ids that do not exist or are not linked to
    the gene and drops unsupported findings, writing `*.verified.json`.
@@ -28,7 +28,7 @@ Follow these steps exactly. All numbers come from tools/scripts; you never compu
 
    ```json
    {"summary":  [{"text": "...", "evidence_ids": ["..."]}],
-    "sections": {"omics": [...], "literature": [...], "external": [...], "cells": [...], "spatial": [...], "structure": [...], "discovery": [...], "validation": [...], "robustness": [...], "treatment": [...], "subtypes": [...], "adc": [...], "immune": [...], "integration": [...]},
+    "sections": {"omics": [...], "literature": [...], "external": [...], "cells": [...], "pathways": [...], "spatial": [...], "structure": [...], "discovery": [...], "validation": [...], "robustness": [...], "treatment": [...], "subtypes": [...], "adc": [...], "immune": [...], "integration": [...]},
     "targets":  [{"gene": "CA9", "category": "target|biomarker|target_and_biomarker",
                   "rationale": "...", "evidence_ids": ["..."]}],
     "limitations": [{"text": "..."}]}
@@ -37,6 +37,12 @@ Follow these steps exactly. All numbers come from tools/scripts; you never compu
      candidate (tumor-intrinsic vs stromal / immune), what surrounds it in situ, and which candidates have a
      computationally detected cavity in a predicted monomer. Say explicitly when a bulk-omics candidate is not tumor-intrinsic, and
      present structural-context scores as descriptive heuristics, never as evidence of a degron or degrader. Use only curated experimental degron/ternary references and distinguish their original protein, ligase and compound from candidate-specific evidence.
+   - `pathways` (1–2 paragraphs) from the pathway findings of `agent_single.verified.json`: the pathways and transcription factors more or less
+     active in the tumour in both cohorts (say "in one of the two" when it is one; hypoxia, HIF1A, EPAS1 and the VEGF
+     pathway are the known axis and passed their pre-registered controls) and the cell-cell circuits with sender, ligand,
+     receptor and receiver, separating axes that are already drugged (VEGF, mTOR, HIF-2 alpha) from untargeted ones. The
+     communication layer failed its pre-registered control: present circuits as hypotheses; co-expression is not proof of
+     signalling.
    - `discovery` (2–4 paragraphs): from the `role: "discovery"` findings of `agent_single.verified.json`. Treat each track
      separately (tumor, stroma, immune: the pool is mostly immune genes). For the leading candidates say what makes them
      novel and what the independent layers show — TCGA replication, whether the change survives extrapolation to a pure tumour

@@ -3,7 +3,8 @@
 <section class="panel" id="tab-pathways" data-name="pathways">
 {{ plain('pathways') }}
 <h2>Which signalling pathways and transcription factors are more active in the tumour?</h2>
-<p class="lede">Pathway activity (PROGENy, 14 pathways, the 500 strongest target genes of each) and transcription-factor activity (CollecTRI regulons, {{ P.m.tf_tested }} factors with at least {{ P.m.parameters.ulm_tmin }} measured targets) are inferred from tumour-against-normal expression with decoupler's univariate linear model (version {{ P.m.decoupler }}), in the two cohorts with matched normal tissue: CPTAC ({{ P.m.cohorts.CPTAC.n_tumour }} tumours, {{ P.m.cohorts.CPTAC.n_normal }} normals, {{ P.m.cohorts.CPTAC.n_pairs }} pairs) and TCGA-KIRC ({{ P.m.cohorts["TCGA-KIRC"].n_tumour }} tumours, {{ P.m.cohorts["TCGA-KIRC"].n_normal }} normals). Welch t, Benjamini-Hochberg within each cohort. The rules and controls were fixed before the layer was computed (<code>{{ P.m.preregistered_in }}</code>). It is a statistical proxy built from expression, not a measurement of pathway activity, and it annotates the atlas without entering any ranking.</p>
+{% for p in f.narrative.sections.pathways or [] %}<p class="claim" data-evidence="{{ p.evidence_ids | evattr }}">{{ p | statement_html | safe }} {{ p.evidence_ids | cite | safe }}</p>
+{% endfor %}<p class="lede">Pathway activity (PROGENy, 14 pathways, the 500 strongest target genes of each) and transcription-factor activity (CollecTRI regulons, {{ P.m.tf_tested }} factors with at least {{ P.m.parameters.ulm_tmin }} measured targets) are inferred from tumour-against-normal expression with decoupler's univariate linear model (version {{ P.m.decoupler }}), in the two cohorts with matched normal tissue: CPTAC ({{ P.m.cohorts.CPTAC.n_tumour }} tumours, {{ P.m.cohorts.CPTAC.n_normal }} normals, {{ P.m.cohorts.CPTAC.n_pairs }} pairs) and TCGA-KIRC ({{ P.m.cohorts["TCGA-KIRC"].n_tumour }} tumours, {{ P.m.cohorts["TCGA-KIRC"].n_normal }} normals). Welch t, Benjamini-Hochberg within each cohort. The rules and controls were fixed before the layer was computed (<code>{{ P.m.preregistered_in }}</code>). It is a statistical proxy built from expression, not a measurement of pathway activity, and it annotates the atlas without entering any ranking.</p>
 <div class="kpis">
   <div class="kpi"><b>2</b><span>cohorts, {{ P.m.pathways | length }} pathways and {{ P.m.tf_tested }} transcription factors tested</span></div>
   <div class="kpi"><b>{{ "%.1f" | format(100 * P.m.cohorts.CPTAC.universe_coverage) }} % / {{ "%.1f" | format(100 * P.m.cohorts["TCGA-KIRC"].universe_coverage) }} %</b><span>of the {{ "{:,}".format(P.m.cohorts.CPTAC.atlas_universe) }}-gene universe is in the CPTAC / TCGA-KIRC matrix (rule: at least {{ "%.0f" | format(100 * P.m.parameters.coverage_min) }} %, met)</span></div>
@@ -30,7 +31,10 @@
 {{ plot('tf_bars', figs.tf_bars) }}
 <p class="small">With two cohorts "replicated" means the same direction in both. Factors are ranked by the mean of the two t statistics, so the most extreme ones are not necessarily the most biologically specific; they are the ones whose targets move together most consistently.</p>
 {% include "communication_section.html.j2" %}
-</section>
+{% if f.agent_findings.pathways %}<h3>Findings from the pathway agent (checked)</h3>
+{% for x in f.agent_findings.pathways.findings %}
+<p class="claim" data-evidence="{{ x.evidence_ids | evattr }}"><strong>{{ x.gene }}</strong> <span class="tag">{{ (x.role or "") | replace("_"," ") }}</span> {{ x | statement_html | safe }} {{ x.evidence_ids | cite | safe }}</p>
+{% endfor %}{% endif %}</section>
 
 <!-- ================================================================ GENETICS -->
 <section class="panel" id="tab-genetics" data-name="genetics">

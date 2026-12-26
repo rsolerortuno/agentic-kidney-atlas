@@ -165,6 +165,17 @@ def check(root: Path = ROOT, contract: dict | None = None, check_doc: bool = Tru
         problems.append(f"undeclared tool: {s}.{t}")
     for name in sorted(set(inv["commands"]) - declared["commands"]):
         problems.append(f"undeclared command: .claude/commands/{name}.md")
+    # every MCP tool an agent may call must exist
+    for name, a in sorted(inv["agents"].items()):
+        for tool in a["tools"]:
+            m = re.fullmatch(r"mcp__([\w-]+)__(\w+)", tool)
+            if not m:
+                continue
+            s, t = m.groups()
+            if s not in inv["servers"]:
+                problems.append(f"agent {name} lists {tool}: there is no MCP server {s} in .mcp.json")
+            elif inv["servers"][s]["tools"] is not None and t not in inv["servers"][s]["tools"]:
+                problems.append(f"agent {name} lists {tool}: {s} has no tool {t}")
     expected_files = analysis_writes | {"agent_single.json"}
     if set(inv["agent_files"]) != expected_files:
         problems.append("AGENT_FILES of verify.py differs from the analysis agents of the contract: "

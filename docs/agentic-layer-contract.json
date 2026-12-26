@@ -74,13 +74,14 @@
           "id": "agent.pathways",
           "title": "Pathway and cell-signalling specialist",
           "kind": "analysis",
+          "note": "ccRCC reads two cohorts (CPTAC, TCGA-KIRC) against eight in colitis, and its communication layer is unvalidated.",
           "colitis": {
             "state": "functional_real",
             "agent": "agente-vias"
           },
           "ccrcc": {
-            "state": "not_implemented",
-            "reason": "No pathway agent or server yet: pathway, transcription-factor and communication activity is computed (pathways.py) and sits in the graph, but no agent is set up to read it."
+            "state": "functional_real",
+            "agent": "agente-vias"
           }
         },
         {
@@ -189,8 +190,8 @@
             "server": "pathway-mcp"
           },
           "ccrcc": {
-            "state": "not_implemented",
-            "reason": "No pathway server yet (see the pathway agent)."
+            "state": "functional_real",
+            "server": "pathway-mcp"
           }
         },
         {
@@ -665,6 +666,7 @@
         {
           "id": "tool.pathways",
           "title": "Pathway and transcription-factor activity",
+          "note": "Colitis infers activity in eight cohorts, ccRCC in two (CPTAC and TCGA-KIRC).",
           "colitis": {
             "state": "functional_real",
             "tools": [
@@ -683,13 +685,27 @@
             ]
           },
           "ccrcc": {
-            "state": "not_implemented",
-            "reason": "The 14 pathway and 771 transcription-factor records are in the graph, but no server exposes them."
+            "state": "functional_real",
+            "tools": [
+              [
+                "pathway-mcp",
+                "pathway_activity"
+              ],
+              [
+                "pathway-mcp",
+                "tf_activity"
+              ],
+              [
+                "pathway-mcp",
+                "top_tfs"
+              ]
+            ]
           }
         },
         {
           "id": "tool.communication",
           "title": "Ligand-receptor communication",
+          "note": "The ccRCC layer failed its pre-registered control, so it is read as unvalidated.",
           "colitis": {
             "state": "functional_real",
             "tools": [
@@ -700,8 +716,13 @@
             ]
           },
           "ccrcc": {
-            "state": "not_implemented",
-            "reason": "1,820 records are in the graph; the layer failed its pre-registered control, so it is read as unvalidated."
+            "state": "functional_real",
+            "tools": [
+              [
+                "pathway-mcp",
+                "communication"
+              ]
+            ]
           }
         },
         {

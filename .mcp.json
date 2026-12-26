@@ -55,6 +55,20 @@
       "env": {
         "CCRCC_RUN_DIR": "${CCRCC_RUN_DIR:-}"
       }
+    },
+    "pathway-mcp": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "python",
+        "-m",
+        "ccrcc.mcp_servers.pathway"
+      ],
+      "env": {
+        "CCRCC_RUN_DIR": "${CCRCC_RUN_DIR:-}"
+      }
     }
   }
 }

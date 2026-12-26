@@ -10,10 +10,10 @@ The page is generated from `docs/agentic-layer-contract.json` by `scripts/agenti
 
 | | Colitis | ccRCC |
 |---|---|---|
-| Analysis agents | 6 | 5 |
+| Analysis agents | 6 | 6 |
 | Support roles | 4 | 1 |
-| Specialist MCP servers | 5 | 4 |
-| MCP tools | 40 | 40 |
+| Specialist MCP servers | 5 | 5 |
+| MCP tools | 40 | 44 |
 | Commands | 4 | 2 |
 | Pipeline steps built | 14 of 14 | 6 of 14 |
 | Audit modules built | 10 of 10 | 2 of 10 |
@@ -28,7 +28,7 @@ The analysis agents each write one `agent_*.json` of findings; the support roles
 | Cell and tissue-section specialist | `agente-celular` | `agente-celular` | same |
 | Literature specialist | `agente-literatura` | `agente-literatura` | same |
 | External knowledge specialist (Open Targets, STRING, UniProt, genetics) | `agente-externo` | `agente-externo` | The colitis agent also reads Mendelian randomisation and target safety (see the tools). |
-| Pathway and cell-signalling specialist | `agente-vias` | `not_implemented` | ccRCC: No pathway agent or server yet: pathway, transcription-factor and communication activity is computed (pathways.py) and sits in the graph, but no agent is set up to read it. |
+| Pathway and cell-signalling specialist | `agente-vias` | `agente-vias` | ccRCC reads two cohorts (CPTAC, TCGA-KIRC) against eight in colitis, and its communication layer is unvalidated. |
 | Translational specialist (treatment response, biomarkers, new targets) | `agente-aplicado` | `agente-aplicado` | In ccRCC it also reads tumour subtypes, antibody-drug-conjugate suitability and the immune environment. |
 | Literature relation extractor | `extractor-relaciones` | `extractor-relaciones` | same |
 | Claim reader (checks each claim against the evidence it cites) | `lector-afirmaciones` | `not_implemented` | ccRCC: The reading check of claims is built only for colitis (claim_check.py). |
@@ -41,7 +41,7 @@ The analysis agents each write one `agent_*.json` of findings; the support roles
 |---|---|---|---|
 | Expression / omics server | `expression-mcp` | `omics-mcp` | Same slot under another name. |
 | Cell, tissue-section and discovery server | `cell-mcp` | `cell-mcp` | same |
-| Pathway and signalling server | `pathway-mcp` | `not_implemented` | ccRCC: No pathway server yet (see the pathway agent). |
+| Pathway and signalling server | `pathway-mcp` | `pathway-mcp` | same |
 | Knowledge-graph server | `kg-mcp` | `kg-mcp` | same |
 | External knowledge server | `external-mcp` | `external-mcp` | same |
 | General Ask the Atlas server (for outside clients) | `agentic-atlas` | `not_applicable_construct` | ccRCC: The general server lives in the colitis repository (atlas_app), which packages both atlases. |
@@ -72,8 +72,8 @@ Each row is a question the agents can ask; a cell lists the tools and their serv
 | Tumour immune classes | `not_applicable_construct` | `immune_profile` · `cell-mcp` | Colitis: Tumour immune-microenvironment classes. |
 | Replication of cell attribution across single-cell atlases | `not_implemented` | `sc_replication_check` · `cell-mcp` | Colitis: The four-atlas replication exists as records (1,029) but no tool exposes it. |
 | Treatment response | `treatment_response` · `pathway-mcp` | `treatment_response` · `cell-mcp` | Colitis: four biologics with placebo arms. ccRCC: immunotherapy and sunitinib trial arms, no placebo. |
-| Pathway and transcription-factor activity | `pathway_activity`, `tf_activity`, `top_tfs` · `pathway-mcp` | `not_implemented` | ccRCC: The 14 pathway and 771 transcription-factor records are in the graph, but no server exposes them. |
-| Ligand-receptor communication | `communication` · `pathway-mcp` | `not_implemented` | ccRCC: 1,820 records are in the graph; the layer failed its pre-registered control, so it is read as unvalidated. |
+| Pathway and transcription-factor activity | `pathway_activity`, `tf_activity`, `top_tfs` · `pathway-mcp` | `pathway_activity`, `tf_activity`, `top_tfs` · `pathway-mcp` | Colitis infers activity in eight cohorts, ccRCC in two (CPTAC and TCGA-KIRC). |
+| Ligand-receptor communication | `communication` · `pathway-mcp` | `communication` · `pathway-mcp` | The ccRCC layer failed its pre-registered control, so it is read as unvalidated. |
 | Pathway activity in responders and non-responders | `response_pathways` · `pathway-mcp` | `not_implemented` | ccRCC: No pathway-level response analysis is built for the kidney trial arms. |
 | Anti-TNF single-cell atlas | `antitnf_singlecell` · `pathway-mcp` | `not_applicable_construct` | ccRCC: Anti-TNF is a colitis treatment; ccRCC has no single-cell atlas of treated patients. |
 | Open Targets, STRING, UniProt, top disease targets and mouse phenotypes | `open_targets_association`, `open_targets_target`, `string_interactions`, `uniprot_entry`, `disease_top_targets`, `mouse_phenotype` · `external-mcp` | `open_targets_association`, `open_targets_target`, `string_interactions`, `uniprot_entry`, `disease_top_targets`, `mouse_phenotype` · `external-mcp` | same |

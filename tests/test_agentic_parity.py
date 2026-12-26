@@ -110,6 +110,13 @@ def test_agent_files_of_the_verifier_must_match_the_analysis_agents():
     assert any(p.startswith("AGENT_FILES of verify.py differs") for p in problems(broken(edit)))
 
 
+def test_an_agent_listing_a_tool_that_does_not_exist_is_caught(monkeypatch):
+    fake = copy.deepcopy(ap.inventory(ROOT))
+    fake["agents"][sorted(fake["agents"])[0]]["tools"].append("mcp__kg-mcp__no_such_tool")
+    monkeypatch.setattr(ap, "inventory", lambda root=ROOT: fake)
+    assert any("no_such_tool" in p for p in ap.check(ROOT, check_doc=False))
+
+
 def test_a_page_that_is_not_the_generated_one_is_caught():
     def edit(c):
         slot(c, "agent.literature")["note"] = "edited without regenerating the page"

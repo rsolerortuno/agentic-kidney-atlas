@@ -1,5 +1,5 @@
 ---
-description: Orchestrate the ccRCC multi-agent analysis (4 subagents + deterministic integration + verification) and render the HTML report.
+description: Orchestrate the ccRCC multi-agent analysis (6 subagents + deterministic integration + verification) and render the HTML report.
 ---
 
 You are the orchestrator of the ccRCC GraphRAG analysis. Question:
@@ -11,24 +11,25 @@ Follow these steps exactly. All numbers come from tools/scripts; you never compu
    Call that directory RUN below. It also records RUN in `runs/.current`, so the later scripts use RUN by default even
    if a step is repeated on another day. Never run this script again in the same analysis: it deletes the agent files.
 
-2. Launch the five subagents **in parallel** (one message, five Agent/Task calls), each with this prompt
+2. Launch the six subagents **in parallel** (one message, six Agent/Task calls), each with this prompt
    (replace RUN with the absolute path):
    - `agente-omico`: "Question: <question>. Write your output to RUN/agent_omics.json."
    - `agente-literatura`: "Question: <question>. Write your output to RUN/agent_literature.json."
    - `agente-externo`: "Question: <question>. Write your output to RUN/agent_external.json."
    - `agente-celular`: "Question: <question>. Write your output to RUN/agent_cells.json."
+   - `agente-vias`: "Question: <question>. Write your output to RUN/agent_pathways.json."
    - `agente-aplicado`: "Question: <question>. Write your output to RUN/agent_applied.json."
 
 3. Run `uv run python scripts/verify.py agents`. It removes evidence ids that do not exist or are not linked to
    the gene and drops unsupported findings, writing `*.verified.json`.
 
-4. Read `RUN/convergence.json` (top 25) and the five `RUN/agent_*.verified.json` files. Integrate them: where do
+4. Read `RUN/convergence.json` (top 25) and the six `RUN/agent_*.verified.json` files. Integrate them: where do
    omics, literature and external knowledge converge, where do they disagree, which candidates are targets vs.
    biomarkers vs. mechanism. Then write `RUN/narrative.json`:
 
    ```json
    {"summary":  [{"text": "...", "evidence_ids": ["..."]}],
-    "sections": {"omics": [...], "literature": [...], "external": [...], "cells": [...], "spatial": [...], "structure": [...], "discovery": [...], "validation": [...], "robustness": [...], "treatment": [...], "subtypes": [...], "adc": [...], "immune": [...], "integration": [...]},
+    "sections": {"omics": [...], "literature": [...], "external": [...], "cells": [...], "pathways": [...], "spatial": [...], "structure": [...], "discovery": [...], "validation": [...], "robustness": [...], "treatment": [...], "subtypes": [...], "adc": [...], "immune": [...], "integration": [...]},
     "targets":  [{"gene": "CA9", "category": "target|biomarker|target_and_biomarker",
                   "rationale": "...", "evidence_ids": ["..."]}],
     "limitations": [{"text": "..."}]}
@@ -37,6 +38,12 @@ Follow these steps exactly. All numbers come from tools/scripts; you never compu
      candidate (tumor-intrinsic vs stromal / immune), what surrounds it in situ, and which candidates have a
      computationally detected cavity in a predicted monomer. Say explicitly when a bulk-omics candidate is not tumor-intrinsic, and
      present structural-context scores as descriptive heuristics, never as evidence of a degron or degrader. Use only curated experimental degron/ternary references and distinguish their original protein, ligase and compound from candidate-specific evidence.
+   - `pathways` (1–2 paragraphs) from the pathway findings of `agent_pathways.verified.json`: the pathways and transcription factors more or less
+     active in the tumour in both cohorts (say "in one of the two" when it is one; hypoxia, HIF1A, EPAS1 and the VEGF
+     pathway are the known axis and passed their pre-registered controls) and the cell-cell circuits with sender, ligand,
+     receptor and receiver, separating axes that are already drugged (VEGF, mTOR, HIF-2 alpha) from untargeted ones. The
+     communication layer failed its pre-registered control: present circuits as hypotheses; co-expression is not proof of
+     signalling.
    - `discovery` (2–4 paragraphs): from the `role: "discovery"` findings of `agent_cells.verified.json`. Treat each track
      separately (tumor, stroma, immune: the pool is mostly immune genes). For the leading candidates say what makes them
      novel and what the independent layers show — TCGA replication, whether the change survives extrapolation to a pure tumour
