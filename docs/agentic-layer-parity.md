@@ -2,7 +2,7 @@
 
 Colitis and ccRCC run the same engine (deterministic integration, an evidence graph, claim verification) with specialist agents that read the graph through MCP servers. This page compares the two atlases on that layer: which specialist agents and support roles exist, which MCP servers and tools the agents can call, which commands and pipeline steps run them and which audit modules test them.
 
-*Equal* means the same role in the same slot wherever both atlases have the data. Where one atlas lacks a slot, the page says so with a state and a reason (the states of the [coverage standard](https://github.com/rsolerortuno/agentic-colitis-atlas/blob/main/docs/coverage-standard.md)): `functional_real`, `not_implemented`, `not_applicable_construct`, `unavailable_data`, `blocked_permissions`, `fixture_only`, `pending_review`.
+*Equal* means the same role in the same slot wherever both atlases have the data. Where one atlas lacks a slot, the page says so with a state and a reason (the states of the [coverage standard](docs/coverage-standard.md)): `functional_real`, `not_implemented`, `not_applicable_construct`, `unavailable_data`, `blocked_permissions`, `fixture_only`, `pending_review`.
 
 The page is generated from `docs/agentic-layer-contract.json` by `scripts/agentic_parity.py`; do not edit it by hand. `tests/test_agentic_parity.py` checks the column of this repository against its code and fails when an agent, a tool or a command is missing from the contract, so a difference cannot go undeclared. Both repositories carry the same contract file. The page compares what each atlas can do, not how well; for results see the evaluations.
 
