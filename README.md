@@ -46,7 +46,7 @@ Every layer has one of three roles, defined under the table, so none is left out
 5. **Verify.** A checker tests every sentence. The cited record must exist and belong to the same gene, each number must match its field with the right sign and unit, the up or down wording must agree with the data, and the record must not have changed since the agent read it. Sentences that fail are removed. A reader agent then splits every claim and checks it against the record it cites (its quote must be verbatim), and an oncologist agent reviews the decision, with a PubMed citation for every fact it adds. The published run (2026-11-03) predates the decision, the reading check and the review: they are steps of the command, built and tested, and not yet run on this atlas ([what the two atlases share and where they differ](docs/agentic-layer-parity.md)).
 6. **Render.** Python builds the interactive report. No language model writes a number or the HTML.
 
-![From tumour cohorts and spatial data to the evidence graph, agent checks and interactive report](assets/ccrcc-architecture.png)
+![Architecture of the atlas: public data layers, deterministic analysis, evidence graph, MCP servers, agents, checks and the interactive report](assets/architecture.svg)
 
 ## Explore it
 

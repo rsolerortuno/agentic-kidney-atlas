@@ -31,7 +31,7 @@ A target and a biomarker need different evidence, so the project scores them sep
 
 ## 2. How the method works
 
-![Architecture of the project: data, analysis, knowledge graph, agents and report](assets/ccrcc-architecture.png)
+![Architecture of the atlas: public data layers, deterministic analysis, evidence graph, MCP servers, agents, checks and the interactive report](assets/architecture.svg)
 
 The idea is **convergence**. Any single test can mislead, so a gene is ranked highly only when independent kinds of
 evidence point to it. There are four stages.
