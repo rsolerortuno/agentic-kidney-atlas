@@ -13,7 +13,7 @@ The page is generated from `docs/agentic-layer-contract.json` by `scripts/agenti
 | Analysis agents | 6 | 6 |
 | Support roles | 4 | 1 |
 | Specialist MCP servers | 5 | 5 |
-| MCP tools | 40 | 44 |
+| MCP tools | 42 | 46 |
 | Commands | 4 | 2 |
 | Pipeline steps built | 14 of 14 | 6 of 14 |
 | Audit modules built | 10 of 10 | 2 of 10 |
@@ -27,7 +27,7 @@ The analysis agents each write one `agent_*.json` of findings; the support roles
 | Bulk expression / omics specialist | `agente-expresion` | `agente-omico` | Same slot: bulk biopsy expression in colitis; tumour omics (RNA, protein, phosphorylation, copy number) in ccRCC. |
 | Cell and tissue-section specialist | `agente-celular` | `agente-celular` | same |
 | Literature specialist | `agente-literatura` | `agente-literatura` | same |
-| External knowledge specialist (Open Targets, STRING, UniProt, genetics) | `agente-externo` | `agente-externo` | The colitis agent also reads Mendelian randomisation and target safety (see the tools). |
+| External knowledge specialist (Open Targets, STRING, UniProt, genetics) | `agente-externo` | `agente-externo` | The colitis agent also reads target safety (see the tools). |
 | Pathway and cell-signalling specialist | `agente-vias` | `agente-vias` | ccRCC reads two cohorts (CPTAC, TCGA-KIRC) against eight in colitis, and its communication layer is unvalidated. |
 | Translational specialist (treatment response, biomarkers, new targets) | `agente-aplicado` | `agente-aplicado` | In ccRCC it also reads tumour subtypes, antibody-drug-conjugate suitability and the immune environment. |
 | Literature relation extractor | `extractor-relaciones` | `extractor-relaciones` | same |
@@ -66,18 +66,18 @@ Each row is a question the agents can ask; a cell lists the tools and their serv
 | Cell type, spatial context and discovery screen | `celltype_expression`, `spatial_context`, `discovery_profile`, `novel_targets` · `cell-mcp` | `celltype_expression`, `spatial_context`, `discovery_profile`, `novel_targets` · `cell-mcp` | same |
 | Neutrophil genes | `neutrophil_genes` · `cell-mcp` | `not_applicable_construct` | ccRCC: Neutrophil influx is a feature of inflamed mucosa. |
 | Tumour cell against normal proximal tubule | `not_applicable_construct` | `tumor_cell_vs_proximal_tubule` · `cell-mcp` | Colitis: A tumour-cell contrast. |
-| Protein structure and pockets | `not_implemented` | `structure_pockets`, `structural_context_ranking` · `cell-mcp` | Colitis: The graph holds protein_structure records (87) but no tool exposes them. |
+| Protein structure and pockets | `structure_pockets` · `cell-mcp` | `structure_pockets`, `structural_context_ranking` · `cell-mcp` | ccRCC also ranks candidates by a structural-context heuristic for molecular-glue feasibility (structural_context_ranking); colitis returns the AlphaFold pockets only. |
 | Tumour molecular subtypes | `not_applicable_construct` | `subtype_profile` · `cell-mcp` | Colitis: Tumour molecular subtypes (VHL, PBRM1, BAP1, SETD2, ccA/ccB). |
 | Antibody and antibody-drug-conjugate suitability | `not_implemented` | `adc_profile` · `cell-mcp` | Colitis: The antibody-modality analysis of the colitis report (biologics tab) has no tool. |
 | Tumour immune classes | `not_applicable_construct` | `immune_profile` · `cell-mcp` | Colitis: Tumour immune-microenvironment classes. |
-| Replication of cell attribution across single-cell atlases | `not_implemented` | `sc_replication_check` · `cell-mcp` | Colitis: The four-atlas replication exists as records (1,029) but no tool exposes it. |
+| Replication of the cell attribution in other single-cell datasets | `celltype_expression` · `cell-mcp` | `sc_replication_check` · `cell-mcp` | Colitis returns the replication across its four atlases inside celltype_expression; ccRCC has a separate tool for its second dataset. |
 | Treatment response | `treatment_response` · `pathway-mcp` | `treatment_response` · `cell-mcp` | Colitis: four biologics with placebo arms. ccRCC: immunotherapy and sunitinib trial arms, no placebo. |
 | Pathway and transcription-factor activity | `pathway_activity`, `tf_activity`, `top_tfs` · `pathway-mcp` | `pathway_activity`, `tf_activity`, `top_tfs` · `pathway-mcp` | Colitis infers activity in eight cohorts, ccRCC in two (CPTAC and TCGA-KIRC). |
 | Ligand-receptor communication | `communication` · `pathway-mcp` | `communication` · `pathway-mcp` | The ccRCC layer failed its pre-registered control, so it is read as unvalidated. |
 | Pathway activity in responders and non-responders | `response_pathways` · `pathway-mcp` | `not_implemented` | ccRCC: No pathway-level response analysis is built for the kidney trial arms. |
 | Anti-TNF single-cell atlas | `antitnf_singlecell` · `pathway-mcp` | `not_applicable_construct` | ccRCC: Anti-TNF is a colitis treatment; ccRCC has no single-cell atlas of treated patients. |
 | Open Targets, STRING, UniProt, top disease targets and mouse phenotypes | `open_targets_association`, `open_targets_target`, `string_interactions`, `uniprot_entry`, `disease_top_targets`, `mouse_phenotype` · `external-mcp` | `open_targets_association`, `open_targets_target`, `string_interactions`, `uniprot_entry`, `disease_top_targets`, `mouse_phenotype` · `external-mcp` | same |
-| Mendelian randomisation | `mendelian_randomization`, `mr_hits`, `mr_gut_hits` · `external-mcp` | `not_implemented` | ccRCC: The graph holds 7,337 germline Mendelian-randomisation records but no external tool exposes them. |
+| Mendelian randomisation | `mendelian_randomization`, `mr_hits`, `mr_gut_hits` · `external-mcp` | `mendelian_randomization`, `mr_hits` · `external-mcp` | Colitis tests plasma, colon tissue and gut cell types against UC, with a FinnGen replication; ccRCC tests plasma, kidney tissue expression, splicing and transcript usage and circulating immune cells against ccRCC, and its plasma control was not met. |
 | Target safety | `target_safety` · `external-mcp` | `not_implemented` | ccRCC: The kidney graph has no safety-liability records. |
 | Graph access, evidence, ranking and literature search | `neighbors`, `evidence_for`, `search_literature`, `check_evidence_ids`, `get_evidence`, `numeric_annotation`, `convergence_ranking`, `gene_scores` · `kg-mcp` | `neighbors`, `evidence_for`, `search_literature`, `check_evidence_ids`, `get_evidence`, `numeric_annotation`, `convergence_ranking`, `gene_scores` · `kg-mcp` | same |
 | PubTator relations | `pubtator_relations` · `kg-mcp` | `not_implemented` | ccRCC: The kidney graph has no pubtator_relations records. |

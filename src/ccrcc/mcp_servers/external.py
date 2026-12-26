@@ -8,7 +8,7 @@ from .. import external as ext
 from ..config import load
 from ..graph import evidence_id
 from ..paths import AGENT_CACHE, PROCESSED, RAW
-from .common import canonical_gene, clean, existing
+from .common import canonical_gene, clean, existing, store
 
 mcp = FastMCP("external-mcp")
 ext.WRITE_ROOT = AGENT_CACHE   # agent lookups never write into the frozen input tree (data/cache)
@@ -79,6 +79,50 @@ def disease_top_targets(n: int = 25) -> list[dict]:
     ot = pd.read_parquet(PROCESSED / "external_ot_associations.parquet").head(min(n, 200))
     return clean([{"gene": r.symbol, "score": round(r.score, 4),
                    "evidence_id": existing(evidence_id("open_targets_assoc", r.ensembl))} for r in ot.itertuples()])
+
+
+# exposure name -> layer of the germline_etiology_mr records (one record per gene and layer, loaded by germline.py)
+MR_LAYERS = {"plasma_protein": "plasma", "kidney_tissue_expression": "kidney_tissue_eqtl",
+             "kidney_splicing": "kidney_tissue_sqtl", "kidney_transcript_usage": "kidney_tissue_tuqtl",
+             "immune_cell_expression": "immune_cell"}
+
+
+@mcp.tool()
+def mendelian_randomization(gene: str) -> dict:
+    """Germline Mendelian randomisation of a gene's level on the risk of DEVELOPING ccRCC (outcome GWAS GCST90320058,
+    Purdue 2024). It is a separate slot from the tumour: inherited aetiology, not the state of an established,
+    VHL-inactivated tumour, and it does not feed the target ranking. Five exposures, each with its own evidence_id and
+    each possibly not tested for a gene: plasma_protein (UKB-PPP cis-pQTL), kidney_tissue_expression (kidney-cortex eQTL),
+    kidney_splicing (sQTL), kidney_transcript_usage (tuQTL) and immune_cell_expression (circulating immune cells, the
+    strongest cell state; not the tumour microenvironment). Each block gives the estimate (log odds of ccRCC per SD of
+    the exposure), odds ratio per SD, p, BH q over the genes tested in that layer, the number of instruments, the
+    direction and whether the signal colocalises with the kidney cancer GWAS. beta > 0: genetically higher exposure
+    raises ccRCC risk. The plasma positive control was not met and a significant estimate without colocalisation may come
+    from a neighbouring causal variant: read every result as a lead. Cite the evidence_id."""
+    g = canonical_gene(gene)
+    out = {"gene": g}
+    for name, layer in MR_LAYERS.items():
+        eid = evidence_id("germline_etiology_mr", g, layer)
+        rec = store().get_evidence([eid])
+        out[name] = ({**{k: v for k, v in rec[0].items() if k not in ("source", "retrieved", "date", "type")},
+                      "evidence_id": eid} if rec else {"message": "not tested: no instrument for this gene in this exposure"})
+    return clean(out)
+
+
+@mcp.tool()
+def mr_hits(layer: str = "plasma", n: int = 25) -> list[dict]:
+    """Genes with the strongest germline Mendelian-randomisation evidence for the risk of developing ccRCC in one layer
+    (layer: plasma, kidney_tissue_eqtl, kidney_tissue_sqtl, kidney_tissue_tuqtl or immune_cell), ordered by p: odds ratio
+    per SD, p, BH q, instruments, direction and colocalisation. Each row carries its evidence_id. Leads, not target
+    evidence (see mendelian_randomization)."""
+    if layer not in MR_LAYERS.values():
+        return clean([{"message": f"layer must be one of {sorted(MR_LAYERS.values())}"}])
+    d = pd.read_parquet(PROCESSED / f"germline_mr_{layer}.parquet").sort_values("p").head(max(1, min(n, 100)))
+    return clean([{"gene": x.gene, "odds_ratio_per_sd": round(x.or_per_sd, 3), "p": float(f"{x.p:.3g}"), "q": float(f"{x.q:.3g}"),
+                   "n_instruments": int(x.n_instruments),
+                   "direction": "higher exposure raises ccRCC risk" if x.beta > 0 else "higher exposure lowers ccRCC risk",
+                   "colocalises_with_kidney_cancer_gwas": None if pd.isna(x.colocalises) else bool(x.colocalises),
+                   "evidence_id": existing(evidence_id("germline_etiology_mr", x.gene, layer))} for x in d.itertuples()])
 
 
 @mcp.tool()

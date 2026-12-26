@@ -60,7 +60,7 @@
           "id": "agent.external",
           "title": "External knowledge specialist (Open Targets, STRING, UniProt, genetics)",
           "kind": "analysis",
-          "note": "The colitis agent also reads Mendelian randomisation and target safety (see the tools).",
+          "note": "The colitis agent also reads target safety (see the tools).",
           "colitis": {
             "state": "functional_real",
             "agent": "agente-externo"
@@ -554,9 +554,15 @@
         {
           "id": "tool.structure",
           "title": "Protein structure and pockets",
+          "note": "ccRCC also ranks candidates by a structural-context heuristic for molecular-glue feasibility (structural_context_ranking); colitis returns the AlphaFold pockets only.",
           "colitis": {
-            "state": "not_implemented",
-            "reason": "The graph holds protein_structure records (87) but no tool exposes them."
+            "state": "functional_real",
+            "tools": [
+              [
+                "cell-mcp",
+                "structure_pockets"
+              ]
+            ]
           },
           "ccrcc": {
             "state": "functional_real",
@@ -625,10 +631,16 @@
         },
         {
           "id": "tool.sc_replication",
-          "title": "Replication of cell attribution across single-cell atlases",
+          "title": "Replication of the cell attribution in other single-cell datasets",
+          "note": "Colitis returns the replication across its four atlases inside celltype_expression; ccRCC has a separate tool for its second dataset.",
           "colitis": {
-            "state": "not_implemented",
-            "reason": "The four-atlas replication exists as records (1,029) but no tool exposes it."
+            "state": "functional_real",
+            "tools": [
+              [
+                "cell-mcp",
+                "celltype_expression"
+              ]
+            ]
           },
           "ccrcc": {
             "state": "functional_real",
@@ -824,6 +836,7 @@
         {
           "id": "tool.mr",
           "title": "Mendelian randomisation",
+          "note": "Colitis tests plasma, colon tissue and gut cell types against UC, with a FinnGen replication; ccRCC tests plasma, kidney tissue expression, splicing and transcript usage and circulating immune cells against ccRCC, and its plasma control was not met.",
           "colitis": {
             "state": "functional_real",
             "tools": [
@@ -842,8 +855,17 @@
             ]
           },
           "ccrcc": {
-            "state": "not_implemented",
-            "reason": "The graph holds 7,337 germline Mendelian-randomisation records but no external tool exposes them."
+            "state": "functional_real",
+            "tools": [
+              [
+                "external-mcp",
+                "mendelian_randomization"
+              ],
+              [
+                "external-mcp",
+                "mr_hits"
+              ]
+            ]
           }
         },
         {

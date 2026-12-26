@@ -44,6 +44,9 @@ Follow these steps exactly. All numbers come from tools/scripts; you never compu
      receptor and receiver, separating axes that are already drugged (VEGF, mTOR, HIF-2 alpha) from untargeted ones. The
      communication layer failed its pre-registered control: present circuits as hypotheses; co-expression is not proof of
      signalling.
+   - `external` (1–2 paragraphs) from `agent_external.verified.json`: separate approved ccRCC drug targets from tractable but untested genes, and say
+     what germline Mendelian randomisation shows (the risk of developing ccRCC, not the state of the tumour: leads, because
+     its plasma control was not met), and what the mouse kidney phenotypes show.
    - `discovery` (2–4 paragraphs): from the `role: "discovery"` findings of `agent_cells.verified.json`. Treat each track
      separately (tumor, stroma, immune: the pool is mostly immune genes). For the leading candidates say what makes them
      novel and what the independent layers show — TCGA replication, whether the change survives extrapolation to a pure tumour
