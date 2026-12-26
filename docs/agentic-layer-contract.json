@@ -1,0 +1,1340 @@
+{
+  "schema": 1,
+  "about": "The agentic layer of the colitis and ccRCC atlases, slot by slot. Identical in both repositories; scripts/agentic_parity.py checks each repository's own column against its code and writes docs/agentic-layer-parity.md.",
+  "atlases": {
+    "colitis": {
+      "package": "ucatlas",
+      "label": "Colitis"
+    },
+    "ccrcc": {
+      "package": "ccrcc",
+      "label": "ccRCC"
+    }
+  },
+  "sections": [
+    {
+      "id": "agents",
+      "title": "Specialist agents and support roles",
+      "slots": [
+        {
+          "id": "agent.expression",
+          "title": "Bulk expression / omics specialist",
+          "kind": "analysis",
+          "note": "Same slot: bulk biopsy expression in colitis; tumour omics (RNA, protein, phosphorylation, copy number) in ccRCC.",
+          "colitis": {
+            "state": "functional_real",
+            "agent": "agente-expresion"
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "agent": "agente-omico"
+          }
+        },
+        {
+          "id": "agent.cells",
+          "title": "Cell and tissue-section specialist",
+          "kind": "analysis",
+          "colitis": {
+            "state": "functional_real",
+            "agent": "agente-celular"
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "agent": "agente-celular"
+          }
+        },
+        {
+          "id": "agent.literature",
+          "title": "Literature specialist",
+          "kind": "analysis",
+          "colitis": {
+            "state": "functional_real",
+            "agent": "agente-literatura"
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "agent": "agente-literatura"
+          }
+        },
+        {
+          "id": "agent.external",
+          "title": "External knowledge specialist (Open Targets, STRING, UniProt, genetics)",
+          "kind": "analysis",
+          "note": "The colitis agent also reads Mendelian randomisation and target safety (see the tools).",
+          "colitis": {
+            "state": "functional_real",
+            "agent": "agente-externo"
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "agent": "agente-externo"
+          }
+        },
+        {
+          "id": "agent.pathways",
+          "title": "Pathway and cell-signalling specialist",
+          "kind": "analysis",
+          "colitis": {
+            "state": "functional_real",
+            "agent": "agente-vias"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "No pathway agent or server yet: pathway, transcription-factor and communication activity is computed (pathways.py) and sits in the graph, but no agent is set up to read it."
+          }
+        },
+        {
+          "id": "agent.translational",
+          "title": "Translational specialist (treatment response, biomarkers, new targets)",
+          "kind": "analysis",
+          "note": "In ccRCC it also reads tumour subtypes, antibody-drug-conjugate suitability and the immune environment.",
+          "colitis": {
+            "state": "functional_real",
+            "agent": "agente-aplicado"
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "agent": "agente-aplicado"
+          }
+        },
+        {
+          "id": "role.relation_extractor",
+          "title": "Literature relation extractor",
+          "kind": "support",
+          "colitis": {
+            "state": "functional_real",
+            "agent": "extractor-relaciones"
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "agent": "extractor-relaciones"
+          }
+        },
+        {
+          "id": "role.claim_reader",
+          "title": "Claim reader (checks each claim against the evidence it cites)",
+          "kind": "support",
+          "colitis": {
+            "state": "functional_real",
+            "agent": "lector-afirmaciones"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "The reading check of claims is built only for colitis (claim_check.py)."
+          }
+        },
+        {
+          "id": "role.expert_reviewer",
+          "title": "Expert reviewer of the summary and the decision",
+          "kind": "support",
+          "colitis": {
+            "state": "functional_real",
+            "agent": "revisor-experto"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "ccRCC has no language-model decision or reviewer: its decision tab takes five genes per list by a fixed rule."
+          }
+        },
+        {
+          "id": "role.literature_classifier",
+          "title": "Literature classifier for the shortlist",
+          "kind": "support",
+          "colitis": {
+            "state": "functional_real",
+            "agent": "clasificador-literatura"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "The ccRCC literature light counts verbatim-validated relations and papers; no classifier agent."
+          }
+        }
+      ],
+      "intro": "The analysis agents each write one `agent_*.json` of findings; the support roles read or classify text for the checks."
+    },
+    {
+      "id": "servers",
+      "title": "MCP servers",
+      "slots": [
+        {
+          "id": "server.expression",
+          "title": "Expression / omics server",
+          "note": "Same slot under another name.",
+          "colitis": {
+            "state": "functional_real",
+            "server": "expression-mcp"
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "server": "omics-mcp"
+          }
+        },
+        {
+          "id": "server.cell",
+          "title": "Cell, tissue-section and discovery server",
+          "colitis": {
+            "state": "functional_real",
+            "server": "cell-mcp"
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "server": "cell-mcp"
+          }
+        },
+        {
+          "id": "server.pathway",
+          "title": "Pathway and signalling server",
+          "colitis": {
+            "state": "functional_real",
+            "server": "pathway-mcp"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "No pathway server yet (see the pathway agent)."
+          }
+        },
+        {
+          "id": "server.kg",
+          "title": "Knowledge-graph server",
+          "colitis": {
+            "state": "functional_real",
+            "server": "kg-mcp"
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "server": "kg-mcp"
+          }
+        },
+        {
+          "id": "server.external",
+          "title": "External knowledge server",
+          "colitis": {
+            "state": "functional_real",
+            "server": "external-mcp"
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "server": "external-mcp"
+          }
+        },
+        {
+          "id": "server.agentic_atlas",
+          "title": "General Ask the Atlas server (for outside clients)",
+          "colitis": {
+            "state": "functional_real",
+            "server": "agentic-atlas"
+          },
+          "ccrcc": {
+            "state": "not_applicable_construct",
+            "reason": "The general server lives in the colitis repository (atlas_app), which packages both atlases."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "MCP tools",
+      "slots": [
+        {
+          "id": "tool.de",
+          "title": "Differential expression and ranking",
+          "note": "Same tools on the expression server in colitis and the omics server in ccRCC.",
+          "colitis": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "expression-mcp",
+                "get_de_results"
+              ],
+              [
+                "expression-mcp",
+                "top_genes"
+              ]
+            ]
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "omics-mcp",
+                "get_de_results"
+              ],
+              [
+                "omics-mcp",
+                "top_genes"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tool.meta",
+          "title": "Pooled meta-analysis across cohorts",
+          "colitis": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "expression-mcp",
+                "meta_analysis"
+              ]
+            ]
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "ccRCC reports each replication cohort on its own (TCGA-KIRC, four GEO cohorts, the confirmatory proteome); it does not pool them."
+          }
+        },
+        {
+          "id": "tool.replication",
+          "title": "Replication in other cohorts",
+          "note": "Colitis replicates across its eight cohorts; ccRCC against TCGA-KIRC and the confirmatory proteome.",
+          "colitis": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "expression-mcp",
+                "replication"
+              ]
+            ]
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "omics-mcp",
+                "tcga_replication"
+              ],
+              [
+                "omics-mcp",
+                "confirmatory_replication"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tool.protein",
+          "title": "Protein-level evidence",
+          "note": "Mucosal proteomics in colitis; CPTAC RNA-protein concordance in ccRCC.",
+          "colitis": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "expression-mcp",
+                "protein_level"
+              ]
+            ]
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "omics-mcp",
+                "rna_protein_correlation"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tool.composition",
+          "title": "Adjustment for cell mix or tumour purity",
+          "note": "Cell composition of the biopsy in colitis; tumour purity in ccRCC.",
+          "colitis": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "expression-mcp",
+                "adjusted_change"
+              ],
+              [
+                "cell-mcp",
+                "composition_effect"
+              ]
+            ]
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "omics-mcp",
+                "purity_effect"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tool.cnv",
+          "title": "Copy number (frequency and cis effect)",
+          "colitis": {
+            "state": "not_applicable_construct",
+            "reason": "Copy-number layers describe tumours."
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "omics-mcp",
+                "cnv_frequency"
+              ],
+              [
+                "omics-mcp",
+                "cis_copy_number"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tool.mutations",
+          "title": "Somatic mutation recurrence",
+          "colitis": {
+            "state": "not_applicable_construct",
+            "reason": "Somatic mutations describe tumours."
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "omics-mcp",
+                "mutation_recurrence"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tool.dependency",
+          "title": "Cancer-cell-line dependency (DepMap CRISPR)",
+          "colitis": {
+            "state": "not_applicable_construct",
+            "reason": "Cancer-cell-line screens do not model colitis."
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "omics-mcp",
+                "depmap_dependency"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tool.drug_screen",
+          "title": "Cell-line drug response (PRISM)",
+          "colitis": {
+            "state": "not_applicable_construct",
+            "reason": "Cell-line drug screens describe cancer cells."
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "omics-mcp",
+                "drug_response"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tool.phospho",
+          "title": "Phosphorylation and kinase activity",
+          "colitis": {
+            "state": "unavailable_data",
+            "reason": "No public UC mucosal phosphoproteome exists (a declared gap)."
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "omics-mcp",
+                "phosphosites"
+              ],
+              [
+                "omics-mcp",
+                "kinase_activity"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tool.normal_proteome",
+          "title": "Protein in normal organs (safety)",
+          "colitis": {
+            "state": "not_implemented",
+            "reason": "The graph holds normal_tissue_proteome records (12,485) but no tool exposes them."
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "omics-mcp",
+                "normal_tissue_protein"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tool.cells_core",
+          "title": "Cell type, spatial context and discovery screen",
+          "colitis": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "cell-mcp",
+                "celltype_expression"
+              ],
+              [
+                "cell-mcp",
+                "spatial_context"
+              ],
+              [
+                "cell-mcp",
+                "discovery_profile"
+              ],
+              [
+                "cell-mcp",
+                "novel_targets"
+              ]
+            ]
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "cell-mcp",
+                "celltype_expression"
+              ],
+              [
+                "cell-mcp",
+                "spatial_context"
+              ],
+              [
+                "cell-mcp",
+                "discovery_profile"
+              ],
+              [
+                "cell-mcp",
+                "novel_targets"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tool.neutrophils",
+          "title": "Neutrophil genes",
+          "colitis": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "cell-mcp",
+                "neutrophil_genes"
+              ]
+            ]
+          },
+          "ccrcc": {
+            "state": "not_applicable_construct",
+            "reason": "Neutrophil influx is a feature of inflamed mucosa."
+          }
+        },
+        {
+          "id": "tool.tumour_tubule",
+          "title": "Tumour cell against normal proximal tubule",
+          "colitis": {
+            "state": "not_applicable_construct",
+            "reason": "A tumour-cell contrast."
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "cell-mcp",
+                "tumor_cell_vs_proximal_tubule"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tool.structure",
+          "title": "Protein structure and pockets",
+          "colitis": {
+            "state": "not_implemented",
+            "reason": "The graph holds protein_structure records (87) but no tool exposes them."
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "cell-mcp",
+                "structure_pockets"
+              ],
+              [
+                "cell-mcp",
+                "structural_context_ranking"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tool.subtypes",
+          "title": "Tumour molecular subtypes",
+          "colitis": {
+            "state": "not_applicable_construct",
+            "reason": "Tumour molecular subtypes (VHL, PBRM1, BAP1, SETD2, ccA/ccB)."
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "cell-mcp",
+                "subtype_profile"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tool.antibody",
+          "title": "Antibody and antibody-drug-conjugate suitability",
+          "colitis": {
+            "state": "not_implemented",
+            "reason": "The antibody-modality analysis of the colitis report (biologics tab) has no tool."
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "cell-mcp",
+                "adc_profile"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tool.immune_classes",
+          "title": "Tumour immune classes",
+          "colitis": {
+            "state": "not_applicable_construct",
+            "reason": "Tumour immune-microenvironment classes."
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "cell-mcp",
+                "immune_profile"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tool.sc_replication",
+          "title": "Replication of cell attribution across single-cell atlases",
+          "colitis": {
+            "state": "not_implemented",
+            "reason": "The four-atlas replication exists as records (1,029) but no tool exposes it."
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "cell-mcp",
+                "sc_replication_check"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tool.treatment",
+          "title": "Treatment response",
+          "note": "Colitis: four biologics with placebo arms. ccRCC: immunotherapy and sunitinib trial arms, no placebo.",
+          "colitis": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "pathway-mcp",
+                "treatment_response"
+              ]
+            ]
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "cell-mcp",
+                "treatment_response"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tool.pathways",
+          "title": "Pathway and transcription-factor activity",
+          "colitis": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "pathway-mcp",
+                "pathway_activity"
+              ],
+              [
+                "pathway-mcp",
+                "tf_activity"
+              ],
+              [
+                "pathway-mcp",
+                "top_tfs"
+              ]
+            ]
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "The 14 pathway and 771 transcription-factor records are in the graph, but no server exposes them."
+          }
+        },
+        {
+          "id": "tool.communication",
+          "title": "Ligand-receptor communication",
+          "colitis": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "pathway-mcp",
+                "communication"
+              ]
+            ]
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "1,820 records are in the graph; the layer failed its pre-registered control, so it is read as unvalidated."
+          }
+        },
+        {
+          "id": "tool.response_pathways",
+          "title": "Pathway activity in responders and non-responders",
+          "colitis": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "pathway-mcp",
+                "response_pathways"
+              ]
+            ]
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "No pathway-level response analysis is built for the kidney trial arms."
+          }
+        },
+        {
+          "id": "tool.antitnf",
+          "title": "Anti-TNF single-cell atlas",
+          "colitis": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "pathway-mcp",
+                "antitnf_singlecell"
+              ]
+            ]
+          },
+          "ccrcc": {
+            "state": "not_applicable_construct",
+            "reason": "Anti-TNF is a colitis treatment; ccRCC has no single-cell atlas of treated patients."
+          }
+        },
+        {
+          "id": "tool.external_core",
+          "title": "Open Targets, STRING, UniProt, top disease targets and mouse phenotypes",
+          "colitis": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "external-mcp",
+                "open_targets_association"
+              ],
+              [
+                "external-mcp",
+                "open_targets_target"
+              ],
+              [
+                "external-mcp",
+                "string_interactions"
+              ],
+              [
+                "external-mcp",
+                "uniprot_entry"
+              ],
+              [
+                "external-mcp",
+                "disease_top_targets"
+              ],
+              [
+                "external-mcp",
+                "mouse_phenotype"
+              ]
+            ]
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "external-mcp",
+                "open_targets_association"
+              ],
+              [
+                "external-mcp",
+                "open_targets_target"
+              ],
+              [
+                "external-mcp",
+                "string_interactions"
+              ],
+              [
+                "external-mcp",
+                "uniprot_entry"
+              ],
+              [
+                "external-mcp",
+                "disease_top_targets"
+              ],
+              [
+                "external-mcp",
+                "mouse_phenotype"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tool.mr",
+          "title": "Mendelian randomisation",
+          "colitis": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "external-mcp",
+                "mendelian_randomization"
+              ],
+              [
+                "external-mcp",
+                "mr_hits"
+              ],
+              [
+                "external-mcp",
+                "mr_gut_hits"
+              ]
+            ]
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "The graph holds 7,337 germline Mendelian-randomisation records but no external tool exposes them."
+          }
+        },
+        {
+          "id": "tool.safety",
+          "title": "Target safety",
+          "colitis": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "external-mcp",
+                "target_safety"
+              ]
+            ]
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "The kidney graph has no safety-liability records."
+          }
+        },
+        {
+          "id": "tool.kg_core",
+          "title": "Graph access, evidence, ranking and literature search",
+          "colitis": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "kg-mcp",
+                "neighbors"
+              ],
+              [
+                "kg-mcp",
+                "evidence_for"
+              ],
+              [
+                "kg-mcp",
+                "search_literature"
+              ],
+              [
+                "kg-mcp",
+                "check_evidence_ids"
+              ],
+              [
+                "kg-mcp",
+                "get_evidence"
+              ],
+              [
+                "kg-mcp",
+                "numeric_annotation"
+              ],
+              [
+                "kg-mcp",
+                "convergence_ranking"
+              ],
+              [
+                "kg-mcp",
+                "gene_scores"
+              ]
+            ]
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "kg-mcp",
+                "neighbors"
+              ],
+              [
+                "kg-mcp",
+                "evidence_for"
+              ],
+              [
+                "kg-mcp",
+                "search_literature"
+              ],
+              [
+                "kg-mcp",
+                "check_evidence_ids"
+              ],
+              [
+                "kg-mcp",
+                "get_evidence"
+              ],
+              [
+                "kg-mcp",
+                "numeric_annotation"
+              ],
+              [
+                "kg-mcp",
+                "convergence_ranking"
+              ],
+              [
+                "kg-mcp",
+                "gene_scores"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tool.pubtator",
+          "title": "PubTator relations",
+          "colitis": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "kg-mcp",
+                "pubtator_relations"
+              ]
+            ]
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "The kidney graph has no pubtator_relations records."
+          }
+        },
+        {
+          "id": "tool.pubmed",
+          "title": "Live PubMed search and abstracts",
+          "colitis": {
+            "state": "functional_real",
+            "tools": [
+              [
+                "kg-mcp",
+                "pubmed_search"
+              ],
+              [
+                "kg-mcp",
+                "pubmed_abstract"
+              ]
+            ]
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "Live PubMed search goes with the orchestrator decision and the expert reviewer, which ccRCC does not have yet."
+          }
+        }
+      ],
+      "intro": "Each row is a question the agents can ask; a cell lists the tools and their server. Tools with the same names in both atlases are grouped in one row."
+    },
+    {
+      "id": "commands",
+      "title": "Commands",
+      "slots": [
+        {
+          "id": "command.informe",
+          "title": "Team analysis command",
+          "colitis": {
+            "state": "functional_real",
+            "command": "informe"
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "command": "informe"
+          }
+        },
+        {
+          "id": "command.informe_single",
+          "title": "Single-agent analysis command",
+          "colitis": {
+            "state": "functional_real",
+            "command": "informe_single"
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "command": "informe_single"
+          }
+        },
+        {
+          "id": "command.informe_k20",
+          "title": "Team command with a front page of exactly 20 targets",
+          "colitis": {
+            "state": "functional_real",
+            "command": "informe_k20"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "The k = 20 front-page commands exist for colitis; ccRCC has only the published-run design."
+          }
+        },
+        {
+          "id": "command.informe_single_k20",
+          "title": "Single-agent command with a front page of exactly 20 targets",
+          "colitis": {
+            "state": "functional_real",
+            "command": "informe_single_k20"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "The k = 20 front-page commands exist for colitis; ccRCC has only the published-run design."
+          }
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "Steps of the analysis command",
+      "slots": [
+        {
+          "id": "step.integrate",
+          "title": "Deterministic integration",
+          "colitis": {
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "scripts/integrate.py"
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "scripts/integrate.py"
+          }
+        },
+        {
+          "id": "step.decision_pool",
+          "title": "Decision pool of the targets to test first",
+          "colitis": {
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "-m {pkg}.decision"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "No orchestrator decision in ccRCC: the decision tab takes five genes per list by a fixed rule."
+          }
+        },
+        {
+          "id": "step.first_pass_capture",
+          "title": "First-pass capture of every output before any repair",
+          "colitis": {
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "docs/first-pass.md"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "The first-pass capture protocol is a colitis document; ccRCC has no counterpart."
+          }
+        },
+        {
+          "id": "step.verify_agents",
+          "title": "Verification of the specialists' findings",
+          "colitis": {
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "scripts/verify.py agents"
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "scripts/verify.py agents"
+          }
+        },
+        {
+          "id": "step.agents_reading_check",
+          "title": "Reading check of the specialists' findings",
+          "colitis": {
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "claim_check prepare-agents"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "No claim reader for ccRCC."
+          }
+        },
+        {
+          "id": "step.coverage",
+          "title": "Coverage of the specialists' key findings",
+          "colitis": {
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "scripts/coverage.py"
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "scripts/coverage.py"
+          }
+        },
+        {
+          "id": "step.expert_review",
+          "title": "Expert review of the summary and the decision",
+          "colitis": {
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "expert_review prepare"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "No expert reviewer for ccRCC."
+          }
+        },
+        {
+          "id": "step.pubmed_quotes",
+          "title": "Registration of verbatim PubMed quotes",
+          "colitis": {
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "pubmed_quotes"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "No PubMed quote registry for ccRCC."
+          }
+        },
+        {
+          "id": "step.narrative_reading_check",
+          "title": "Reading check of the narrative",
+          "colitis": {
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "claim_check prepare-narrative"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "No claim reader for ccRCC."
+          }
+        },
+        {
+          "id": "step.assemble",
+          "title": "Assembly of the run",
+          "colitis": {
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "scripts/assemble.py"
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "scripts/assemble.py"
+          }
+        },
+        {
+          "id": "step.verify_final",
+          "title": "Final verification",
+          "colitis": {
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "scripts/verify.py final"
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "scripts/verify.py final"
+          }
+        },
+        {
+          "id": "step.final_reading_check",
+          "title": "Final reading check for the report",
+          "colitis": {
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "claim_check summarize"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "No claim reader for ccRCC."
+          }
+        },
+        {
+          "id": "step.sabotage",
+          "title": "Verifier sabotage test on the run",
+          "colitis": {
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "-m {pkg}.sabotage"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "The ccRCC sabotage test (sabotage.py) runs as an evaluation, not as a step of the command."
+          }
+        },
+        {
+          "id": "step.render",
+          "title": "Rendering of the report",
+          "colitis": {
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "scripts/render.py"
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "scripts/render.py"
+          }
+        }
+      ],
+      "intro": "Read from `.claude/commands/informe.md`; a step is present when the command runs it."
+    },
+    {
+      "id": "audits",
+      "title": "Audit modules",
+      "slots": [
+        {
+          "id": "audit.semantic",
+          "title": "Deterministic semantic checks (numbers, direction, gene, cohort scope)",
+          "colitis": {
+            "state": "functional_real",
+            "module": "semantic"
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "module": "semantic"
+          }
+        },
+        {
+          "id": "audit.sabotage",
+          "title": "Verifier sabotage test",
+          "colitis": {
+            "state": "functional_real",
+            "module": "sabotage"
+          },
+          "ccrcc": {
+            "state": "functional_real",
+            "module": "sabotage"
+          }
+        },
+        {
+          "id": "audit.fault_injection",
+          "title": "Six-mode tool fault injection",
+          "colitis": {
+            "state": "functional_real",
+            "module": "fault_injection"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "The colitis audit was run on ccRCC from the colitis repository (Block 12, M52) but is not built into the ccRCC code."
+          }
+        },
+        {
+          "id": "audit.blinding",
+          "title": "Epistemic blinding of gene and drug names",
+          "colitis": {
+            "state": "functional_real",
+            "module": "blinding"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "Not built for ccRCC."
+          }
+        },
+        {
+          "id": "audit.claim_check",
+          "title": "Claim reading check and its measurement",
+          "colitis": {
+            "state": "functional_real",
+            "module": "claim_check"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "Not built for ccRCC."
+          }
+        },
+        {
+          "id": "audit.expert_review",
+          "title": "Expert review and its measurement",
+          "colitis": {
+            "state": "functional_real",
+            "module": "expert_review"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "Not built for ccRCC."
+          }
+        },
+        {
+          "id": "audit.pubmed_quotes",
+          "title": "Verbatim PubMed quote registry",
+          "colitis": {
+            "state": "functional_real",
+            "module": "pubmed_quotes"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "Not built for ccRCC."
+          }
+        },
+        {
+          "id": "audit.decision_rule",
+          "title": "Decision rule checked by the final verification",
+          "colitis": {
+            "state": "functional_real",
+            "module": "decision"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "Not built for ccRCC."
+          }
+        },
+        {
+          "id": "audit.rank_context",
+          "title": "Rank context records for comparative claims",
+          "colitis": {
+            "state": "functional_real",
+            "module": "rank_context"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "Not built for ccRCC."
+          }
+        },
+        {
+          "id": "audit.literature_classifier",
+          "title": "Literature classification of the shortlist",
+          "colitis": {
+            "state": "functional_real",
+            "module": "shortlist_literature"
+          },
+          "ccrcc": {
+            "state": "not_implemented",
+            "reason": "The ccRCC literature light counts verbatim-validated relations and papers."
+          }
+        }
+      ]
+    }
+  ]
+}
