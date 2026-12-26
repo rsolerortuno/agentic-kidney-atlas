@@ -3,6 +3,24 @@
 Review date: 2026-12-24. Scope: `reports/ccrcc_report.html`, `README.md`, `GUIDE.md`, `runs/`, and the packaged and cached data files of this repository. The maintainer (author) is
 responsible for clearance and publication decisions. This inventory documents provenance and risks; it does not grant third-party rights.
 
+## Licence of the original material
+
+`LICENSE` holds the MIT licence of the code. The terms for the rest of the repository followed the MIT text in that same file until 2026-12-26; they are kept here without change, except that the last sentence points to the inventory below instead of to this file, so that GitHub recognises the MIT licence of the code.
+
+The generated report (reports/), the documentation (docs/, README.md, evals/) and the agent outputs (runs/) are
+licensed under Creative Commons Attribution 4.0 International (CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/).
+
+Third-party data used by the pipeline (GEO, Broad Single Cell Portal, Open Targets, GWAS Catalog, UK Biobank
+Pharma Proteomics Project, GTEx, CEDAR, IBDverse, AlphaFold DB, PDBe-KB, Human Protein Atlas, PubTator3, Europe PMC,
+STRING, UniProt) keeps the terms of its providers. Bundled JavaScript libraries keep their own licences (Plotly.js MIT,
+Cytoscape.js MIT, 3Dmol.js BSD-3-Clause; see src/ccrcc/report_assets).
+
+The CC BY grant covers only original material for which the author can grant those rights.
+It excludes third-party images, verbatim article extracts, AlphaGenome Atlas scores and
+direct AlphaGenome API outputs, including copies embedded in the HTML and run files.
+The inventory below gives source-specific attribution and unresolved permissions.
+
 ## Master third-party inventory
 
 | Resource | Where | Provider | Terms and redistribution measure |
@@ -15,7 +33,7 @@ responsible for clearance and publication decisions. This inventory documents pr
 ## Release boundaries
 
 - **Code:** MIT (`LICENSE`, identical to the colitis atlas).
-- **Original report text, documentation and structured outputs:** CC BY 4.0, as granted in `LICENSE`, limited to material for which the author can grant those rights. It excludes the third-party images, the verbatim article extracts and the
+- **Original report text, documentation and structured outputs:** CC BY 4.0, as granted in the section "Licence of the original material" above, limited to material for which the author can grant those rights. It excludes the third-party images, the verbatim article extracts and the
   third-party data listed above.
 - **Atlas query package:** `atlas install ccrcc` marks the package `redistributable=True` under the same terms; raw matrices, microscope images and verbatim abstract sentences are excluded from it.
 - **Before each Zenodo, preprint or Pages release,** review the embedded images and the verbatim extracts again: general research access to a service does not imply permission to redistribute its outputs.

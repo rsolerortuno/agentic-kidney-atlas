@@ -201,7 +201,7 @@ The online report is published automatically from `reports/ccrcc_report.html` by
 - **Clinical gold sets are small**, and clinical targets are mostly druggable by construction.
 - **Agent text is not bit-for-bit repeatable.** Its outputs are saved and checked, and the checks have limits described in
   [docs/numeric-claims.md](docs/numeric-claims.md).
-- **Licence.** Code under MIT; original report text and documentation under CC BY 4.0, excluding third-party images and verbatim article extracts ([LICENSE](LICENSE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)); third-party data keep their providers' terms.
+- **Licence.** Code under MIT; original report text and documentation under CC BY 4.0, excluding third-party images and verbatim article extracts ([LICENSE](LICENSE) for the code; [the CC BY terms and the exclusions](THIRD_PARTY_NOTICES.md#licence-of-the-original-material)); third-party data keep their providers' terms.
 
 **Block 13 (2026-12-24): layers added, asymmetries with the colitis atlas, and controls that were not met.** Each atlas received the layers the other had, built and checked the same way (`docs/universal-core-parity.md`, slot by slot, with the number beside every asymmetry). The published run of 2026-11-03 is frozen as **v3** (graph `70AA58EE...`, tag `archive/v3-frozen`, kept locally as `data/graph/kg_v3_frozen.sqlite`); the new layers are **v4** (graph `1C5A4E92...`, `evals/block13/m70_kg_hashes_ccrcc.json`).
 
