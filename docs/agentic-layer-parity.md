@@ -11,12 +11,12 @@ The page is generated from `docs/agentic-layer-contract.json` by `scripts/agenti
 | | Colitis | ccRCC |
 |---|---|---|
 | Analysis agents | 6 | 6 |
-| Support roles | 4 | 2 |
+| Support roles | 4 | 3 |
 | Specialist MCP servers | 5 | 5 |
-| MCP tools | 43 | 46 |
+| MCP tools | 43 | 48 |
 | Commands | 4 | 4 |
-| Pipeline steps built | 14 of 14 | 11 of 14 |
-| Audit modules built | 10 of 10 | 6 of 10 |
+| Pipeline steps built | 14 of 14 | 13 of 14 |
+| Audit modules built | 10 of 10 | 8 of 10 |
 
 ## Specialist agents and support roles
 
@@ -32,7 +32,7 @@ The analysis agents each write one `agent_*.json` of findings; the support roles
 | Translational specialist (treatment response, biomarkers, new targets) | `agente-aplicado` | `agente-aplicado` | In ccRCC it also reads tumour subtypes, antibody-drug-conjugate suitability and the immune environment. |
 | Literature relation extractor | `extractor-relaciones` | `extractor-relaciones` | same |
 | Claim reader (checks each claim against the evidence it cites) | `lector-afirmaciones` | `lector-afirmaciones` | same |
-| Expert reviewer of the summary and the decision | `revisor-experto` | `not_implemented` | ccRCC: ccRCC has no language-model decision or reviewer: its decision tab takes five genes per list by a fixed rule. |
+| Expert reviewer of the summary and the decision | `revisor-experto` | `revisor-experto` | In ccRCC it reads as a kidney-cancer oncologist. |
 | Literature classifier for the shortlist | `clasificador-literatura` | `not_implemented` | ccRCC: The ccRCC literature light counts verbatim-validated relations and papers; no classifier agent. |
 
 ## MCP servers
@@ -81,7 +81,7 @@ Each row is a question the agents can ask; a cell lists the tools and their serv
 | Target safety | `target_safety` · `external-mcp` | `not_implemented` | ccRCC: The kidney graph has no safety-liability records. |
 | Graph access, evidence, ranking and literature search | `neighbors`, `evidence_for`, `search_literature`, `check_evidence_ids`, `get_evidence`, `numeric_annotation`, `convergence_ranking`, `gene_scores` · `kg-mcp` | `neighbors`, `evidence_for`, `search_literature`, `check_evidence_ids`, `get_evidence`, `numeric_annotation`, `convergence_ranking`, `gene_scores` · `kg-mcp` | same |
 | PubTator relations | `pubtator_relations` · `kg-mcp` | `not_implemented` | ccRCC: The kidney graph has no pubtator_relations records. |
-| Live PubMed search and abstracts | `pubmed_search`, `pubmed_abstract` · `kg-mcp` | `not_implemented` | ccRCC: Live PubMed search goes with the orchestrator decision and the expert reviewer, which ccRCC does not have yet. |
+| Live PubMed search and abstracts | `pubmed_search`, `pubmed_abstract` · `kg-mcp` | `pubmed_search`, `pubmed_abstract` · `kg-mcp` | same |
 
 ## Commands
 
@@ -100,12 +100,12 @@ Read from `.claude/commands/informe.md`; a step is present when the command runs
 |---|---|---|---|
 | Deterministic integration | `scripts/integrate.py` | `scripts/integrate.py` | same |
 | Decision pool of the targets to test first | `-m <pkg>.decision` | `-m <pkg>.decision` | same |
-| First-pass capture of every output before any repair | `docs/first-pass.md` | `not_implemented` | ccRCC: The first-pass capture protocol is a colitis document; ccRCC has no counterpart. |
+| First-pass capture of every output before any repair | `docs/first-pass.md` | `not_implemented` | ccRCC: The first-pass capture (scripts/capture_draft.py and its guards in verify and coverage) is built for colitis only; the ccRCC k = 20 runs make no repair, so their first pass is the run itself. |
 | Verification of the specialists' findings | `scripts/verify.py agents` | `scripts/verify.py agents` | same |
 | Reading check of the specialists' findings | `claim_check prepare-agents` | `claim_check prepare-agents` | same |
 | Coverage of the specialists' key findings | `scripts/coverage.py` | `scripts/coverage.py` | same |
-| Expert review of the summary and the decision | `expert_review prepare` | `not_implemented` | ccRCC: No expert reviewer for ccRCC. |
-| Registration of verbatim PubMed quotes | `pubmed_quotes` | `not_implemented` | ccRCC: No PubMed quote registry for ccRCC. |
+| Expert review of the summary and the decision | `expert_review prepare` | `expert_review prepare` | same |
+| Registration of verbatim PubMed quotes | `pubmed_quotes` | `pubmed_quotes` | same |
 | Reading check of the narrative | `claim_check prepare-narrative` | `claim_check prepare-narrative` | same |
 | Assembly of the run | `scripts/assemble.py` | `scripts/assemble.py` | same |
 | Final verification | `scripts/verify.py final` | `scripts/verify.py final` | same |
@@ -122,8 +122,8 @@ Read from `.claude/commands/informe.md`; a step is present when the command runs
 | Six-mode tool fault injection | `fault_injection` | `fault_injection` | same |
 | Epistemic blinding of gene and drug names | `blinding` | `blinding` | same |
 | Claim reading check and its measurement | `claim_check` | `claim_check` | same |
-| Expert review and its measurement | `expert_review` | `not_implemented` | ccRCC: Not built for ccRCC. |
-| Verbatim PubMed quote registry | `pubmed_quotes` | `not_implemented` | ccRCC: Not built for ccRCC. |
+| Expert review and its measurement | `expert_review` | `expert_review` | same |
+| Verbatim PubMed quote registry | `pubmed_quotes` | `pubmed_quotes` | same |
 | Decision rule checked by the final verification | `decision` | `decision` | same |
-| Rank context records for comparative claims | `rank_context` | `not_implemented` | ccRCC: Not built for ccRCC. |
+| Rank context records for comparative claims | `rank_context` | `not_applicable_construct` | ccRCC: ccRCC records ranks in its own record types (analysis_ranking, convergence_v4, immune_profile, adc_profile), which the specialists cite for a comparison; no separate rank_context record is built. |
 | Literature classification of the shortlist | `shortlist_literature` | `not_implemented` | ccRCC: The ccRCC literature light counts verbatim-validated relations and papers. |

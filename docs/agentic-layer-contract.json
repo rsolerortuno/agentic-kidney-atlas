@@ -128,13 +128,14 @@
           "id": "role.expert_reviewer",
           "title": "Expert reviewer of the summary and the decision",
           "kind": "support",
+          "note": "In ccRCC it reads as a kidney-cancer oncologist.",
           "colitis": {
             "state": "functional_real",
             "agent": "revisor-experto"
           },
           "ccrcc": {
-            "state": "not_implemented",
-            "reason": "ccRCC has no language-model decision or reviewer: its decision tab takes five genes per list by a fixed rule."
+            "state": "functional_real",
+            "agent": "revisor-experto"
           }
         },
         {
@@ -1003,8 +1004,17 @@
             ]
           },
           "ccrcc": {
-            "state": "not_implemented",
-            "reason": "Live PubMed search goes with the orchestrator decision and the expert reviewer, which ccRCC does not have yet."
+            "state": "functional_real",
+            "tools": [
+              [
+                "kg-mcp",
+                "pubmed_search"
+              ],
+              [
+                "kg-mcp",
+                "pubmed_abstract"
+              ]
+            ]
           }
         }
       ],
@@ -1106,7 +1116,7 @@
           },
           "ccrcc": {
             "state": "not_implemented",
-            "reason": "The first-pass capture protocol is a colitis document; ccRCC has no counterpart."
+            "reason": "The first-pass capture (scripts/capture_draft.py and its guards in verify and coverage) is built for colitis only; the ccRCC k = 20 runs make no repair, so their first pass is the run itself."
           }
         },
         {
@@ -1160,8 +1170,9 @@
             "contains": "expert_review prepare"
           },
           "ccrcc": {
-            "state": "not_implemented",
-            "reason": "No expert reviewer for ccRCC."
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "expert_review prepare"
           }
         },
         {
@@ -1173,8 +1184,9 @@
             "contains": "pubmed_quotes"
           },
           "ccrcc": {
-            "state": "not_implemented",
-            "reason": "No PubMed quote registry for ccRCC."
+            "state": "functional_real",
+            "command": "informe",
+            "contains": "pubmed_quotes"
           }
         },
         {
@@ -1336,8 +1348,8 @@
             "module": "expert_review"
           },
           "ccrcc": {
-            "state": "not_implemented",
-            "reason": "Not built for ccRCC."
+            "state": "functional_real",
+            "module": "expert_review"
           }
         },
         {
@@ -1348,8 +1360,8 @@
             "module": "pubmed_quotes"
           },
           "ccrcc": {
-            "state": "not_implemented",
-            "reason": "Not built for ccRCC."
+            "state": "functional_real",
+            "module": "pubmed_quotes"
           }
         },
         {
@@ -1372,8 +1384,8 @@
             "module": "rank_context"
           },
           "ccrcc": {
-            "state": "not_implemented",
-            "reason": "Not built for ccRCC."
+            "state": "not_applicable_construct",
+            "reason": "ccRCC records ranks in its own record types (analysis_ranking, convergence_v4, immune_profile, adc_profile), which the specialists cite for a comparison; no separate rank_context record is built."
           }
         },
         {

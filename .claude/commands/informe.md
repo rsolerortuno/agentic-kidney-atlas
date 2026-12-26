@@ -117,6 +117,13 @@ Follow these steps exactly. All numbers come from tools/scripts; you never compu
    - Write the `discovery` section in prose, one paragraph per leading gene (not a list of scores): what the gene is, which
      cell makes it, what the independent layers show, what is missing. Put the numeric annotations at the end of each
      sentence, not in the middle of it.
+   - When a fact you need is in no record (what a drug binds, how a trial ended), you may search PubMed
+     (`uv run python -m ccrcc.pubmed_quotes search "<query>"`, `... abstract <pmid>`, or the kg-mcp tools
+     `pubmed_search` and `pubmed_abstract`) and register the sentence you will rely on:
+     `uv run python -m ccrcc.pubmed_quotes add --run <RUN date> --by orchestrator --pmid <pmid> --genes <G1,G2>
+     [--drug <name>] --quote "<sentence copied verbatim from the abstract>"`. It refuses quotes that are not verbatim and
+     papers that are not peer-reviewed journal articles or are retracted, and prints the evidence ids to cite. Never
+     cite a paper you did not register this way or find in a record.
    - 3–5 summary paragraphs, around the decision: what the atlas recommends testing first, from which lists and why,
      and what the decision cannot say (these are hypotheses from public data); 1–3 paragraphs per section. A candidate
      that is robust in its profile (high `p_top10`, narrow `rank_interval_90`) and is not in the decision is named in
@@ -140,7 +147,21 @@ Follow these steps exactly. All numbers come from tools/scripts; you never compu
    missing evidence type the same way. Negative results (no replication, no selective effect, no difference between
    arms) are findings: report them. Re-run the script until no key finding is left uncited without a reason.
 
-4c. Reading check of the narrative. Run `uv run python -m ccrcc.claim_check prepare-narrative <RUN date>`, launch
+4c. Expert review of the summary and the decision. Run `uv run python -m ccrcc.expert_review prepare <RUN date>`, then launch one
+   `revisor-experto` agent with: "Process <input> -> <output>" (the paths it printed). Then run
+   `uv run python -m ccrcc.expert_review validate <RUN date>`: it keeps factual objections and factual verdict
+   reasons only when their PubMed quote is verbatim and the paper peer-reviewed (and registers the quote as citable
+   evidence), keeps framing objections and judgement reasons, and writes `RUN/revisions_expert.json` and
+   `RUN/expert_verdicts.json` (a verdict per decision card, shown on the card). Apply each kept objection to
+   `narrative.json` once: a factual one by citing its `evidence_ids` or removing the disputed claim, a framing one
+   only by rewording, reordering or removing what is already written. Discarded objections are not acted on.
+   For each gene the reviewer is `against`, decide: keep it, adding to its `rationale` one sentence that answers the
+   reviewer's reason (citing the reviewer's `evidence_ids` when you use its facts), or replace it by another gene of
+   the same list's pool and say why in that list's `decision` paragraph. If you replace genes, run
+   `uv run python -m ccrcc.expert_review prepare <RUN date> GENE1,GENE2` (the new genes), launch the reviewer on the
+   printed paths, and run `uv run python -m ccrcc.expert_review validate <RUN date> --second-pass`. Once.
+
+4d. Reading check of the narrative. Run `uv run python -m ccrcc.claim_check prepare-narrative <RUN date>`, launch
    `lector-afirmaciones` agents on its batches as in 3b (outputs in `data/claim_check/<RUN date>/narrative/read/`),
    then `uv run python -m ccrcc.claim_check revisions-narrative <RUN date>`, which writes
    `RUN/revisions_narrative.json`. Fix each listed claim in `narrative.json` (cite the supporting record, correct, or
