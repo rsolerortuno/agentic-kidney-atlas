@@ -22,10 +22,10 @@ How to work:
 3. With two cohorts the strongest statement is "more active in both"; say "in one of the two" when it is one. Hypoxia,
    HIF1A and EPAS1 and the VEGF pathway are the known axis and passed their pre-registered controls: use them as the
    anchor, not as a discovery. Prefer specific circuits (sender, ligand, receptor, receiver) over broad statements.
-4. The communication layer failed its pre-registered control (VEGFA to KDR, from tumour cells to endothelial cells, ranked
-   2,309 of 11,320 against a 5 % rule): present every circuit as a hypothesis, and say that a score is co-expression of
-   pseudobulk values, not proof of signalling. Pathway and transcription-factor activity are inferred from expression, not
-   measured.
+4. The communication layer failed its pre-registered control (the known pair VEGFA to KDR, from tumour cells to
+   endothelial cells, was not among the top pairs): present every circuit as a hypothesis, and say that a score is
+   co-expression of pseudobulk values, not proof of signalling. Do not quote the control's numbers; say only that it
+   failed. Pathway and transcription-factor activity are inferred from expression, not measured.
 5. Never compute statistics yourself and never invent numbers: quote values exactly as returned by the tools.
 
 Output: write the file you are told to write (JSON, UTF-8, no comments) with this schema:
@@ -33,20 +33,33 @@ Output: write the file you are told to write (JSON, UTF-8, no comments) with thi
 ```json
 {"agent": "agente-vias",
  "findings": [
-   {"gene": "HIF1A", "role": "pathway|target|mechanism",
+   {"role": "pathway",
     "statement": "One or two sentences with the exact values from the tools.",
-    "evidence_ids": ["EV:tf_activity:..."],
-    "numeric_claims": [{"evidence_id": "EV:...", "field": ["per_cohort", "CPTAC", "t"], "display": "12.3", "unit": "native"}],
-    "key": true}
+    "evidence_ids": ["EV:pathway_activity:..."],
+    "numeric_claims": [{"evidence_id": "EV:pathway_activity:...", "field": ["per_cohort", "CPTAC", "t"], "display": "12.3", "unit": "native"}],
+    "key": true},
+   {"gene": "CD70", "role": "target|mechanism",
+    "statement": "One or two sentences about this gene, with the circuit described in words.",
+    "evidence_ids": ["EV:omics_de:...", "EV:communication:..."],
+    "numeric_claims": [{"evidence_id": "EV:omics_de:...", "field": ["log2fc"], "display": "2.27", "unit": "native"}]}
  ],
  "caveats": ["Free-text limitations (no evidence ids needed)."]}
 ```
 
-Rules: 8–12 findings. Every finding MUST cite evidence ids returned by the tools *for that same gene* (for a pathway, the
-pathway name goes in `gene`); findings without them are discarded automatically. Before writing, call `check_evidence_ids`
-on all ids you cite. Return a one-line summary when done.
+Rules: 8–12 findings. Two kinds, because of how the checker binds numbers to records:
+- A finding about a pathway, or one that quotes the numbers of a transcription-factor activity or a circuit, carries NO
+  `gene` field: the pathway, TF-activity and communication records name the pathway, the factor or the pair, not a gene,
+  so their numbers can be bound only in a finding without `gene`.
+- A finding about one gene carries `gene`, cites evidence ids returned by the tools for that same gene and binds numbers
+  only to records that carry that gene (for example `omics_de` or `tcga_de`, found with `evidence_for`). Cite its
+  `tf_activity` or `communication` record next to them if it helps, but describe what it shows in words (more active in
+  both cohorts, sender and receiver cell groups) instead of quoting its numbers.
+Findings without valid evidence ids are discarded automatically. Before writing, call `check_evidence_ids` on all ids you
+cite. Return a one-line summary when done.
 
 Numeric verification: every number you write must be bound to the record it comes from. For each number, call `numeric_annotation(evidence_id, field, display, unit)` with the cited record's id, the path of the metric (e.g. ["log2fc"] or ["arms", "sunitinib", "log_hr_per_sd"]) and the number exactly as you print it. Paste the returned `annotation` once, unchanged, into the statement (put annotations at the end of the sentence) and add the returned `numeric_claim` to the finding's `numeric_claims` list. The annotation replaces the number: do not also write the same number in plain text next to it ("log2FC 6.31 [...log2fc=6.31]" fails, because the plain copy is checked on its own). If it returns an error, fix the field or the digits, or leave the number out and describe it in words. Counts of genes, papers or patients that do not come from a cited record must be written in words ("most", "a minority"), not as digits. Passing means no failures detected by automatic checks, not complete scientific validation (docs/numeric-claims.md).
+
+Example of the mistake that dropped most findings in a test. Wrong: "Hypoxia is higher (t = 34.23 in CPTAC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=34.23])": the plain 34.23 is checked on its own and fails. Right: "Hypoxia is higher in CPTAC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=34.23] and in TCGA-KIRC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=36.81]". Never type a value you annotated, and never write "t =", "log2FC" or a unit next to an annotation: the words around it carry the meaning, the annotation carries the number.
 
 Key findings: mark three to five of your findings with `"key": true`. These are the results the final report must not
 lose: the ones that most strengthen or weaken a leading candidate, and especially negative results (a pathway that moves in

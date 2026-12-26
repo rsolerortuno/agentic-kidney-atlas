@@ -1,0 +1,224 @@
+{
+ "agent": "agente-vias",
+ "findings": [
+  {
+   "role": "pathway",
+   "key": true,
+   "statement": "Hypoxia is the strongest pathway signal and is more active in the tumour in both cohorts, CPTAC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=34.23] and TCGA-KIRC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=36.81]. This is the known HIF axis and serves as the anchor, not a discovery. VEGF is also more active in both cohorts.",
+   "evidence_ids": [
+    "EV:pathway_activity:2dff0fb8bf66",
+    "EV:pathway_activity:5aed088f1c1e"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:2dff0fb8bf66",
+     "field": [
+      "per_cohort",
+      "CPTAC",
+      "t"
+     ],
+     "display": "34.23",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:pathway_activity:2dff0fb8bf66",
+     "field": [
+      "per_cohort",
+      "TCGA-KIRC",
+      "t"
+     ],
+     "display": "36.81",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "role": "pathway",
+   "statement": "EPAS1 (HIF-2 alpha) is more active in both cohorts [type=tf_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=21.74], and HIF1A is also more active in both, including TCGA-KIRC [type=tf_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=12.71]. These are inferred from target-gene expression, not measured, and the HIF-2 alpha and VEGF axes are already drug-targeted.",
+   "evidence_ids": [
+    "EV:tf_activity:6a657326c9fd",
+    "EV:tf_activity:ccac2e79153d"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tf_activity:6a657326c9fd",
+     "field": [
+      "per_cohort",
+      "CPTAC",
+      "t"
+     ],
+     "display": "21.74",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:tf_activity:ccac2e79153d",
+     "field": [
+      "per_cohort",
+      "TCGA-KIRC",
+      "t"
+     ],
+     "display": "12.71",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "role": "pathway",
+   "key": true,
+   "statement": "JAK-STAT is the strongest non-hypoxia pathway and is more active in both cohorts, CPTAC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=26.09] and TCGA-KIRC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=23.28]. NFkB and TNFa are also more active in both cohorts. This inflammatory signature may partly reflect infiltrating immune cells and is not an established drugged axis in ccRCC.",
+   "evidence_ids": [
+    "EV:pathway_activity:857e4a238866",
+    "EV:pathway_activity:83609ee9d45c",
+    "EV:pathway_activity:354d06d55f30"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:857e4a238866",
+     "field": [
+      "per_cohort",
+      "CPTAC",
+      "t"
+     ],
+     "display": "26.09",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:pathway_activity:857e4a238866",
+     "field": [
+      "per_cohort",
+      "TCGA-KIRC",
+      "t"
+     ],
+     "display": "23.28",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "role": "pathway",
+   "statement": "Androgen pathway activity is lower in the tumour in both cohorts (CPTAC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=-12.95]). p53 is also lower in both cohorts (TCGA-KIRC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=-13.41]). These are the only two of the fourteen pathways that fall in both cohorts.",
+   "evidence_ids": [
+    "EV:pathway_activity:26c4b49f5c57",
+    "EV:pathway_activity:f22c2605df7f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:26c4b49f5c57",
+     "field": [
+      "per_cohort",
+      "CPTAC",
+      "t"
+     ],
+     "display": "-12.95",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:pathway_activity:f22c2605df7f",
+     "field": [
+      "per_cohort",
+      "TCGA-KIRC",
+      "t"
+     ],
+     "display": "-13.41",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "role": "pathway",
+   "statement": "The most consistently raised inferred transcription-factor activities in both cohorts are HDGF, UTF1, NR1H2, PHF20 and BRD4, for example BRD4 in TCGA-KIRC [type=tf_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=33.41]. The most consistently lowered include DLX1, HIC1 and GTF2IRD1. Many of these are not known ccRCC drivers, so the ranking likely reflects regulon overlap and tumour-versus-normal tissue composition and needs orthogonal support.",
+   "evidence_ids": [
+    "EV:tf_activity:2b4b5a3e23fa",
+    "EV:tf_activity:25ed04e48065"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tf_activity:2b4b5a3e23fa",
+     "field": [
+      "per_cohort",
+      "TCGA-KIRC",
+      "t"
+     ],
+     "display": "33.41",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "role": "pathway",
+   "key": true,
+   "statement": "Hypothesis: the CD70 to CD27 circuit has tumour cells (RCC) as sender and CD8 T cells, regulatory T cells and other T cells as receivers, with a tumour score [type=cell_communication; source=ANALYSIS:communication; score_tumor=20.31] for the CD8 T receiver and a score of zero in adjacent normal. The communication layer failed its pre-registered control, so this is pseudobulk co-expression and not proof of signalling.",
+   "evidence_ids": [
+    "EV:communication:3869127e1057",
+    "EV:communication:7362c6f1a053"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:communication:3869127e1057",
+     "field": [
+      "score_tumor"
+     ],
+     "display": "20.31",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CD70",
+   "role": "target",
+   "key": true,
+   "statement": "CD70 is raised in tumour at RNA [gene=CD70; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=4.4637] and protein level [gene=CD70; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.4207]. It ranks fourth in convergence, is tumour-intrinsic by the purity analysis, and has antibody and antibody-drug-conjugate candidates in early to mid clinical stages (cusatuzumab, vorsetuzumab mafodotin). The tumour-cell ligand acting on CD27-positive T cells is a hypothesis.",
+   "evidence_ids": [
+    "EV:omics_de:97c97f6d7d62",
+    "EV:omics_de:8a1dc0572ead",
+    "EV:open_targets_drug:fcadbe214e8c",
+    "EV:communication:3869127e1057"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:97c97f6d7d62",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.4637",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:8a1dc0572ead",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.4207",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "FCER1G",
+   "role": "mechanism",
+   "key": true,
+   "statement": "FCER1G is raised in tumour at RNA [gene=FCER1G; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=2.4986], but single-cell data place it mainly in monocytes and macrophages, and its purity-adjusted signal is much weaker. This is a signal from infiltrating myeloid cells and not from tumour cells, so it is a biomarker of infiltration rather than a tumour-intrinsic target.",
+   "evidence_ids": [
+    "EV:omics_de:28e69771bc7b",
+    "EV:purity:e5780c87a2a7"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:28e69771bc7b",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.4986",
+     "unit": "native"
+    }
+   ]
+  }
+ ],
+ "caveats": [
+  "Pathway and transcription-factor activities are inferred from expression with PROGENy and CollecTRI, not measured, and only two cohorts exist, so the strongest statement is more active in both.",
+  "The ligand-receptor layer failed its pre-registered control (the known VEGFA to KDR pair from tumour cells to endothelial cells was not among the top pairs); every circuit is a hypothesis based on pseudobulk co-expression.",
+  "Only the CD70 circuit was examined in depth; other ligand-receptor candidates were not checked within the tool budget.",
+  "Many top-ranked transcription factors (HDGF, UTF1, NKX6-3) are not established ccRCC regulators and may reflect regulon overlap or tissue composition.",
+  "Drug stages come from the Open Targets records in the graph; CD70 agents are early to mid stage and not approved for ccRCC."
+ ]
+}

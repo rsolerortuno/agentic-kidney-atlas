@@ -68,8 +68,8 @@ def communication(gene: str, n: int = 10) -> list[dict]:
     """Ligand-receptor pairs that involve a gene (as ligand or receptor subunit) between the cell groups of the ccRCC single
     cell data: sender and receiver groups, score (ligand pseudobulk CPM/100 in the sender x receptor in the receiver) in
     tumour and in adjacent normal, and log2 change. A score is co-expression, not proof of signalling. This layer failed its
-    pre-registered control (VEGFA to KDR from tumour to endothelial cells ranked 2,309 of 11,320, against a 5 % rule): read
-    it as unvalidated and report circuits as hypotheses."""
+    pre-registered control (the known pair VEGFA to KDR, from tumour to endothelial cells, was not among the top pairs):
+    read it as unvalidated, report circuits as hypotheses and do not quote the control's numbers."""
     g = canonical_gene(gene)
     c = _comm()
     hit = c[c["ligand"].str.split("_").map(lambda x: g in x) | c["receptor"].str.split("_").map(lambda x: g in x)]

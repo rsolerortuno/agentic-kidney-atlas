@@ -37,6 +37,12 @@ def test_the_sixth_specialist_is_wired():
     assert "agent_pathways.json" in _text(".claude", "commands", "informe.md")
 
 
+def test_the_prompts_keep_the_rules_the_live_test_taught():
+    agent = _text(".claude", "agents", "agente-vias.md")
+    assert "carries NO\n  `gene` field" in agent and "Never type a value you annotated" in agent
+    assert "Do not quote the control's numbers" in agent or "do not quote the control's numbers" in _text("src", "ccrcc", "mcp_servers", "pathway.py")
+
+
 def test_the_server_defines_the_four_tools():
     text = _text("src", "ccrcc", "mcp_servers", "pathway.py")
     assert tuple(re.findall(r"@mcp\.tool\([^)]*\)\s*\n\s*def\s+(\w+)", text)) == TOOLS
@@ -110,3 +116,19 @@ def test_every_record_the_tools_return_exists_in_the_graph():
     ids.append(tf_activity("HIF1A")["evidence_id"])
     res = store().check_evidence_ids(ids)
     assert res["invalid"] == [] and len(res["valid"]) == len(set(ids))
+
+
+@pytest.mark.skipif(not (GRAPH_DB.exists() and GRAPH_DB.stat().st_size > 0), reason="needs the v4 graph")
+def test_the_archived_live_test_verifies_as_recorded(tmp_path):
+    """Attempt 4 of the short live test (runs/2026-12-26_pathways_smoke4): 9 findings submitted, 8 kept; the one dropped is a
+    CA9 statement that said 'replicated in TCGA' while citing only CPTAC records (the cohort-scope guard)."""
+    import shutil
+    from ccrcc.verify import verify_agents
+    src = ROOT / "runs" / "2026-12-26_pathways_smoke4"
+    note = json.loads((src / "attempt_note.json").read_text(encoding="utf-8"))
+    assert note["passed"] is True and note["criteria"]["argument_errors"] == 0
+    for name in ("agent_pathways.json", "basis.json", "convergence.json"):
+        shutil.copy(src / name, tmp_path / name)
+    rep = verify_agents(tmp_path)["agents"]["agent_pathways.json"]
+    assert (rep["submitted"], rep["kept"], rep["dropped"], rep["ids_removed"]) == (9, 8, 1, 0)
+    assert "TCGA-KIRC" in rep["dropped_detail"][0]["scope_mismatch"]
