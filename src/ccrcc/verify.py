@@ -143,6 +143,9 @@ def _statements(findings: dict):
             yield f"narrative.sections.{sec}[{i}]", p
     for t in findings.get("targets", []):
         yield f"targets.{t.get('gene')}", t
+    for i, ab in enumerate(findings.get("abstentions", [])):          # an abstention of the decision that cites evidence is checked like a statement
+        if isinstance(ab, dict) and ab.get("evidence_ids"):
+            yield f"abstentions[{i}]", {"text": ab.get("reason", ""), "evidence_ids": ab["evidence_ids"]}
 
 
 def _relative(path: Path) -> str:
@@ -174,6 +177,12 @@ def verify_final(path: Path) -> dict:
             unsupported.append({"location": f"dropped earlier ({d.get('where')})", **d})
     if front_page_rule():
         unsupported += front_page_problems(findings)
+    # The orchestrator's decision must follow its rule (decision.py): five genes per list from the list's pool, or explicit abstentions. It applies
+    # only to a run whose targets carry a list (the published run has none) and not to the k = 20 front-page rule.
+    from . import decision
+    fp = decision.check(findings) if decision.has_decision(findings) and not front_page_rule() else None
+    if fp:
+        unsupported += [{"location": "targets", "decision_rule": p} for p in fp["problems"]]
     report = {"file": _relative(path), "statements": total, "unsupported": len(unsupported),
               "interpretation": "No failures detected by the automatic checks" if not unsupported else "Automatic checks detected failures",
               "scope": "Evidence linkage, metric bindings, numeric precision and limited direction checks; not complete scientific validation",
@@ -181,6 +190,8 @@ def verify_final(path: Path) -> dict:
               "stale": sum(1 for u in unsupported if u.get("stale_evidence")),
               "basis": None if basis is None else {"started_utc": basis["started_utc"], "evidence": len(basis["evidence"])},
               "detail": unsupported}
+    if fp is not None:                     # only a run with a decision carries the key: the report of the published run is unchanged byte for byte
+        report["decision"] = {k: fp[k] for k in ("chosen", "per_list", "abstained_slots", "abstained_per_list", "abstention_rate", "conditional_coverage", "problems")}
     if front_page_rule():                  # only the k = 20 runs carry the key: the report of the published run is unchanged byte for byte
         report["target_rule"] = "front_page"
     (path.parent / "verification_final.json").write_text(json.dumps(report, indent=1), encoding="utf-8")

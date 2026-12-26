@@ -5,20 +5,27 @@ description: Orchestrate the ccRCC multi-agent analysis (6 subagents + determini
 You are the orchestrator of the ccRCC GraphRAG analysis. Question:
 "What are the candidate therapeutic targets and biomarkers in ccRCC with the strongest convergent evidence?"
 
+The atlas answers it through lists, each answering a sub-question (first-in-class, well known with no drug,
+repurposing, genetics first, in clinical validation), and ends in your decision, which answers the sub-question
+"From the four lists of targets with no drug tested or approved in ccRCC, which should be tested first?" (the fifth
+list, in clinical validation, is reference, not part of the decision)
+
 Follow these steps exactly. All numbers come from tools/scripts; you never compute or invent values.
 
 1. Run `uv run python scripts/integrate.py`. It prints the run directory path (`runs/<date>/convergence.json`).
    Call that directory RUN below. It also records RUN in `runs/.current`, so the later scripts use RUN by default even
    if a step is repeated on another day. Never run this script again in the same analysis: it deletes the agent files.
+   Then run `uv run python -m ccrcc.decision <RUN date>`: it writes `RUN/decision_pool.json`, the candidates of the
+   decision (group A of each list of targets with no therapy in ccRCC) with a dossier per gene.
 
 2. Launch the six subagents **in parallel** (one message, six Agent/Task calls), each with this prompt
    (replace RUN with the absolute path):
-   - `agente-omico`: "Question: <question>. Write your output to RUN/agent_omics.json."
-   - `agente-literatura`: "Question: <question>. Write your output to RUN/agent_literature.json."
-   - `agente-externo`: "Question: <question>. Write your output to RUN/agent_external.json."
-   - `agente-celular`: "Question: <question>. Write your output to RUN/agent_cells.json."
-   - `agente-vias`: "Question: <question>. Write your output to RUN/agent_pathways.json."
-   - `agente-aplicado`: "Question: <question>. Write your output to RUN/agent_applied.json."
+   - `agente-omico`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_omics.json."
+   - `agente-literatura`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_literature.json."
+   - `agente-externo`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_external.json."
+   - `agente-celular`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_cells.json."
+   - `agente-vias`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_pathways.json."
+   - `agente-aplicado`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_applied.json."
 
 3. Run `uv run python scripts/verify.py agents`. It removes evidence ids that do not exist or are not linked to
    the gene and drops unsupported findings, writing `*.verified.json`.
@@ -40,8 +47,8 @@ Follow these steps exactly. All numbers come from tools/scripts; you never compu
 
    ```json
    {"summary":  [{"text": "...", "evidence_ids": ["..."]}],
-    "sections": {"omics": [...], "literature": [...], "external": [...], "cells": [...], "pathways": [...], "spatial": [...], "structure": [...], "discovery": [...], "validation": [...], "robustness": [...], "treatment": [...], "subtypes": [...], "adc": [...], "immune": [...], "integration": [...]},
-    "targets":  [{"gene": "CA9", "category": "target|biomarker|target_and_biomarker",
+    "sections": {"omics": [...], "literature": [...], "external": [...], "cells": [...], "pathways": [...], "spatial": [...], "structure": [...], "discovery": [...], "validation": [...], "robustness": [...], "treatment": [...], "subtypes": [...], "adc": [...], "immune": [...], "integration": [...], "decision": [...]},
+    "targets":  [{"gene": "CA9", "list": "first|known|repurposing|genetic", "category": "target|biomarker|target_and_biomarker",
                   "rationale": "...", "evidence_ids": ["..."]}],
     "limitations": [{"text": "..."}]}
    ```
@@ -93,16 +100,27 @@ Follow these steps exactly. All numbers come from tools/scripts; you never compu
      not show that treating the gene would help a patient. If one of them has earlier preclinical literature, say that the
      analysis reinforces an existing hypothesis; check it with the literature agent's findings and do not cite papers you
      did not see in the evidence.
-   - Put at least two genes from the discovery screen in `targets`, ordered by your judgment, with `category` "target" and a
-     `rationale` that begins with "Exploratory:" and names the main limitation.
+   - `decision` (one paragraph per list, four paragraphs, each with `"list": "<list key>"`): which genes of the
+     list's pool you did not choose and why, one clause per gene, citing that gene's records.
+   - `targets` is the decision: exactly five genes from each list of `RUN/decision_pool.json` (20 entries, with
+     `list` set to the list's key), in your order of priority inside each list. Read each pool gene's dossier and
+     the specialists' findings on it. The `rationale` of each gene answers, in this order and citing records:
+     direction (inhibit, or activate/restore: for a gene to activate or restore, say how a drug could do it, or that
+     no route is known); the cell that makes it and whether its change is a tumour change or cells arriving
+     (tumour-intrinsic, stromal or immune); the drug route (antibody, antibody-drug conjugate, small molecule, the
+     existing inhibitor and its stage); safety (what blocking it could harm: the tissue-safety layers); and the first
+     experiment (for a genetics-first gene the evidence is germline, about the cause of the tumour: say that no
+     experiment in an established tumour is proposed, or which one would test it). Use the target profile for target
+     calls and the biomarker profile for biomarker calls to set `category`. A gene of the discovery screen that is in a
+     pool starts its `rationale` with "Exploratory:" and names its main limitation. `verify.py final` fails a decision
+     that breaks the rule (decision.py).
    - Write the `discovery` section in prose, one paragraph per leading gene (not a list of scores): what the gene is, which
      cell makes it, what the independent layers show, what is missing. Put the numeric annotations at the end of each
      sentence, not in the middle of it.
-   - 3–5 summary paragraphs; 1–3 paragraphs per section; 10–14 entries in `targets` ordered by your judgment of
-     strength (you may depart from the numeric ranking, but say why in `rationale`). Use the target profile for
-     target calls and the biomarker profile for biomarker calls; the overall convergence score mixes both.
-     Every candidate that is robust in its profile (high `p_top10`, narrow `rank_interval_90`) belongs in `targets`
-     unless you say in `limitations` why it is left out.
+   - 3–5 summary paragraphs, around the decision: what the atlas recommends testing first, from which lists and why,
+     and what the decision cannot say (these are hypotheses from public data); 1–3 paragraphs per section. A candidate
+     that is robust in its profile (high `p_top10`, narrow `rank_interval_90`) and is not in the decision is named in
+     `limitations` with the reason.
    - Read `docs/numeric-claims.md`. Bind every number to its record with the `numeric_annotation` tool (kg-mcp): it
      returns the exact annotation to paste once into the text and the `numeric_claims` entry to add. Copying annotations
      from the verified agent files is fine when the paragraph cites the same evidence id. An annotation replaces its number; do not

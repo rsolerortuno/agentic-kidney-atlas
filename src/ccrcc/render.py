@@ -423,8 +423,11 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
     claim_check = json.loads(cc_p.read_text(encoding="utf-8")) if cc_p.exists() else None
     if claim_check and claim_check.get("run") != findings_path.parent.name:
         claim_check = None
+    from . import decision as _decision
+    vf = findings_path.parent / "expert_verdicts.json"
+    DECV = _decision.view(f, json.loads(vf.read_text(encoding="utf-8")) if vf.exists() else None)    # None for a run without a decision: the published report is unchanged
     html_out = tpl.render(
-        degradation=degradation_data, claim_check=claim_check,
+        degradation=degradation_data, claim_check=claim_check, DECV=DECV,
         candidate_evidence=build_candidate_evidence(cand),
         protein_b64=gzip_b64(script_json(build_protein_viewer(references=degradation_data["references"]))),
         protein_library_js=(ASSETS / "3Dmol-min.js").read_text(encoding="utf-8"),

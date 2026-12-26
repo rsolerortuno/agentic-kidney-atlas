@@ -158,7 +158,7 @@ table.sl td.c .lt{cursor:help}
 {{ plain('decision') }}
 <h2>Decision pool: targets to test first {{ q('decision') }}</h2>
 {{ question('decision') }}
-<p class="lede">Five genes from each of the four lists, twenty in all, chosen by a fixed rule from the stable group A of each list (filled from group B when it has fewer than five; one gene per genomic window in the genetics list). {{ DEC.n }} genes from a pool of {{ DEC.pool }}. <strong>No language-model orchestrator and no reviewer were run for ccRCC</strong>: the selection is the rule, the cards show the values each list measured and the proposed first experiment, and there are no written reasons or reviewer verdicts. The colitis atlas has both.</p>
+<p class="lede">Five genes from each of the four lists, twenty in all, chosen by a fixed rule from the stable group A of each list (filled from group B when it has fewer than five; one gene per genomic window in the genetics list). {{ DEC.n }} genes from a pool of {{ DEC.pool }}. {% if DECV %}This is the data side of the decision: the orchestrator's choice from these pools, with its reasons and the reviewer's verdicts, follows the pools.{% else %}<strong>No language-model orchestrator and no reviewer were run for ccRCC</strong>: the selection is the rule, the cards show the values each list measured and the proposed first experiment, and there are no written reasons or reviewer verdicts. The colitis atlas has both.{% endif %}</p>
 {{ legend() }}
 {% for B in DEC.blocks %}
 <h3 class="group" id="decision-{{ B.key }}">{{ B.title }}</h3>
@@ -179,7 +179,37 @@ table.sl td.c .lt{cursor:help}
 </div>
 {% if B.not_chosen %}<p class="small"><strong>Also in group A, not chosen:</strong> {% for r in B.not_chosen %}{{ r.gene }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
 {% endfor %}
-<h3>The orchestrator's free-form selection of the published run</h3>
+{% if DECV %}
+<h3>The orchestrator's decision</h3>
+<p class="small">{{ DECV.rule }} {{ DECV.n }} genes chosen from a pool of {{ DECV.pool }}{% if DECV.abstained %}; {{ DECV.abstained }} slots left as explicit abstentions{% endif %}. Every sentence cites evidence records and passed the automatic checks; the reviewer's verdicts are a language model's, with PubMed citations for every fact it adds.</p>
+<div class="sl-legend"><span><span class="tag ok">reviewer: support</span></span><span><span class="tag warn">reviewer: concerns</span></span><span><span class="tag bad">reviewer: against</span></span></div>
+{% for B in DECV.blocks %}
+<h3 class="group" id="decision-chosen-{{ B.key }}">{{ B.title }}</h3>
+<div class="grid">
+{% for t in B.cards %}{% set d = t.dossier %}{% set v = t.verdict %}
+<div class="card cand sl-card claim" data-evidence="{{ t.evidence_ids | evattr }}">
+  <h3>{{ loop.index }}. {{ t.gene }}</h3>
+  <div class="meta">
+    <span class="tag">group {{ d.group }}{% if d.from_group_b %} (group A had fewer than five){% endif %}</span>
+    {% if d.direction %}<span class="tag">{{ d.direction }}</span>{% endif %}
+    {% if d.cell_family %}<span class="tag">{{ d.cell_family }}</span>{% endif %}
+    {% if t.category == 'target_and_biomarker' %}<span class="tag b">also a biomarker</span>{% endif %}
+    {% if v %}<span class="tag {{ {'support':'ok','concerns':'warn','against':'bad'}.get(v.verdict, '') }}">reviewer: {{ v.verdict }}</span>{% endif %}
+  </div>
+  {% if d.lights %}<p class="small">{% for k, label in LS.criteria %}{% set L = d.lights[k] %}<span class="nowrap"><i class="lt {{ L.light }}" title="{{ (label ~ ': ' ~ L.detail) | e }}" aria-label="{{ (label ~ ': ' ~ L.light) | e }}"></i> {{ label }}</span>{% if not loop.last %} · {% endif %}{% endfor %} {{ d.evidence_ids | cite | safe }}</p>
+  <p class="small">RNA log2FC {{ d.rna_log2fc }}; {{ d.ccrcc_papers }} ccRCC papers; {{ d.stability }}.{% if d.drugs %} Drug: {{ d.drugs[:90] }}.{% endif %}</p>
+  {% elif d.layer %}<p class="small">{{ d.direction }} ({{ d.layer }}): OR {{ d.odds_ratio_per_sd }} per SD, q {{ "%.1e" | format(d.q) }}{% if d.colocalises %}, colocalises{% endif %}. Window {{ d.genomic_window or "—" }}. {{ d.evidence_ids | cite | safe }}</p>{% endif %}
+  <p><strong>Why the orchestrator chose it.</strong> {{ t | statement_html | safe }} {{ t.evidence_ids | cite | safe }}</p>
+  {% if d.proposed_experiment %}<p class="small"><strong>Proposed first experiment:</strong> {{ d.proposed_experiment }}</p>{% endif %}
+  {% if v %}<div class="howbox"><h4>Reviewer: {{ v.verdict }}</h4>{% if v.summary %}<p class="small">{{ v.summary }}</p>{% endif %}
+  <ul class="small">{% for r in v.reasons %}<li>{% if r.kind == 'judgement' %}<em>Judgement:</em> {{ r.text }}{% else %}{{ r.text }} <a href="https://pubmed.ncbi.nlm.nih.gov/{{ r.pmid }}/" target="_blank" rel="noopener">PMID {{ r.pmid }}</a>{% if r.journal %} ({{ r.journal }}{% if r.year %}, {{ r.year }}{% endif %}){% endif %}: “{{ r.quote }}” {{ (r.evidence_ids or []) | cite | safe }}{% endif %}</li>{% endfor %}</ul></div>{% endif %}
+</div>
+{% endfor %}
+</div>
+{% if B.not_chosen %}<p class="small"><strong>In the pool, not chosen:</strong> {% for r in B.not_chosen %}{{ r.gene }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+{% for p in (f.narrative.sections.decision or []) if p.list == B.key %}<p class="small claim" data-evidence="{{ p.evidence_ids | evattr }}">{{ p | statement_html | safe }} {{ p.evidence_ids | cite | safe }}</p>{% endfor %}
+{% endfor %}
+{% endif %}{% if not DECV %}<h3>The orchestrator's free-form selection of the published run</h3>
 <p class="small">The published run of 2026-11-03 had an orchestrating language model choose ten candidates from the numeric ranking and the verified agent reports, before the decision pool existed. They are kept here as they were written; each sentence cites evidence records and passed the automatic checks.</p>
 <div class="grid">
 {% for t in f.targets %}{% set b = badges.get(t.gene, {}) %}
@@ -194,11 +224,11 @@ table.sl td.c .lt{cursor:help}
   <p>{{ t | statement_html | safe }} {{ t.evidence_ids | cite | safe }}</p>
 </div>
 {% endfor %}
-</div>
+</div>{% endif %}
 <div class="howbox"><h4>How the pool was made, and what is missing</h4><ul>
 <li><strong>The pool</strong> is fixed by the data: group A of each list, the genes that stay among the first ten under every way of scoring (pre-registered in <code>evals/history.md</code> before any list was computed).</li>
 <li><strong>The rule</strong> is five genes per list, by stability and then points, so twenty in all (k = 20); there is no gene excluded for having a drug, because the repurposing list is about drugs.</li>
-<li><strong>Not done for ccRCC:</strong> the orchestrator that writes the reasons from five fixed questions (direction, cell, drug route, safety, first experiment), the reviewer agent that adds cited facts and a verdict, and the pre-registration of the chosen genes with predicted directions. Running them is a language-model step with a cost; until then this tab is the data side of the decision only.</li></ul></div>
+{% if DECV %}<li><strong>The decision</strong> is the orchestrator's (a language model): its reasons follow five fixed questions (direction, cell, drug route, safety, first experiment) and every claim cites a record; the reading check and the verifier test them like every other sentence of the atlas. The rule (five per list, from the pool) is checked by a program{% if verification and verification.decision %}: {{ verification.decision.problems | length }} problems in this run{% endif %}. <strong>The reviewer</strong> reads as an oncologist; every fact it adds must cite a peer-reviewed paper with a sentence copied from its abstract, checked against PubMed.</li>{% else %}<li><strong>Not done for ccRCC:</strong> the orchestrator that writes the reasons from five fixed questions (direction, cell, drug route, safety, first experiment), the reviewer agent that adds cited facts and a verdict, and the pre-registration of the chosen genes with predicted directions. Running them is a language-model step with a cost; until then this tab is the data side of the decision only.</li>{% endif %}</ul></div>
 </section>
 
 <!-- ================================================================ B14 SURFACE AND TISSUE SAFETY -->

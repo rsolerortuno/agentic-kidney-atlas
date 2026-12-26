@@ -15,8 +15,8 @@ The page is generated from `docs/agentic-layer-contract.json` by `scripts/agenti
 | Specialist MCP servers | 5 | 5 |
 | MCP tools | 43 | 46 |
 | Commands | 4 | 4 |
-| Pipeline steps built | 14 of 14 | 10 of 14 |
-| Audit modules built | 10 of 10 | 5 of 10 |
+| Pipeline steps built | 14 of 14 | 11 of 14 |
+| Audit modules built | 10 of 10 | 6 of 10 |
 
 ## Specialist agents and support roles
 
@@ -99,7 +99,7 @@ Read from `.claude/commands/informe.md`; a step is present when the command runs
 | Slot | Colitis | ccRCC | Why they differ |
 |---|---|---|---|
 | Deterministic integration | `scripts/integrate.py` | `scripts/integrate.py` | same |
-| Decision pool of the targets to test first | `-m <pkg>.decision` | `not_implemented` | ccRCC: No orchestrator decision in ccRCC: the decision tab takes five genes per list by a fixed rule. |
+| Decision pool of the targets to test first | `-m <pkg>.decision` | `-m <pkg>.decision` | same |
 | First-pass capture of every output before any repair | `docs/first-pass.md` | `not_implemented` | ccRCC: The first-pass capture protocol is a colitis document; ccRCC has no counterpart. |
 | Verification of the specialists' findings | `scripts/verify.py agents` | `scripts/verify.py agents` | same |
 | Reading check of the specialists' findings | `claim_check prepare-agents` | `claim_check prepare-agents` | same |
@@ -124,6 +124,6 @@ Read from `.claude/commands/informe.md`; a step is present when the command runs
 | Claim reading check and its measurement | `claim_check` | `claim_check` | same |
 | Expert review and its measurement | `expert_review` | `not_implemented` | ccRCC: Not built for ccRCC. |
 | Verbatim PubMed quote registry | `pubmed_quotes` | `not_implemented` | ccRCC: Not built for ccRCC. |
-| Decision rule checked by the final verification | `decision` | `not_implemented` | ccRCC: Not built for ccRCC. |
+| Decision rule checked by the final verification | `decision` | `decision` | same |
 | Rank context records for comparative claims | `rank_context` | `not_implemented` | ccRCC: Not built for ccRCC. |
 | Literature classification of the shortlist | `shortlist_literature` | `not_implemented` | ccRCC: The ccRCC literature light counts verbatim-validated relations and papers. |
