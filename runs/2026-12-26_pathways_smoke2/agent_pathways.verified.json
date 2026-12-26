@@ -1,0 +1,23 @@
+{
+ "agent": "agente-vias",
+ "findings": [
+  {
+   "gene": "CA9",
+   "role": "target",
+   "statement": "CA9 is first in the convergence ranking and is tumour-up in CPTAC and TCGA, with a tumour-intrinsic signal after purity adjustment. It has antibody and radiotracer drug history (girentuximab), so it is a mature biomarker/imaging target and not a new pathway discovery.",
+   "evidence_ids": [
+    "EV:omics_de:b269736afdb0",
+    "EV:tcga_de:225a767ebcb5"
+   ],
+   "numeric_claims": [],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "Pathway and TF activities are inferred from expression (PROGENy, CollecTRI), not measured; only two cohorts are available, so the strongest claim is up or down in both.",
+  "The communication layer failed its pre-registered control (VEGFA to KDR ranked 2,309 of 11,320); every circuit is a hypothesis based on pseudobulk co-expression.",
+  "Bulk JAK-STAT, NFkB and TNFa signals may come from infiltrating immune cells; this was not resolved by cell-type checks.",
+  "Several top TFs (HDGF, UTF1, NKX6-3) have unclear biology in ccRCC and may reflect regulon overlap.",
+  "Only CD70 and VEGFA were queried for communication, and only CD70 for cell-type expression; other candidates were not examined."
+ ]
+}

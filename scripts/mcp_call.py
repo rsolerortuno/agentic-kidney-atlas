@@ -6,7 +6,8 @@ import importlib
 import json
 import sys
 
-SERVERS = {"omics": "ccrcc.mcp_servers.omics", "kg": "ccrcc.mcp_servers.kg", "external": "ccrcc.mcp_servers.external"}
+SERVERS = {"omics": "ccrcc.mcp_servers.omics", "kg": "ccrcc.mcp_servers.kg", "external": "ccrcc.mcp_servers.external",
+           "cell": "ccrcc.mcp_servers.cell", "pathway": "ccrcc.mcp_servers.pathway"}
 
 if __name__ == "__main__":
     server, tool = sys.argv[1], sys.argv[2]

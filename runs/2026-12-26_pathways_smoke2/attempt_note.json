@@ -1,0 +1,16 @@
+{
+  "run": "2026-12-26_pathways_smoke2",
+  "attempt": 2,
+  "what": "second short live test of the ccRCC pathway specialist (agente-vias): the prompt now goes through standard input, so the question and the output path reached the subagent; it wrote agent_pathways.json in 60 seconds of wall time with 11 findings (4 key)",
+  "result": "scripts/verify.py agents kept 1 of 11 findings and dropped 10 (ids_removed 10, semantic_failures 5)",
+  "why": "the first version of agente-vias.md told the agent to put the pathway name in the gene field, and a record of pathway activity, transcription-factor activity or communication has no gene field: the pathway findings were not linked to a gene, and the numbers of the gene findings were bound to records of another kind ('claim must reference cited evidence for the same gene'); the tool text also repeated the digits of the failed communication control, which the agent copied into its statements",
+  "kept_because": "the attempt is archived unchanged; it shows what the verifier asks of this kind of finding. The published colitis pathway run follows the rule that attempt 3 applies: findings about a pathway or a circuit carry no gene, findings about one gene bind numbers only to records that carry that gene",
+  "next": "attempt 3 (2026-12-26_pathways_smoke3) with agente-vias.md and the communication docstring corrected",
+  "inputs": {
+    "copied_from": "runs/2026-11-03",
+    "convergence.json_sha256": "be2588ce19d60d6ae675c2ef7b09db145eb527c5014a07527466b58290b3d1ee",
+    "basis.json_sha256": "476f126ad103c083a6c8bdad092947a5767dbbc2137b555a882daca55cca6eba",
+    "note": "the two copies were byte-identical to the published run and were removed from this archived attempt; attempt 4 keeps them"
+  },
+  "scrubbed": "the home-folder path in session.json was replaced by USER, as the repository rule requires (tests/test_no_local_paths.py)"
+}

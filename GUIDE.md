@@ -31,7 +31,7 @@ A target and a biomarker need different evidence, so the project scores them sep
 
 ## 2. How the method works
 
-![Architecture of the project: data, analysis, knowledge graph, agents and report](assets/ccrcc-architecture.png)
+![Architecture of the atlas: public data layers, deterministic analysis, evidence graph, MCP servers, agents, checks and the interactive report](assets/architecture.svg)
 
 The idea is **convergence**. Any single test can mislead, so a gene is ranked highly only when independent kinds of
 evidence point to it. There are four stages.
@@ -41,12 +41,18 @@ evidence point to it. There are four stages.
    language model sees raw data or computes a number.
 2. **Store with receipts.** Every result is saved in a knowledge graph as a *claim* attached to an *evidence record*
    that holds the value, the dataset and the date. The database refuses a claim without an evidence record.
-3. **Interpret (AI agents).** Five agents with limited tools read the graph and write short findings: omics,
-   literature, external databases, cell context and translational questions (treatment response, subtypes, antibody
-   conjugates, immune environment, replication). An orchestrator selects candidates and writes the summary.
+3. **Interpret (AI agents).** Six agents with limited tools read the graph through five MCP servers and write short
+   findings: omics, cells, pathways and cell-to-cell signalling, external genetics and drugs (germline Mendelian
+   randomisation included), literature and translational questions (treatment response, subtypes, antibody
+   conjugates, immune environment, replication). An orchestrator chooses five targets to test first from each of four
+   lists and writes the summary.
 4. **Verify.** A checker tests each sentence: the cited record must exist and belong to the same gene, each number must
    match one specific field of that record with its sign and unit, the up or down wording must agree with the data,
-   and the record must not have changed since the agent read it. Sentences that fail are removed.
+   and the record must not have changed since the agent read it. Sentences that fail are removed. A reader agent then
+   splits every claim and checks it against the record it cites (the quote must be verbatim), and an oncologist agent
+   reviews the decision with PubMed citations. The published run predates the decision, the reading check and the
+   review: they are steps of the command, built and tested, and not yet run on this atlas
+   ([docs/agentic-layer-parity.md](docs/agentic-layer-parity.md)).
 
 The checker reports "no failures detected by the automatic checks". That is not proof that every interpretation is
 correct; see [docs/numeric-claims.md](docs/numeric-claims.md).
@@ -214,7 +220,7 @@ The online report is published automatically from `reports/ccrcc_report.html` by
 **Block 14 (2026-12-24): report parity with the colitis atlas, target lists and maintenance.**
 
 - **The report has the structure of the colitis report:** the same five menu categories, 14 sub-groups and 23 tabs (`tests/test_m15.py::test_section_menu_is_the_one_of_the_colitis_report` pins the menu), the same stylesheet, macros, question box, traffic-light table and dossier cards, the overview with eight KPI tiles and the architecture picture, and figures for the Pathways and Genetics tabs. Omics became Expression, ADC & immune became Biologics & immune, Discovery sits inside the First-in-class shortlist, communication inside Pathways, the germline tab is split into Genetics and Splicing genetics, and v4, the tie-corrected recall and the mouse kidney phenotype sit in Convergence score and Validation. The measured comparison is in the colitis repository ([`docs/report-comparison.md`](https://github.com/rsolerortuno/agentic-colitis-atlas/blob/main/docs/report-comparison.md), section 12).
-- **New target lists** (`src/ccrcc/lists.py`, rules pre-registered in `evals/history.md` before any list was computed; summary `evals/block13/b14_lists_ccrcc.json`): first-in-class 55 genes (groups A 19, B 16, C 20), well known with no drug 12, repurposing 63, genetics first 57 germline Mendelian-randomisation genes plus 7 somatic drivers, and 75 genes with a ccRCC trial (15 approved) with their rank on the data-only score. Nine traffic lights per gene (reproducible, protein, tissue change, cell source, causal genetics, druggable, safety, ccRCC literature, mouse kidney), six scorings and a stability group. **The decision pool takes five genes from each of the four lists by a fixed rule (k = 20); no language-model orchestrator or reviewer was run for ccRCC**, and the tab says so.
+- **New target lists** (`src/ccrcc/lists.py`, rules pre-registered in `evals/history.md` before any list was computed; summary `evals/block13/b14_lists_ccrcc.json`): first-in-class 55 genes (groups A 19, B 16, C 20), well known with no drug 12, repurposing 63, genetics first 57 germline Mendelian-randomisation genes plus 7 somatic drivers, and 75 genes with a ccRCC trial (15 approved) with their rank on the data-only score. Nine traffic lights per gene (reproducible, protein, tissue change, cell source, causal genetics, druggable, safety, ccRCC literature, mouse kidney), six scorings and a stability group. **The decision pool takes five genes from each of the four lists by a fixed rule (k = 20); that is the data side of the decision. The orchestrator that chooses from the pools, the reading check and the expert reviewer (`src/ccrcc/decision.py`, `claim_check.py`, `expert_review.py`) are steps of the command that have not been run on this atlas**, and the tab says so.
 - **Surface & tissue safety** tab for the twenty pool genes (surfaceome, GTEx proteome, HPA vital-organ RNA). Its two checks were not pre-registered. A corrected control 2 of the proteome layer (CPS1, CYP2E1, SFTPB, TNNT2: 4 of 4), designed after the first one failed, is shown as such and does not replace it.
 - **Reproducibility of v4:** `python -m ccrcc.reproducibility` exits 0 (v3 inventory plus `reproducibility/inputs_v4.json`), and both v4 graphs rebuild byte for byte from a fixed build date (`scripts/rebuild_graph_v4.py`).
 - **Licence:** MIT for the code and CC BY 4.0 for the original structured outputs; third-party inputs keep the terms of their providers (`THIRD_PARTY_NOTICES.md`, `CITATION.cff`); the app registry no longer marks the atlas as not redistributable.
@@ -253,7 +259,7 @@ The online report is published automatically from `reports/ccrcc_report.html` by
 config.yaml          thresholds and weights, set before looking at results
 src/ccrcc/           the code
 scripts/             commands used by the agent step
-.claude/agents/      the five agents and the literature extractor
+.claude/agents/      the six agents, the literature extractor, the claim reader and the expert reviewer
 .claude/commands/    the orchestrator command
 data/                downloaded data and results (not in git)
 reproducibility/     frozen input list, hashes and clean-run evidence

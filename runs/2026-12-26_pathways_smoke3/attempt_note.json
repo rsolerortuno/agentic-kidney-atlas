@@ -1,0 +1,15 @@
+{
+  "run": "2026-12-26_pathways_smoke3",
+  "attempt": 3,
+  "what": "third short live test of the ccRCC pathway specialist: agente-vias.md now says that findings about a pathway or a circuit carry no gene field and that findings about one gene bind numbers only to records that carry that gene; the communication tool text no longer repeats the digits of the failed control",
+  "result": "scripts/verify.py agents kept 1 of 11 findings (ids_removed 0, semantic_failures 10)",
+  "why": "the linking problem of attempt 2 is gone (no id removed), but the agent typed the value in plain text next to its annotation (for example 't = 34.23 in CPTAC [...per_cohort.CPTAC.t=34.23]'), which the checker reads as a second, unannotated number",
+  "kept_because": "archived unchanged; attempt 4 adds a wrong-and-right example to the prompt",
+  "next": "attempt 4 (2026-12-26_pathways_smoke4)",
+  "inputs": {
+    "copied_from": "runs/2026-11-03",
+    "convergence.json_sha256": "be2588ce19d60d6ae675c2ef7b09db145eb527c5014a07527466b58290b3d1ee",
+    "basis.json_sha256": "476f126ad103c083a6c8bdad092947a5767dbbc2137b555a882daca55cca6eba",
+    "note": "the two copies were byte-identical to the published run and were removed from this archived attempt; attempt 4 keeps them"
+  }
+}

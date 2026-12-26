@@ -2,7 +2,7 @@
 
 Spec: [OBJETIVO.md](OBJETIVO.md). A milestone is closed only when its check passes; evidence is recorded below.
 
-**Current milestone:** Block 17 (2026-12-25), merged into `main`. M0-M16 are the first table below; the sections after it follow in date order, Blocks 13 to 17.
+**Current milestone:** the agentic parity pass (2026-12-26), merged into `main`. M0-M16 are the first table below; the sections after it follow in date order, Blocks 13 to 17 and the parity pass.
 
 | Milestone | Status | Evidence |
 |---|---|---|
@@ -87,3 +87,18 @@ Merged into `main` and pushed on 2026-12-25 with the author's approval (merge co
 | Milestone | Commit | Status | Notes |
 |---|---|---|---|
 | The plasma layer against the 33 proteins of a published two-step Mendelian randomisation (post hoc) | `27e95df` (rule, written after an informal first look), `7793dbe` | ⚠️ finding | The atlas has an estimate for 29 of the 33 proteins (no estimate: EDA2R, PDCD6, SCGN, USP28) and the published sign for 18 (62%, one-sided exact binomial p 0.13), with the ccRCC outcome and with the all-RCC one alike; for the 17 proteins whose published cis-only P is below 0.05 it has 15 estimates and 11 signs (p 0.059). The published proteins that the atlas finds at q < 0.05 are CDA, CRELD1, TYMP, all with the published sign; OBP2B, PILRA, PILRB, TNFRSF6B, whose published cis effect is significant, come out with the opposite sign (in the ccRCC outcome TNFRSF6B at p 0.021 with 8 instruments, OBP2B at p 0.045 with 2). Post hoc and not a validation. |
+
+## Agentic parity pass (2026-12-26)
+Merged into `main` and pushed on 2026-12-26 with the author's approval; developed on the branch `arch/parity-2026-12-26` (commits `7b3fe2f` to `1d4adb1`). Structure only: the agentic layer of the colitis and ccRCC atlases is the same, slot by slot, in a contract that a test checks against the code of each repository (`docs/agentic-layer-parity.md`). No score, list, graph or published number changed (held-out check 12 of 12); the only run with a language model was one short test of the pathway specialist.
+
+| Step | Commit | Status | Notes |
+|---|---|---|---|
+| Agentic contract, parity script, generated page and test | `7b3fe2f` | ✅ passed | Every agent, server, tool, command, pipeline step and audit module of both atlases; an undeclared one fails the test. |
+| Pathway specialist and server | `8a0ab3c`, `3709d04`, `5c1e3de` | ✅ passed | `agente-vias` and `pathway-mcp`; the short live test passed at the fourth attempt (9 findings, 8 kept, the one dropped by the cohort-scope guard; the three earlier attempts are archived in `runs/`). |
+| Mendelian-randomisation and mouse tools for the external agent | `f2a2a51` | ✅ passed | `mendelian_randomization`, `mr_hits` over the 7,337 germline records of the v4 graph. |
+| k = 20 commands, launcher, front-page rule and arms measurement | `aaa06bd`, `8cf4e98` | ✅ passed | Written from the colitis ones; no agent run. |
+| Tool fault injection and epistemic blinding | `376f333`, `093fb26` | ✅ passed | Applied at the server boundary; 31 of 33 tools would have shown the real symbol of a gene without data under the colitis design. Not run with agents. |
+| Claim reader | `01124f6` | ⚠️ not measured | Built and tested on a copy of the published run with a synthetic reader. |
+| Decision pool and rule | `9b3cbb9` | ⚠️ not measured | Five genes per list; the published run is unchanged byte for byte. |
+| Expert reviewer and PubMed quote registry | `759c0fc` | ⚠️ not measured | Built and tested with no network and no model; the seeds of the measurement wait for the first decision. |
+| README, guide, architecture picture, history | `b691c40`, `592ba17`, `1d4adb1` | ✅ passed | `assets/architecture.svg` is generated from the code and a test keeps it current. |

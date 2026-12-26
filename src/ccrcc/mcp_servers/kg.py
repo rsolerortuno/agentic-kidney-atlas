@@ -4,14 +4,13 @@ from __future__ import annotations
 import json
 import os
 
-from mcp.server.fastmcp import FastMCP
 
 from ..graph import evidence_id
 from ..paths import RUNS
 from ..search import search_chunks
-from .common import canonical_gene, clean, store
+from .common import AuditedServer, canonical_gene, clean, store
 
-mcp = FastMCP("kg-mcp")
+mcp = AuditedServer("kg-mcp")
 
 
 def _resolve(entity: str) -> dict | None:
@@ -141,6 +140,24 @@ def gene_scores(gene: str) -> dict:
         hit = next((r for r in rows if r["gene"] == g), None)
         out[name] = hit if hit else "not in the stored top of this ranking"
     return clean(out)
+
+
+@mcp.tool()
+def pubmed_search(query: str, n: int = 10) -> list[dict]:
+    """Search PubMed (NCBI E-utilities) for papers outside the local corpus: PMID, title, journal, year, publication
+    types, whether it is citable (a peer-reviewed journal article, not retracted) and the abstract. What you read here
+    cannot be cited directly: register the sentence you need with `python -m ccrcc.pubmed_quotes add` (orchestrator)
+    or put the PMID and a verbatim abstract sentence in your output (reviewer); both are checked against PubMed."""
+    from ..pubmed_quotes import search
+    return search(query, n=min(n, 20))
+
+
+@mcp.tool()
+def pubmed_abstract(pmid: int) -> dict:
+    """One PubMed record with its full abstract, publication types and whether it is citable."""
+    from ..pubmed_quotes import fetch, problems
+    r = fetch(int(pmid))
+    return {**r, "citable": not problems(r, []), "problems": problems(r, [])}
 
 
 if __name__ == "__main__":

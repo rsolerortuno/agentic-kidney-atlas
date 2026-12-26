@@ -1,0 +1,32 @@
+{
+  "run": "2026-12-26_pathways_smoke4",
+  "attempt": 4,
+  "passed": true,
+  "what": "fourth and last short live test of the ccRCC pathway specialist (agente-vias): Claude Code CLI, Sonnet 5.5 orchestrator delegating to the subagent (frontmatter model sonnet), the prompt on standard input, CCRCC_RUN_DIR set to this folder, the graph read only",
+  "result": {
+    "submitted": 9,
+    "kept": 8,
+    "dropped": 1,
+    "ids_removed": 0,
+    "dropped_reason": "a CA9 statement said 'replicated in TCGA' but cited only CPTAC records: the cohort-scope guard rejected it, as designed"
+  },
+  "criteria": {
+    "graph_sha256_unchanged": true,
+    "argument_errors": 0,
+    "tool_calls": 58,
+    "of_which_numeric_annotation": 30,
+    "of_which_data_and_graph_calls": 22,
+    "reading": "the ~40-call budget of the prompt is for exploration: 22 data calls; every number needs one numeric_annotation call, which is why the total is 58"
+  },
+  "cost_usd": 0.36,
+  "wall_seconds": 62,
+  "session_id": "86c56bd4-a2b4-4a0e-920d-1779e7f2f8ed",
+  "attempts": "attempts 1 to 3 are archived beside it: 1 lost the prompt in the launcher (command-line quoting), 2 and 3 showed what the checker needs (findings about a pathway or a circuit carry no gene field; an annotated value is never typed in plain text)",
+  "inputs": {
+    "copied_from": "runs/2026-11-03",
+    "files": [
+      "convergence.json",
+      "basis.json"
+    ]
+  }
+}
