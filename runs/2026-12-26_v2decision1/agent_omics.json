@@ -1,0 +1,125 @@
+{
+ "agent": "agente-omico",
+ "findings": [
+  {
+   "gene": "NNMT",
+   "role": "target_and_biomarker",
+   "key": true,
+   "statement": "NNMT protein is raised in tumour versus normal (log2FC [gene=NNMT; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.709]) and the RNA rise survives extrapolation to a pure tumour (log2FC [gene=NNMT; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=5.256]), so it is tumour-cell intrinsic. In TCGA-KIRC higher expression predicts worse overall survival (log HR per SD [gene=NNMT; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=0.301]). Safety caveat: the GTEx proteome tissue-specificity score in liver is [gene=NNMT; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=3.94], and the record does not flag it as enriched, but liver has the highest abundance.",
+   "evidence_ids": ["EV:omics_de:de39cc0c5ed8", "EV:purity:7dbf93860d9f", "EV:tcga_survival:7dbf93860d9f", "EV:normal_proteome:7dbf93860d9f"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:de39cc0c5ed8", "field": ["log2fc"], "display": "2.709", "unit": "native"},
+    {"evidence_id": "EV:purity:7dbf93860d9f", "field": ["rna_lfc_at_purity1"], "display": "5.256", "unit": "native"},
+    {"evidence_id": "EV:tcga_survival:7dbf93860d9f", "field": ["log_hr_per_sd"], "display": "0.301", "unit": "native"},
+    {"evidence_id": "EV:normal_proteome:7dbf93860d9f", "field": ["vital_protein_ts_max"], "display": "3.94", "unit": "native"}
+   ]
+  },
+  {
+   "gene": "ENPP3",
+   "role": "target_and_biomarker",
+   "key": true,
+   "statement": "ENPP3 protein is raised in CPTAC tumours (log2FC [gene=ENPP3; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=1.544]) and the RNA rise replicates in TCGA-KIRC paired tissue (log2FC [gene=ENPP3; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=5.557]). The GTEx vital-organ proteome shows no tissue enrichment (TS [gene=ENPP3; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=0.0]), a clean on-target safety signal. Caveat from the literature record: the anti-ENPP3 ADC AGS-16C3F did not meet its primary endpoint in a randomised phase II trial versus axitinib, so a target-level omics signal has not translated into clinical benefit with that agent.",
+   "evidence_ids": ["EV:omics_de:fad29d44ef95", "EV:tcga_de:d5aee88146ed", "EV:normal_proteome:d5aee88146ed", "EV:repurposing_literature:d5aee88146ed"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:fad29d44ef95", "field": ["log2fc"], "display": "1.544", "unit": "native"},
+    {"evidence_id": "EV:tcga_de:d5aee88146ed", "field": ["log2fc"], "display": "5.557", "unit": "native"},
+    {"evidence_id": "EV:normal_proteome:d5aee88146ed", "field": ["vital_protein_ts_max"], "display": "0.0", "unit": "native"}
+   ]
+  },
+  {
+   "gene": "CSF1R",
+   "role": "mechanism",
+   "key": true,
+   "statement": "CSF1R RNA is higher in tumours (log2FC [gene=CSF1R; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=1.417]), but extrapolated to a pure tumour the change shrinks to [gene=CSF1R; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=0.284] with a standard error close to the estimate, so the bulk signal is infiltration, not tumour-cell expression. In PRISM the CSF1R-annotated compound pexidartinib is not significantly selective for ccRCC lines (BH q [gene=CSF1R; type=prism_response; source=DATASET:PRISM-20Q2; padj=0.184]). This weakens CSF1R as a direct tumour-cell target.",
+   "evidence_ids": ["EV:omics_de:2f4d14111400", "EV:purity:9c1171d96d9a", "EV:prism_response:9c1171d96d9a"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:2f4d14111400", "field": ["log2fc"], "display": "1.417", "unit": "native"},
+    {"evidence_id": "EV:purity:9c1171d96d9a", "field": ["rna_lfc_at_purity1"], "display": "0.284", "unit": "native"},
+    {"evidence_id": "EV:prism_response:9c1171d96d9a", "field": ["padj"], "display": "0.184", "unit": "native"}
+   ]
+  },
+  {
+   "gene": "TYMP",
+   "role": "mechanism",
+   "key": true,
+   "statement": "TYMP protein rises in tumours (log2FC [gene=TYMP; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=1.624]) and higher TCGA-KIRC expression predicts worse survival (log HR per SD [gene=TYMP; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=0.397]). However the germline plasma Mendelian randomisation says a higher TYMP level lowers ccRCC risk (odds ratio per SD [gene=TYMP; type=germline_etiology_mr; source=DATASET:MR_GERMLINE_ETIOLOGY_CCRCC; layer=plasma; odds_ratio_per_sd=0.415]). Tumour expression and germline direction conflict, so inhibiting TYMP is not supported by genetics; this suggests the tumour rise is a consequence of the tumour or its microenvironment.",
+   "evidence_ids": ["EV:omics_de:8421c263805a", "EV:tcga_survival:fc212642254e", "EV:germline_etiology_mr:c70b7d7462b9"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:8421c263805a", "field": ["log2fc"], "display": "1.624", "unit": "native"},
+    {"evidence_id": "EV:tcga_survival:fc212642254e", "field": ["log_hr_per_sd"], "display": "0.397", "unit": "native"},
+    {"evidence_id": "EV:germline_etiology_mr:c70b7d7462b9", "field": ["odds_ratio_per_sd"], "display": "0.415", "unit": "native"}
+   ]
+  },
+  {
+   "gene": "COL23A1",
+   "role": "target_and_biomarker",
+   "key": true,
+   "statement": "COL23A1 protein is raised in tumours (protein log2FC [gene=COL23A1; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.512]) and the RNA rise replicates in TCGA-KIRC (log2FC [gene=COL23A1; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=5.829]). Against it, TCGA-KIRC survival association is not established (BH q [gene=COL23A1; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; padj=0.1017]). The vital-organ proteome record states no enrichment.",
+   "evidence_ids": ["EV:omics_de:d65b09179038", "EV:tcga_de:e1532aa1b09c", "EV:tcga_survival:e1532aa1b09c", "EV:normal_proteome:e1532aa1b09c"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:d65b09179038", "field": ["log2fc"], "display": "2.512", "unit": "native"},
+    {"evidence_id": "EV:tcga_de:e1532aa1b09c", "field": ["log2fc"], "display": "5.829", "unit": "native"},
+    {"evidence_id": "EV:tcga_survival:e1532aa1b09c", "field": ["padj"], "display": "0.1017", "unit": "native"}
+   ]
+  },
+  {
+   "gene": "MYOF",
+   "role": "target_and_biomarker",
+   "statement": "MYOF protein is raised in tumours (log2FC [gene=MYOF; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=0.958]) and the RNA change persists at pure tumour (log2FC [gene=MYOF; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=1.75]), so it is not only infiltration. TCGA-KIRC survival association is not established (BH q [gene=MYOF; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; padj=0.2763]).",
+   "evidence_ids": ["EV:omics_de:00c8f9e758a3", "EV:purity:6bb3dde49bab", "EV:tcga_survival:6bb3dde49bab"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:00c8f9e758a3", "field": ["log2fc"], "display": "0.958", "unit": "native"},
+    {"evidence_id": "EV:purity:6bb3dde49bab", "field": ["rna_lfc_at_purity1"], "display": "1.75", "unit": "native"},
+    {"evidence_id": "EV:tcga_survival:6bb3dde49bab", "field": ["padj"], "display": "0.2763", "unit": "native"}
+   ]
+  },
+  {
+   "gene": "NPTX2",
+   "role": "target_and_biomarker",
+   "statement": "NPTX2 protein is raised in tumours (log2FC [gene=NPTX2; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=1.782]), but only a subset of pairs has proteome data. Higher TCGA-KIRC expression predicts worse overall survival (log HR per SD [gene=NPTX2; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=0.215]).",
+   "evidence_ids": ["EV:omics_de:9538e28323e8", "EV:tcga_survival:123a499b526b", "EV:tcga_de:123a499b526b"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:9538e28323e8", "field": ["log2fc"], "display": "1.782", "unit": "native"},
+    {"evidence_id": "EV:tcga_survival:123a499b526b", "field": ["log_hr_per_sd"], "display": "0.215", "unit": "native"}
+   ]
+  },
+  {
+   "gene": "ALOX5",
+   "role": "target",
+   "statement": "ALOX5 protein is raised in tumours (log2FC [gene=ALOX5; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=1.64]) and the protein change persists at pure tumour (log2FC [gene=ALOX5; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; protein_lfc_at_purity1=1.043]). Higher TCGA-KIRC expression predicts worse survival (log HR per SD [gene=ALOX5; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=0.235]). This suggests it merits testing with repurposed inhibitors.",
+   "evidence_ids": ["EV:omics_de:fd272aa864d0", "EV:purity:ce23cbdfbb3d", "EV:tcga_survival:ce23cbdfbb3d"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:fd272aa864d0", "field": ["log2fc"], "display": "1.64", "unit": "native"},
+    {"evidence_id": "EV:purity:ce23cbdfbb3d", "field": ["protein_lfc_at_purity1"], "display": "1.043", "unit": "native"},
+    {"evidence_id": "EV:tcga_survival:ce23cbdfbb3d", "field": ["log_hr_per_sd"], "display": "0.235", "unit": "native"}
+   ]
+  },
+  {
+   "gene": "HILPDA",
+   "role": "target_and_biomarker",
+   "statement": "HILPDA protein is strongly raised in tumours (log2FC [gene=HILPDA; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.736]), but proteome data cover only a subset of pairs.",
+   "evidence_ids": ["EV:omics_de:692fe0bee879"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:692fe0bee879", "field": ["log2fc"], "display": "2.736", "unit": "native"}
+   ]
+  },
+  {
+   "gene": "CA9",
+   "role": "biomarker",
+   "statement": "CA9 RNA log2FC is [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=6.312] and protein log2FC is [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.269], so both layers agree in direction, which supports it as a tumour-tissue biomarker.",
+   "evidence_ids": ["EV:omics_de:b269736afdb0", "EV:omics_de:5afe18b4024b"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:b269736afdb0", "field": ["log2fc"], "display": "6.312", "unit": "native"},
+    {"evidence_id": "EV:omics_de:5afe18b4024b", "field": ["log2fc"], "display": "2.269", "unit": "native"}
+   ]
+  }
+ ],
+ "caveats": [
+  "Only a subset of the decision pool was queried with the omics tools (NNMT, ENPP3, COL23A1, MYOF, NPTX2, HILPDA, ALOX5, CSF1R, TYMP, plus CA9 as a benchmark). The other pool genes were not re-queried and rely on the dossier lights only.",
+  "Immune-cell genes in the pool rise in tumours partly by infiltration; CSF1R shows this clearly after purity extrapolation, so similar genes should be checked with purity_effect before being treated as tumour-cell targets.",
+  "HILPDA is not detected in the GTEx vital-organ proteome, so no safety signal can be read from that layer; absence is not proof of absence.",
+  "Genetics-first group A contains only TYMP; the group B genes were not assessed.",
+  "Proteome pair counts are lower for NPTX2 and HILPDA, so those protein estimates are less precise.",
+  "RNA replication in TCGA-KIRC uses paired tissue; survival associations are univariate and unadjusted."
+ ]
+}

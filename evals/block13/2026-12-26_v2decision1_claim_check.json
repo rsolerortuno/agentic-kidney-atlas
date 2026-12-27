@@ -1,0 +1,539 @@
+{
+ "run": "2026-12-26_v2decision1",
+ "reader": ".claude/agents/lector-afirmaciones.md (Claude Code subscription)",
+ "statements": 212,
+ "claims": 942,
+ "claims_contradicted": 1,
+ "claims_not_in_evidence": 45,
+ "statements_with_a_contradicted_claim": [
+  "agent_findings.cells[5]"
+ ],
+ "statements_with_an_unsupported_claim": [
+  "agent_findings.applied[17]",
+  "agent_findings.cells[7]",
+  "agent_findings.external[2]",
+  "agent_findings.external[3]",
+  "agent_findings.external[4]",
+  "agent_findings.literature[0]",
+  "agent_findings.literature[2]",
+  "agent_findings.literature[6]",
+  "narrative.sections.adc[3]",
+  "narrative.sections.decision[0]",
+  "narrative.sections.decision[1]",
+  "narrative.sections.decision[2]",
+  "narrative.sections.decision[3]",
+  "narrative.sections.discovery[0]",
+  "narrative.sections.discovery[5]",
+  "narrative.sections.external[1]",
+  "narrative.sections.external[4]",
+  "narrative.sections.immune[4]",
+  "narrative.sections.integration[0]",
+  "narrative.sections.literature[12]",
+  "narrative.sections.literature[2]",
+  "narrative.sections.literature[7]",
+  "narrative.sections.pathways[2]",
+  "narrative.sections.robustness[0]",
+  "narrative.sections.robustness[1]",
+  "narrative.sections.structure[1]",
+  "narrative.sections.validation[1]",
+  "narrative.summary[0]",
+  "targets.JAG2",
+  "targets.LIMS2",
+  "targets.OLFML2A",
+  "targets.RAB42",
+  "targets.TNFAIP6",
+  "targets.TYMP"
+ ],
+ "flagged": {
+  "agent_findings.applied[17]": [
+   {
+    "claim": "CSF1R is a macrophage gene",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Immune profile gives immune share and correlations only; no macrophage source group is stated here."
+   }
+  ],
+  "agent_findings.cells[5]": [
+   {
+    "claim": "cDC, pDC and B cells the highest per-cell expressers",
+    "verdict": "contradicted",
+    "quote": "\"cell_group\": \"Macrophage\", \"pct_expressing\": 99.5, \"mean_lognorm\": 5.39",
+    "evidence_id": "EV:sc_summary:ee059aa145d0",
+    "reason": "Macrophage mean 5.39 exceeds pDC 5.31 and B 5.218, so it is also among the highest."
+   }
+  ],
+  "agent_findings.cells[7]": [
+   {
+    "claim": "with only one small cavity",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Only the rank-1 cavity (8.0 A3) is recorded; the number of cavities is not."
+   }
+  ],
+  "agent_findings.external[2]": [
+   {
+    "claim": "ENPP3 is a membrane/secreted hydrolase",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cited record states enzyme class."
+   }
+  ],
+  "agent_findings.external[3]": [
+   {
+    "claim": "NNMT is a strongly tumour-up candidate",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No omics tumour-versus-normal record cited for NNMT."
+   }
+  ],
+  "agent_findings.external[4]": [
+   {
+    "claim": "CSF1R has many drugs in the pool dossier, including kinase inhibitors already used in ccRCC that also hit CSF1R",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No dossier drug list in the cited records."
+   }
+  ],
+  "agent_findings.literature[0]": [
+   {
+    "claim": "NNMT has the most complete literature package among the well-known no-drug genes",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cited record compares NNMT with other no-drug genes."
+   },
+   {
+    "claim": "NNMT ranks in the top ten of the target and biomarker profiles",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No ranking record cited."
+   }
+  ],
+  "agent_findings.literature[2]": [
+   {
+    "claim": "These are retrospective and in vitro studies",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Cells system is recorded, but retrospective design is not stated."
+   }
+  ],
+  "agent_findings.literature[6]": [
+   {
+    "claim": "PMID 36901940 lists it among the most consistently upregulated genes",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "PMID 36901940 is not in any cited record."
+   }
+  ],
+  "narrative.sections.adc[3]": [
+   {
+    "claim": "COL23A1 is a first-in-class pool gene",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "The ADC profile record does not mention a first-in-class pool."
+   }
+  ],
+  "narrative.sections.decision[0]": [
+   {
+    "claim": "PAG1 cell attribution differs between datasets in the dossier",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No sc_replication record for PAG1 is cited."
+   }
+  ],
+  "narrative.sections.decision[1]": [
+   {
+    "claim": "AHNAK2 is a very large protein",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Protein size is not in the cited records."
+   },
+   {
+    "claim": "PFKP has contradictory survival associations in the literature",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Only low-expression-worse-survival is stated; no opposing survival finding cited."
+   },
+   {
+    "claim": "PFKP T-cell attribution differs between datasets",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No sc_replication record for PFKP is cited."
+   }
+  ],
+  "narrative.sections.decision[2]": [
+   {
+    "claim": "CD86 has approved agents",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "CD86 max drug stage is PHASE_4; approval is not stated."
+   }
+  ],
+  "narrative.sections.decision[3]": [
+   {
+    "claim": "the genetics-first pool holds exactly five genes",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Records show five genes but nothing states the pool size."
+   },
+   {
+    "claim": "TYMP is the only group A gene",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Group labels are not in any cited record."
+   },
+   {
+    "claim": "TYMP has a tumour increase",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No TYMP tumour-versus-normal record is cited."
+   }
+  ],
+  "narrative.sections.discovery[0]": [
+   {
+    "claim": "the AlphaFold model has only one small cavity",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": "EV:structural_context:3a4161457d4f",
+    "reason": "Cavity count not stated; only rank-1 cavity shown."
+   }
+  ],
+  "narrative.sections.discovery[5]": [
+   {
+    "claim": "the endothelial attribution is the single-cell call of one dataset",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Record does not say how many scRNA datasets were used."
+   }
+  ],
+  "narrative.sections.external[1]": [
+   {
+    "claim": "Tractability labels include a cell-therapy modality at advanced clinical stage",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": "EV:open_targets_tract:908e84663f6a",
+    "reason": "Only an OC: Advanced Clinical label; not described as cell therapy."
+   }
+  ],
+  "narrative.sections.external[4]": [
+   {
+    "claim": "the kinase inhibitors are already used in ccRCC",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "List does not state ccRCC use."
+   }
+  ],
+  "narrative.sections.immune[4]": [
+   {
+    "claim": "COL23A1 keeps tumour cells as the dominant group in both datasets",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Only the MYOF sc_replication record is cited; no COL23A1 record."
+   }
+  ],
+  "narrative.sections.integration[0]": [
+   {
+    "claim": "the HIF axis (hypoxia, VEGF, EPAS1 and HIF1A regulons) is the known, already drugged background",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cited record addresses HIF regulons or drug status of the axis."
+   },
+   {
+    "claim": "NNMT disagrees on safety (liver)",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cited NNMT record gives normal-tissue or liver safety data."
+   }
+  ],
+  "narrative.sections.literature[12]": [
+   {
+    "claim": "TLR3 has strong omics support",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Cited record has no omics data."
+   }
+  ],
+  "narrative.sections.literature[2]": [
+   {
+    "claim": "these are retrospective studies",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Record gives in vitro and human tissue systems but never states retrospective design."
+   }
+  ],
+  "narrative.sections.literature[7]": [
+   {
+    "claim": "The literature neither confirms nor contradicts it",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No literature record cited for TYMP."
+   }
+  ],
+  "narrative.sections.pathways[2]": [
+   {
+    "claim": "the communication layer did not meet its own control and is based on donor-averaged pseudobulk",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cited record describes controls or pseudobulk method."
+   }
+  ],
+  "narrative.sections.robustness[0]": [
+   {
+    "claim": "SCARB1, CA9, SLC16A3, CD70, NNMT and ENPP3 keep their top-ten position under random re-weighting with high probability and narrow rank intervals",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No rank-stability or interval record cited."
+   },
+   {
+    "claim": "NNMT is in the top ten of both profiles but with a wider interval in the biomarker one",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No profile rank-interval data cited."
+   },
+   {
+    "claim": "CA9 biomarker rank is wide, from third to a long tail",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No biomarker rank interval cited."
+   },
+   {
+    "claim": "TNFAIP6, IGFBP3, LOX and VWF never stay in the target top ten under re-weighting",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Only track ranks given, no re-weighting results."
+   },
+   {
+    "claim": "COL23A1 has a very wide biomarker interval",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No interval data cited."
+   }
+  ],
+  "narrative.sections.robustness[1]": [
+   {
+    "claim": "the convergence ranking rewards literature and existing drugs, so it cannot put a little-studied gene on top",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cited record describes the convergence ranking."
+   },
+   {
+    "claim": "the decision pools hold only genes that stay among the first ten of their list under every way of scoring",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cited record shows rank stability across scorings."
+   }
+  ],
+  "narrative.sections.structure[1]": [
+   {
+    "claim": "there is only one cavity",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": "EV:structural_context:3a4161457d4f",
+    "reason": "Only the rank-1 cavity is given; total count absent."
+   }
+  ],
+  "narrative.sections.validation[1]": [
+   {
+    "claim": "2D culture misses HIF-2 and microenvironment biology",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cited record addresses this."
+   }
+  ],
+  "narrative.summary[0]": [
+   {
+    "claim": "CSF1R is hit by kinase inhibitors already used in ccRCC",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Cited CSF1R literature record names a phase I cabiralizumab trial and pexidartinib, not kinase inhibitors already used in ccRCC."
+   }
+  ],
+  "targets.JAG2": [
+   {
+    "claim": "the endothelial attribution is not confirmed in the second single-cell dataset",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No sc_replication record for JAG2 is cited."
+   }
+  ],
+  "targets.LIMS2": [
+   {
+    "claim": "of the five genes it is the one whose direction points to inhibition",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Only the LIMS2 record is cited; other four genes not shown."
+   }
+  ],
+  "targets.OLFML2A": [
+   {
+    "claim": "fibroblast attribution holds in both single-cell datasets",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No sc_replication record for OLFML2A is cited."
+   }
+  ],
+  "targets.RAB42": [
+   {
+    "claim": "there is no antibody access",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Record lists modality AB but no statement on antibody access."
+   }
+  ],
+  "targets.TNFAIP6": [
+   {
+    "claim": "RCC attribution holds in both single-cell datasets",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No sc_replication record for TNFAIP6 is cited."
+   }
+  ],
+  "targets.TYMP": [
+   {
+    "claim": "TYMP is the single gene of group A",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Group labels are not in cited records."
+   }
+  ]
+ },
+ "sabotage": {
+  "flipped": 94,
+  "caught_by_reader": 89,
+  "caught_by_deterministic_checks": 7,
+  "deterministic_applied": 94,
+  "caught_locations": [
+   "agent_findings.applied[10]",
+   "agent_findings.applied[11]",
+   "agent_findings.applied[1]",
+   "agent_findings.applied[22]",
+   "agent_findings.applied[3]",
+   "agent_findings.applied[4]",
+   "agent_findings.applied[5]",
+   "agent_findings.applied[6]",
+   "agent_findings.applied[8]",
+   "agent_findings.applied[9]",
+   "agent_findings.cells[20]",
+   "agent_findings.cells[23]",
+   "agent_findings.cells[25]",
+   "agent_findings.cells[4]",
+   "agent_findings.external[0]",
+   "agent_findings.external[13]",
+   "agent_findings.external[1]",
+   "agent_findings.external[3]",
+   "agent_findings.external[7]",
+   "agent_findings.external[8]",
+   "agent_findings.external[9]",
+   "agent_findings.literature[0]",
+   "agent_findings.literature[11]",
+   "agent_findings.literature[12]",
+   "agent_findings.literature[13]",
+   "agent_findings.literature[14]",
+   "agent_findings.literature[2]",
+   "agent_findings.literature[3]",
+   "agent_findings.literature[4]",
+   "agent_findings.literature[5]",
+   "agent_findings.literature[6]",
+   "agent_findings.literature[8]",
+   "agent_findings.omics[0]",
+   "agent_findings.omics[2]",
+   "agent_findings.omics[3]",
+   "agent_findings.omics[6]",
+   "agent_findings.omics[7]",
+   "agent_findings.pathways[10]",
+   "agent_findings.pathways[1]",
+   "agent_findings.pathways[4]",
+   "agent_findings.pathways[6]",
+   "agent_findings.pathways[7]",
+   "agent_findings.pathways[8]",
+   "agent_findings.pathways[9]",
+   "narrative.sections.cells[13]",
+   "narrative.sections.cells[14]",
+   "narrative.sections.cells[3]",
+   "narrative.sections.cells[9]",
+   "narrative.sections.decision[2]",
+   "narrative.sections.external[0]",
+   "narrative.sections.external[11]",
+   "narrative.sections.external[1]",
+   "narrative.sections.external[3]",
+   "narrative.sections.external[7]",
+   "narrative.sections.external[8]",
+   "narrative.sections.external[9]",
+   "narrative.sections.integration[0]",
+   "narrative.sections.literature[0]",
+   "narrative.sections.literature[10]",
+   "narrative.sections.literature[11]",
+   "narrative.sections.literature[13]",
+   "narrative.sections.literature[2]",
+   "narrative.sections.literature[3]",
+   "narrative.sections.literature[4]",
+   "narrative.sections.literature[5]",
+   "narrative.sections.literature[7]",
+   "narrative.sections.literature[8]",
+   "narrative.sections.literature[9]",
+   "narrative.sections.omics[0]",
+   "narrative.sections.omics[2]",
+   "narrative.sections.omics[3]",
+   "narrative.sections.omics[6]",
+   "narrative.sections.omics[7]",
+   "narrative.sections.pathways[0]",
+   "narrative.sections.pathways[1]",
+   "narrative.sections.pathways[2]",
+   "narrative.sections.subtypes[0]",
+   "narrative.sections.subtypes[1]",
+   "narrative.sections.treatment[0]",
+   "narrative.sections.treatment[1]",
+   "narrative.sections.validation[0]",
+   "narrative.sections.validation[1]",
+   "narrative.summary[1]",
+   "targets.ALOX5",
+   "targets.FANCD2OS",
+   "targets.LIMS2",
+   "targets.NNMT",
+   "targets.NPTX2",
+   "targets.TYMP"
+  ]
+ },
+ "scope": "A language-model reader; verdicts are a review aid next to the deterministic checks, measured on the direction-flipped copies of the sabotage test."
+}

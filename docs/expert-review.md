@@ -61,10 +61,7 @@ the dossiers; a pattern that matches nothing in a run is skipped, and the number
 
 ## Status
 
-The review has not been used on a real ccRCC decision: until Block 18 v2 the atlas had no orchestrator decision, no run of the reviewer and no
-measurement (the pre-registration in `evals/history.md`, 2026-12-26, names the run `v2decision1` and the seeded measurement). The seeds were written from
-the dossiers before any decision existed; they are rewritten from the cards of the first real decision, before any seeded pass, and the rewrite is
-committed before the reviewer runs. The colitis review of the run 2026-11-28 is the only measured one (`evals/expert_review.json` there).
+The review was used on the first real ccRCC decision in Block 18 v2 (run `2026-12-26_v2decision1`, the reviewer on Sonnet 5.5 at high effort: 20 cards, 2 support, 10 concerns, 8 against; 8 objections kept, none discarded; the results are in `evals/history.md`). The seeds were first written from the dossiers before any decision existed; they were rewritten from the wording of the cards of that decision (nine seeds: six factual, three framing) and the rewrite was committed before the reviewer ran on the seeded batches. The colitis review of the run 2026-11-28 is the only measured one (`evals/expert_review.json` there).
 
 ## Redoing the review of a run
 

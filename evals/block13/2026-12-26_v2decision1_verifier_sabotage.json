@@ -1,0 +1,56 @@
+{
+ "run": "2026-12-26_v2decision1",
+ "statements_passing": 212,
+ "seed": 7,
+ "corruptions": {
+  "number": {
+   "applied": 95,
+   "caught": 95,
+   "missed_examples": [],
+   "rate": 1.0
+  },
+  "direction": {
+   "applied": 94,
+   "caught": 7,
+   "missed_examples": [
+    {
+     "location": "agent_findings.omics[0]",
+     "text": "NNMT protein is raised in tumour versus normal (log2FC [gene=NNMT; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.709]) and the RNA rise survives extrapolation to a pure tumour (log2FC [gene=NNMT; type=purity; s"
+    },
+    {
+     "location": "agent_findings.omics[3]",
+     "text": "TYMP protein rises in tumours (log2FC [gene=TYMP; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=1.624]) and lower TCGA-KIRC expression predicts worse survival (log HR per SD [gene=TYMP; type=tcga_survival; source"
+    },
+    {
+     "location": "agent_findings.omics[6]",
+     "text": "NPTX2 protein is raised in tumours (log2FC [gene=NPTX2; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=1.782]), but only a subset of pairs has proteome data. Lower TCGA-KIRC expression predicts worse overall survi"
+    },
+    {
+     "location": "agent_findings.omics[7]",
+     "text": "ALOX5 protein is raised in tumours (log2FC [gene=ALOX5; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=1.64]) and the protein change persists at pure tumour (log2FC [gene=ALOX5; type=purity; source=DATASET:CPTAC-C"
+    },
+    {
+     "location": "agent_findings.literature[0]",
+     "text": "NNMT has the most complete literature package among the well-known no-drug genes. PMID 41399267 reports 'NNMT and HILPDA were significantly downregulated in tumor tissues', that high NNMT correlated with worse overall and disease-specific s"
+    }
+   ],
+   "applied_with_de_evidence": 20,
+   "caught_with_de_evidence": 7,
+   "rate": 0.074,
+   "rate_with_de_evidence": 0.35
+  },
+  "gene": {
+   "applied": 187,
+   "caught": 187,
+   "missed_examples": [],
+   "rate": 1.0
+  },
+  "evidence": {
+   "applied": 187,
+   "caught": 187,
+   "missed_examples": [],
+   "rate": 1.0
+  }
+ },
+ "scope": "Detection of deliberately corrupted copies of statements that pass verification; a missed corruption is a statement the automatic checks would accept although it is wrong."
+}

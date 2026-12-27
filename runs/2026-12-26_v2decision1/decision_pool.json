@@ -1,0 +1,4077 @@
+{
+ "rule": "The orchestrator chooses up to 5 genes from group A of each list of targets with no therapy in ccRCC (first-in-class, well known with no drug, repurposing, genetics first): group A holds the genes that stay among the list's first 10 under every way of scoring (genetics: tier A, filled from tier B, one gene per genomic window). When evidence is insufficient to fill a slot, the orchestrator may record an explicit 'insufficient_evidence' abstention with a documented reason. Each choice is explained by its direction, cell, drug route, safety and first experiment, and an LLM-assisted reviewer gives a verdict on each, with PubMed citations for every fact it adds.",
+ "per_list": 5,
+ "criteria": [
+  "direction",
+  "cell",
+  "drug route",
+  "safety",
+  "first experiment"
+ ],
+ "lists": [
+  {
+   "key": "first",
+   "title": "First-in-class shortlist",
+   "pool": [
+    {
+     "gene": "COL23A1",
+     "list": "first",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:e1532aa1b09c",
+      "EV:shortlist_literature:e1532aa1b09c"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "RCC",
+     "track": "tumor",
+     "rna_log2fc": 4.07,
+     "ccrcc_papers": 7,
+     "points": 12,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 2.51); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "purity-robust: log2FC 4.88 at 100 % tumour purity"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "88% of the gene's tumour single-cell RNA is in RCC (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; PR; product surface; chemical matter: none"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "3 nTPM in heart muscle"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "7 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 88% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "green",
+      "verdict": "1 functional study with a pathogenic role",
+      "papers_about_gene": 11,
+      "functional": 1,
+      "pathogenic": 1,
+      "protective": 0,
+      "by_kind": {
+       "list_mention": 7,
+       "review": 2,
+       "expression": 1,
+       "functional": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "28852123",
+        "pmcid": "PMC5575106",
+        "year": 2017,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Furthermore, COL23A1 knockdown repressed proliferation of ccRCC cell lines by blocking cell cycle progression.",
+        "summary": "COL23A1 is raised in ccRCC and predicts shorter survival, and its knockdown reduced ccRCC cell proliferation, adhesion and migration, indicating an oncogenic role."
+       },
+       {
+        "pmid": "23526956",
+        "pmcid": "PMC3589490",
+        "year": 2013,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "In addition, cytochrome P450 gene ( CYP2J2 ), pyrophosphatase/phosphodiesterase ( ENPP2 ), endothelial cell-specific molecule 1 ( ESM1 ), transmembrane collagen ( COL23A1 ), chemokine (C-X-C motif) receptor 4 ( CXCR4 ), regulator of G-protein signaling 1 ( RGS1 ), cytokine CD70 and SCD encoding an enzyme involved in fatty acid biosynthesis had also increased expression in both analysis.",
+        "summary": "COL23A1 showed increased expression in ccRCC versus adjacent normal tissue in both the Czech and TCGA cohorts."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "PAG1",
+     "list": "first",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:cd3748409b5c",
+      "EV:shortlist_literature:cd3748409b5c"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "CD8_T",
+     "track": "immune",
+     "rna_log2fc": 1.63,
+     "ccrcc_papers": 8,
+     "points": 12,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "green",
+       "detail": "protein increase in discovery (log2FC 0.92) and in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "immune-track gene that also rises at 100 % tumour purity (log2FC 1.32)"
+      },
+      "cell": {
+       "light": "amber",
+       "detail": "66% of the gene's tumour single-cell RNA is in CD8_T (Li 2022); a different group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "amber",
+       "detail": "germline MR tested without effect in immune_cell, plasma (scores 0)"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; PR; product surface; chemical matter: none"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "14 nTPM in lung"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "8 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [CD8 T cells from tumour-infiltrating lymphocytes or blood, co-cultured with ccRCC cells, 66% of its RNA are in CD8_T]; read-outs: exhaustion markers, cytokine release and tumour-cell killing. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "amber",
+      "verdict": "only 1 expression (outside ccRCC: pathogenic in mouse (PMID 36419471))",
+      "papers_about_gene": 1,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "expression": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "23526956",
+        "pmcid": "PMC3589490",
+        "year": 2013,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "Furthermore, the increased mRNA levels of immune response genes ( ENPP3, LCP1, HLA-DPA1, HLA-DRA, HLA-DMA, TNFSF13B, GBP4, PAG1, SLA, AQP9, CD37, IL7R ), genes involved in signal transduction ( RGS1, KSR1, ITGAX, CD53, IFNGR2, S100A10 ), cell proliferation (CCND1, ISG20, SPARC, RUNX3 ) and cell death ( LGALS1, PLEK, IFI16, NOL3, CD14, ADA, HSPB8, GZMH ) could be partially attributed to changes in methylation status.",
+        "summary": "In ccRCC versus adjacent normal kidney, PAG1 mRNA is upregulated and hypomethylated, grouped among immune response genes; it is one of many genes listed."
+       },
+       {
+        "pmid": "36419471",
+        "pmcid": "PMC9664140",
+        "year": 2022,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "mouse",
+        "quote": "Finally, we show that administration of anti-PAG monoclonal antibody in combination with anti-PD-1 antibody to mice bearing MC38 tumors limited tumor growth and enhanced T cell infiltration to tumors.",
+        "summary": "An anti-PAG blocking antibody combined with anti-PD-1 slowed MC38 tumour growth in mice, supporting PAG as a driver of tumour growth."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "OLFML2A",
+     "list": "first",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:eb3ffaa04212",
+      "EV:shortlist_literature:eb3ffaa04212"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "Fibroblast",
+     "track": "stroma",
+     "rna_log2fc": 1.62,
+     "ccrcc_papers": 2,
+     "points": 12,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 1.07); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "purity-robust: log2FC 1.53 at 100 % tumour purity"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "65% of the gene's tumour single-cell RNA is in Fibroblast (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; product surface; chemical matter: none"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "28 nTPM in colon"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "2 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [cancer-associated fibroblasts co-cultured with ccRCC cells, 65% of its RNA are in Fibroblast]; read-outs: matrix remodelling, cytokine release and tumour-cell growth in the co-culture. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "grey",
+      "verdict": "only named in lists or reviews (1 paper): nothing specific (outside ccRCC: pathogenic in cells (PMID 35433966))",
+      "papers_about_gene": 1,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "list_mention": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "35433966",
+        "pmcid": "PMC9011253",
+        "year": 2022,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "ConclusionsshOLFML2A reduces cell proliferation, migration, and invasion and promotes cell apoptosis.",
+        "summary": "OLFML2A knockdown reduced proliferation, migration and invasion and increased apoptosis in triple-negative breast cancer cells; not ccRCC."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "MYOF",
+     "list": "first",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:6bb3dde49bab",
+      "EV:shortlist_literature:6bb3dde49bab"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "Macrophage",
+     "track": "immune",
+     "rna_log2fc": 1.61,
+     "ccrcc_papers": 10,
+     "points": 12,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "green",
+       "detail": "protein increase in discovery (log2FC 0.96) and in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "immune-track gene that also rises at 100 % tumour purity (log2FC 1.75)"
+      },
+      "cell": {
+       "light": "amber",
+       "detail": "54% of the gene's tumour single-cell RNA is in Macrophage (Li 2022); a different group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; PR; product surface; chemical matter: none"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "30 nTPM in lung"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "10 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [monocyte-derived macrophages polarised in tumour-conditioned medium, 54% of its RNA are in Macrophage]; read-outs: polarisation markers, phagocytosis, cytokine release and T-cell suppression. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "green",
+      "verdict": "2 functional studies with a pathogenic role (outside ccRCC: pathogenic in cells (PMID 34178975); outside ccRCC: pathogenic in cells (PMID 39934162); outside ccRCC: pathogenic in mouse (PMID 39941891))",
+      "papers_about_gene": 5,
+      "functional": 2,
+      "pathogenic": 2,
+      "protective": 0,
+      "by_kind": {
+       "biomarker": 2,
+       "functional": 2,
+       "list_mention": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "31477752",
+        "pmcid": "PMC6718427",
+        "year": 2019,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Knocking down MYOF in Caki-1 cells resulted in the downregulation of VEGFR2 at both mRNA and protein levels.",
+        "summary": "In ccRCC, MYOF knockdown in Caki-1 cells lowered VEGFR2 and reduced proliferation; MYOF positivity in patient tissue was linked to poor outcomes."
+       },
+       {
+        "pmid": "32487606",
+        "pmcid": NaN,
+        "year": 2020,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Knockdown of Myoferlin Suppresses Migration and Invasion in Clear-Cell Renal-Cell Carcinoma.",
+        "summary": "MYOF mRNA and protein were upregulated in ccRCC and rose with tumour grade; siRNA knockdown in ACHN cells reduced migration and invasion."
+       },
+       {
+        "pmid": "29179496",
+        "pmcid": "PMC5687666",
+        "year": 2017,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "According to Kaplan-Meier analysis, patients with Hyper-MYOF, high T stage (≥2), or high Fuhrman nuclear grade (≥3) had poorer disease-free survival (DFS, p <0.001) compared to patients with Hypo-MYOF (Figure 2A-2C ).",
+        "summary": "In 152 ccRCC patients, myoferlin hyperexpression by immunohistochemistry was associated with high grade and independently with poorer disease-free survival, supporting it as a prognostic marker."
+       },
+       {
+        "pmid": "31421995",
+        "pmcid": NaN,
+        "year": 2019,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "Prognostic significance of immunohistochemical staining for myoferlin in clear cell renal cell carcinoma and its association with epidermal growth factor receptor expression.",
+        "summary": "In 450 resected ccRCC specimens, myoferlin immunohistochemistry was a useful prognostic biomarker and was associated with EGFR expression and lipogenic features."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "SIGLEC9",
+     "list": "first",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:14660214d544",
+      "EV:shortlist_literature:14660214d544"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "Macrophage",
+     "track": "immune",
+     "rna_log2fc": 1.59,
+     "ccrcc_papers": 2,
+     "points": 12,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "green",
+       "detail": "protein increase in discovery (log2FC 0.54) and in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "amber",
+       "detail": "immune-cell gene: its rise is immune infiltration by design; judge it on the cell light"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "74% of the gene's tumour single-cell RNA is in Macrophage (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "amber",
+       "detail": "germline MR tested without effect in plasma (scores 0)"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; PR; product surface; chemical matter: none"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "8 nTPM in bone marrow"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "2 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [monocyte-derived macrophages polarised in tumour-conditioned medium, 74% of its RNA are in Macrophage]; read-outs: polarisation markers, phagocytosis, cytokine release and T-cell suppression. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "amber",
+      "verdict": "only 1 expression",
+      "papers_about_gene": 1,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "expression": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "42849726",
+        "pmcid": "PMC13771769",
+        "year": 2026,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "In addition, SIGLEC1, SIGLEC8, and SIGLEC9 transcript levels were significantly increased in tumor tissues compared with adjacent normal tissues ( Fig.",
+        "summary": "RNA-seq analysis of ccRCC found SIGLEC9 transcript levels significantly higher in tumour than in adjacent normal kidney."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "EMILIN2",
+     "list": "first",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:9b87ec346bb9",
+      "EV:shortlist_literature:9b87ec346bb9"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "Macrophage",
+     "track": "immune",
+     "rna_log2fc": 1.34,
+     "ccrcc_papers": 5,
+     "points": 12,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "green",
+       "detail": "protein increase in discovery (log2FC 1.49) and in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "amber",
+       "detail": "immune-cell gene: its rise is immune infiltration by design; judge it on the cell light"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "65% of the gene's tumour single-cell RNA is in Macrophage (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; PR; product surface; chemical matter: none"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "11 nTPM in lung"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "5 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [monocyte-derived macrophages polarised in tumour-conditioned medium, 65% of its RNA are in Macrophage]; read-outs: polarisation markers, phagocytosis, cytokine release and T-cell suppression. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "amber",
+      "verdict": "only 2 list mention, 1 biomarker",
+      "papers_about_gene": 3,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "list_mention": 2,
+       "biomarker": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "36544490",
+        "pmcid": "PMC9760906",
+        "year": 2022,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "in_silico",
+        "quote": "EMILIN2 expression is negatively correlated with the prognosis of ccRCC patients.",
+        "summary": "TCGA analysis found EMILIN2 overexpressed in ccRCC and associated with poor prognosis and immune infiltration; it was used in a prognostic risk model."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "RECQL",
+     "list": "first",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:beb680e0dee2",
+      "EV:shortlist_literature:beb680e0dee2"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "CD8_T",
+     "track": "immune",
+     "rna_log2fc": 1.21,
+     "ccrcc_papers": 4,
+     "points": 12,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "green",
+       "detail": "protein increase in discovery (log2FC 0.90) and in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "immune-track gene that also rises at 100 % tumour purity (log2FC 1.21)"
+      },
+      "cell": {
+       "light": "amber",
+       "detail": "52% of the gene's tumour single-cell RNA is in CD8_T (Li 2022); a different group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by PR; SM; product internal; chemical matter: preclinical compounds"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "25 nTPM in heart muscle"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "4 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with a small-molecule probe or knock-down in the cell system that makes it [CD8 T cells from tumour-infiltrating lymphocytes or blood, co-cultured with ccRCC cells, 52% of its RNA are in CD8_T]; read-outs: exhaustion markers, cytokine release and tumour-cell killing. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "grey",
+      "verdict": "only named in lists or reviews (2 papers): nothing specific",
+      "papers_about_gene": 2,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "list_mention": 2
+      },
+      "key_papers": []
+     }
+    },
+    {
+     "gene": "DOCK4",
+     "list": "first",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:d4263bb701df",
+      "EV:shortlist_literature:d4263bb701df"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "Macrophage",
+     "track": "immune",
+     "rna_log2fc": 1.1,
+     "ccrcc_papers": 8,
+     "points": 12,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "green",
+       "detail": "protein increase in discovery (log2FC 0.74) and in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "amber",
+       "detail": "immune-cell gene: its rise is immune infiltration by design; judge it on the cell light"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "88% of the gene's tumour single-cell RNA is in Macrophage (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; PR; product surface; chemical matter: none"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "20 nTPM in cerebral cortex"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "8 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [monocyte-derived macrophages polarised in tumour-conditioned medium, 88% of its RNA are in Macrophage]; read-outs: polarisation markers, phagocytosis, cytokine release and T-cell suppression. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "amber",
+      "verdict": "only 2 biomarker, 1 expression, 1 review, 1 list mention",
+      "papers_about_gene": 5,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "biomarker": 2,
+       "expression": 1,
+       "review": 1,
+       "list_mention": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "37181236",
+        "pmcid": "PMC10170275",
+        "year": 2023,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "in_silico",
+        "quote": "We identified 5 complement-related genes (i.e., A2M, APOBEC3G, COL4A2, DOCK4, and NOTCH4) for risk-score modeling to predict OS at 1, 2, 3, and 5 years, and the C-index of the prediction mode was 0.795.",
+        "summary": "DOCK4 is one of five complement-related genes in a ccRCC prognostic risk model; its expression correlated with drug IC50 values in GSCA."
+       },
+       {
+        "pmid": "41821478",
+        "pmcid": "PMC12990261",
+        "year": 2026,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "Elevated DOCK4 expression correlates with favorable prognosis and immune infiltration in clear cell renal cell carcinoma.",
+        "summary": "DOCK4 is overexpressed in ccRCC tissue, and high expression is associated with better stage and survival and with immune infiltration, supporting it as a prognostic biomarker."
+       },
+       {
+        "pmid": "39755578",
+        "pmcid": "PMC11748785",
+        "year": 2025,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "Our spatial transcriptomics data revealed that PLXDC2 was concentrated in the IF, whereas DOCK4 was expressed mostly in the TC ( figure 4K ), indicating that TAM2 cells in the TC and IF exert their procarcinogenic effects in a manner that promotes EMT and tumor angiogenesis, respectively.",
+        "summary": "In ccRCC spatial transcriptomics, DOCK4 is highly expressed in TAM2 macrophages, mostly in the tumor core."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "RAB42",
+     "list": "first",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:f53feb0aa597",
+      "EV:shortlist_literature:f53feb0aa597"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "RCC",
+     "track": "tumor",
+     "rna_log2fc": 3.11,
+     "ccrcc_papers": 2,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 1.90); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "purity-robust: log2FC 3.19 at 100 % tumour purity"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "63% of the gene's tumour single-cell RNA is in RCC (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "amber",
+       "detail": "tractable by AB; PR; product unknown; chemical matter: none"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "3 nTPM in lung"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "2 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with a small-molecule probe or knock-down in the cell system that makes it [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 63% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "grey",
+      "verdict": "only named in lists or reviews (1 paper): nothing specific",
+      "papers_about_gene": 1,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "list_mention": 1
+      },
+      "key_papers": []
+     }
+    },
+    {
+     "gene": "COL8A1",
+     "list": "first",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:69fa08f591d8",
+      "EV:shortlist_literature:69fa08f591d8"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "RCC",
+     "track": "tumor",
+     "rna_log2fc": 2.15,
+     "ccrcc_papers": 15,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 1.25); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "purity-robust: log2FC 1.68 at 100 % tumour purity"
+      },
+      "cell": {
+       "light": "amber",
+       "detail": "54% of the gene's tumour single-cell RNA is in RCC (Li 2022); a different group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; product secreted; chemical matter: none"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "35 nTPM in heart muscle"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "15 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 54% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "amber",
+      "verdict": "only 2 expression, 2 list mention (outside ccRCC: pathogenic in cells (PMID 39732719); outside ccRCC: pathogenic in cells (PMID 32774507); outside ccRCC: pathogenic in cells (PMID 39377348); outside ccRCC: pathogenic in mouse (PMID 41617935))",
+      "papers_about_gene": 4,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "expression": 2,
+       "list_mention": 2
+      },
+      "key_papers": [
+       {
+        "pmid": "33543004",
+        "pmcid": "PMC7852317",
+        "year": 2019,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "cells",
+        "quote": "To our knowledge, upregulation of COL8A1 by TGF-β1 has not been described previously for fibroblasts, but TGF-β1 has been reported to upregulate COL8A1 in a renal carcinoma cell line [ 79 ] and there is supporting circumstantial evidence in the context of dilated cardiomyopathy [ 71 ].",
+        "summary": "COL8A1 is upregulated at RNA and protein level by TGF-β1 in lung fibroblasts, and a renal carcinoma cell line is cited; this is not a ccRCC study."
+       },
+       {
+        "pmid": "29660846",
+        "pmcid": "PMC5989877",
+        "year": 2018,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "Because mRNA of COL8A1 were elevated in ccRCC specimens as compared with normal kidney (Figure S6 ), we speculate that COL8A1 is also related with ccRCC progression through promoting cell proliferation and invasion.",
+        "summary": "COL8A1 mRNA was higher in ccRCC than normal kidney and was downregulated by PLD2 knockdown; its own function was not tested."
+       },
+       {
+        "pmid": "39732719",
+        "pmcid": "PMC11681647",
+        "year": 2024,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Moreover, elevated COL8A1 promotes EMT and contributes to CRC oxaliplatin resistance, which can be mitigated by ITGB1 knockdown or AKT inhibitor.",
+        "summary": "In colorectal cancer, CAF-secreted COL8A1 binds ITGB1, activates PI3K-AKT, promotes EMT and drives oxaliplatin resistance."
+       },
+       {
+        "pmid": "32774507",
+        "pmcid": "PMC7405348",
+        "year": 2020,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Experimental validations of COL8A1 showed that silencing of COL8A1 could significantly suppressed cell proliferation, migration and invasion in GC.",
+        "summary": "COL8A1 silencing reduced proliferation, migration and invasion of gastric cancer cells; high expression predicts shorter survival across cancers."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "BTN3A2",
+     "list": "first",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:97c49befc9ad",
+      "EV:shortlist_literature:97c49befc9ad"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "CD8_T",
+     "track": "immune",
+     "rna_log2fc": 1.99,
+     "ccrcc_papers": 6,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 1.43); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "immune-track gene that also rises at 100 % tumour purity (log2FC 1.10)"
+      },
+      "cell": {
+       "light": "amber",
+       "detail": "61% of the gene's tumour single-cell RNA is in CD8_T (Li 2022); a different group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "amber",
+       "detail": "germline MR tested without effect in plasma (scores 0)"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; PR; product surface; chemical matter: none"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "39 nTPM in lung"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "6 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [CD8 T cells from tumour-infiltrating lymphocytes or blood, co-cultured with ccRCC cells, 61% of its RNA are in CD8_T]; read-outs: exhaustion markers, cytokine release and tumour-cell killing. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "grey",
+      "verdict": "only named in lists or reviews (2 papers): nothing specific (outside ccRCC: pathogenic in organoids (PMID 43052008))",
+      "papers_about_gene": 2,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "list_mention": 2
+      },
+      "key_papers": [
+       {
+        "pmid": "43052008",
+        "pmcid": "PMC13781634",
+        "year": 2026,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "organoids",
+        "quote": "Knockdown or knockout of these genes and enhancers renders glioma cells more sensitive to TMZ, especially RasGRP3.",
+        "summary": "In glioblastoma organoid and cell models, BTN3A2 is among enhancer-activated genes whose knockdown or knockout increases temozolomide sensitivity; the effect was strongest for RasGRP3. Not ccRCC."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "COX4I2",
+     "list": "first",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:f7469609a880",
+      "EV:shortlist_literature:f7469609a880"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "Fibroblast",
+     "track": "stroma",
+     "rna_log2fc": 1.76,
+     "ccrcc_papers": 2,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 1.20); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "purity-robust: log2FC 1.74 at 100 % tumour purity"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "89% of the gene's tumour single-cell RNA is in Fibroblast (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "amber",
+       "detail": "tractable by AB; product internal; chemical matter: none"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "48 nTPM in lung"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "2 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with a small-molecule probe or knock-down in the cell system that makes it [cancer-associated fibroblasts co-cultured with ccRCC cells, 89% of its RNA are in Fibroblast]; read-outs: matrix remodelling, cytokine release and tumour-cell growth in the co-culture. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "amber",
+      "verdict": "only 1 review, 1 expression, 1 biomarker (outside ccRCC: pathogenic in cells (PMID 40199338))",
+      "papers_about_gene": 3,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "review": 1,
+       "expression": 1,
+       "biomarker": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "34430392",
+        "pmcid": "PMC8350245",
+        "year": 2021,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "The results displayed a distinct expression level of COX4I2 between ACA and PCC, suggesting that COX4I2 is a novel biomarker of blood supply in adrenal tumors.",
+        "summary": "COX4I2 expression is higher in pheochromocytoma than adrenocortical adenoma and tracks blood supply, proposed as a biomarker in adrenal tumours."
+       },
+       {
+        "pmid": "28630416",
+        "pmcid": "PMC5476559",
+        "year": 2017,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "cells",
+        "quote": "HIF-1 upregulates COX4I2 expression and activates the LON mitochondrial protease, which in turn degrades COX4I1 21 .",
+        "summary": "Background statement in a VHL-null RCC4 cell study that HIF-1 upregulates COX4I2; the gene was not itself tested."
+       },
+       {
+        "pmid": "40199338",
+        "pmcid": "PMC12046333",
+        "year": 2025,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Mechanistically, EPAS1 gain-of-function mutations promote COX4I2 expression, reducing cellular oxygen consumption and supporting tumor proliferation in hypoxia.",
+        "summary": "EPAS1 gain-of-function variants in hypoxia-associated tumours raise COX4I2, which lowers oxygen consumption and supports tumour proliferation under hypoxia."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "IGSF6",
+     "list": "first",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:1f54cf878051",
+      "EV:shortlist_literature:1f54cf878051"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "Macrophage",
+     "track": "immune",
+     "rna_log2fc": 1.58,
+     "ccrcc_papers": 1,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 1.15); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "amber",
+       "detail": "immune-cell gene: its rise is immune infiltration by design; judge it on the cell light"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "87% of the gene's tumour single-cell RNA is in Macrophage (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; product surface; chemical matter: none"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "7 nTPM in lung"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "1 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [monocyte-derived macrophages polarised in tumour-conditioned medium, 87% of its RNA are in Macrophage]; read-outs: polarisation markers, phagocytosis, cytokine release and T-cell suppression. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "grey",
+      "verdict": "only named in lists or reviews (1 paper): nothing specific",
+      "papers_about_gene": 1,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "list_mention": 1
+      },
+      "key_papers": []
+     }
+    },
+    {
+     "gene": "SLC38A1",
+     "list": "first",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:ff7ac73fc746",
+      "EV:shortlist_literature:ff7ac73fc746"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "CD8_T",
+     "track": "immune",
+     "rna_log2fc": 1.57,
+     "ccrcc_papers": 8,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 0.58); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "immune-track gene that also rises at 100 % tumour purity (log2FC 2.04)"
+      },
+      "cell": {
+       "light": "amber",
+       "detail": "63% of the gene's tumour single-cell RNA is in CD8_T (Li 2022); a different group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "amber",
+       "detail": "germline MR tested without effect in immune_cell (scores 0)"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; PR; product surface; chemical matter: none"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "42 nTPM in heart muscle"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "8 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [CD8 T cells from tumour-infiltrating lymphocytes or blood, co-cultured with ccRCC cells, 63% of its RNA are in CD8_T]; read-outs: exhaustion markers, cytokine release and tumour-cell killing. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "grey",
+      "verdict": "only named in lists or reviews (1 paper): nothing specific (outside ccRCC: pathogenic in cells (PMID 27129276); outside ccRCC: pathogenic in cells (PMID 37673823))",
+      "papers_about_gene": 1,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "list_mention": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "27129276",
+        "pmcid": "PMC4933233",
+        "year": 2016,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Net glutamine uptake did not depend on ASCT2 but required expression of SNAT1 and SNAT2.",
+        "summary": "In HeLa and 143B cancer cells, SNAT1 (SLC38A1) is upregulated after ASCT2 deletion and, with SNAT2, is required for glutamine uptake sustaining glutaminolysis; not ccRCC."
+       },
+       {
+        "pmid": "37673823",
+        "pmcid": "PMC11796876",
+        "year": 2023,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "We found that the knockdown of SLC38A1 notably suppressed the growth and migration of HCC cells.",
+        "summary": "In hepatocellular carcinoma cells, SLC38A1 knockdown suppressed growth and migration, acting via PI3K/AKT/mTOR and glutamine metabolism; not ccRCC."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "MPEG1",
+     "list": "first",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:779f73f3c3ec",
+      "EV:shortlist_literature:779f73f3c3ec"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "Macrophage",
+     "track": "immune",
+     "rna_log2fc": 1.51,
+     "ccrcc_papers": 4,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 0.84); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "amber",
+       "detail": "immune-cell gene: its rise is immune infiltration by design; judge it on the cell light"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "60% of the gene's tumour single-cell RNA is in Macrophage (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; PR; SM; product secreted; chemical matter: preclinical compounds"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "50 nTPM in small intestine"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "4 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [monocyte-derived macrophages polarised in tumour-conditioned medium, 60% of its RNA are in Macrophage]; read-outs: polarisation markers, phagocytosis, cytokine release and T-cell suppression. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "amber",
+      "verdict": "only 2 biomarker",
+      "papers_about_gene": 2,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "biomarker": 2
+      },
+      "key_papers": [
+       {
+        "pmid": "34839901",
+        "pmcid": NaN,
+        "year": 2022,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "in_silico",
+        "quote": "VCAM1, NCF2, CTSS, LILRB2, MPEG1, C3AR1, P2RY8, and CYBB could affect the survival of ccRCC patients.",
+        "summary": "In a ceRNA network analysis, MPEG1 was a hub gene associated with survival of ccRCC patients and immune infiltration."
+       },
+       {
+        "pmid": "39871215",
+        "pmcid": "PMC11771106",
+        "year": 2025,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "in_silico",
+        "quote": "Twelve critical prognostic markers, including CAPRIN1, CXCR3, FERMT3, HAPLN3, HBP1, MACF1, MPEG1, OSCAR, STAT1, UBA7, VAMP1, and VSIG4, were identified.",
+        "summary": "MPEG1 is one of twelve immune-stromal prognostic genes in a ccRCC risk score model predicting survival."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "ADAP2",
+     "list": "first",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:9c284cd93b85",
+      "EV:shortlist_literature:9c284cd93b85"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "Macrophage",
+     "track": "immune",
+     "rna_log2fc": 1.43,
+     "ccrcc_papers": 2,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 0.88); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "amber",
+       "detail": "immune-cell gene: its rise is immune infiltration by design; judge it on the cell light"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "87% of the gene's tumour single-cell RNA is in Macrophage (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; product surface; chemical matter: none"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "10 nTPM in liver"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "2 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [monocyte-derived macrophages polarised in tumour-conditioned medium, 87% of its RNA are in Macrophage]; read-outs: polarisation markers, phagocytosis, cytokine release and T-cell suppression. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "green",
+      "verdict": "1 functional study with a pathogenic role",
+      "papers_about_gene": 1,
+      "functional": 1,
+      "pathogenic": 1,
+      "protective": 0,
+      "by_kind": {
+       "functional": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "36127253",
+        "pmcid": NaN,
+        "year": 2023,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "mouse",
+        "quote": "ConclusionADAP2 is a novel prognostic marker and could promotes tumor progression in ccRCC.",
+        "summary": "ADAP2 is upregulated in ccRCC and linked to poor survival; its manipulation affected ccRCC growth, migration and metastasis in cells and xenograft and lung metastasis mouse models."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "PILRA",
+     "list": "first",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:3003db8bc152",
+      "EV:shortlist_literature:3003db8bc152"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "Macrophage",
+     "track": "immune",
+     "rna_log2fc": 1.29,
+     "ccrcc_papers": 3,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 0.91); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "amber",
+       "detail": "immune-cell gene: its rise is immune infiltration by design; judge it on the cell light"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "85% of the gene's tumour single-cell RNA is in Macrophage (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "amber",
+       "detail": "germline MR tested without effect in kidney_tissue_eqtl, plasma (scores 0)"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; PR; SM; product surface; chemical matter: none"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "29 nTPM in lung"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "3 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [monocyte-derived macrophages polarised in tumour-conditioned medium, 85% of its RNA are in Macrophage]; read-outs: polarisation markers, phagocytosis, cytokine release and T-cell suppression. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "amber",
+      "verdict": "only 3 list mention, 1 expression",
+      "papers_about_gene": 4,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "list_mention": 3,
+       "expression": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "27499906",
+        "pmcid": "PMC4939892",
+        "year": 2015,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "Among the gene candidates derived from microarray data, a subset ( RUNX2 , IGSF6 , RPB1 , ALDH1A3 , PTPRC , PILRA and BAT5 ) were also significantly overexpressed in sarcomatoid ccRCC on the basis of an RNA‐seq evaluation of independent samples.",
+        "summary": "PILRA was overexpressed in sarcomatoid ccRCC compared with non-sarcomatoid ccRCC in independent RNA-seq samples."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "RNF149",
+     "list": "first",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:e3eca02a5811",
+      "EV:shortlist_literature:e3eca02a5811"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "CD8_T",
+     "track": "immune",
+     "rna_log2fc": 1.25,
+     "ccrcc_papers": 3,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 0.61); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "immune-track gene that also rises at 100 % tumour purity (log2FC 1.23)"
+      },
+      "cell": {
+       "light": "amber",
+       "detail": "42% of the gene's tumour single-cell RNA is in CD8_T (Li 2022); a different group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "amber",
+       "detail": "germline MR tested without effect in plasma (scores 0)"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; PR; product surface; chemical matter: none"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "49 nTPM in bone marrow"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "3 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [CD8 T cells from tumour-infiltrating lymphocytes or blood, co-cultured with ccRCC cells, 42% of its RNA are in CD8_T]; read-outs: exhaustion markers, cytokine release and tumour-cell killing. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "green",
+      "verdict": "1 functional study with a pathogenic role",
+      "papers_about_gene": 4,
+      "functional": 1,
+      "pathogenic": 1,
+      "protective": 0,
+      "by_kind": {
+       "list_mention": 2,
+       "expression": 1,
+       "functional": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "42432400",
+        "pmcid": NaN,
+        "year": 2026,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "RNF149 promoted ccRCC growth in vivo and in vitro, and induced CD8+ T cells an exhaustion-associated phenotype in TME by catalyzing RBM25 ubiquitination and activating PD-L1 transcription.",
+        "summary": "RNF149 is upregulated in ccRCC; its knockdown reduced colony formation and xenograft growth and improved CD8+ T cell function via RBM25 degradation and PD-L1."
+       },
+       {
+        "pmid": "24318988",
+        "pmcid": "PMC3967067",
+        "year": 2014,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "The expression of Peroxiredoxin 4 ( PRDX4 ) was up in 28 (87.5 %) tumors and increased 1.92-fold on average, while RNF149 was overexpressed approximately 2.26-fold in one tumor specimen.",
+        "summary": "RNF149 was upregulated in ccRCC in the meta-analysis, but in qPCR validation it was overexpressed only in one of the tumour specimens."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "JAG2",
+     "list": "first",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:85b9825a2b63",
+      "EV:shortlist_literature:85b9825a2b63"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "Endothelial",
+     "track": "stroma",
+     "rna_log2fc": 1.03,
+     "ccrcc_papers": 9,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 0.71); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "purity-robust: log2FC 1.06 at 100 % tumour purity"
+      },
+      "cell": {
+       "light": "amber",
+       "detail": "49% of the gene's tumour single-cell RNA is in Endothelial (Li 2022); not confirmed in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; product surface; chemical matter: none"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "13 nTPM in heart muscle"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "9 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [primary endothelial cells (HUVEC and tumour-derived endothelium), 49% of its RNA are in Endothelial]; read-outs: tube formation, migration and sprouting with and without VEGF. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "green",
+      "verdict": "1 functional study with a pathogenic role (outside ccRCC: pathogenic in cells (PMID 23211831); outside ccRCC: pathogenic in mouse (PMID 40120139))",
+      "papers_about_gene": 5,
+      "functional": 1,
+      "pathogenic": 1,
+      "protective": 0,
+      "by_kind": {
+       "expression": 2,
+       "list_mention": 1,
+       "functional": 1,
+       "biomarker": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "22362593",
+        "pmcid": "PMC3504091",
+        "year": 2012,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Silencing of JAG2 reduced the cell number by 50–90% in a panel of eight ccRCC cell lines but not in the immortalized embryonic kidney cell line HEK293 (Supporting information, Supplementary Figure 1A ); these were efficiently killed by the silencing of PLK1 and UBB (Supporting information, Supplementary Figure 1B ), validating our integrative functional genomics approach for therapeutic target identification.",
+        "summary": "In a ccRCC RNAi screen, JAG2 silencing cut cell numbers by 50–90% in eight ccRCC lines but not in HEK293 cells, so JAG2 supports ccRCC survival."
+       },
+       {
+        "pmid": "34629897",
+        "pmcid": "PMC8497487",
+        "year": 2021,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "in_silico",
+        "quote": "Besides, we developed a novel signature based on three ARGs (including MSX1, TIMP1 and JAG2) for subtype 1 ccRCC.",
+        "summary": "JAG2 is one of three angiogenesis-related genes in a prognostic signature for ccRCC, and it was associated with overall survival and PD-L1 expression in TCGA data."
+       },
+       {
+        "pmid": "35802820",
+        "pmcid": "PMC9270001",
+        "year": 2022,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "organoids",
+        "quote": "RCC tissues that successfully generated organoids highly expressed genes associated with stemness (WNT6/11, FZD8/9 and JAG2), cell matrix (MMP2, COL1A1), fatty metabolism (ACOT2, LIPE) and cancer development (TGFB1, SMAD6/7, EGF and FGF1) (Figure S6D ).",
+        "summary": "RCC tissues that successfully formed organoids showed high JAG2 expression, among other stemness genes."
+       },
+       {
+        "pmid": "31996265",
+        "pmcid": "PMC6988374",
+        "year": 2020,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "cells",
+        "quote": "Knockdown of UCA1 decreased DLL4, NICD and Hes1 expression, and increased DLL1, Jag1, Jag2 and Notch1 expression in renal cancer cells ( b and c ).",
+        "summary": "UCA1 knockdown in renal cancer cells increased Jag2 expression; the paper's functional focus is the UCA1/miR-182-5p/DLL4 axis, not JAG2."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "known",
+   "title": "Well known in ccRCC, no drug yet",
+   "pool": [
+    {
+     "gene": "LOX",
+     "list": "known",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:853ccd68cb25",
+      "EV:known_literature:853ccd68cb25"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "RCC",
+     "track": "tumor",
+     "rna_log2fc": 3.0,
+     "ccrcc_papers": 151,
+     "points": 13,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 1.48); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "purity-robust: log2FC 3.79 at 100 % tumour purity"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "96% of the gene's tumour single-cell RNA is in RCC (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; PR; SM; product surface; chemical matter: preclinical compounds"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "24 nTPM in heart muscle"
+      },
+      "literature": {
+       "light": "green",
+       "detail": "1 verbatim-validated ccRCC relations; 151 ccRCC papers"
+      },
+      "mouse": {
+       "light": "green",
+       "detail": "1 kidney-phenotype genotype(s), no neoplasia"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 96% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "amber",
+      "verdict": "only 1 expression (outside ccRCC: pathogenic in cells (PMID 20026874))",
+      "papers_about_gene": 1,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "expression": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "20420713",
+        "pmcid": "PMC2876063",
+        "year": 2010,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "For instance, loss of miR-149, miR-200c and mir-141 causes gain of function of oncogenes (KCNMA1, LOX), VEGFA and SEMA6A respectively and increased levels of miR-142-3p, miR-185, mir-34a, miR-224, miR-21 cause loss of function of tumor suppressors LRRC2, PTPN13, SFRP1, ERBB4, and (SLC12A1, TCF21) respectively.",
+        "summary": "In ccRCC versus matched normal kidney, LOX mRNA is anti-correlated with miR-149, consistent with miRNA-driven up-regulation of LOX in tumours."
+       },
+       {
+        "pmid": "20026874",
+        "pmcid": NaN,
+        "year": 2010,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "We demonstrate that activation of lysyl oxidases is required and sufficient for hypoxic repression of E-cadherin, which mediates cellular transformation and takes effect in cellular invasion assays.",
+        "summary": "LOX and LOXL2 are HIF-1 targets required and sufficient for hypoxic E-cadherin repression, EMT and invasion in cancer cells."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "NPTX2",
+     "list": "known",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:123a499b526b",
+      "EV:known_literature:123a499b526b"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "RCC",
+     "track": "tumor",
+     "rna_log2fc": 4.25,
+     "ccrcc_papers": 22,
+     "points": 13,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 1.78); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "purity-robust: log2FC 5.27 at 100 % tumour purity"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "86% of the gene's tumour single-cell RNA is in RCC (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; product surface; chemical matter: none"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "45 nTPM in cerebral cortex"
+      },
+      "literature": {
+       "light": "green",
+       "detail": "1 verbatim-validated ccRCC relations; 22 ccRCC papers"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 86% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "green",
+      "verdict": "5 functional studies with a pathogenic role (outside ccRCC: pathogenic in cells (PMID 30833544); outside ccRCC: protective in cells (PMID 33896384); outside ccRCC: pathogenic in cells (PMID 33768003); outside ccRCC: protective in cells (PMID 35069913))",
+      "papers_about_gene": 9,
+      "functional": 5,
+      "pathogenic": 5,
+      "protective": 0,
+      "by_kind": {
+       "functional": 5,
+       "expression": 3,
+       "review": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "24962026",
+        "pmcid": "PMC4154999",
+        "year": 2014,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "We show here that neuronal pentraxin 2 (NPTX2) is overexpressed specifically in ccRCC primary tumors and metastases, and that it contributes to tumor cell viability and promotes cell migration through its interaction with the α-amino-3-hydroxy-5-methyl-4-isoxazolepropionic acid receptor subunit GluR4.",
+        "summary": "NPTX2 is overexpressed in ccRCC tumours and metastases and supports tumour cell viability and migration via GluR4, making it a candidate therapeutic target."
+       },
+       {
+        "pmid": "34565284",
+        "pmcid": "PMC8806977",
+        "year": 2021,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Besides, miR-640 downregulation or NPTX2 overexpression partly overturned the tumor suppressor function of circ_0054537 silence and miR-640 overexpression in RCC cells.",
+        "summary": "In RCC cells, NPTX2 overexpression reverses the anti-tumour effects of circ_0054537 silencing and miR-640, indicating NPTX2 supports malignant progression."
+       },
+       {
+        "pmid": "31498486",
+        "pmcid": NaN,
+        "year": 2020,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Furthermore, transfection assays in RenCa and 786-O cells showed miR-96 and small interfering RNA of NPTX2 inhibited cell proliferation, migration, and invasion and overexpression of NPTX2 recovered the inhibition of miR-96.",
+        "summary": "NPTX2 is upregulated in RCC and linked to survival, and its knockdown reduces RCC cell proliferation, migration and invasion."
+       },
+       {
+        "pmid": "35310907",
+        "pmcid": "PMC8930236",
+        "year": 2022,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Our findings indicate that miR-1251-5p constrained ccRCC cell advancement, migration, and immune evasion via targeting NPTX2, providing novel insights into ccRCC target treatment.",
+        "summary": "NPTX2 is upregulated in ccRCC and predicts poor prognosis, and miR-1251-5p targeting of NPTX2 limits ccRCC proliferation, migration and immune escape."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "HILPDA",
+     "list": "known",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:1f1bb0c8a3dd",
+      "EV:known_literature:1f1bb0c8a3dd"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "RCC",
+     "track": "tumor",
+     "rna_log2fc": 5.12,
+     "ccrcc_papers": 39,
+     "points": 12,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 2.74); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "purity-robust: log2FC 5.94 at 100 % tumour purity"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "94% of the gene's tumour single-cell RNA is in RCC (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; PR; product secreted; chemical matter: none"
+      },
+      "safety": {
+       "light": "amber",
+       "detail": "55 nTPM in heart muscle"
+      },
+      "literature": {
+       "light": "green",
+       "detail": "3 verbatim-validated ccRCC relations; 39 ccRCC papers"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 94% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "green",
+      "verdict": "2 functional studies with a pathogenic role (outside ccRCC: pathogenic in mouse (PMID 29256392); outside ccRCC: pathogenic in mouse (PMID 31308147); outside ccRCC: pathogenic in cells (PMID 37061197); outside ccRCC: pathogenic in cells (PMID 31142329); outside ccRCC: pathogenic in cells (PMID 27329597); outside ccRCC: pathogenic in mouse (PMID 23916472))",
+      "papers_about_gene": 9,
+      "functional": 3,
+      "pathogenic": 2,
+      "protective": 0,
+      "by_kind": {
+       "expression": 4,
+       "functional": 3,
+       "biomarker": 2
+      },
+      "key_papers": [
+       {
+        "pmid": "15930302",
+        "pmcid": NaN,
+        "year": 2005,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Small interfering RNA effectively inhibited expression of HIG2 in human RCC cells that endogenously expressed high levels of the protein and significantly suppressed cell growth.",
+        "summary": "HIG2 is expressed in RCC, is secreted into patient plasma, and its knockdown or blocking antibody suppresses RCC cell growth and induces apoptosis."
+       },
+       {
+        "pmid": "38335255",
+        "pmcid": "PMC10873620",
+        "year": 2024,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Furthermore, we identified the hypoxia-inducible lipid droplet-associated protein (HILPDA) as the key driver for induction of MYC-driven LD accumulation and demonstrated that conversely, proliferation, LD formation, and tumor growth are impaired upon its downregulation.",
+        "summary": "In VHL-null ccRCC cells, HILPDA drives lipid droplet accumulation, and its knockdown impairs proliferation and tumour growth. It is also proposed as a ccRCC biomarker."
+       },
+       {
+        "pmid": "24416375",
+        "pmcid": "PMC3885709",
+        "year": 2014,
+        "kind": "functional",
+        "direction": "unclear",
+        "system": "cells",
+        "quote": "Moreover, the HIG2-9-4 peptide-specific CTL clone exerted cytotoxic activity against HIG2-expressing HLA-A*02:01-positive renal cancer cells, thus suggesting that the HIG2-9-4 peptide is naturally presented on HLA-A*02:01 of HIG-2-expressing cancer cells and is recognized by CTLs.",
+        "summary": "An HIG2-derived HLA-A2-restricted epitope peptide induces CTLs that kill HIG2-expressing renal cancer cells, supporting peptide immunotherapy."
+       },
+       {
+        "pmid": "27757561",
+        "pmcid": "PMC5222936",
+        "year": 2017,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "human_blood",
+        "quote": "Peptide-specific cytotoxic T lymphocyte (CTL) responses were detected in eight of the nine patients.",
+        "summary": "A phase I trial of an HIG2-derived peptide vaccine in metastatic RCC was well tolerated and induced peptide-specific CTL responses in most patients."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "TNFAIP6",
+     "list": "known",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:701af9311213",
+      "EV:known_literature:701af9311213"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "RCC",
+     "track": "tumor",
+     "rna_log2fc": 4.46,
+     "ccrcc_papers": 16,
+     "points": 12,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 1.65); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "purity-robust: log2FC 4.99 at 100 % tumour purity"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "86% of the gene's tumour single-cell RNA is in RCC (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; product secreted; chemical matter: none"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "15 nTPM in heart muscle"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "16 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 86% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "amber",
+      "verdict": "only 1 expression, 1 biomarker (outside ccRCC: pathogenic in cells (PMID 38204755); outside ccRCC: pathogenic in cells (PMID 38813227); outside ccRCC: pathogenic in cells (PMID 38376551); outside ccRCC: pathogenic in cells (PMID 40846720))",
+      "papers_about_gene": 2,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "expression": 1,
+       "biomarker": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "27739342",
+        "pmcid": NaN,
+        "year": 2016,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "These data further support TNFAIP6 as a novel biomarker of ccRCC.",
+        "summary": "RNA sequencing of matched ccRCC and normal renal biopsies confirmed TNFAIP6 as a diagnostic biomarker, with 98.5% combined accuracy across two datasets."
+       },
+       {
+        "pmid": "26831905",
+        "pmcid": "PMC4736613",
+        "year": 2016,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "Differential expression of fourteen mRNAs, yet not studied in ccRCC in depth, was confirmed using qPCR (upregulation: SLC6A3, NPTX2, TNFAIP6, NDUFA4L2, ENPP3, FABP6, SPINK13; downregulation: FXYD4, SLC12A1, KNG1, NPHS2, SLC13A3, GCGR, PLG).",
+        "summary": "TNFAIP6 mRNA is upregulated in ccRCC compared with normal renal tissue by qPCR, among several candidate biomarkers."
+       },
+       {
+        "pmid": "38204755",
+        "pmcid": "PMC10777728",
+        "year": 2023,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Knocking down TNFAIP6 in LUAD also led to an elevated early apoptosis rate of neutrophils.",
+        "summary": "In lung adenocarcinoma cells, TNFAIP6 knockdown alters neutrophil polarisation and increases neutrophil apoptosis, suggesting TNFAIP6 supports pro-tumour neutrophil effects; this is not ccRCC."
+       },
+       {
+        "pmid": "38813227",
+        "pmcid": "PMC11133704",
+        "year": 2024,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Knockdown of TNFAIP6 inhibited in vitro cell proliferation, invasion, migration, as well as glycolysis in HCC cells.",
+        "summary": "In hepatocellular carcinoma cells, TNFAIP6 knockdown reduced proliferation, invasion, migration and glycolysis, indicating it promotes tumour malignancy via c-Myc/PKM2."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "NNMT",
+     "list": "known",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:7dbf93860d9f",
+      "EV:known_literature:7dbf93860d9f"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "RCC",
+     "track": "tumor",
+     "rna_log2fc": 4.67,
+     "ccrcc_papers": 85,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "green",
+       "detail": "protein increase in discovery (log2FC 2.71) and in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "purity-robust: log2FC 5.26 at 100 % tumour purity"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "97% of the gene's tumour single-cell RNA is in RCC (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by PR; SM; product internal; chemical matter: preclinical compounds"
+      },
+      "safety": {
+       "light": "red",
+       "detail": "297 nTPM in liver"
+      },
+      "literature": {
+       "light": "green",
+       "detail": "4 verbatim-validated ccRCC relations; 85 ccRCC papers"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with a small-molecule probe or knock-down in the cell system that makes it [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 97% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "green",
+      "verdict": "3 functional studies with a pathogenic role (outside ccRCC: pathogenic in cells (PMID 23455543); outside ccRCC: pathogenic in cells (PMID 18724390); outside ccRCC: pathogenic in cells (PMID 40089784); outside ccRCC: pathogenic in cells (PMID 29858080); outside ccRCC: protective in cells (PMID 30093610); outside ccRCC: pathogenic in cells (PMID 27323852); outside ccRCC: pathogenic in cells (PMID 24558488); outside ccRCC: pathogenic in cells (PMID 31294922); outside ccRCC: pathogenic in cells (PMID 27152242); outside ccRCC: pathogenic in mouse (PMID 23990942); outside ccRCC: pathogenic in mouse (PMID 39067875))",
+      "papers_about_gene": 6,
+      "functional": 3,
+      "pathogenic": 3,
+      "protective": 0,
+      "by_kind": {
+       "functional": 3,
+       "biomarker": 2,
+       "expression": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "35440542",
+        "pmcid": "PMC9019091",
+        "year": 2022,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "We demonstrate that NNMT induces DNA-dependent protein kinase catalytic subunit (DNA-PKcs) homocysteinylation, increases DNA repair, and promotes ccRCC tumor growth.",
+        "summary": "Proteogenomics identified NNMT as a ccRCC marker and drug target; NNMT promotes DNA-PKcs homocysteinylation, DNA repair and ccRCC tumour growth."
+       },
+       {
+        "pmid": "21045016",
+        "pmcid": NaN,
+        "year": 2011,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "mouse",
+        "quote": "Moreover, short hairpin RNA-mediated knockdown of NNMT expression efficiently inhibited the growth and metastasis of ccRCC cells in non-obese diabetic severe combined immunodeficiency mice.",
+        "summary": "NNMT knockdown reduced invasion of ccRCC cells via PI3K/Akt/SP1/MMP-2 and inhibited tumour growth and metastasis in mice, so NNMT promotes ccRCC invasion."
+       },
+       {
+        "pmid": "35678045",
+        "pmcid": "PMC9178377",
+        "year": 2022,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "NNMT depletion leads to intracellular glutamine accumulation, with negative effects on mitochondrial function and cell survival, while not affecting glycolysis or glutathione metabolism.",
+        "summary": "NNMT is overexpressed in ccRCC and linked to worse survival; its depletion or inhibition reduces ccRCC cell viability, supporting it as a drug target."
+       },
+       {
+        "pmid": "23479363",
+        "pmcid": NaN,
+        "year": 2013,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "human_blood",
+        "quote": "Composite three-marker assay for early detection of kidney cancer.",
+        "summary": "Plasma NNMT, combined with LCP1 and NM23A, serves as a diagnostic marker for early kidney cancer including RCC subtypes."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "IGFBP3",
+     "list": "known",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:9b88ea7f31b9",
+      "EV:known_literature:9b88ea7f31b9"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "RCC",
+     "track": "tumor",
+     "rna_log2fc": 3.96,
+     "ccrcc_papers": 53,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "green",
+       "detail": "protein increase in discovery (log2FC 1.08) and in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "purity-robust: log2FC 4.51 at 100 % tumour purity"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "81% of the gene's tumour single-cell RNA is in RCC (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "amber",
+       "detail": "germline MR tested without effect in immune_cell, plasma (scores 0)"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; PR; SM; product surface; chemical matter: preclinical compounds"
+      },
+      "safety": {
+       "light": "red",
+       "detail": "668 nTPM in liver"
+      },
+      "literature": {
+       "light": "green",
+       "detail": "1 verbatim-validated ccRCC relations; 53 ccRCC papers"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 81% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "amber",
+      "verdict": "functional studies in both directions (1 pathogenic, 1 protective) (outside ccRCC: protective in cells (PMID 22401581); outside ccRCC: pathogenic in mouse (PMID 26540630); outside ccRCC: pathogenic in cells (PMID 40621649); outside ccRCC: pathogenic in cells (PMID 37192967))",
+      "papers_about_gene": 8,
+      "functional": 2,
+      "pathogenic": 1,
+      "protective": 1,
+      "by_kind": {
+       "expression": 2,
+       "functional": 2,
+       "genetic": 2,
+       "list_mention": 1,
+       "biomarker": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "24260413",
+        "pmcid": "PMC3832366",
+        "year": 2013,
+        "kind": "functional",
+        "direction": "protective",
+        "system": "mouse",
+        "quote": "Surprisingly, depletion of GLUT1 or IGFBP3 significantly increased tumor growth, suggesting that they have tumor-inhibitory functions.",
+        "summary": "In a ccRCC xenograft model, IGFBP3 depletion increased tumour growth, indicating that IGFBP3 restrains tumour growth despite being a HIF target."
+       },
+       {
+        "pmid": "34512163",
+        "pmcid": "PMC8416721",
+        "year": 2021,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "mouse",
+        "quote": "Targeted inhibition of IGFBP3 with CVB treatment may become a promising therapeutic regimen for ccRCC.",
+        "summary": "Cyclovirobuxine targets IGFBP3 and blocks the IGFBP3-AKT/STAT3/MAPK-Snail pathway, reducing ccRCC cell growth, invasion and xenograft tumours."
+       },
+       {
+        "pmid": "19551141",
+        "pmcid": "PMC2696041",
+        "year": 2009,
+        "kind": "genetic",
+        "direction": "unclear",
+        "system": "human_blood",
+        "quote": "We tested this hypothesis for functional polymorphisms in CDH1 (rs16260), IGFBP3 (rs2854744), MMP1 (rs1799750), MMP3 (rs679620), STK15 (rs2273535) and VEGF (rs1570360).",
+        "summary": "An IGFBP3 germline polymorphism was tested in familial and sporadic RCC; the reported risk associations involved MMP1 and MMP3, not IGFBP3."
+       },
+       {
+        "pmid": "19603096",
+        "pmcid": "PMC2656573",
+        "year": 2009,
+        "kind": "genetic",
+        "direction": "unclear",
+        "system": "human_blood",
+        "quote": "A region in IGFBP3 was also associated with increased risk (global p = 0.04).",
+        "summary": "A case-control study found an IGFBP3 haplotype region associated with increased renal cancer risk, with a modest p value and a need for replication."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "FCER1G",
+     "list": "known",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:e5780c87a2a7",
+      "EV:known_literature:e5780c87a2a7"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "Macrophage",
+     "track": "immune",
+     "rna_log2fc": 2.5,
+     "ccrcc_papers": 43,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "green",
+       "detail": "protein increase in discovery (log2FC 2.40) and in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "immune-track gene that also rises at 100 % tumour purity (log2FC 1.06)"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "66% of the gene's tumour single-cell RNA is in Macrophage (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "amber",
+       "detail": "germline MR tested without effect in immune_cell (scores 0)"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "tractable by AB; PR; SM; product surface; chemical matter: none"
+      },
+      "safety": {
+       "light": "red",
+       "detail": "417 nTPM in bone marrow"
+      },
+      "literature": {
+       "light": "green",
+       "detail": "4 verbatim-validated ccRCC relations; 43 ccRCC papers"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with an antibody in the cell system that makes it [monocyte-derived macrophages polarised in tumour-conditioned medium, 66% of its RNA are in Macrophage]; read-outs: polarisation markers, phagocytosis, cytokine release and T-cell suppression. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "amber",
+      "verdict": "only 2 biomarker, 2 list mention",
+      "papers_about_gene": 4,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "biomarker": 2,
+       "list_mention": 2
+      },
+      "key_papers": [
+       {
+        "pmid": "29209141",
+        "pmcid": "PMC5715520",
+        "year": 2017,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "in_silico",
+        "quote": "Besides, FCER1G could be a prognostic gene in clinical practice as well, revealed by survival analysis based on RNA-sequencing data (p < 0.05).",
+        "summary": "Co-expression analysis found FCER1G expression rising with ccRCC stage, discriminating localized from non-localized disease and predicting survival."
+       },
+       {
+        "pmid": "35120484",
+        "pmcid": "PMC8815209",
+        "year": 2022,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "Higher expression of CD68 or FCER1G in ccRCC tissue indicates shorter overall survival and progression-free survival; patients with high expression of both CD68 and FCER1G have the worst outcome.",
+        "summary": "High FCER1G expression in ccRCC tracks macrophage infiltration and T-cell suppression and predicts worse survival, including under nivolumab."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "AHNAK2",
+     "list": "known",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:ec2fb31adc99",
+      "EV:known_literature:ec2fb31adc99"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "RCC",
+     "track": "tumor",
+     "rna_log2fc": 3.25,
+     "ccrcc_papers": 33,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "green",
+       "detail": "protein increase in discovery (log2FC 2.10) and in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "purity-robust: log2FC 4.01 at 100 % tumour purity"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "91% of the gene's tumour single-cell RNA is in RCC (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "amber",
+       "detail": "germline MR tested without effect in plasma (scores 0)"
+      },
+      "druggable": {
+       "light": "amber",
+       "detail": "tractable by AB; PR; product internal; chemical matter: none"
+      },
+      "safety": {
+       "light": "amber",
+       "detail": "101 nTPM in colon"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "33 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with a small-molecule probe or knock-down in the cell system that makes it [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 91% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "green",
+      "verdict": "1 functional study with a pathogenic role (outside ccRCC: pathogenic in cells (PMID 33363388); outside ccRCC: pathogenic in cells (PMID 33000678); outside ccRCC: pathogenic in cells (PMID 32904605); outside ccRCC: pathogenic in cells (PMID 39040243); outside ccRCC: pathogenic in mouse (PMID 36017889); outside ccRCC: pathogenic in mouse (PMID 38751848))",
+      "papers_about_gene": 2,
+      "functional": 1,
+      "pathogenic": 1,
+      "protective": 0,
+      "by_kind": {
+       "functional": 1,
+       "review": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "28435451",
+        "pmcid": "PMC5399579",
+        "year": 2017,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Knockdown of AHNAK2 inhibited cancer cell proliferation, colony formation and migration in vitro and tumorigenic ability in vivo.",
+        "summary": "AHNAK2 is upregulated in ccRCC and HIF1α-induced; its knockdown reduced proliferation, migration, lipid synthesis, EMT and tumorigenicity, so it acts as an oncogene."
+       },
+       {
+        "pmid": "33363388",
+        "pmcid": "PMC7754667",
+        "year": 2020,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "AHNAK2 acts as an oncogenic protein and promotes migration, invasion, and EMT in lung adenocarcinoma cells via the TGF-β/Smad3 pathway.",
+        "summary": "AHNAK2 knockdown suppressed migration, invasion and EMT in lung adenocarcinoma cells via TGF-β/Smad3 signaling."
+       },
+       {
+        "pmid": "33000678",
+        "pmcid": "PMC7533926",
+        "year": 2020,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Through functional in vitro experiments, cell proliferation, migration and invasion were all suppressed after AHNAK2 knockdown using Cell counting kit-8 (CCK-8) assay, wound-healing and transwell analysis.",
+        "summary": "AHNAK2 knockdown suppressed proliferation, migration and invasion of lung adenocarcinoma cells via MAPK inactivation."
+       },
+       {
+        "pmid": "32904605",
+        "pmcid": "PMC7456490",
+        "year": 2020,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "In addition, functional analyses and wound healing assay suggested that AHNAK2 might be involved in the regulation of migration in LUAD.",
+        "summary": "AHNAK2 is upregulated and prognostic in lung adenocarcinoma, and siRNA knockdown affected cell migration."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "PFKP",
+     "list": "known",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:418428b06797",
+      "EV:known_literature:418428b06797"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "CD8_T",
+     "track": "immune",
+     "rna_log2fc": 2.72,
+     "ccrcc_papers": 43,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "green",
+       "detail": "protein increase in discovery (log2FC 2.86) and in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "immune-track gene that also rises at 100 % tumour purity (log2FC 3.60)"
+      },
+      "cell": {
+       "light": "amber",
+       "detail": "43% of the gene's tumour single-cell RNA is in CD8_T (Li 2022); a different group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "amber",
+       "detail": "germline MR tested without effect in immune_cell (scores 0)"
+      },
+      "druggable": {
+       "light": "amber",
+       "detail": "tractable by PR; SM; product internal; chemical matter: none"
+      },
+      "safety": {
+       "light": "amber",
+       "detail": "120 nTPM in heart muscle"
+      },
+      "literature": {
+       "light": "green",
+       "detail": "5 verbatim-validated ccRCC relations; 43 ccRCC papers"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Block the gene with a small-molecule probe or knock-down in the cell system that makes it [CD8 T cells from tumour-infiltrating lymphocytes or blood, co-cultured with ccRCC cells, 43% of its RNA are in CD8_T]; read-outs: exhaustion markers, cytokine release and tumour-cell killing. Confirm in patient-derived tumour slices.",
+     "drugs": null,
+     "drug_stage": null,
+     "literature_classified": {
+      "light": "green",
+      "verdict": "1 functional study with a pathogenic role (outside ccRCC: protective in cells (PMID 28176759); outside ccRCC: pathogenic in cells (PMID 32219704); outside ccRCC: pathogenic in cells (PMID 33236133); outside ccRCC: pathogenic in cells (PMID 37151384))",
+      "papers_about_gene": 6,
+      "functional": 1,
+      "pathogenic": 1,
+      "protective": 0,
+      "by_kind": {
+       "expression": 4,
+       "functional": 1,
+       "biomarker": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "27049827",
+        "pmcid": "PMC5053638",
+        "year": 2016,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Suppression of PFKP not only impaired cell proliferation by inducing cell cycle arrest and apoptosis, but also led to decreased glycolysis, pentose phosphate pathway and nucleotide biosynthesis, accompanied by activated tricarboxylic acid cycle in ccRCC cells.",
+        "summary": "PFKP knockdown in ccRCC cells caused cell cycle arrest, apoptosis, metabolic defects and reduced xenograft tumour growth, supporting PFKP as a target."
+       },
+       {
+        "pmid": "32742447",
+        "pmcid": "PMC7378912",
+        "year": 2020,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "in_silico",
+        "quote": "After screening by univariate regression analysis, LASSO regression analysis and multivariable Cox regression analysis, six glucose metabolism-related DEGs (FBP1, GYG2, KAT2A, LGALS1, PFKP, and RGN) were selected to develop a risk signature.",
+        "summary": "PFKP is one of six glucose-metabolism genes in a TCGA-derived prognostic risk signature for ccRCC overall survival."
+       },
+       {
+        "pmid": "25859558",
+        "pmcid": "PMC4381708",
+        "year": 2015,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "Genes that are highly over-expressed include ENO2, HK2, PFKP, SLC2A3, PDK1, and SLC16A1.",
+        "summary": "Transcriptomic analysis of ccRCC versus adjacent normal tissue found PFKP strongly over-expressed, among candidate targets."
+       },
+       {
+        "pmid": "24450150",
+        "pmcid": NaN,
+        "year": 2013,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "The frequent increase in the mRNA expression of PFKP, ALDOA, and GAPDH genes in kidney cancer, as well as the GPI gene in lung cancer, were detected for the first time by real time PCR.",
+        "summary": "PFKP mRNA was frequently increased in kidney (papillary) cancer tissue by real-time PCR."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "repurposing",
+   "title": "Repurposing",
+   "pool": [
+    {
+     "gene": "ALOX5",
+     "list": "repurposing",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:ce23cbdfbb3d",
+      "EV:repurposing_literature:ce23cbdfbb3d"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "Macrophage",
+     "track": "immune",
+     "rna_log2fc": 2.29,
+     "ccrcc_papers": 36,
+     "points": 12,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "green",
+       "detail": "protein increase in discovery (log2FC 1.64) and in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "immune-track gene that also rises at 100 % tumour purity (log2FC 1.18)"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "67% of the gene's tumour single-cell RNA is in Macrophage (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "drug stage APPROVAL (MECLOFENAMIC ACID; ZILEUTON; SULFASALAZINE; MECLOFENAMATE SODIUM; BALSALAZIDE; OLSALAZINE; MESALAMINE; ATRELEUTON; BALSALAZIDE DISODIUM; OLSALAZINE SODIUM; PF-4191834); not tried in ccRCC"
+      },
+      "safety": {
+       "light": "amber",
+       "detail": "69 nTPM in lung"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "36 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "green",
+       "detail": "1 kidney-phenotype genotype(s), no neoplasia"
+      }
+     },
+     "proposed_experiment": "Test Meclofenamic Acid, Zileuton, Sulfasalazine and 8 more in the cell system that makes the gene [monocyte-derived macrophages polarised in tumour-conditioned medium, 67% of its RNA are in Macrophage]; read-outs: polarisation markers, phagocytosis, cytokine release and T-cell suppression. Then in patient-derived tumour slices, and compare its dose with the one used in its approved or trial indication.",
+     "drugs": "MECLOFENAMIC ACID; ZILEUTON; SULFASALAZINE; MECLOFENAMATE SODIUM; BALSALAZIDE; OLSALAZINE; MESALAMINE; ATRELEUTON; BALSALAZIDE DISODIUM; OLSALAZINE SODIUM; PF-4191834",
+     "drug_stage": "APPROVAL",
+     "literature_classified": {
+      "light": "amber",
+      "verdict": "functional studies in both directions (2 pathogenic, 1 protective) (outside ccRCC: pathogenic in mouse (PMID 39142719); outside ccRCC: pathogenic in cells (PMID 35033072); outside ccRCC: protective in mouse (PMID 41191312))",
+      "papers_about_gene": 8,
+      "functional": 4,
+      "pathogenic": 2,
+      "protective": 1,
+      "by_kind": {
+       "functional": 4,
+       "biomarker": 3,
+       "expression": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "36192773",
+        "pmcid": "PMC9528056",
+        "year": 2022,
+        "kind": "functional",
+        "direction": "unclear",
+        "system": "cells",
+        "quote": "The sensitivity of ccRCC to ferroptosis is also highly dependent on the composition of exogenous fatty acids and on 5-lipoxygenase (5-LOX), a leukotriene producing enzyme which produces lipid peroxides that have been implicated in other cancers but not in ccRCC.",
+        "summary": "ccRCC cell ferroptosis sensitivity depends on 5-LOX, shown by survival assays; the effect on tumour growth is not clearly directional."
+       },
+       {
+        "pmid": "15944770",
+        "pmcid": NaN,
+        "year": 2005,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "5-LOX inhibitors caused marked reduction of RCC cells in a concentration- and time-dependent manner.",
+        "summary": "5-LOX is induced in RCC tissue, and 5-LOX inhibitors reduced RCC cell growth and induced apoptosis."
+       },
+       {
+        "pmid": "29290980",
+        "pmcid": "PMC5739765",
+        "year": 2017,
+        "kind": "functional",
+        "direction": "protective",
+        "system": "cells",
+        "quote": "Inhibition of 5-LOX by gene silencing (siRNA) or a pharmacological inhibitor of 5-LOX (zileuton) markedly attenuated combined treatment-induced apoptosis.",
+        "summary": "In renal carcinoma cells, 5-LOX mediated cathepsin G inhibitor plus TRAIL apoptosis; blocking 5-LOX reduced cell death."
+       },
+       {
+        "pmid": "15067367",
+        "pmcid": NaN,
+        "year": 2004,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Thus, LOX inhibitor, especially 5-LOX inhibitor may become a new target in treatment of urological cancers.",
+        "summary": "5-LOX inhibitors suppressed proliferation and induced apoptosis in RCC, bladder and prostate cancer cell lines."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "ENPP3",
+     "list": "repurposing",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:d5aee88146ed",
+      "EV:repurposing_literature:d5aee88146ed"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "RCC",
+     "track": "tumor",
+     "rna_log2fc": 3.9,
+     "ccrcc_papers": 43,
+     "points": 12,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "green",
+       "detail": "protein increase in discovery (log2FC 1.54) and in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "purity-robust: log2FC 5.28 at 100 % tumour purity"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "95% of the gene's tumour single-cell RNA is in RCC (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "amber",
+       "detail": "drug stage PHASE_2 (AGS-16C3F); not tried in ccRCC"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "42 nTPM in small intestine"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "43 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Test Ags-16C3F in the cell system that makes the gene [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 95% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Then in patient-derived tumour slices, and compare its dose with the one used in its approved or trial indication.",
+     "drugs": "AGS-16C3F",
+     "drug_stage": "PHASE_2",
+     "literature_classified": {
+      "light": "green",
+      "verdict": "2 functional studies with a pathogenic role (outside ccRCC: pathogenic in mouse (PMID 38749434))",
+      "papers_about_gene": 6,
+      "functional": 4,
+      "pathogenic": 2,
+      "protective": 0,
+      "by_kind": {
+       "functional": 4,
+       "expression": 1,
+       "review": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "29382707",
+        "pmcid": NaN,
+        "year": 2018,
+        "kind": "functional",
+        "direction": "unclear",
+        "system": "mouse",
+        "quote": "Both molecules displayed similar antitumor activity in a mouse xenograft model.",
+        "summary": "Anti-ENPP3 ADC AGS-16C3F and a modified version had similar xenograft antitumour activity; the paper focuses on reducing target-independent ocular toxicity via macropinocytosis."
+       },
+       {
+        "pmid": "29848572",
+        "pmcid": "PMC6731023",
+        "year": 2018,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "other",
+        "quote": "AGS-16C3F was tolerated and had durable antitumor activity at 1.8 mg/kg every 3 weeks.",
+        "summary": "Phase I trials of anti-ENPP3 ADCs in metastatic RCC showed tolerability, durable partial responses at 1.8 mg/kg and dose-limiting keratopathy."
+       },
+       {
+        "pmid": "26589436",
+        "pmcid": NaN,
+        "year": 2016,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "mouse",
+        "quote": "AGS16F, an anti-ENPP3 antibody-mcMMAF conjugate, inhibited tumor growth in three different renal cell carcinoma (RCC) xenograft models.",
+        "summary": "ENPP3 is highly expressed in ccRCC, and an anti-ENPP3 ADC inhibited growth of RCC xenografts."
+       },
+       {
+        "pmid": "33289953",
+        "pmcid": "PMC7930403",
+        "year": 2021,
+        "kind": "functional",
+        "direction": "unclear",
+        "system": "other",
+        "quote": "The investigational compound, AGS-16C3F, did not meet the primary endpoint of this trial.",
+        "summary": "In a randomized phase II trial in previously treated mRCC, the anti-ENPP3 ADC AGS-16C3F had shorter progression-free survival than axitinib."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "VWF",
+     "list": "repurposing",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:542bd3ecd7ad",
+      "EV:repurposing_literature:542bd3ecd7ad"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "Endothelial",
+     "track": "stroma",
+     "rna_log2fc": 3.61,
+     "ccrcc_papers": 62,
+     "points": 12,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "green",
+       "detail": "protein increase in discovery (log2FC 1.28) and in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "purity-robust: log2FC 3.52 at 100 % tumour purity"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "98% of the gene's tumour single-cell RNA is in Endothelial (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "amber",
+       "detail": "germline MR tested without effect in plasma (scores 0)"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "drug stage APPROVAL (EGAPTIVON PEGOL; CAPLACIZUMAB; VON WILLEBRAND FACTOR HUMAN; VONICOG ALFA); not tried in ccRCC"
+      },
+      "safety": {
+       "light": "amber",
+       "detail": "132 nTPM in heart muscle"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "62 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Test Egaptivon Pegol, Caplacizumab, Von Willebrand Factor Human and 1 more in the cell system that makes the gene [primary endothelial cells (HUVEC and tumour-derived endothelium), 98% of its RNA are in Endothelial]; read-outs: tube formation, migration and sprouting with and without VEGF. Then in patient-derived tumour slices, and compare its dose with the one used in its approved or trial indication.",
+     "drugs": "EGAPTIVON PEGOL; CAPLACIZUMAB; VON WILLEBRAND FACTOR HUMAN; VONICOG ALFA",
+     "drug_stage": "APPROVAL",
+     "literature_classified": {
+      "light": "red",
+      "verdict": "1 functional study with a protective role: inhibition may harm (outside ccRCC: pathogenic in cells (PMID 37029109))",
+      "papers_about_gene": 5,
+      "functional": 1,
+      "pathogenic": 0,
+      "protective": 1,
+      "by_kind": {
+       "biomarker": 3,
+       "functional": 1,
+       "list_mention": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "22636800",
+        "pmcid": NaN,
+        "year": 2012,
+        "kind": "functional",
+        "direction": "protective",
+        "system": "cells",
+        "quote": "ADAM28 cleaves and inactivates proapoptotic VWF in carcinoma cells and enhances lung metastasis probably by promoting carcinoma cell survival within the blood vessels.",
+        "summary": "Exogenous VWF induces apoptosis in carcinoma cells including renal lines with low ADAM28; ADAM28 cleaves VWF and promotes metastasis, so VWF restrains tumour cell survival."
+       },
+       {
+        "pmid": "16540638",
+        "pmcid": NaN,
+        "year": 2006,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "human_blood",
+        "quote": "Expression of the VWF, DTR, CDH5, TIE, and IGFBP7 genes were found to discriminate between cancer patients and \"healthy\" donors with a receiver operating characteristic curve accuracy of 0.93.",
+        "summary": "VWF expression in circulating endothelial cells, with other genes, discriminated metastatic cancer patients (including renal) from healthy donors."
+       },
+       {
+        "pmid": "11156222",
+        "pmcid": NaN,
+        "year": 2000,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "human_blood",
+        "quote": "Serum VEGF, bFGF, VCAM-1 and vWF, plasma uPAsr and urinary bFGF levels were significantly higher in PD patients compared with StD patients before and/or after 1 cycle of treatment.",
+        "summary": "In RCC patients treated with razoxane, serum vWF was higher in those with progressive disease than stable disease, suggesting a surrogate marker of response."
+       },
+       {
+        "pmid": "30008862",
+        "pmcid": "PMC6036467",
+        "year": 2018,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "in_silico",
+        "quote": "These findings indicate that the DEGs may be key genes in ccRCC pathogenesis and five genes, including ENO2, CCND1, PLT1, PLG and VWF, may serve as potential prognostic biomarkers in ccRCC.",
+        "summary": "In TCGA ccRCC data, high VWF mRNA was associated with favourable survival, suggesting it as a potential prognostic biomarker."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "TLR3",
+     "list": "repurposing",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:06048910e4cd",
+      "EV:repurposing_literature:06048910e4cd"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "RCC",
+     "track": "tumor",
+     "rna_log2fc": 2.06,
+     "ccrcc_papers": 190,
+     "points": 12,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "green",
+       "detail": "protein increase in discovery (log2FC 1.21) and in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "purity-robust: log2FC 2.40 at 100 % tumour purity"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "51% of the gene's tumour single-cell RNA is in RCC (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "amber",
+       "detail": "germline MR tested without effect in plasma (scores 0)"
+      },
+      "druggable": {
+       "light": "amber",
+       "detail": "drug stage PHASE_3 (RINTATOLIMOD; BEVASIRANIB; BEVASIRANIB SODIUM); not tried in ccRCC"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "11 nTPM in small intestine"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "190 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Test Rintatolimod, Bevasiranib, Bevasiranib Sodium in the cell system that makes the gene [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 51% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Then in patient-derived tumour slices, and compare its dose with the one used in its approved or trial indication.",
+     "drugs": "RINTATOLIMOD; BEVASIRANIB; BEVASIRANIB SODIUM",
+     "drug_stage": "PHASE_3",
+     "literature_classified": {
+      "light": "grey",
+      "verdict": "no paper about the gene in ccRCC",
+      "papers_about_gene": 0,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {},
+      "key_papers": []
+     }
+    },
+    {
+     "gene": "TBXAS1",
+     "list": "repurposing",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:6cc20ff07702",
+      "EV:repurposing_literature:6cc20ff07702"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "Macrophage",
+     "track": "immune",
+     "rna_log2fc": 1.71,
+     "ccrcc_papers": 11,
+     "points": 12,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "green",
+       "detail": "protein increase in discovery (log2FC 1.15) and in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "amber",
+       "detail": "immune-cell gene: its rise is immune infiltration by design; judge it on the cell light"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "67% of the gene's tumour single-cell RNA is in Macrophage (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "drug stage APPROVAL (OZAGREL; PICOTAMIDE; TERBOGREL); not tried in ccRCC"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "23 nTPM in bone marrow"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "11 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Test Ozagrel, Picotamide, Terbogrel in the cell system that makes the gene [monocyte-derived macrophages polarised in tumour-conditioned medium, 67% of its RNA are in Macrophage]; read-outs: polarisation markers, phagocytosis, cytokine release and T-cell suppression. Then in patient-derived tumour slices, and compare its dose with the one used in its approved or trial indication.",
+     "drugs": "OZAGREL; PICOTAMIDE; TERBOGREL",
+     "drug_stage": "APPROVAL",
+     "literature_classified": {
+      "light": "amber",
+      "verdict": "only 1 expression (outside ccRCC: pathogenic in cells (PMID 14742249))",
+      "papers_about_gene": 1,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "expression": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "42214919",
+        "pmcid": NaN,
+        "year": 2026,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "in_silico",
+        "quote": "Using twelve machine learning algorithms, we identified four core genes (ITGB2, TBXAS1, LIPA, and CLEC7A), all upregulated in ccRCC.",
+        "summary": "TBXAS1 was selected as a BPA-associated core gene upregulated in ccRCC and expressed mainly in monocytes and macrophages in single-cell data."
+       },
+       {
+        "pmid": "14742249",
+        "pmcid": "PMC1602253",
+        "year": 2004,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Inhibition of TxS activity or blockade of TXA(2) function reduced PC-3 cell migration on fibronectin, while having minimal effects on cell cycle progression or survival.",
+        "summary": "In prostate cancer cells, inhibiting thromboxane synthase reduced migration and its overexpression increased motility; not a ccRCC study."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "CSF1R",
+     "list": "repurposing",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:9c1171d96d9a",
+      "EV:repurposing_literature:9c1171d96d9a"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "Macrophage",
+     "track": "immune",
+     "rna_log2fc": 1.42,
+     "ccrcc_papers": 259,
+     "points": 12,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "green",
+       "detail": "protein increase in discovery (log2FC 0.83) and in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "amber",
+       "detail": "immune-cell gene: its rise is immune infiltration by design; judge it on the cell light"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "90% of the gene's tumour single-cell RNA is in Macrophage (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "amber",
+       "detail": "germline MR tested without effect in plasma (scores 0)"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "drug stage APPROVAL (VATALANIB; AXATILIMAB; IMC-CS4; AMG-820; EDICOTINIB; PAZOPANIB HYDROCHLORIDE; PLX-7486; ARRY-382; PEXIDARTINIB HYDROCHLORIDE; QUIZARTINIB; PLX-5622; PEXIDARTINIB; SUNITINIB MALATE; SERALUTINIB; SUNITINIB; PAZOPANIB; CT-1578; LINIFANIB; CABIRALIZUMAB; EMACTUZUMAB; ENMD-2076); not tried in ccRCC"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "35 nTPM in small intestine"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "259 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Test Vatalanib, Axatilimab, Imc-Cs4 and 18 more in the cell system that makes the gene [monocyte-derived macrophages polarised in tumour-conditioned medium, 90% of its RNA are in Macrophage]; read-outs: polarisation markers, phagocytosis, cytokine release and T-cell suppression. Then in patient-derived tumour slices, and compare its dose with the one used in its approved or trial indication.",
+     "drugs": "VATALANIB; AXATILIMAB; IMC-CS4; AMG-820; EDICOTINIB; PAZOPANIB HYDROCHLORIDE; PLX-7486; ARRY-382; PEXIDARTINIB HYDROCHLORIDE; QUIZARTINIB; PLX-5622; PEXIDARTINIB; SUNITINIB MALATE; SERALUTINIB; SUNITINIB; PAZOPANIB; CT-1578; LINIFANIB; CABIRALIZUMAB; EMACTUZUMAB; ENMD-2076",
+     "drug_stage": "APPROVAL",
+     "literature_classified": {
+      "light": "green",
+      "verdict": "1 functional study with a pathogenic role (outside ccRCC: pathogenic in mouse (PMID 35387972); outside ccRCC: pathogenic in cells (PMID 22957741))",
+      "papers_about_gene": 5,
+      "functional": 2,
+      "pathogenic": 1,
+      "protective": 0,
+      "by_kind": {
+       "list_mention": 2,
+       "functional": 2,
+       "expression": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "21453387",
+        "pmcid": NaN,
+        "year": 2011,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Stat3 activation in cancer cells that was induced by coculture with macrophages was suppressed by downregulation of the M-CSF receptor (M-CSFR) in macrophages and by an inhibitor of M-CSFR.",
+        "summary": "In ccRCC cell-macrophage coculture, knocking down or inhibiting M-CSFR suppressed Stat3 activation in cancer cells, suggesting M-CSF/M-CSFR signalling promotes tumour cell activation."
+       },
+       {
+        "pmid": "34140403",
+        "pmcid": "PMC9236708",
+        "year": 2021,
+        "kind": "functional",
+        "direction": "unclear",
+        "system": "other",
+        "quote": "We conducted a phase I trial of CD40 agonist APX005M (sotigalimab) and CSF1R inhibitor cabiralizumab with or without nivolumab using a 3+3 dose-escalation design (NCT03502330).",
+        "summary": "Phase I trial of CSF1R inhibitor cabiralizumab with CD40 agonist in anti-PD-1-resistant melanoma, NSCLC and RCC; safe, with one partial response and mostly progression."
+       },
+       {
+        "pmid": "9845545",
+        "pmcid": NaN,
+        "year": 1998,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "cells",
+        "quote": "The inhibition of DC differentiation by RCC CM was preceeded by an induction of M-CSF receptor (M-CSFR; CD115) and a loss of granulocyte-macrophage colony-stimulating factor receptor (GM-CSFR; CD116) expression at the surface of CD34(+) cells, two phenomenon reversed by anti-IL-6/IL-6R and anti-M-CSF antibodies, respectively.",
+        "summary": "Conditioned medium from RCC cell lines induced M-CSF receptor on CD34+ progenitors while inhibiting dendritic cell differentiation, an effect reversed by anti-M-CSF antibodies."
+       },
+       {
+        "pmid": "35387972",
+        "pmcid": "PMC8987059",
+        "year": 2022,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "mouse",
+        "quote": "Here, we report a biocompatible alginate-based hydrogel loaded with Pexidartinib (PLX)-encapsulated nanoparticles that gradually release PLX at the tumor site to block colony-stimulating factor 1 receptors (CSF1R) for depleting TAMs.",
+        "summary": "Local CSF1R blockade with pexidartinib depleted TAMs and improved anti-PD-1 platelet therapy against post-surgery tumour recurrence in mice."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "TLR7",
+     "list": "repurposing",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:728fc21a6721",
+      "EV:repurposing_literature:728fc21a6721"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "Macrophage",
+     "track": "immune",
+     "rna_log2fc": 1.66,
+     "ccrcc_papers": 257,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 0.75); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "amber",
+       "detail": "immune-cell gene: its rise is immune infiltration by design; judge it on the cell light"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "88% of the gene's tumour single-cell RNA is in Macrophage (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "drug stage PHASE_4 (CPG-52852; HYDROXYCHLOROQUINE; BAZLITORAN; ENPATORAN; VESATOLIMOD; HYDROXYCHLOROQUINE SULFATE; RESIQUIMOD; AFIMETORAN; GSK-2245035; TELRATOLIMOD; AZD-8848); not tried in ccRCC"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "4 nTPM in lung"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "257 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "green",
+       "detail": "3 kidney-phenotype genotype(s), no neoplasia"
+      }
+     },
+     "proposed_experiment": "Test Cpg-52852, Hydroxychloroquine, Bazlitoran and 8 more in the cell system that makes the gene [monocyte-derived macrophages polarised in tumour-conditioned medium, 88% of its RNA are in Macrophage]; read-outs: polarisation markers, phagocytosis, cytokine release and T-cell suppression. Then in patient-derived tumour slices, and compare its dose with the one used in its approved or trial indication.",
+     "drugs": "CPG-52852; HYDROXYCHLOROQUINE; BAZLITORAN; ENPATORAN; VESATOLIMOD; HYDROXYCHLOROQUINE SULFATE; RESIQUIMOD; AFIMETORAN; GSK-2245035; TELRATOLIMOD; AZD-8848",
+     "drug_stage": "PHASE_4",
+     "literature_classified": {
+      "light": "red",
+      "verdict": "1 functional study with a protective role: inhibition may harm (outside ccRCC: pathogenic in mouse (PMID 23023703))",
+      "papers_about_gene": 1,
+      "functional": 1,
+      "pathogenic": 0,
+      "protective": 1,
+      "by_kind": {
+       "functional": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "29482062",
+        "pmcid": NaN,
+        "year": 2018,
+        "kind": "functional",
+        "direction": "protective",
+        "system": "mouse",
+        "quote": "This lead to expansion of antigen-specific CD8 T cells and enhanced CTL response, which resulted in significant prophylactic and therapeutic efficacy in melanoma, bladder and renal cell carcinoma tumor models.",
+        "summary": "Nanoparticles carrying TLR7/8 agonists boosted antitumour CTL responses and reduced tumour growth and metastasis in mouse models including renal cell carcinoma; TLR7 activation was beneficial."
+       },
+       {
+        "pmid": "23023703",
+        "pmcid": "PMC3484447",
+        "year": 2012,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "mouse",
+        "quote": "Moreover, blockade of TLR7 protected against carcinogenesis.",
+        "summary": "In mouse pancreatic cancer, TLR7 ligation accelerated tumour progression and its blockade or loss in inflammatory cells protected against neoplasia; not a kidney cancer study."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "CD2",
+     "list": "repurposing",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:dfd60c23c11d",
+      "EV:repurposing_literature:dfd60c23c11d"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "CD8_T",
+     "track": "immune",
+     "rna_log2fc": 2.08,
+     "ccrcc_papers": 49,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 1.02); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "amber",
+       "detail": "immune-cell gene: its rise is immune infiltration by design; judge it on the cell light"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "74% of the gene's tumour single-cell RNA is in CD8_T (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "drug stage APPROVAL (ALEFACEPT; SIPLIZUMAB); not tried in ccRCC"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "27 nTPM in small intestine"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "49 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Test Alefacept, Siplizumab in the cell system that makes the gene [CD8 T cells from tumour-infiltrating lymphocytes or blood, co-cultured with ccRCC cells, 74% of its RNA are in CD8_T]; read-outs: exhaustion markers, cytokine release and tumour-cell killing. Then in patient-derived tumour slices, and compare its dose with the one used in its approved or trial indication.",
+     "drugs": "ALEFACEPT; SIPLIZUMAB",
+     "drug_stage": "APPROVAL",
+     "literature_classified": {
+      "light": "red",
+      "verdict": "1 functional study with a protective role: inhibition may harm",
+      "papers_about_gene": 7,
+      "functional": 1,
+      "pathogenic": 0,
+      "protective": 1,
+      "by_kind": {
+       "expression": 3,
+       "list_mention": 3,
+       "functional": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "9650549",
+        "pmcid": NaN,
+        "year": 1998,
+        "kind": "functional",
+        "direction": "protective",
+        "system": "cells",
+        "quote": "A coregulatory role for CD2, CD3 and CD11a/CD18 molecules in scFv/gamma-mediated cytolysis was demonstrated using monoclonal antibody (MAb)-induced inhibition of scFv/gamma-mediated cytolysis.",
+        "summary": "Blocking CD2 with antibody reduced chimeric-receptor T-cell lysis of renal cell carcinoma cells, so CD2 supports antitumour T-cell killing."
+       },
+       {
+        "pmid": "1501443",
+        "pmcid": NaN,
+        "year": 1992,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "Next in frequency were T lymphocytes (CD2+, CD3+, TCR alpha beta +).",
+        "summary": "CD2-positive T lymphocytes were found among tumour-infiltrating cells in carcinomas, including kidney; CD2 is used as a T cell marker."
+       },
+       {
+        "pmid": "9472805",
+        "pmcid": NaN,
+        "year": 1998,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "In contrast, HRMCs were not recognized by mAbs to CD2, CD3, CD4, CD11b, CD14, CD15, CD16, CDw17, CD19, or CD23.",
+        "summary": "Mast cells isolated from renal tumour tissue did not express CD2 on their surface."
+       },
+       {
+        "pmid": "12074819",
+        "pmcid": NaN,
+        "year": 2002,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "human_blood",
+        "quote": "T-cell and activation markers were decreased.",
+        "summary": "CD2 was measured among T-cell markers in blood of RCC patients after nephrectomy; T-cell markers fell postoperatively, less so after IL-2 pretreatment."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "CD86",
+     "list": "repurposing",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:bb02c3a846a0",
+      "EV:repurposing_literature:bb02c3a846a0"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "Macrophage",
+     "track": "immune",
+     "rna_log2fc": 2.01,
+     "ccrcc_papers": 224,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 0.72); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "amber",
+       "detail": "immune-cell gene: its rise is immune infiltration by design; judge it on the cell light"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "73% of the gene's tumour single-cell RNA is in Macrophage (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "amber",
+       "detail": "germline MR tested without effect in immune_cell, plasma (scores 0)"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "drug stage PHASE_4 (BELATACEPT; ABATACEPT); not tried in ccRCC"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "18 nTPM in lung"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "224 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Test Belatacept, Abatacept in the cell system that makes the gene [monocyte-derived macrophages polarised in tumour-conditioned medium, 73% of its RNA are in Macrophage]; read-outs: polarisation markers, phagocytosis, cytokine release and T-cell suppression. Then in patient-derived tumour slices, and compare its dose with the one used in its approved or trial indication.",
+     "drugs": "BELATACEPT; ABATACEPT",
+     "drug_stage": "PHASE_4",
+     "literature_classified": {
+      "light": "amber",
+      "verdict": "only 2 expression, 1 list mention",
+      "papers_about_gene": 3,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "expression": 2,
+       "list_mention": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "19277038",
+        "pmcid": "PMC2670006",
+        "year": 2009,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "cells",
+        "quote": "Dendritic cells matured under the influence of VEGF expressed less human leukocyte antigen-DR (HLA-DR) and CD86, and this effect was restored by bevacizumab and sorafenib.",
+        "summary": "VEGF lowered CD86 on monocyte-derived dendritic cells, and bevacizumab and sorafenib restored it in vitro."
+       },
+       {
+        "pmid": "11970975",
+        "pmcid": NaN,
+        "year": 2002,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "cells",
+        "quote": "These opposite effects were correlated to different effects of the TDSN on the expression levels of CD86 and HLA-DR on the DC from the different precursor origins.",
+        "summary": "Tumour-derived supernatants, including from renal carcinoma, changed CD86 expression on dendritic cells differently depending on their precursor origin."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "LCK",
+     "list": "repurposing",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:e3e63f75b4ce",
+      "EV:repurposing_literature:e3e63f75b4ce"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "CD8_T",
+     "track": "immune",
+     "rna_log2fc": 1.65,
+     "ccrcc_papers": 64,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 0.62); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "amber",
+       "detail": "immune-cell gene: its rise is immune infiltration by design; judge it on the cell light"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "70% of the gene's tumour single-cell RNA is in CD8_T (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "grey",
+       "detail": "no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "drug stage APPROVAL (JNJ-26483327; XL-228; ILORASERTIB; PAZOPANIB; ENMD-981693; PAZOPANIB HYDROCHLORIDE; TG100-801); not tried in ccRCC"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "19 nTPM in small intestine"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "64 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Test Jnj-26483327, Xl-228, Ilorasertib and 4 more in the cell system that makes the gene [CD8 T cells from tumour-infiltrating lymphocytes or blood, co-cultured with ccRCC cells, 70% of its RNA are in CD8_T]; read-outs: exhaustion markers, cytokine release and tumour-cell killing. Then in patient-derived tumour slices, and compare its dose with the one used in its approved or trial indication.",
+     "drugs": "JNJ-26483327; XL-228; ILORASERTIB; PAZOPANIB; ENMD-981693; PAZOPANIB HYDROCHLORIDE; TG100-801",
+     "drug_stage": "APPROVAL",
+     "literature_classified": {
+      "light": "amber",
+      "verdict": "only 3 expression, 2 list mention, 1 biomarker, 1 functional (outside ccRCC: protective in mouse (PMID 35638332))",
+      "papers_about_gene": 7,
+      "functional": 1,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "expression": 3,
+       "list_mention": 2,
+       "biomarker": 1,
+       "functional": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "18337760",
+        "pmcid": NaN,
+        "year": 2008,
+        "kind": "functional",
+        "direction": "unclear",
+        "system": "cells",
+        "quote": "These findings suggest that sorafenib may cause the loss of T-cell immune response by inducing apoptosis and targeting LCK.",
+        "summary": "Sorafenib inhibited LCK phosphorylation and activation of human T cells in vitro, suggesting an immunosuppressive off-target effect."
+       },
+       {
+        "pmid": "27335052",
+        "pmcid": "PMC5241901",
+        "year": 2016,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "in_silico",
+        "quote": "High expression of T-cell and B-cell signatures predicted improved overall survival across many tumor types including breast, lung, and melanoma (breast CD8_T_Cells hazard ratio [HR] = 0.36, 95% confidence interval [CI] = 0.16 to 0.81, P = .01; lung adenocarcinoma B_Cell_60gene HR = 0.71, 95% CI = 0.58 to 0.87, P = 7.80E-04; melanoma LCK HR = 0.86, 95% CI = 0.79 to 0.94, P = 6.75E-04).",
+        "summary": "In TCGA pan-tumour analysis, higher LCK expression predicted better survival in melanoma; no ccRCC-specific LCK result."
+       },
+       {
+        "pmid": "9300731",
+        "pmcid": NaN,
+        "year": 1997,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "cells",
+        "quote": "Jak3 was most sensitive to suppression by RCC-S; however, reduction in expression of p56(lck), p59(fyn), and ZAP-70 was observed in some experiments.",
+        "summary": "Soluble products from renal cell carcinoma explants reduced p56lck expression in some T-cell experiments, secondary to Jak3 suppression."
+       },
+       {
+        "pmid": "22814579",
+        "pmcid": "PMC3426751",
+        "year": 2012,
+        "kind": "expression",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "All members were more highly expressed in T2 disease, and furthermore expression levels between T2 and T3 disease showed a significant decrease for Lck, Lyn, Fyn, Blk and Yes (P=0.032).",
+        "summary": "Lck mRNA is expressed in clear cell renal cancer and falls between T2 and T3 disease; Lck was not itself linked to survival."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "OSMR",
+     "list": "repurposing",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:9dbbfc64540a",
+      "EV:repurposing_literature:9dbbfc64540a"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "RCC",
+     "track": "tumor",
+     "rna_log2fc": 1.65,
+     "ccrcc_papers": 14,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 1.07); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "green",
+       "detail": "purity-robust: log2FC 2.27 at 100 % tumour purity"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "78% of the gene's tumour single-cell RNA is in RCC (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "amber",
+       "detail": "germline MR tested without effect in immune_cell, plasma (scores 0)"
+      },
+      "druggable": {
+       "light": "amber",
+       "detail": "drug stage PHASE_2 (VIXARELIMAB); not tried in ccRCC"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "44 nTPM in lung"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "14 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Test Vixarelimab in the cell system that makes the gene [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 78% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Then in patient-derived tumour slices, and compare its dose with the one used in its approved or trial indication.",
+     "drugs": "VIXARELIMAB",
+     "drug_stage": "PHASE_2",
+     "literature_classified": {
+      "light": "grey",
+      "verdict": "no paper about the gene in ccRCC (outside ccRCC: pathogenic in cells (PMID 20554759); outside ccRCC: pathogenic in cells (PMID 36819551))",
+      "papers_about_gene": 0,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {},
+      "key_papers": [
+       {
+        "pmid": "20554759",
+        "pmcid": "PMC2912364",
+        "year": 2010,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Moreover, these receptor combinations induced transcription of the STAT3 target genes c-myc and Pim-1 and factor-independent growth of stably transduced Ba/F3-gp130 cells.",
+        "summary": "Forced heterodimerisation of OSMR with gp130 or GPL drives constitutive STAT3/ERK signalling and cytokine-independent growth of Ba/F3 cells."
+       },
+       {
+        "pmid": "36819551",
+        "pmcid": "PMC9929762",
+        "year": 2023,
+        "kind": "functional",
+        "direction": "pathogenic",
+        "system": "cells",
+        "quote": "Interference of OSMR inhibited proliferation and migration and promoted apoptosis of GBM cells.",
+        "summary": "OSMR knockdown reduced proliferation and migration and increased apoptosis in glioblastoma cells; OSMR is also in a 4-gene prognostic model."
+       }
+      ]
+     }
+    },
+    {
+     "gene": "CD3E",
+     "list": "repurposing",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:0e3bee685a89",
+      "EV:repurposing_literature:0e3bee685a89"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "CD8_T",
+     "track": "immune",
+     "rna_log2fc": 1.43,
+     "ccrcc_papers": 22,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 0.87); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "amber",
+       "detail": "immune-cell gene: its rise is immune infiltration by design; judge it on the cell light"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "76% of the gene's tumour single-cell RNA is in CD8_T (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "amber",
+       "detail": "germline MR tested without effect in immune_cell (scores 0)"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "drug stage APPROVAL (OTELIXIZUMAB; ERTUMAXOMAB; BLINATUMOMAB; TEPLIZUMAB; TARLATAMAB; FLOTETUZUMAB; TALQUETAMAB; EPCORITAMAB; FORALUMAB; MEDI-565; ODRONEXTAMAB; MOSUNETUZUMAB; FBT-A05; RESIMMUNE; SOLITOMAB; GLOFITAMAB; TECLISTAMAB; MUROMONAB-CD3; ELRANATAMAB; VISILIZUMAB); not tried in ccRCC"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "37 nTPM in small intestine"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "22 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Test Otelixizumab, Ertumaxomab, Blinatumomab and 17 more in the cell system that makes the gene [CD8 T cells from tumour-infiltrating lymphocytes or blood, co-cultured with ccRCC cells, 76% of its RNA are in CD8_T]; read-outs: exhaustion markers, cytokine release and tumour-cell killing. Then in patient-derived tumour slices, and compare its dose with the one used in its approved or trial indication.",
+     "drugs": "OTELIXIZUMAB; ERTUMAXOMAB; BLINATUMOMAB; TEPLIZUMAB; TARLATAMAB; FLOTETUZUMAB; TALQUETAMAB; EPCORITAMAB; FORALUMAB; MEDI-565; ODRONEXTAMAB; MOSUNETUZUMAB; FBT-A05; RESIMMUNE; SOLITOMAB; GLOFITAMAB; TECLISTAMAB; MUROMONAB-CD3; ELRANATAMAB; VISILIZUMAB",
+     "drug_stage": "APPROVAL",
+     "literature_classified": {
+      "light": "grey",
+      "verdict": "only named in lists or reviews (2 papers): nothing specific",
+      "papers_about_gene": 2,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "list_mention": 2
+      },
+      "key_papers": []
+     }
+    },
+    {
+     "gene": "CD3G",
+     "list": "repurposing",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:discovery:4710238ccf20",
+      "EV:repurposing_literature:4710238ccf20"
+     ],
+     "direction": "inhibit (rises in the tumour)",
+     "stability": "in the top 10 in 6 of 6 scorings",
+     "cell_family": "CD8_T",
+     "track": "immune",
+     "rna_log2fc": 1.16,
+     "ccrcc_papers": 18,
+     "points": 11,
+     "lights": {
+      "reproducible": {
+       "light": "green",
+       "detail": "significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it"
+      },
+      "protein": {
+       "light": "amber",
+       "detail": "protein increase in discovery (log2FC 0.97); not measured in the confirmatory cohort"
+      },
+      "tissue": {
+       "light": "amber",
+       "detail": "immune-cell gene: its rise is immune infiltration by design; judge it on the cell light"
+      },
+      "cell": {
+       "light": "green",
+       "detail": "77% of the gene's tumour single-cell RNA is in CD8_T (Li 2022); the same group dominates in Zhang 2021"
+      },
+      "genetics": {
+       "light": "amber",
+       "detail": "germline MR tested without effect in immune_cell (scores 0)"
+      },
+      "druggable": {
+       "light": "green",
+       "detail": "drug stage APPROVAL (ELRANATAMAB; TALQUETAMAB; GLOFITAMAB; FLOTETUZUMAB; BLINATUMOMAB; TECLISTAMAB; ODRONEXTAMAB; MOSUNETUZUMAB; MUROMONAB-CD3; TARLATAMAB; FORALUMAB; SOLITOMAB; FBT-A05; EPCORITAMAB); not tried in ccRCC"
+      },
+      "safety": {
+       "light": "green",
+       "detail": "4 nTPM in small intestine"
+      },
+      "literature": {
+       "light": "amber",
+       "detail": "18 ccRCC papers, no validated relation"
+      },
+      "mouse": {
+       "light": "grey",
+       "detail": "no kidney phenotype in single-gene mouse models"
+      }
+     },
+     "proposed_experiment": "Test Elranatamab, Talquetamab, Glofitamab and 11 more in the cell system that makes the gene [CD8 T cells from tumour-infiltrating lymphocytes or blood, co-cultured with ccRCC cells, 77% of its RNA are in CD8_T]; read-outs: exhaustion markers, cytokine release and tumour-cell killing. Then in patient-derived tumour slices, and compare its dose with the one used in its approved or trial indication.",
+     "drugs": "ELRANATAMAB; TALQUETAMAB; GLOFITAMAB; FLOTETUZUMAB; BLINATUMOMAB; TECLISTAMAB; ODRONEXTAMAB; MOSUNETUZUMAB; MUROMONAB-CD3; TARLATAMAB; FORALUMAB; SOLITOMAB; FBT-A05; EPCORITAMAB",
+     "drug_stage": "APPROVAL",
+     "literature_classified": {
+      "light": "amber",
+      "verdict": "only 2 biomarker, 1 list mention",
+      "papers_about_gene": 3,
+      "functional": 0,
+      "pathogenic": 0,
+      "protective": 0,
+      "by_kind": {
+       "biomarker": 2,
+       "list_mention": 1
+      },
+      "key_papers": [
+       {
+        "pmid": "38396726",
+        "pmcid": "PMC10889097",
+        "year": 2024,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "human_tissue",
+        "quote": "Supervised analysis of the gene expression profile (GEP) revealed that responder patients had significantly higher levels of expression of CXCL11, NT5E, KLRK1, CD3G, GZMA, IDO1, LCK, CXCL9, GNLY, ITGAL, HLA-DRB1, CXCR6, IFNG, CD8A, ITK, B2M, HLA-B, and HLA-A than did non-responder patients.",
+        "summary": "Higher CD3G expression was among 24 genes associated with response to nivolumab in lung cancer biopsies; validation included some renal cell carcinoma patients."
+       },
+       {
+        "pmid": "39465721",
+        "pmcid": "PMC11460915",
+        "year": 2024,
+        "kind": "biomarker",
+        "direction": "neutral",
+        "system": "in_silico",
+        "quote": "In the risk scoring model, a coefficient value > 0 ( SIRPG , PTPN7 , APOBEC3G , FASLG and TIGIT ) indicated a negative correlation with prognosis, while < 0 value ( EOMES and CD3G ) indicated positive correlation.",
+        "summary": "CD3G is one of seven genes in a CD8+ T-cell prognostic model for RCC from TCGA, where higher CD3G was associated with better prognosis."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "genetic",
+   "title": "Genetics first",
+   "pool": [
+    {
+     "gene": "TYMP",
+     "list": "genetic",
+     "group": "A",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:germline_etiology_mr:c70b7d7462b9"
+     ],
+     "direction": "a higher level lowers ccRCC risk",
+     "layer": "plasma",
+     "odds_ratio_per_sd": 0.415,
+     "q": 4.666370408029304e-05,
+     "colocalises": true,
+     "tumour_replicated_increase": true,
+     "genomic_window": "chr22:50.53-50.53 Mb",
+     "fragile_to_heterogeneity_q": 0.15878589482333041,
+     "note": "germline evidence about the cause of the tumour, not about the target in an established tumour: no experiment is proposed"
+    },
+    {
+     "gene": "PMF1",
+     "list": "genetic",
+     "group": "B",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:germline_etiology_mr:ba3458c2b135"
+     ],
+     "direction": "splicing estimate: direction not interpretable",
+     "layer": "kidney tissue tuqtl",
+     "odds_ratio_per_sd": 1.121,
+     "q": 4.285139980437894e-16,
+     "colocalises": true,
+     "tumour_replicated_increase": false,
+     "genomic_window": "chr1:156.24-156.24 Mb",
+     "fragile_to_heterogeneity_q": null,
+     "note": "germline evidence about the cause of the tumour, not about the target in an established tumour: no experiment is proposed"
+    },
+    {
+     "gene": "IRF5",
+     "list": "genetic",
+     "group": "B",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:germline_etiology_mr:7d530f9a224c"
+     ],
+     "direction": "splicing estimate: direction not interpretable",
+     "layer": "kidney tissue sqtl",
+     "odds_ratio_per_sd": 0.89,
+     "q": 3.995530099496172e-09,
+     "colocalises": true,
+     "tumour_replicated_increase": false,
+     "genomic_window": "chr7:128.94-128.94 Mb",
+     "fragile_to_heterogeneity_q": null,
+     "note": "germline evidence about the cause of the tumour, not about the target in an established tumour: no experiment is proposed"
+    },
+    {
+     "gene": "FANCD2OS",
+     "list": "genetic",
+     "group": "B",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:germline_etiology_mr:754cac1a72d4"
+     ],
+     "direction": "a higher level lowers ccRCC risk",
+     "layer": "immune cell",
+     "odds_ratio_per_sd": 0.811,
+     "q": 9.01560090536794e-08,
+     "colocalises": true,
+     "tumour_replicated_increase": false,
+     "genomic_window": "chr3:9.96-10.12 Mb",
+     "fragile_to_heterogeneity_q": null,
+     "note": "germline evidence about the cause of the tumour, not about the target in an established tumour: no experiment is proposed"
+    },
+    {
+     "gene": "LIMS2",
+     "list": "genetic",
+     "group": "B",
+     "from_group_b": false,
+     "evidence_ids": [
+      "EV:germline_etiology_mr:aa4a1965504c"
+     ],
+     "direction": "a higher level raises ccRCC risk",
+     "layer": "immune cell",
+     "odds_ratio_per_sd": 1.341,
+     "q": 2.6803483568351516e-07,
+     "colocalises": true,
+     "tumour_replicated_increase": false,
+     "genomic_window": "chr2:127.62-127.65 Mb",
+     "fragile_to_heterogeneity_q": null,
+     "note": "germline evidence about the cause of the tumour, not about the target in an established tumour: no experiment is proposed"
+    }
+   ]
+  }
+ ]
+}

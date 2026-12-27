@@ -66,9 +66,10 @@ def run_copy(tmp_path, monkeypatch):
     monkeypatch.setattr(X, "BASE", tmp_path / "data" / "expert_review")
     P = decision.pool()
     nar = json.loads((tmp_path / "runs" / RUN / "narrative.json").read_text(encoding="utf-8"))
+    # each card carries the wording of one of the seeded errors (the seeds are written from the cards of the first real decision, run 2026-12-26_v2decision1)
+    cards = [(k, r) for k, rows in P.items() for r in rows[:5]]
     nar["targets"] = [{"gene": r["gene"], "list": k, "category": "target", "evidence_ids": r["evidence_ids"],
-                       "rationale": f"{r['gene']} {'a higher level lowers ccRCC risk' if k == 'genetic' else 'rises in the tumour'}. "
-                                    f"Direction: inhibit, as a hypothesis to test."} for k, rows in P.items() for r in rows[:5]]
+                       "rationale": f"{r['gene']}: {X.SEEDS[i % len(X.SEEDS)][2]}. Direction: inhibit, as a hypothesis to test."} for i, (k, r) in enumerate(cards)]
     (tmp_path / "runs" / RUN / "narrative.json").write_text(json.dumps(nar), encoding="utf-8")
     return tmp_path
 
