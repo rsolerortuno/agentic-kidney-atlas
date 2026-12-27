@@ -89,6 +89,13 @@ def test_a_blinded_run_is_unblinded_with_the_map_and_its_statements_are_checked(
     assert [t["gene"] for t in normal["findings"]["targets"]] == ["AAA", "CCC"]
 
 
+def test_the_replies_are_split_into_the_atlas_tools_and_the_files_the_model_wrote_itself():
+    rep = {"by_tool": {"Read": {"replies": 5, "exposed": 3}, "mcp__kg-mcp__gene_scores": {"replies": 7, "exposed": 0}, "Bash": {"replies": 1, "exposed": 0},
+                       "mcp__cell-mcp__celltype_expression": {"replies": 2, "exposed": 1}}}
+    assert S.channels(rep) == {"atlas_tools": {"replies": 9, "exposed": 1}, "own_files_and_shell": {"replies": 6, "exposed": 3}}
+    assert S.channels(None) is None
+
+
 def test_a_run_without_findings_is_reported_and_not_measured(tmp_path):
     (tmp_path / "runs" / "r").mkdir(parents=True)
     loaded = S.load_run(tmp_path / "runs" / "r")
@@ -125,4 +132,5 @@ def test_the_script_on_synthetic_runs_reports_the_pairs_the_exposure_and_the_pos
     assert res["pairs"]["blinded_vs_normal"]["n"] == 4 and res["pairs"]["within_blinded"]["n"] == 1
     assert res["exposure"]["blinded"]["tool_replies"] == 2 and res["exposure"]["blinded"]["exposed_replies"] == 1      # the run that was made to leak
     assert res["exposure"]["normal_positive_control"]["exposed_replies"] == 2                                          # a normal run audited with the map is fully exposed
+    assert res["exposure"]["blinded"]["by_channel"] == {"atlas_tools": {"replies": 2, "exposed": 1}, "own_files_and_shell": {"replies": 0, "exposed": 0}}
     assert ("v1_reference" in res) == (S.PACKAGE == "ucatlas")

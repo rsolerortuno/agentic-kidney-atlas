@@ -54,6 +54,20 @@ def summarize(values: list[float]) -> dict:
     return {"n": len(values), "mean": round(sum(values) / len(values), 4), "range": [min(values), max(values)], "values": values} if values else {"n": 0}
 
 
+def channels(rep: dict | None) -> dict | None:
+    """The replies of an exposure audit split by where they come from: the tools of the atlas (the data channel that the masking protects) and the file and shell tools
+    (the findings files that the model wrote and reads back, where a flagged word is the model's own text). Added to the report after the first pair of colitis runs was audited,
+    from the by_tool counts that the audit already gives; the count over all replies stays the measure of the pre-registration."""
+    if not rep:
+        return None
+    out = {"atlas_tools": {"replies": 0, "exposed": 0}, "own_files_and_shell": {"replies": 0, "exposed": 0}}
+    for tool, v in rep["by_tool"].items():
+        ch = out["atlas_tools" if tool.startswith("mcp__") else "own_files_and_shell"]
+        ch["replies"] += v["replies"]
+        ch["exposed"] += v["exposed"]
+    return out
+
+
 def real_context() -> dict:
     """The clinical gold, the top-500 set and the metric function of the repository (the arms scripts)."""
     name = "arms_k20_agents_ccrcc" if PACKAGE == "ccrcc" else "arms_k20_agents"
@@ -198,6 +212,8 @@ def main(argv: list[str] | None = None) -> int:
     for cond, names in (("blinded", a.blind), ("normal_positive_control", a.normal)):
         files = [f for n in names for f in sorted((ROOT / "runs" / n / "transcripts").glob("*.jsonl"))]
         exp[cond] = audit.audit(blinder, files) if files else None
+        if exp[cond]:
+            exp[cond]["by_channel"] = channels(exp[cond])
     res["exposure"] = exp
     if a.auditor:
         claude = _load("run_b18v2_blinding").find_claude()
@@ -213,6 +229,7 @@ def main(argv: list[str] | None = None) -> int:
     a.out.write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({"pairs": {k: {x: v[x] for x in ("n", "mean") if x in v} for k, v in res["pairs"].items() if isinstance(v, dict)},
                       "exposed_replies_blinded": (exp["blinded"] or {}).get("exposed_replies"), "tool_replies_blinded": (exp["blinded"] or {}).get("tool_replies"),
+                      "exposed_replies_blinded_by_channel": (exp["blinded"] or {}).get("by_channel"),
                       "positive_control_exposed": (exp["normal_positive_control"] or {}).get("exposed_replies"), "total_cost_usd": res["total_cost_usd"]}))
     return 0
 
