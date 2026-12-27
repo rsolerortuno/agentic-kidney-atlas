@@ -1,0 +1,137 @@
+{"agent": "agente-omico",
+ "findings": [
+  {"gene": "CA9", "role": "target_and_biomarker", "key": true,
+   "statement": "CA9 is tumour-up at RNA [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=6.312] and protein [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.269], its protein change is [gene=CA9; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; protein_lfc_at_purity1=2.447] at purity 1, and the paired change replicates in TCGA-KIRC [gene=CA9; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=9.712]. Copy-number loss at 9p occurs in [gene=CA9; type=omics_cnv; source=DATASET:CPTAC-CCRCC-CNV; arm=9p; loss_freq=0.145] of tumours, and in TCGA-KIRC there is no overall-survival association (association not established). In the vital-organ proteome CA9 is enriched in stomach [gene=CA9; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=5.19], a safety flag. The only PRISM compound annotated to it, para-toluenesulfonamide, is not selective for ccRCC lines [gene=CA9; type=prism_response; source=DATASET:PRISM-20Q2; selectivity=0.333] (padj [gene=CA9; type=prism_response; source=DATASET:PRISM-20Q2; padj=0.146]), and the drug girentuximab has a maximum clinical stage of PHASE_3 in the Open Targets record.",
+   "evidence_ids": ["EV:omics_de:b269736afdb0", "EV:omics_de:5afe18b4024b", "EV:purity:225a767ebcb5", "EV:tcga_de:225a767ebcb5", "EV:tcga_survival:225a767ebcb5", "EV:omics_cnv:225a767ebcb5", "EV:normal_proteome:225a767ebcb5", "EV:prism_response:225a767ebcb5", "EV:open_targets_drug:646a0aec5b64"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:b269736afdb0", "field": ["log2fc"], "display": "6.312", "unit": "native"},
+    {"evidence_id": "EV:omics_de:5afe18b4024b", "field": ["log2fc"], "display": "2.269", "unit": "native"},
+    {"evidence_id": "EV:purity:225a767ebcb5", "field": ["protein_lfc_at_purity1"], "display": "2.447", "unit": "native"},
+    {"evidence_id": "EV:tcga_de:225a767ebcb5", "field": ["log2fc"], "display": "9.712", "unit": "native"},
+    {"evidence_id": "EV:omics_cnv:225a767ebcb5", "field": ["loss_freq"], "display": "0.145", "unit": "native"},
+    {"evidence_id": "EV:normal_proteome:225a767ebcb5", "field": ["vital_protein_ts_max"], "display": "5.19", "unit": "native"},
+    {"evidence_id": "EV:prism_response:225a767ebcb5", "field": ["selectivity"], "display": "0.333", "unit": "native"},
+    {"evidence_id": "EV:prism_response:225a767ebcb5", "field": ["padj"], "display": "0.146", "unit": "native"}
+   ]},
+  {"gene": "SLC16A3", "role": "target", "key": false,
+   "statement": "SLC16A3 is tumour-up at protein level [gene=SLC16A3; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.279], the change is [gene=SLC16A3; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; protein_lfc_at_purity1=2.54] at purity 1 with no purity correlation, so it looks like a tumour-cell rather than infiltration signal; it replicates in TCGA-KIRC [gene=SLC16A3; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=3.291], but its survival association is not significant (padj [gene=SLC16A3; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; padj=0.0887]). Its vital-organ protein is not enriched, so the normal-tissue safety signal is weak.",
+   "evidence_ids": ["EV:omics_de:d93a2cc11342", "EV:purity:11298113327b", "EV:tcga_de:11298113327b", "EV:tcga_survival:11298113327b", "EV:normal_proteome:11298113327b"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:d93a2cc11342", "field": ["log2fc"], "display": "2.279", "unit": "native"},
+    {"evidence_id": "EV:purity:11298113327b", "field": ["protein_lfc_at_purity1"], "display": "2.54", "unit": "native"},
+    {"evidence_id": "EV:tcga_de:11298113327b", "field": ["log2fc"], "display": "3.291", "unit": "native"},
+    {"evidence_id": "EV:tcga_survival:11298113327b", "field": ["padj"], "display": "0.0887", "unit": "native"}
+   ]},
+  {"gene": "CD70", "role": "target", "key": false,
+   "statement": "CD70 is tumour-up at protein level [gene=CD70; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.421], the change is [gene=CD70; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; protein_lfc_at_purity1=2.161] at purity 1, and it replicates in TCGA-KIRC [gene=CD70; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=7.09]; in the normal proteome it is detected in [gene=CD70; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_tissues_detected=6] vital organs. The Open Targets record lists drugs against it, vorsetuzumab mafodotin (max stage PHASE_1) and cusatuzumab (max stage PHASE_2).",
+   "evidence_ids": ["EV:omics_de:8a1dc0572ead", "EV:purity:908e84663f6a", "EV:tcga_de:908e84663f6a", "EV:normal_proteome:908e84663f6a", "EV:open_targets_drug:289429f80a55", "EV:open_targets_drug:0a02c566ec75"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:8a1dc0572ead", "field": ["log2fc"], "display": "2.421", "unit": "native"},
+    {"evidence_id": "EV:purity:908e84663f6a", "field": ["protein_lfc_at_purity1"], "display": "2.161", "unit": "native"},
+    {"evidence_id": "EV:tcga_de:908e84663f6a", "field": ["log2fc"], "display": "7.09", "unit": "native"},
+    {"evidence_id": "EV:normal_proteome:908e84663f6a", "field": ["vital_tissues_detected"], "display": "6", "unit": "native"}
+   ]},
+  {"gene": "ENPP3", "role": "target", "key": false,
+   "statement": "ENPP3 is tumour-up at protein level [gene=ENPP3; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=1.544] and replicates in TCGA-KIRC [gene=ENPP3; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=5.557]; it is detected in [gene=ENPP3; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_tissues_detected=5] vital organs in the normal proteome. The Open Targets record lists the drug AGS-16C3F with maximum clinical stage PHASE_2.",
+   "evidence_ids": ["EV:omics_de:fad29d44ef95", "EV:tcga_de:d5aee88146ed", "EV:normal_proteome:d5aee88146ed", "EV:open_targets_drug:49872cd86a77"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:fad29d44ef95", "field": ["log2fc"], "display": "1.544", "unit": "native"},
+    {"evidence_id": "EV:tcga_de:d5aee88146ed", "field": ["log2fc"], "display": "5.557", "unit": "native"},
+    {"evidence_id": "EV:normal_proteome:d5aee88146ed", "field": ["vital_tissues_detected"], "display": "5", "unit": "native"}
+   ]},
+  {"gene": "HK2", "role": "target", "key": true,
+   "statement": "HK2 is tumour-up at protein level [gene=HK2; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.106], but its only annotated PRISM compound, 3-bromopyruvate (a hexokinase inhibitor), does not kill ccRCC lines more than other lines [gene=HK2; type=prism_response; source=DATASET:PRISM-20Q2; selectivity=-0.032] (padj [gene=HK2; type=prism_response; source=DATASET:PRISM-20Q2; padj=0.862]); in this cell-line screen HK2 is therefore not a selective metabolic target.",
+   "evidence_ids": ["EV:omics_de:839dae331bb6", "EV:prism_response:c5d66c7fafe1"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:839dae331bb6", "field": ["log2fc"], "display": "2.106", "unit": "native"},
+    {"evidence_id": "EV:prism_response:c5d66c7fafe1", "field": ["selectivity"], "display": "-0.032", "unit": "native"},
+    {"evidence_id": "EV:prism_response:c5d66c7fafe1", "field": ["padj"], "display": "0.862", "unit": "native"}
+   ]},
+  {"gene": "PFKP", "role": "target", "key": false,
+   "statement": "PFKP is strongly tumour-up at protein level [gene=PFKP; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.863] in the CPTAC proteome, but this analysis holds no PRISM compound, TCGA-KIRC or survival record for it, so it remains a hypothesis that needs replication.",
+   "evidence_ids": ["EV:omics_de:a3054c62a87e"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:a3054c62a87e", "field": ["log2fc"], "display": "2.863", "unit": "native"}
+   ]},
+  {"gene": "NNMT", "role": "biomarker", "key": true,
+   "statement": "NNMT is tumour-up at protein level [gene=NNMT; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.709], replicates in TCGA-KIRC [gene=NNMT; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=4.685], and higher expression is associated with worse overall survival in TCGA-KIRC (log HR per SD [gene=NNMT; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=0.301], padj [gene=NNMT; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; padj=0.0048]). The only PRISM compound annotated to it, niacin (an NAD precursor), is not selective for ccRCC lines [gene=NNMT; type=prism_response; source=DATASET:PRISM-20Q2; selectivity=0.078].",
+   "evidence_ids": ["EV:omics_de:de39cc0c5ed8", "EV:tcga_de:7dbf93860d9f", "EV:tcga_survival:7dbf93860d9f", "EV:prism_response:7dbf93860d9f"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:de39cc0c5ed8", "field": ["log2fc"], "display": "2.709", "unit": "native"},
+    {"evidence_id": "EV:tcga_de:7dbf93860d9f", "field": ["log2fc"], "display": "4.685", "unit": "native"},
+    {"evidence_id": "EV:tcga_survival:7dbf93860d9f", "field": ["log_hr_per_sd"], "display": "0.301", "unit": "native"},
+    {"evidence_id": "EV:tcga_survival:7dbf93860d9f", "field": ["padj"], "display": "0.0048", "unit": "native"},
+    {"evidence_id": "EV:prism_response:7dbf93860d9f", "field": ["selectivity"], "display": "0.078", "unit": "native"}
+   ]},
+  {"gene": "ALDOB", "role": "biomarker", "key": false,
+   "statement": "ALDOB is down in tumour at protein level [gene=ALDOB; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=-2.273], at RNA level [gene=ALDOB; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=-7.028] and in TCGA-KIRC [gene=ALDOB; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=-4.741]; higher expression is associated with better overall survival in TCGA-KIRC [gene=ALDOB; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=-0.358]. Its RNA follows 9q copy number [gene=ALDOB; type=cis_dosage; source=DATASET:CPTAC-CCRCC-CNV; arm=9q; rna_rho=0.331] but its protein does not [gene=ALDOB; type=cis_dosage; source=DATASET:CPTAC-CCRCC-CNV; arm=9q; protein_rho=-0.007], and the purity-adjusted protein change is [gene=ALDOB; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; protein_lfc_at_purity1=-2.56].",
+   "evidence_ids": ["EV:omics_de:af15cb07921d", "EV:omics_de:1f7150068d77", "EV:tcga_de:a46f337f2987", "EV:tcga_survival:a46f337f2987", "EV:cis_dosage:a46f337f2987", "EV:purity:a46f337f2987"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:af15cb07921d", "field": ["log2fc"], "display": "-2.273", "unit": "native"},
+    {"evidence_id": "EV:omics_de:1f7150068d77", "field": ["log2fc"], "display": "-7.028", "unit": "native"},
+    {"evidence_id": "EV:tcga_de:a46f337f2987", "field": ["log2fc"], "display": "-4.741", "unit": "native"},
+    {"evidence_id": "EV:tcga_survival:a46f337f2987", "field": ["log_hr_per_sd"], "display": "-0.358", "unit": "native"},
+    {"evidence_id": "EV:cis_dosage:a46f337f2987", "field": ["rna_rho"], "display": "0.331", "unit": "native"},
+    {"evidence_id": "EV:cis_dosage:a46f337f2987", "field": ["protein_rho"], "display": "-0.007", "unit": "native"},
+    {"evidence_id": "EV:purity:a46f337f2987", "field": ["protein_lfc_at_purity1"], "display": "-2.56", "unit": "native"}
+   ]},
+  {"gene": "PCK1", "role": "biomarker", "key": false,
+   "statement": "PCK1 is down in tumour at protein level [gene=PCK1; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=-1.859] and in TCGA-KIRC [gene=PCK1; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=-3.079]; higher expression is associated with better overall survival in TCGA-KIRC (log HR per SD [gene=PCK1; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=-0.415]).",
+   "evidence_ids": ["EV:omics_de:6a1a53a41386", "EV:tcga_de:fd99b19fe8a6", "EV:tcga_survival:fd99b19fe8a6"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:6a1a53a41386", "field": ["log2fc"], "display": "-1.859", "unit": "native"},
+    {"evidence_id": "EV:tcga_de:fd99b19fe8a6", "field": ["log2fc"], "display": "-3.079", "unit": "native"},
+    {"evidence_id": "EV:tcga_survival:fd99b19fe8a6", "field": ["log_hr_per_sd"], "display": "-0.415", "unit": "native"}
+   ]},
+  {"gene": "PSAT1", "role": "biomarker", "key": false,
+   "statement": "PSAT1 is down in tumour at protein level [gene=PSAT1; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=-1.963] and in TCGA-KIRC [gene=PSAT1; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=-2.974]; its purity-adjusted protein change is [gene=PSAT1; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; protein_lfc_at_purity1=-2.092], and higher expression is associated with worse overall survival in TCGA-KIRC (log HR per SD [gene=PSAT1; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=0.43]).",
+   "evidence_ids": ["EV:omics_de:8fa49cbb1760", "EV:tcga_de:58119698ea36", "EV:tcga_survival:58119698ea36", "EV:purity:58119698ea36"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:8fa49cbb1760", "field": ["log2fc"], "display": "-1.963", "unit": "native"},
+    {"evidence_id": "EV:tcga_de:58119698ea36", "field": ["log2fc"], "display": "-2.974", "unit": "native"},
+    {"evidence_id": "EV:purity:58119698ea36", "field": ["protein_lfc_at_purity1"], "display": "-2.092", "unit": "native"},
+    {"evidence_id": "EV:tcga_survival:58119698ea36", "field": ["log_hr_per_sd"], "display": "0.43", "unit": "native"}
+   ]},
+  {"gene": "VHL", "role": "mechanism", "key": false,
+   "statement": "VHL is a recurrent somatic driver in the combined CPTAC and TCGA-KIRC somatic set, mutated in a frequency of [gene=VHL; type=somatic_recurrence; source=DATASET:SOMATIC-CPTAC-TCGA; freq=0.483] of patients; this is consistent with the known von Hippel-Lindau mechanism of ccRCC (interpretation).",
+   "evidence_ids": ["EV:somatic_recurrence:52e5aeb6c197"],
+   "numeric_claims": [
+    {"evidence_id": "EV:somatic_recurrence:52e5aeb6c197", "field": ["freq"], "display": "0.483", "unit": "native"}
+   ]},
+  {"gene": "PBRM1", "role": "mechanism", "key": false,
+   "statement": "PBRM1 is a recurrent somatic driver in the combined set, mutated in a frequency of [gene=PBRM1; type=somatic_recurrence; source=DATASET:SOMATIC-CPTAC-TCGA; freq=0.362] of patients, which fits a second chromosome-3p tumour-suppressor route in ccRCC (interpretation).",
+   "evidence_ids": ["EV:somatic_recurrence:07b6205e67e5"],
+   "numeric_claims": [
+    {"evidence_id": "EV:somatic_recurrence:07b6205e67e5", "field": ["freq"], "display": "0.362", "unit": "native"}
+   ]},
+  {"gene": "RPS6KB1", "role": "mechanism", "key": false,
+   "statement": "Kinase-substrate inference on phosphosites puts RPS6KB1 (S6K) activity up in tumours (KSEA z [gene=RPS6KB1; type=kinase_activity; source=DATASET:CPTAC-CCRCC-PHOSPHOSITE; ksea_z=3.289], padj [gene=RPS6KB1; type=kinase_activity; source=DATASET:CPTAC-CCRCC-PHOSPHOSITE; padj=0.038]), which suggests mTOR-S6K pathway activation (interpretation) and a possible downstream node for pharmacological testing.",
+   "evidence_ids": ["EV:kinase_activity:2090155e3f53"],
+   "numeric_claims": [
+    {"evidence_id": "EV:kinase_activity:2090155e3f53", "field": ["ksea_z"], "display": "3.289", "unit": "native"},
+    {"evidence_id": "EV:kinase_activity:2090155e3f53", "field": ["padj"], "display": "0.038", "unit": "native"}
+   ]},
+  {"gene": "COXFA4L2", "role": "biomarker", "key": false,
+   "statement": "The protein recorded as COXFA4L2 (dataset symbol NDUFA4L2) is strongly tumour-up at protein level [gene=COXFA4L2; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=3.768] and replicates in TCGA-KIRC [gene=COXFA4L2; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=6.603]; it is a hypoxia-linked candidate biomarker (interpretation), not a validated therapeutic target in this data.",
+   "evidence_ids": ["EV:omics_de:82b179f21539", "EV:tcga_de:f0a8d64901b6"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:82b179f21539", "field": ["log2fc"], "display": "3.768", "unit": "native"},
+    {"evidence_id": "EV:tcga_de:f0a8d64901b6", "field": ["log2fc"], "display": "6.603", "unit": "native"}
+   ]},
+  {"gene": "FCGR3A", "role": "mechanism", "key": true,
+   "statement": "The FCGR3A RNA signal tracks tumour purity negatively (purity correlation [gene=FCGR3A; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_purity_rho=-0.65]), and at pure tumour its protein change falls to [gene=FCGR3A; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; protein_lfc_at_purity1=0.738]. This suggests that the bulk FCGR3A signal is largely infiltration by immune or stromal cells rather than tumour-cell expression (interpretation), so it is a poor tumour-cell target or biomarker.",
+   "evidence_ids": ["EV:purity:af56881a4234"],
+   "numeric_claims": [
+    {"evidence_id": "EV:purity:af56881a4234", "field": ["rna_purity_rho"], "display": "-0.65", "unit": "native"},
+    {"evidence_id": "EV:purity:af56881a4234", "field": ["protein_lfc_at_purity1"], "display": "0.738", "unit": "native"}
+   ]}
+ ],
+ "caveats": [
+  "The decision pool file (decision_pool.json) was not found in the run folder runs/2026-12-26_v2k20hteam2b, so no pool-gene dossier was read and no pool-specific verdicts are given beyond the genes above.",
+  "Dependency (DepMap) values appear in the convergence rows but carry no evidence record in this run, so no dependency claim is cited; the selective-dependency status of CA9, CD70, HK2 and other candidates is unresolved here.",
+  "PRISM compounds are 2D cell-line screens; the CA9 PRISM compound (para-toluenesulfonamide) and the NNMT compound (niacin) are not specific inhibitors of those targets, so their selectivity values are weak evidence.",
+  "Tumour-versus-normal contrasts are paired in the proteome, RNA and TCGA-KIRC sets; survival associations are univariate Cox models in TCGA-KIRC and are not adjusted for stage or grade.",
+  "Purity-adjusted values are extrapolations to pure tumour with standard errors; they are not proof of tumour-cell origin. No single-cell or spatial record was used, so cell-of-origin statements are interpretation.",
+  "The CPTAC protein symbol COXFA4L2 maps to dataset symbol NDUFA4L2; the identity should be checked before downstream use.",
+  "Some tool results returned no evidence id (for example the SLC16A3 PRISM check and the PSAT1 copy-number check); those results were left out rather than cited."
+ ]}

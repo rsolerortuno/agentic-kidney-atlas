@@ -1,0 +1,398 @@
+{
+ "agent": "agente-omico",
+ "findings": [
+  {
+   "gene": "CA9",
+   "role": "target_and_biomarker",
+   "key": true,
+   "statement": "CA9 is strongly up in ccRCC tumours at RNA level [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=6.312] and at protein level [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.269]; the protein change persists when extrapolated to a pure tumour [gene=CA9; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; protein_lfc_at_purity1=2.447], and its RNA tracks its own copy number [gene=CA9; type=cis_dosage; source=DATASET:CPTAC-CCRCC-CNV; arm=9p; rna_rho=0.224]. Open Targets lists girentuximab, a CA9-directed antibody, at phase three.",
+   "evidence_ids": [
+    "EV:omics_de:b269736afdb0",
+    "EV:omics_de:5afe18b4024b",
+    "EV:purity:225a767ebcb5",
+    "EV:cis_dosage:225a767ebcb5",
+    "EV:open_targets_drug:646a0aec5b64"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:b269736afdb0",
+     "field": [
+      "log2fc"
+     ],
+     "display": "6.312",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:5afe18b4024b",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.269",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:purity:225a767ebcb5",
+     "field": [
+      "protein_lfc_at_purity1"
+     ],
+     "display": "2.447",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:cis_dosage:225a767ebcb5",
+     "field": [
+      "rna_rho"
+     ],
+     "display": "0.224",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CA9",
+   "role": "target",
+   "key": true,
+   "statement": "CA9 protein is enriched in a vital normal organ, with stomach as the tissue of highest specificity [gene=CA9; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=5.19], an on-target off-tumour safety concern. The PRISM compound annotated to CA9 is not selective for ccRCC lines [gene=CA9; type=prism_response; source=DATASET:PRISM-20Q2; selectivity=0.333], with a padj [gene=CA9; type=prism_response; source=DATASET:PRISM-20Q2; padj=0.146] that does not reach significance.",
+   "evidence_ids": [
+    "EV:normal_proteome:225a767ebcb5",
+    "EV:prism_response:225a767ebcb5"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:normal_proteome:225a767ebcb5",
+     "field": [
+      "vital_protein_ts_max"
+     ],
+     "display": "5.19",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:prism_response:225a767ebcb5",
+     "field": [
+      "selectivity"
+     ],
+     "display": "0.333",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:prism_response:225a767ebcb5",
+     "field": [
+      "padj"
+     ],
+     "display": "0.146",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "SCARB1",
+   "role": "target",
+   "key": true,
+   "statement": "SCARB1 is up in CPTAC tumours at RNA level [gene=SCARB1; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=2.974] and protein level [gene=SCARB1; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=1.837], and its RNA change extrapolated to a pure tumour remains [gene=SCARB1; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=3.762], so it is not an infiltration artefact. Its GTEx proteome shows enrichment in the adrenal gland [gene=SCARB1; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=5.08], an on-target safety concern in a vital organ.",
+   "evidence_ids": [
+    "EV:omics_de:36b227bd1fb6",
+    "EV:omics_de:cd4a629b011f",
+    "EV:purity:2d66f8e78d0c",
+    "EV:normal_proteome:2d66f8e78d0c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:36b227bd1fb6",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.974",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:cd4a629b011f",
+     "field": [
+      "log2fc"
+     ],
+     "display": "1.837",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:purity:2d66f8e78d0c",
+     "field": [
+      "rna_lfc_at_purity1"
+     ],
+     "display": "3.762",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:normal_proteome:2d66f8e78d0c",
+     "field": [
+      "vital_protein_ts_max"
+     ],
+     "display": "5.08",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "ENPP3",
+   "role": "target",
+   "statement": "ENPP3 is up in tumours at RNA level [gene=ENPP3; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=3.895] and protein level [gene=ENPP3; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=1.544]; its protein rises with tumour purity [gene=ENPP3; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; protein_purity_rho=0.252], which argues for tumour-cell expression. Its TCGA-KIRC survival association is not established [gene=ENPP3; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=-0.127]. It is not flagged as enriched in vital normal organs, and Open Targets lists an ENPP3-directed agent, AGS-16C3F, at phase two.",
+   "evidence_ids": [
+    "EV:omics_de:d540450c23e1",
+    "EV:omics_de:fad29d44ef95",
+    "EV:purity:d5aee88146ed",
+    "EV:tcga_survival:d5aee88146ed",
+    "EV:normal_proteome:d5aee88146ed",
+    "EV:open_targets_drug:49872cd86a77"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:d540450c23e1",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.895",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:fad29d44ef95",
+     "field": [
+      "log2fc"
+     ],
+     "display": "1.544",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:purity:d5aee88146ed",
+     "field": [
+      "protein_purity_rho"
+     ],
+     "display": "0.252",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:tcga_survival:d5aee88146ed",
+     "field": [
+      "log_hr_per_sd"
+     ],
+     "display": "-0.127",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "SLC16A3",
+   "role": "target",
+   "statement": "SLC16A3 is up in CPTAC tumours at RNA level [gene=SLC16A3; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=3.435] and protein level [gene=SLC16A3; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.279], and the change replicates in TCGA-KIRC paired tumour versus normal [gene=SLC16A3; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=3.291]. Its GTEx-proteome tissue specificity is [gene=SLC16A3; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=1.43] and it is not flagged as enriched in vital organs.",
+   "evidence_ids": [
+    "EV:omics_de:545c6eb28bce",
+    "EV:omics_de:d93a2cc11342",
+    "EV:tcga_de:11298113327b",
+    "EV:normal_proteome:11298113327b"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:545c6eb28bce",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.435",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:d93a2cc11342",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.279",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:tcga_de:11298113327b",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.291",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:normal_proteome:11298113327b",
+     "field": [
+      "vital_protein_ts_max"
+     ],
+     "display": "1.43",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "PSAT1",
+   "role": "biomarker",
+   "statement": "PSAT1 is down in tumours at RNA level [gene=PSAT1; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=-3.867] and protein level [gene=PSAT1; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=-1.963], and this is not a purity artefact [gene=PSAT1; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_purity_rho=0.015]. Higher TCGA-KIRC expression is associated with worse overall survival [gene=PSAT1; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=0.43], which suggests a tissue biomarker of normal tubule metabolism rather than a target.",
+   "evidence_ids": [
+    "EV:omics_de:fe09b800ea76",
+    "EV:omics_de:8fa49cbb1760",
+    "EV:tcga_survival:58119698ea36",
+    "EV:purity:58119698ea36"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:fe09b800ea76",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-3.867",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:8fa49cbb1760",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-1.963",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:purity:58119698ea36",
+     "field": [
+      "rna_purity_rho"
+     ],
+     "display": "0.015",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:tcga_survival:58119698ea36",
+     "field": [
+      "log_hr_per_sd"
+     ],
+     "display": "0.43",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "PCK1",
+   "role": "biomarker",
+   "statement": "PCK1 is strongly down in tumours at RNA level [gene=PCK1; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=-4.424] and protein level [gene=PCK1; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=-1.859]; the purity-adjusted protein change is [gene=PCK1; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; protein_lfc_at_purity1=-1.863]. Lower TCGA-KIRC expression is associated with worse survival [gene=PCK1; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=-0.415]. This pattern fits loss of normal tubule identity, so PCK1 is a biomarker rather than a target.",
+   "evidence_ids": [
+    "EV:omics_de:85b979e6e19a",
+    "EV:omics_de:6a1a53a41386",
+    "EV:tcga_survival:fd99b19fe8a6",
+    "EV:purity:fd99b19fe8a6"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:85b979e6e19a",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-4.424",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:6a1a53a41386",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-1.859",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:purity:fd99b19fe8a6",
+     "field": [
+      "protein_lfc_at_purity1"
+     ],
+     "display": "-1.863",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:tcga_survival:fd99b19fe8a6",
+     "field": [
+      "log_hr_per_sd"
+     ],
+     "display": "-0.415",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "ALDOB",
+   "role": "biomarker",
+   "statement": "ALDOB is down in tumours at RNA level [gene=ALDOB; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=-7.028] and protein level [gene=ALDOB; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=-2.273]. Lower TCGA-KIRC expression is associated with worse overall survival [gene=ALDOB; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=-0.358]. This suggests loss of normal tubule identity and a biomarker role rather than a target.",
+   "evidence_ids": [
+    "EV:omics_de:1f7150068d77",
+    "EV:omics_de:af15cb07921d",
+    "EV:tcga_survival:a46f337f2987"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:1f7150068d77",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-7.028",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:af15cb07921d",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-2.273",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:tcga_survival:a46f337f2987",
+     "field": [
+      "log_hr_per_sd"
+     ],
+     "display": "-0.358",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "VHL",
+   "role": "mechanism",
+   "statement": "VHL is a recurrent somatic mutation in this cohort, with a mutation frequency of [gene=VHL; type=somatic_recurrence; source=DATASET:SOMATIC-CPTAC-TCGA; freq=0.483] across CPTAC and TCGA-KIRC patients. This supports VHL loss as the central mechanism of ccRCC; it is not a drug target in these data.",
+   "evidence_ids": [
+    "EV:somatic_recurrence:52e5aeb6c197"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:somatic_recurrence:52e5aeb6c197",
+     "field": [
+      "freq"
+     ],
+     "display": "0.483",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "PBRM1",
+   "role": "mechanism",
+   "statement": "PBRM1 copy number moves its own RNA, a real dosage effect rather than a passenger of the arm-level event [gene=PBRM1; type=cis_dosage; source=DATASET:CPTAC-CCRCC-CNV; arm=3p; rna_rho=0.714]. This makes PBRM1 a mechanism readout of 3p loss, not a drug target from these data.",
+   "evidence_ids": [
+    "EV:cis_dosage:07b6205e67e5"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:cis_dosage:07b6205e67e5",
+     "field": [
+      "rna_rho"
+     ],
+     "display": "0.714",
+     "unit": "native"
+    }
+   ]
+  }
+ ],
+ "caveats": [
+  "The decision pool file RUN/decision_pool.json is not present in the run folder runs/2026-12-26_v2k20hteam3, so no pool gene was assessed as part of the decision pool.",
+  "DepMap dependency values appear in the convergence ranking, but no DepMap evidence record was returned for these genes, so no dependency claim is made here.",
+  "The PRISM drug-response layer returned no compound annotated to CD70, ENPP3, SLC16A3 or SCARB1; this is silence in the layer, not evidence of absence of a drug response.",
+  "Several tumour-versus-normal differences are large, but the normal reference is matched kidney tissue from a subset of patients (RNA pairs fewer than protein pairs), so the effect sizes carry sampling uncertainty.",
+  "Cox survival estimates are univariate, unadjusted for stage or grade, and from TCGA-KIRC only; they are not replicated in the CPTAC cohort.",
+  "GTEx proteome tissue specificity is a detection-limited, normal-tissue reference; kidney is not part of that proteome, and absence of signal in a vital organ is not proof of safety.",
+  "Candidate ranks from the convergence and target profiles were used only to choose genes to examine; no rank claim is made in these findings, and their robustness intervals were wide for most lower-ranked genes.",
+  "The CA9 site S102 phosphorylation change is largely explained by the protein-level change once adjusted, so the phospho layer adds little independent evidence for CA9."
+ ]
+}

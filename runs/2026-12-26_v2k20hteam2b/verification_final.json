@@ -1,0 +1,203 @@
+{
+ "file": "runs/2026-12-26_v2k20hteam2b/findings.json",
+ "statements": 151,
+ "unsupported": 10,
+ "interpretation": "Automatic checks detected failures",
+ "scope": "Evidence linkage, metric bindings, numeric precision and limited direction checks; not complete scientific validation",
+ "semantic_failures": 10,
+ "stale": 0,
+ "basis": {
+  "started_utc": "2026-12-27T11:37:39+00:00",
+  "evidence": 1468
+ },
+ "detail": [
+  {
+   "location": "dropped earlier (agent_omics.json)",
+   "text": "CA9 is tumour-up at RNA [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=6.312] and protein [gene=CA9; type=omics_de; source=DATASET:",
+   "gene": "CA9",
+   "cited": 9,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "1"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_omics.json"
+  },
+  {
+   "location": "dropped earlier (agent_omics.json)",
+   "text": "SLC16A3 is tumour-up at protein level [gene=SLC16A3; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.279], the change is [gene=SLC16",
+   "gene": "SLC16A3",
+   "cited": 5,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "1"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_omics.json"
+  },
+  {
+   "location": "dropped earlier (agent_omics.json)",
+   "text": "CD70 is tumour-up at protein level [gene=CD70; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.421], the change is [gene=CD70; type=",
+   "gene": "CD70",
+   "cited": 6,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "1"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_omics.json"
+  },
+  {
+   "location": "dropped earlier (agent_omics.json)",
+   "text": "HK2 is tumour-up at protein level [gene=HK2; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.106], but its only annotated PRISM comp",
+   "gene": "HK2",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "3"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_omics.json"
+  },
+  {
+   "location": "dropped earlier (agent_omics.json)",
+   "text": "PFKP is strongly tumour-up at protein level [gene=PFKP; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.863] in the CPTAC proteome, ",
+   "gene": "PFKP",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "scope_mismatch": "statement names TCGA-KIRC but its cited records come from CPTAC: the cohort in the text is not the cohort that was measured",
+   "semantic_failure": true,
+   "where": "agent_omics.json"
+  },
+  {
+   "location": "dropped earlier (agent_external.json)",
+   "text": "CA9 (carbonic anhydrase 9) sits at the top of the convergence ranking of this run and is strongly up in TCGA-KIRC tumour versus normal pairs (log fold change [g",
+   "gene": "CA9",
+   "cited": 9,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "9"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_external.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "CA9 RNA is higher in tumour than normal in CPTAC [type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=6.31] and in TCGA-KIRC [type=tcga_de; source=",
+   "gene": "CA9",
+   "cited": 5,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "6.31",
+    "9.71",
+    "2.27"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: canonical metric/context annotation must occur exactly once",
+    "numeric_claims[1]: canonical metric/context annotation must occur exactly once",
+    "numeric_claims[2]: canonical metric/context annotation must occur exactly once"
+   ],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "CD70 RNA is higher in tumour than normal in CPTAC [type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=4.46] and in TCGA-KIRC [type=tcga_de; source",
+   "gene": "CD70",
+   "cited": 6,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "4.46",
+    "7.09",
+    "2.42"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: canonical metric/context annotation must occur exactly once",
+    "numeric_claims[1]: canonical metric/context annotation must occur exactly once",
+    "numeric_claims[2]: canonical metric/context annotation must occur exactly once"
+   ],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "VEGFA RNA is higher in tumour than normal in CPTAC [type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=2.92]. The communication layer (unvalidated",
+   "gene": "VEGFA",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "84.666"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: canonical metric/context annotation must occur exactly once",
+    "numeric_claims[1]: claim must reference cited evidence for the same gene"
+   ],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "NNMT is higher in tumour than normal at RNA in CPTAC [type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=4.67] and at protein [type=omics_de; sour",
+   "gene": "NNMT",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "4.67",
+    "2.71"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: canonical metric/context annotation must occur exactly once",
+    "numeric_claims[1]: canonical metric/context annotation must occur exactly once"
+   ],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  }
+ ],
+ "target_rule": "front_page"
+}

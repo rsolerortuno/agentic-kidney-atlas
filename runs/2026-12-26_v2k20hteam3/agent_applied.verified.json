@@ -1,0 +1,558 @@
+{
+ "agent": "agente-aplicado",
+ "findings": [
+  {
+   "gene": "SCARB1",
+   "role": "target_and_biomarker",
+   "layer": "adc",
+   "statement": "SCARB1 is a surface protein with an ADC suitability score of [gene=SCARB1; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; suitability=0.558] and strong staining in the adrenal gland [gene=SCARB1; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; vital_organ_staining_level=3.0]; the GTEx proteome also flags adrenal enrichment, so a normal-tissue safety concern is real. Only a minority of tumour cells express it in the weakest quarter of donors [gene=SCARB1; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; tumour_cells_expressing_pct_weakest_quarter_of_donors=7.1].",
+   "evidence_ids": [
+    "EV:adc_profile:2d66f8e78d0c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:adc_profile:2d66f8e78d0c",
+     "field": [
+      "suitability"
+     ],
+     "display": "0.558",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:adc_profile:2d66f8e78d0c",
+     "field": [
+      "vital_organ_staining_level"
+     ],
+     "display": "3.0",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:adc_profile:2d66f8e78d0c",
+     "field": [
+      "tumour_cells_expressing_pct_weakest_quarter_of_donors"
+     ],
+     "display": "7.1",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "SCARB1",
+   "role": "target_and_biomarker",
+   "layer": "confirmatory",
+   "statement": "In the confirmatory proteomics cohort SCARB1 protein replicates upward, the same direction as in discovery: log2 fold change [gene=SCARB1; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_log2fc=2.334] with adjusted p-value [gene=SCARB1; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_padj=3.28e-10].",
+   "evidence_ids": [
+    "EV:confirmatory_replication:2d66f8e78d0c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:confirmatory_replication:2d66f8e78d0c",
+     "field": [
+      "protein_conf_log2fc"
+     ],
+     "display": "2.334",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:confirmatory_replication:2d66f8e78d0c",
+     "field": [
+      "protein_conf_padj"
+     ],
+     "display": "3.28e-10",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "SCARB1",
+   "role": "target_and_biomarker",
+   "layer": "treatment",
+   "statement": "SCARB1 is associated with no treatment outcome that survives correction: the nivolumab-versus-everolimus arm difference has an adjusted p-value of [gene=SCARB1; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.difference_nivolumab_vs_everolimus.padj=0.999], and the small nivolumab-only trial gives a log hazard ratio per SD of [gene=SCARB1; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.nivolumab_choueiri2016.log_hr_per_sd=-0.292] that is not significant. No gene differs between arms after correction, so this is at most an association and not a predictive marker.",
+   "evidence_ids": [
+    "EV:treatment_response:2d66f8e78d0c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:2d66f8e78d0c",
+     "field": [
+      "arms",
+      "difference_nivolumab_vs_everolimus",
+      "padj"
+     ],
+     "display": "0.999",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:2d66f8e78d0c",
+     "field": [
+      "arms",
+      "nivolumab_choueiri2016",
+      "log_hr_per_sd"
+     ],
+     "display": "-0.292",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "SCARB1",
+   "role": "target_and_biomarker",
+   "layer": "subtype",
+   "statement": "SCARB1 is not flagged as a subgroup target candidate: its mutant-minus-wild-type differences for VHL, PBRM1, BAP1 and SETD2 do not meet the candidate rule, and its ccB-minus-ccA protein difference is not significant, so a mutation-defined subgroup is not the story for this gene.",
+   "evidence_ids": [
+    "EV:subtype_profile:2d66f8e78d0c"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CA9",
+   "role": "target",
+   "layer": "adc",
+   "statement": "CA9 is a known ADC or radioligand target in the record and a surface protein, with an ADC suitability score of [gene=CA9; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; suitability=0.647] but strong staining in the stomach among vital organs [gene=CA9; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; vital_organ_staining_level=3.0]; kidney staining is absent in the record. CA9 is a control in this comparison.",
+   "evidence_ids": [
+    "EV:adc_profile:225a767ebcb5"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:adc_profile:225a767ebcb5",
+     "field": [
+      "suitability"
+     ],
+     "display": "0.647",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:adc_profile:225a767ebcb5",
+     "field": [
+      "vital_organ_staining_level"
+     ],
+     "display": "3.0",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "ANGPTL4",
+   "role": "target",
+   "layer": "confirmatory",
+   "statement": "ANGPTL4 protein replicates in the confirmatory cohort but with a weaker effect than in discovery: log2 fold change [gene=ANGPTL4; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_log2fc=0.788] with adjusted p-value [gene=ANGPTL4; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_padj=0.014].",
+   "evidence_ids": [
+    "EV:confirmatory_replication:54533d65c68e"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:confirmatory_replication:54533d65c68e",
+     "field": [
+      "protein_conf_log2fc"
+     ],
+     "display": "0.788",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:confirmatory_replication:54533d65c68e",
+     "field": [
+      "protein_conf_padj"
+     ],
+     "display": "0.014",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CD70",
+   "role": "target",
+   "layer": "immune",
+   "statement": "CD70 looks partly like an immune-cell signal: immune cells make [gene=CD70; type=immune_profile; source=CPTAC CIBERSORT and xCell immune deconvolution; immune_cell_share_of_tumour_transcripts=0.654] of its tumour transcripts, so high CD70 may reflect infiltration rather than tumour-cell expression.",
+   "evidence_ids": [
+    "EV:immune_profile:908e84663f6a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:immune_profile:908e84663f6a",
+     "field": [
+      "immune_cell_share_of_tumour_transcripts"
+     ],
+     "display": "0.654",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CD70",
+   "role": "target",
+   "layer": "replication",
+   "statement": "The CD70 cell attribution does not hold in the second single-cell dataset: its dominant group is a T and NK group in one dataset, with tumour-cell share [gene=CD70; type=sc_replication; source=Zhang et al. 2021 ccRCC single-cell RNA-seq (CZ CELLxGENE); li2022_tumour_cell_share=0.345], whereas the other dataset calls renal tumour cells dominant. Part of the CD70 signal may therefore come from non-tumour cells.",
+   "evidence_ids": [
+    "EV:sc_replication:908e84663f6a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_replication:908e84663f6a",
+     "field": [
+      "li2022_tumour_cell_share"
+     ],
+     "display": "0.345",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CD70",
+   "role": "target",
+   "layer": "adc",
+   "statement": "CD70 is a surface protein and a known ADC target in the record, with an ADC suitability score of [gene=CD70; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; suitability=0.746] and rank [gene=CD70; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; rank=3] among the screened genes; however no Human Protein Atlas staining data exist in the record, so the vital-organ safety question is open.",
+   "evidence_ids": [
+    "EV:adc_profile:908e84663f6a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:adc_profile:908e84663f6a",
+     "field": [
+      "suitability"
+     ],
+     "display": "0.746",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:adc_profile:908e84663f6a",
+     "field": [
+      "rank"
+     ],
+     "display": "3",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "NNMT",
+   "role": "biomarker",
+   "layer": "confirmatory",
+   "statement": "NNMT protein replicates strongly in the confirmatory cohort, in the same direction as discovery: log2 fold change [gene=NNMT; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_log2fc=4.776] with adjusted p-value [gene=NNMT; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_padj=3.07e-46].",
+   "evidence_ids": [
+    "EV:confirmatory_replication:7dbf93860d9f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:confirmatory_replication:7dbf93860d9f",
+     "field": [
+      "protein_conf_log2fc"
+     ],
+     "display": "4.776",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:confirmatory_replication:7dbf93860d9f",
+     "field": [
+      "protein_conf_padj"
+     ],
+     "display": "3.07e-46",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "NNMT",
+   "role": "target_and_biomarker",
+   "layer": "adc",
+   "statement": "NNMT is an internal, cytoplasmic protein in UniProt with no surface observation, so it is a poor ADC candidate: ADC suitability score [gene=NNMT; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; suitability=0.25], kidney staining [gene=NNMT; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; kidney_staining_level=3.0], and strong liver staining in the atlas.",
+   "evidence_ids": [
+    "EV:adc_profile:7dbf93860d9f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:adc_profile:7dbf93860d9f",
+     "field": [
+      "suitability"
+     ],
+     "display": "0.25",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:adc_profile:7dbf93860d9f",
+     "field": [
+      "kidney_staining_level"
+     ],
+     "display": "3.0",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "PSAT1",
+   "role": "biomarker",
+   "layer": "subtype",
+   "statement": "PSAT1 is not flagged as a subgroup target candidate for VHL, PBRM1, BAP1 or SETD2 mutation; its ccB-minus-ccA difference is a separate question from any mutation-defined subgroup, so it should not be read as a genotype-specific marker.",
+   "evidence_ids": [
+    "EV:subtype_profile:58119698ea36"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "PSAT1",
+   "role": "biomarker",
+   "layer": "confirmatory",
+   "statement": "PSAT1 protein is lower in tumour in the confirmatory cohort, the same direction as discovery: log2 fold change [gene=PSAT1; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_log2fc=-3.946] against a discovery value of [gene=PSAT1; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_discovery_log2fc=-1.963]; its one measured phosphosite does not replicate.",
+   "evidence_ids": [
+    "EV:confirmatory_replication:58119698ea36"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:confirmatory_replication:58119698ea36",
+     "field": [
+      "protein_conf_log2fc"
+     ],
+     "display": "-3.946",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:confirmatory_replication:58119698ea36",
+     "field": [
+      "protein_discovery_log2fc"
+     ],
+     "display": "-1.963",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "PSAT1",
+   "role": "biomarker",
+   "layer": "replication",
+   "statement": "The PSAT1 cell attribution fails in the second single-cell dataset: its dominant group is a T and NK group in one dataset, with tumour-cell share [gene=PSAT1; type=sc_replication; source=Zhang et al. 2021 ccRCC single-cell RNA-seq (CZ CELLxGENE); li2022_tumour_cell_share=0.072], while the other dataset calls renal tumour cells dominant, so the PSAT1 signal cannot be assigned to tumour cells with confidence.",
+   "evidence_ids": [
+    "EV:sc_replication:58119698ea36"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_replication:58119698ea36",
+     "field": [
+      "li2022_tumour_cell_share"
+     ],
+     "display": "0.072",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "PCK1",
+   "role": "biomarker",
+   "layer": "confirmatory",
+   "statement": "PCK1 protein is lower in tumour and replicates in the confirmatory cohort: log2 fold change [gene=PCK1; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_log2fc=-4.819] with adjusted p-value [gene=PCK1; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_padj=3.53e-27]; both measured phosphosites replicate.",
+   "evidence_ids": [
+    "EV:confirmatory_replication:fd99b19fe8a6"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:confirmatory_replication:fd99b19fe8a6",
+     "field": [
+      "protein_conf_log2fc"
+     ],
+     "display": "-4.819",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:confirmatory_replication:fd99b19fe8a6",
+     "field": [
+      "protein_conf_padj"
+     ],
+     "display": "3.53e-27",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "SLC16A3",
+   "role": "target_and_biomarker",
+   "layer": "replication",
+   "statement": "The SLC16A3 cell attribution does not hold cleanly across the two single-cell datasets: its dominant group is a T and NK group in one and renal tumour cells in the other, with tumour-cell share [gene=SLC16A3; type=sc_replication; source=Zhang et al. 2021 ccRCC single-cell RNA-seq (CZ CELLxGENE); li2022_tumour_cell_share=0.327] in one and [gene=SLC16A3; type=sc_replication; source=Zhang et al. 2021 ccRCC single-cell RNA-seq (CZ CELLxGENE); zhang2021_tumour_cell_share=0.809] in the other.",
+   "evidence_ids": [
+    "EV:sc_replication:11298113327b"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_replication:11298113327b",
+     "field": [
+      "li2022_tumour_cell_share"
+     ],
+     "display": "0.327",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_replication:11298113327b",
+     "field": [
+      "zhang2021_tumour_cell_share"
+     ],
+     "display": "0.809",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "SLC16A3",
+   "role": "target_and_biomarker",
+   "layer": "immune",
+   "statement": "Immune cells make [gene=SLC16A3; type=immune_profile; source=CPTAC CIBERSORT and xCell immune deconvolution; immune_cell_share_of_tumour_transcripts=0.667] of the SLC16A3 tumour transcripts, so much of the high-expression signal may come from infiltrating immune cells rather than from tumour cells.",
+   "evidence_ids": [
+    "EV:immune_profile:11298113327b"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:immune_profile:11298113327b",
+     "field": [
+      "immune_cell_share_of_tumour_transcripts"
+     ],
+     "display": "0.667",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "ENPP3",
+   "role": "target",
+   "layer": "adc",
+   "statement": "ENPP3 has a high-confidence surface observation in the proteome, but it stains strongly in normal tissue: kidney staining is [gene=ENPP3; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; kidney_staining_level=3.0] and the duodenum reaches [gene=ENPP3; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; vital_organ_staining_level=3.0]. A conjugate would therefore also hit healthy kidney and gut tissue, which is a serious on-target safety concern.",
+   "evidence_ids": [
+    "EV:adc_profile:d5aee88146ed"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:adc_profile:d5aee88146ed",
+     "field": [
+      "kidney_staining_level"
+     ],
+     "display": "3.0",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:adc_profile:d5aee88146ed",
+     "field": [
+      "vital_organ_staining_level"
+     ],
+     "display": "3.0",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "HK2",
+   "role": "biomarker",
+   "layer": "confirmatory",
+   "statement": "HK2 does not replicate in the confirmatory cohort: its protein log2 fold change is [gene=HK2; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_log2fc=-0.256] against [gene=HK2; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_discovery_log2fc=2.106] in discovery, and the confirmatory result is not significant. The discovery signal is not confirmed.",
+   "evidence_ids": [
+    "EV:confirmatory_replication:c5d66c7fafe1"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:confirmatory_replication:c5d66c7fafe1",
+     "field": [
+      "protein_conf_log2fc"
+     ],
+     "display": "-0.256",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:confirmatory_replication:c5d66c7fafe1",
+     "field": [
+      "protein_discovery_log2fc"
+     ],
+     "display": "2.106",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "PPP1R1A",
+   "role": "biomarker",
+   "layer": "confirmatory",
+   "statement": "PPP1R1A does not replicate in the confirmatory cohort: the adjusted p-value is [gene=PPP1R1A; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_padj=0.17], so the lower protein level seen in discovery is not confirmed, although the direction is the same.",
+   "evidence_ids": [
+    "EV:confirmatory_replication:3e933275c7cd"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:confirmatory_replication:3e933275c7cd",
+     "field": [
+      "protein_conf_padj"
+     ],
+     "display": "0.17",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "EPAS1",
+   "role": "target",
+   "layer": "treatment",
+   "statement": "EPAS1 is associated with no treatment outcome that survives correction: the nivolumab-versus-everolimus arm difference has a log hazard ratio per SD of [gene=EPAS1; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.difference_nivolumab_vs_everolimus.log_hr_per_sd=0.144], and no gene differs between arms after correction. A drug record names belzutifan at approval stage for this gene, so EPAS1 is a drug-linked gene rather than an untested one.",
+   "evidence_ids": [
+    "EV:treatment_response:6a657326c9fd",
+    "EV:open_targets_drug:199c475802ce"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:6a657326c9fd",
+     "field": [
+      "arms",
+      "difference_nivolumab_vs_everolimus",
+      "log_hr_per_sd"
+     ],
+     "display": "0.144",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "ENPP3",
+   "role": "target",
+   "layer": "treatment",
+   "statement": "ENPP3 is associated only in direction with a sunitinib-arm outcome: the sunitinib log hazard ratio per SD is [gene=ENPP3; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.sunitinib.log_hr_per_sd=-0.382], which is not significant, and no gene differs between arms after correction.",
+   "evidence_ids": [
+    "EV:treatment_response:d5aee88146ed"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:d5aee88146ed",
+     "field": [
+      "arms",
+      "sunitinib",
+      "log_hr_per_sd"
+     ],
+     "display": "-0.382",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "The decision pool file (decision_pool.json) was not found at the run folder path given, so no pool gene dossier is reported here; EPAS1 is the only pool-adjacent gene discussed, from the ranking.",
+  "CA9, CD70, FABP6, DUSP9 and EPAS1 were not tested in the confirmatory cohort (too sparse there). That is not a failure to replicate. Neither CA9 nor CD70 has a confirmatory record, so their statements rest on the other layers.",
+  "Both randomised trials show no gene that differs between arms after correction; every treatment statement is an association in a small arm, not a predictive marker. The single-gene hits come from arms of under a hundred patients or from a small nivolumab arm, so they are leads only.",
+  "A high ADC suitability score does not show that a conjugate would work. Staining data are missing for CD70 (staining_data_available is false), so its normal-tissue safety is unknown.",
+  "Immune share is high for CD70 and SLC16A3, so their tumour-cell attribution is uncertain; NNMT and PCK1 are low in immune share and are closer to tumour-intrinsic signals.",
+  "The second single-cell dataset disagrees with the first on the dominant cell group for CD70, PSAT1 and SLC16A3, so the cell attribution for these is not settled.",
+  "The phosphosite replication counts are small (one or a few sites per gene), and the replication for L1CAM rests on a thin set of matched pairs.",
+  "ALDH6A1, SLC6A19, VWF and L1CAM also replicated in the confirmatory cohort, in the direction of discovery, but were not written up as findings because of the finding limit; their records are the confirmatory replication records for each gene."
+ ]
+}
