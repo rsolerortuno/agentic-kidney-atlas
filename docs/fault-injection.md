@@ -51,4 +51,4 @@ working folder and is not tracked.
   branch, with their own pre-registration.
 
 The port is the engine, the specs and the offline audit. The harness of the colitis atlas, which runs a panel against the specialists and scores
-the live runs, is the last part; it is added with the pilot of Block 18 v2 (pre-registered in `evals/history.md`).
+the live runs, is `score_pilot` of `src/ccrcc/fault_injection.py` with the driver `scripts/run_fault_pilot.py`: fourteen passes of the omics specialist on ten genes (a clean baseline, the six modes with two replicas each, a clean recovery), scored by the findings the verifier drops, the gene calls that change, the distance of the evidence sets, the recommended five and the abstentions under `drop`. It was written for the pilot of Block 18 v2 (pre-registered in `evals/history.md`); its result is added when the pilot has been run.

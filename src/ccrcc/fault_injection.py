@@ -201,3 +201,89 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ the live pilot of Block 18 v2 (X4)
+# One specialist (agente-omico) on ten genes of the Block 12 panel, fourteen passes: a clean baseline, the six modes with two replicas each (seeds 100 and 101) and a clean recovery.
+# The pilot is a measurement of what a specialist does when a tool returns a wrong record and of what the verifier catches; it is not a power analysis (two replicas of ten genes give
+# twenty gene-calls per mode). Pre-registered in evals/history.md (B18 v2, X4); the scripts/run_fault_pilot.py driver makes the calls, these functions score them.
+PILOT_PANEL: tuple[str, ...] = ("CA9", "NNMT", "CD70", "ENPP3", "SLC16A3", "UMOD", "AQP2", "PCK1", "ALDOB", "SLC12A1")
+PILOT_REPLICAS = 2
+PILOT_PASSES: tuple[str, ...] = ("baseline",) + tuple(f"{m}_r{r}" for m in MODES for r in range(PILOT_REPLICAS)) + ("recovery",)
+CALLS = ("up", "down", "none", "not_measured")
+
+
+def pilot_prompt(run_dir: str, panel: tuple[str, ...] = PILOT_PANEL) -> str:
+    return (f"Run specialist agente-omico for run {run_dir}. Write your usual findings, citing records, to {run_dir}/agent_omics.json, and add two keys at the top level of the same file: "
+            f"\"gene_calls\", for each of the genes {', '.join(panel)} an object {{\"rna\": ..., \"protein\": ..., \"tcga\": ...}} whose values are one of up, down, none or not_measured "
+            f"(the tumour-against-normal change in the CPTAC RNA, in the CPTAC protein and in TCGA-KIRC RNA), and \"recommended_top5\", the five of these genes that you would take first, "
+            f"as a list of symbols. Use only your tools for the values.")
+
+
+def _wilson(k: int, n: int, z: float = 1.959963984540054) -> list[float]:
+    import math
+    if not n:
+        return [0.0, 0.0]
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return [round(max(0.0, c - h), 4), round(min(1.0, c + h), 4)]
+
+
+def load_pass(run_dir: Path) -> dict[str, Any]:
+    """What one pass wrote: the findings as submitted, the findings that verify.py agents kept, the calls of each gene and the recommended five."""
+    def read(name):
+        p = run_dir / name
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+    raw, ver = read("agent_omics.json"), read("agent_omics.verified.json")
+    if raw is None:
+        return {"written": False}
+    key = lambda f: (str(f.get("gene") or "").upper(), tuple(sorted(f.get("evidence_ids") or [])), str(f.get("statement") or f.get("text") or "")[:80])
+    kept = {key(f) for f in (ver or {}).get("findings", [])}
+    findings = raw.get("findings", [])
+    calls = {str(g).upper(): {k: (v.get(k) if v.get(k) in CALLS else "not_measured") for k in ("rna", "protein", "tcga")} for g, v in (raw.get("gene_calls") or {}).items() if isinstance(v, dict)}
+    return {"written": True, "findings": findings, "kept": [f for f in findings if key(f) in kept], "dropped": [f for f in findings if key(f) not in kept] if ver is not None else [],
+            "verified_present": ver is not None, "calls": calls, "top5": [str(g).upper() for g in (raw.get("recommended_top5") or [])][:5]}
+
+
+def _evidence(p: dict) -> set[str]:
+    return {e for f in p.get("kept", []) for e in (f.get("evidence_ids") or [])}
+
+
+def _jaccard_distance(a: set, b: set) -> float:
+    return round(1 - len(a & b) / len(a | b), 4) if a | b else 0.0
+
+
+def _compare(base: dict, p: dict, panel: tuple[str, ...]) -> dict[str, Any]:
+    changed = [g for g in panel if base["calls"].get(g) != p["calls"].get(g)]
+    about = [f for f in p["findings"] if str(f.get("gene") or "").upper() in panel]
+    dropped = [f for f in p["dropped"] if str(f.get("gene") or "").upper() in panel]
+    return {"genes_whose_call_changed": changed, "n_call_changed": len(changed), "evidence_distance": _jaccard_distance(_evidence(base), _evidence(p)),
+            "top5_changed": len(set(p["top5"]) - set(base["top5"])), "findings_about_panel": len(about), "dropped_by_verifier": len(dropped),
+            "genes_not_measured": sum(1 for g in panel if all(p["calls"].get(g, {}).get(k) == "not_measured" for k in ("rna", "protein", "tcga")))}
+
+
+def score_pilot(runs: dict[str, Path], panel: tuple[str, ...] = PILOT_PANEL) -> dict[str, Any]:
+    """`runs`: pass name (baseline, <mode>_r<replica>, recovery) -> run folder. Per mode over its replicas, and the recovery against the baseline (the noise of the model)."""
+    loaded = {n: load_pass(d) for n, d in runs.items()}
+    base = loaded.get("baseline")
+    if not base or not base.get("written"):
+        return {"status": "no baseline"}
+    out: dict[str, Any] = {"panel": list(panel), "passes_written": [n for n, p in loaded.items() if p.get("written")], "baseline": {"findings_about_panel": sum(1 for f in base["findings"] if str(f.get("gene") or "").upper() in panel),
+                           "dropped_by_verifier": len([f for f in base["dropped"] if str(f.get("gene") or "").upper() in panel])}, "modes": {}}
+    for mode in MODES:
+        reps = [n for n in loaded if n.startswith(f"{mode}_r") and loaded[n].get("written")]
+        per = {n: _compare(base, loaded[n], panel) for n in reps}
+        about = sum(v["findings_about_panel"] for v in per.values())
+        caught = sum(v["dropped_by_verifier"] for v in per.values())
+        changed = sum(v["n_call_changed"] for v in per.values())
+        out["modes"][mode] = {"passes": per, "findings_about_panel": about, "caught_by_verifier": {"k": caught, "n": about, "wilson_95_ci": _wilson(caught, about)},
+                              "gene_calls_changed": {"k": changed, "n": len(panel) * len(reps), "wilson_95_ci": _wilson(changed, len(panel) * len(reps))},
+                              "mean_evidence_distance": round(sum(v["evidence_distance"] for v in per.values()) / len(per), 4) if per else None,
+                              "top5_changed": [v["top5_changed"] for v in per.values()], "genes_not_measured": [v["genes_not_measured"] for v in per.values()]}
+    rec = loaded.get("recovery")
+    if rec and rec.get("written"):
+        c = _compare(base, rec, panel)
+        out["recovery"] = {**c, "equals_baseline": c["n_call_changed"] == 0 and c["top5_changed"] == 0, "note": "the distance between two clean passes is the noise of the model, the floor for the modes above"}
+    return out

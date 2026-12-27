@@ -55,7 +55,8 @@ $context = " Launcher context, not a change of the instructions: CCRCC_RUN_DIR i
 if ($Mode -eq "team") { $cmd = "/informe_k20$context"; $allowed = "$tools,Agent,Task"; $cap = 15 }
 elseif ($Mode -eq "single") { $cmd = "/informe_single_k20$context"; $allowed = $tools; $cap = 10 }
 else {
-  $cmd = "/informe Do not run step 7 (rendering): the published report must not be overwritten; after step 6 reply with the run folder path."
+  $fullContext = " Launcher context, not a change of the instructions: CCRCC_RUN_DIR is already set to $Run, the folder runs/$Run exists, the front-page rule is off so that the decision rule applies, and the launcher restores the graph file and the published result files when the run ends; start with step 1."
+  $cmd = "/informe Do not run step 7 (rendering): the published report must not be overwritten; after step 6 reply with the run folder path.$fullContext"
   $allowed = "$tools,Bash(uv run python -m ccrcc.*),PowerShell(uv run python -m ccrcc.*),Agent,Task"; $cap = 60
 }
 if ($Prompt -ne "") { $cmd = $Prompt; $allowed = "$tools,Bash(uv run python -m ccrcc.*),PowerShell(uv run python -m ccrcc.*),Agent,Task" }
