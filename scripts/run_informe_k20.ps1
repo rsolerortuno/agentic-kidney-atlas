@@ -35,10 +35,16 @@ $graph = Join-Path (Get-Location) "data/graph/kg.sqlite"
 $graphBefore = (Get-FileHash $graph -Algorithm SHA256).Hash
 $graphCopy = "$graph.before_$Run"
 Copy-Item $graph $graphCopy
-# step 6 of /informe runs `python -m ccrcc.sabotage`, which writes the published evals/verifier_sabotage.json: the file of the published run is put back and the new one is kept under the run's name
-$sab = Join-Path (Get-Location) "evals/verifier_sabotage.json"
-$sabCopy = "$sab.before_$Run"
-if ($Mode -eq "full") { Copy-Item $sab $sabCopy }
+# step 6 of /informe runs the sabotage test and the summary of the reading checks, which write published result files: the version of the run is kept under the run's name
+# (evals/block13/<Run>_<file>) and the published file is put back, or removed when it did not exist
+$protect = @("evals/verifier_sabotage.json", "evals/claim_check.json")
+$saved = @{}
+if ($Mode -eq "full") {
+  foreach ($f in $protect) {
+    $p = Join-Path (Get-Location) $f
+    if (Test-Path $p) { $saved[$f] = "$p.before_$Run"; Copy-Item $p $saved[$f] } else { $saved[$f] = $null }
+  }
+}
 $tools = "mcp__omics-mcp,mcp__kg-mcp,mcp__external-mcp,mcp__cell-mcp,mcp__pathway-mcp,Bash(uv run python scripts/*),PowerShell(uv run python scripts/*),Read,Write,Edit"
 # Amendment 1 of the Block 18 v2 pre-registration (evals/history.md): the orchestrator wants to check that its run folder is isolated and was refused the shell commands that read
 # ATLAS_RUN_DIR / CCRCC_RUN_DIR, runs/.current and git (two runs stopped for it before any specialist output). Read-only checks are now allowed; nothing else changes.
@@ -65,11 +71,13 @@ Remove-Item $graphCopy
 if ((Get-FileHash $graph -Algorithm SHA256).Hash -ne $graphBefore) { throw "the graph file was not restored" }
 "graph restored: $graphBefore"
 if ($Mode -eq "full") {
-  if ((Get-FileHash $sab -Algorithm SHA256).Hash -ne (Get-FileHash $sabCopy -Algorithm SHA256).Hash) {
-    Copy-Item -Force $sab (Join-Path (Get-Location) "evals/block13/${Run}_verifier_sabotage.json")
-    Copy-Item -Force $sabCopy $sab
-    "the sabotage result of the run is in evals/block13/${Run}_verifier_sabotage.json; evals/verifier_sabotage.json is the published one again"
+  foreach ($f in $protect) {
+    $p = Join-Path (Get-Location) $f
+    $leaf = Split-Path $f -Leaf
+    $changed = $false
+    if (Test-Path $p) { $changed = ($null -eq $saved[$f]) -or ((Get-FileHash $p -Algorithm SHA256).Hash -ne (Get-FileHash $saved[$f] -Algorithm SHA256).Hash) }
+    if ($changed) { Copy-Item -Force $p (Join-Path (Get-Location) "evals/block13/${Run}_$leaf"); "the $leaf of the run is in evals/block13/${Run}_$leaf" }
+    if ($null -ne $saved[$f]) { Copy-Item -Force $saved[$f] $p; Remove-Item $saved[$f] } elseif (Test-Path $p) { Remove-Item $p }
   }
-  Remove-Item $sabCopy
 }
 "exit=$code"

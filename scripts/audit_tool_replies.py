@@ -43,7 +43,7 @@ def _texts(content) -> list[str]:
 def replies(transcript: Path):
     """Yield (tool name, tool_use_id, reply text) for every tool reply of one stream-json transcript."""
     names: dict[str, str] = {}
-    for line in Path(transcript).read_text(encoding="utf-8").splitlines():
+    for line in Path(transcript).read_text(encoding="utf-8-sig", errors="replace").splitlines():
         line = line.strip()
         if not line:
             continue

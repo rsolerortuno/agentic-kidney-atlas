@@ -1,0 +1,43 @@
+{
+  "schema": "model-tiers/1",
+  "written": "2026-12-27",
+  "rule": "When a team (an orchestrator and its subagents) is compared with a single agent, the single agent and the orchestrator are the same model, the strongest that the tool runs on the task without being stopped, and the subagents are a less powerful model. The purpose is to see whether that combination saves time and money without losing quality. The author's rule of 2026-12-27; it holds for every family and every comparison of the two architectures.",
+  "roles": {"single_agent": "strong", "orchestrator": "strong", "subagents": "weak"},
+  "families": {
+    "claude": {
+      "harness": "Claude Code 2.1.358, claude -p",
+      "strong": "claude-sonnet-5-5",
+      "weak": "claude-haiku-5-5",
+      "mechanism": "scripts/run_informe_k20.ps1: -Model is the strong tier; in -Mode team every subagent is forced to -SubagentModel with CLAUDE_CODE_SUBAGENT_MODEL and CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1 (the first variable alone does not override the model written in an agent definition)",
+      "not_available": {"claude-opus-5-5": "stopped at the first turn by the safeguards ([bio]) on 2026-12-24", "claude-opus-5-6": "stopped at the first turn by the safeguards ([bio]) on 2026-12-24"},
+      "status": "fixed"
+    },
+    "codex": {
+      "harness": "Codex CLI",
+      "strong": null,
+      "weak": null,
+      "mechanism": "to be written in the pre-registration of the arm: the strongest GPT that Codex offers that day for the single agent and the orchestrator, a smaller GPT for each specialist session",
+      "b18_v1": "one GPT model for the orchestrator, the specialists and the single agent (equal power): the team arms have to be repeated",
+      "status": "to be fixed by the author when the arm is run; write the exact ids in the pre-registration and in every session.json"
+    },
+    "gemini": {
+      "harness": "Antigravity (Gemini)",
+      "strong": null,
+      "weak": null,
+      "mechanism": "to be written in the pre-registration of the arm: the strongest Gemini for the single agent and the orchestrator, the lighter Gemini that the installation offers for each subagent",
+      "b18_v1": "gemini-4-neon-high for the orchestrator and every subagent (equal power): the team arms have to be repeated",
+      "status": "to be fixed by the author when the arm is run; write the exact ids in the pre-registration and in every session.json"
+    }
+  },
+  "arms": {
+    "single": "one agent, strong tier, no subagents",
+    "team": "orchestrator in the strong tier, every subagent in the weak tier",
+    "team_equal_power": "orchestrator and subagents in the strong tier: a different arm, reported apart, never as the team arm"
+  },
+  "reported_for_every_arm": ["clinical hits with the 95 % Wilson interval", "the other measures of the arms scripts", "cost in USD, split by model", "wall minutes", "turns", "unsupported claims of verify.py final"],
+  "session_record": {
+    "file": "runs/<name>/session.json",
+    "fields": {"total_cost_usd": "number", "duration_ms": "wall time", "duration_api_ms": "time in the model", "num_turns": "number", "stop_reason": "string", "is_error": "boolean", "modelUsage": "{model id: {costUSD}} with the id each call resolved to"},
+    "note": "the arms scripts read this record; a harness that does not write it (Codex, Antigravity) writes the same fields from its own log"
+  }
+}

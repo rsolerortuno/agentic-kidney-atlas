@@ -88,7 +88,8 @@ def evaluate(genes: list[str], clin: set[str], universe: int, top500: set[str]) 
             "in_profile_top500": {"k": len(inside), "n": n, "genes": inside}}
 
 
-def main(team: list[str], single: list[str], out: Path, preregistered: str) -> dict:
+def context() -> dict:
+    """What every list is measured against: the clinical gold, the top-500 set of the target and biomarker profiles (measurements only), the metric function and the deterministic lists at k = 20."""
     from ccrcc import integrate, outcomes
     sw = load()["convergence"]["stream_weights"]
     t = integrate.compute("v3")
@@ -98,11 +99,17 @@ def main(team: list[str], single: list[str], out: Path, preregistered: str) -> d
     top500 = set(t.nlargest(500, "score_target")["gene"]) | set(t.nlargest(500, "score_biomarker")["gene"])
     det_lists = {name: t.sort_values([col, "gene"], ascending=[False, True])["gene"].head(K).tolist() for name, (col, _) in ARMS.items()}
     det = {name: evaluate(g, clin, universe, top500) for name, g in det_lists.items()}
+    return {"clin": clin, "universe": universe, "top500": top500, "metrics": lambda genes: evaluate(genes, clin, universe, top500), "det_lists": det_lists, "det": det}
+
+
+def main(team: list[str], single: list[str], out: Path, preregistered: str, team_equal_power: list[str] | None = None) -> dict:
+    c = context()
+    clin, universe, top500, det_lists, det = c["clin"], c["universe"], c["top500"], c["det_lists"], c["det"]
     res = {"milestone": "agent-arms-k20-ccrcc", "date": date.today().isoformat(), "atlas": "ccrcc", "preregistered_in": preregistered,
            "n_clinical_gold": len(clin), "universe": universe,
            "deterministic_k20": {n: {"clinical_hits": d["clinical_hits"]} for n, d in det.items()}, "runs": {}}
     lists = {}
-    for arm, names in (("team", team), ("single", single)):
+    for arm, names in (("team", team), ("single", single), ("team_equal_power", team_equal_power or [])):
         for name in names:
             run = ROOT / "runs" / name
             if not run.exists():
@@ -125,6 +132,13 @@ def main(team: list[str], single: list[str], out: Path, preregistered: str) -> d
     if evaluated:
         hits = [res["runs"][n]["clinical_hits"]["k"] for n in evaluated]
         res["team_mean_clinical_hits"] = {"mean": round(float(np.mean(hits)), 2), "per_run": hits, "k": [res["runs"][n]["k"] for n in evaluated]}
+    eq = [n for n in (team_equal_power or []) if n in lists]      # the team arm whose subagents are as strong as the single agent (docs/model-tiers.md): its own summaries, never pooled with the team arm
+    if len(eq) >= 2:
+        pj = [jaccard(lists[a], lists[b]) for a, b in combinations(eq, 2)]
+        res["team_equal_power_pairwise_jaccard"] = {"pairs": len(pj), "mean": round(float(np.mean(pj)), 4), "range": [min(pj), max(pj)]}
+    if eq:
+        hits = [res["runs"][n]["clinical_hits"]["k"] for n in eq]
+        res["team_equal_power_mean_clinical_hits"] = {"mean": round(float(np.mean(hits)), 2), "per_run": hits, "k": [res["runs"][n]["k"] for n in eq]}
     costs = [r["session"]["cost_usd"] for r in res["runs"].values() if r.get("session", {}).get("status") == "ok"]
     res["total_cost_usd"] = round(float(sum(costs)), 2)
     out.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -135,10 +149,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--team", nargs="*", default=[], help="run folder names of the team arm, in runs/")
     ap.add_argument("--single", nargs="*", default=[], help="run folder names of the single-agent arm, in runs/")
+    ap.add_argument("--team-equal-power", nargs="*", default=[], help="run folder names of the team arm whose subagents are as strong as the single agent, reported apart")
     ap.add_argument("--out", type=Path, required=True, help="the JSON file to write")
     ap.add_argument("--preregistered", required=True, help="where the design was written before the first run")
     a = ap.parse_args()
-    r = main(a.team, a.single, a.out if a.out.is_absolute() else ROOT / a.out, a.preregistered)
+    r = main(a.team, a.single, a.out if a.out.is_absolute() else ROOT / a.out, a.preregistered, a.team_equal_power)
     print("deterministic k=20 clinical hits:", {n: f"{v['clinical_hits']['k']}/{v['clinical_hits']['n']}" for n, v in r["deterministic_k20"].items()})
     for n, e in r["runs"].items():
         print(f"{n:28s}", f"k={e['k']:2d} clinical {e['clinical_hits']['k']:2d} {e['clinical_hits']['wilson_95_ci']}" if e["status"] == "evaluated" else e["status"])
