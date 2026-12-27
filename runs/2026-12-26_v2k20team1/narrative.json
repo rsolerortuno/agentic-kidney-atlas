@@ -1,0 +1,348 @@
+{
+ "summary": [
+  {"text": "CA9 is the gene with the strongest convergence in this ccRCC atlas: it is up in tumour at the RNA layer [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=6.312] and at the protein layer [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.269] (both as log2 fold change), the RNA rise replicates in TCGA-KIRC, its transcripts come almost entirely from tumour cells, and an antibody (girentuximab) already exists. CD70, NNMT, ENPP3, SLC16A3 and SCARB1 form the next group of tumour-up candidates that hold across the target profile. The picture is of a hypoxia-driven tumour in which the VHL/HIF axis (CA9, HIF-2 alpha, VEGF) is the known, already-drugged backbone, and the new information lies in which surface antigens and which metabolic enzymes sit around it.",
+   "evidence_ids": ["EV:omics_de:b269736afdb0", "EV:omics_de:5afe18b4024b", "EV:tcga_de:225a767ebcb5", "EV:sc_expr:35b84fee998f", "EV:open_targets_drug:e1e0c664ada3", "EV:tcga_de:908e84663f6a", "EV:tcga_survival:7dbf93860d9f", "EV:tcga_de:d5aee88146ed", "EV:tcga_de:11298113327b", "EV:tcga_de:2d66f8e78d0c"],
+   "numeric_claims": [
+    {"evidence_id": "EV:omics_de:b269736afdb0", "field": ["log2fc"], "display": "6.312", "unit": "native"},
+    {"evidence_id": "EV:omics_de:5afe18b4024b", "field": ["log2fc"], "display": "2.269", "unit": "native"}
+   ]},
+  {"text": "Targets and biomarkers separate cleanly when the layers are read together. CA9, CD70 and ENPP3 are tumour-up surface or membrane antigens with antibody or conjugate agents at some clinical stage, so they are candidates for antibody-drug conjugates, radioligands, imaging or cell therapy, not for inhibition: ccRCC cell lines are not selectively dependent on any of them. Of the genes checked, only EPAS1 (HIF-2 alpha, belzutifan) shows a selective dependency, which is why it works as the positive control of the dependency layer. NNMT is both a tumour-up enzyme and a prognostic biomarker: higher expression goes with worse survival in TCGA-KIRC and the protein rise replicates in a second proteomic cohort. PSAT1, PCK1, ALDOB, ALDH6A1 and SLC6A19 are lost in tumour, which makes them biomarkers of lost proximal-tubule metabolic identity, not targets. SLC16A3 and SCARB1 are tractable on paper but have no drug and no dependency.",
+   "evidence_ids": ["EV:open_targets_drug:fcadbe214e8c", "EV:open_targets_drug:49872cd86a77", "EV:depmap_dependency:225a767ebcb5", "EV:depmap_dependency:908e84663f6a", "EV:depmap_dependency:d5aee88146ed", "EV:depmap_dependency:6a657326c9fd", "EV:open_targets_drug:199c475802ce", "EV:tcga_survival:7dbf93860d9f", "EV:confirmatory_replication:7dbf93860d9f", "EV:omics_de:8fa49cbb1760", "EV:confirmatory_replication:fd99b19fe8a6", "EV:tcga_de:a46f337f2987", "EV:tcga_survival:df75d3108dd0", "EV:tcga_survival:a68c82cb3c87", "EV:open_targets_tract:11298113327b", "EV:open_targets_tract:2d66f8e78d0c"]},
+  {"text": "Where the streams disagree matters as much as where they converge. SCARB1 tops the target profile, but its protein is enriched in the adrenal gland of the GTEx proteome and its cell of origin is mixed between tumour cells and myeloid cells across the two single-cell datasets. CD70 looks tumour-intrinsic in the purity model, yet a large part of its tumour transcript is attributed to immune cells and it is also found in regulatory and CD8 T cells. The protein change of HK2 does not replicate in the confirmatory cohort and PPP1R1A is not significant there, although its direction agrees; CD70, CA9 and DUSP9 could not be tested in that cohort, which is a gap, not a failure. EPAS1 and KDR transcripts sit mostly in endothelium, not in tumour cells, and the immune genes FCER1G, CD74 and CXCR4 reflect infiltrating myeloid or lymphoid cells. In both the atezolizumab plus bevacizumab versus sunitinib trial and the nivolumab versus everolimus trial, no gene separates the arms after correction, so every treatment result is an association from small arms.",
+   "evidence_ids": ["EV:normal_proteome:2d66f8e78d0c", "EV:sc_expr:189beb2f1a3d", "EV:sc_expr:7469f2ef52df", "EV:immune_profile:908e84663f6a", "EV:adc_profile:908e84663f6a", "EV:confirmatory_replication:c5d66c7fafe1", "EV:confirmatory_replication:3e933275c7cd", "EV:sc_expr:d00e4a293c7f", "EV:sc_expr:801fa5377cb7", "EV:sc_expr:a2ae18752f02", "EV:sc_expr:52ac4d964066", "EV:purity:e5780c87a2a7", "EV:treatment_response:908e84663f6a"]},
+  {"text": "Unexplored candidates. The convergence ranking rewards literature and existing drugs, so the discovery screen is where little-studied genes appear; these are identified and prioritised for experimental validation, not discovered or proven, and novel here means few ccRCC papers and no clinical drug. In the tumour-cell track the best candidate is COL23A1: RCC cells hold a large share of its tumour transcripts [gene=COL23A1; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; share_of_tumor_transcripts=0.881], it replicates in TCGA-KIRC and its log2 fold change extrapolated to a pure tumour remains large [gene=COL23A1; type=discovery_profile; source=Europe PMC + Open Targets + UniProt + CPTAC + scRNA-seq; track=tumor; rna_lfc_at_purity1=4.88]. What is missing is a convincing accessible surface protein (the surface calls conflict), a selective dependency, a prognostic signal, and evidence that most tumour cells express it; a study to test it would stain tumour tissue with a validated antibody next to normal kidney and then knock the gene down in ccRCC lines. The second is RAB42, with RCC cells holding a moderate share of its transcripts [gene=RAB42; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; share_of_tumor_transcripts=0.627], a replicated and purity-robust increase and no adverse survival signal; it is an internal protein with only a small predicted pocket, so antibody access is not possible and a functional screen (CRISPR plus proteomics) is the logical test. The best stromal candidates, OLFML2A (fibroblast, secreted) and JAG2 (endothelial, surface), are microenvironment hypotheses, and the best immune candidates MILR1 and LILRB4 are infiltration-driven, so they are not tumour-cell targets. None of them has dependency evidence, and none is shown to help a patient.",
+   "evidence_ids": ["EV:discovery:e1532aa1b09c", "EV:sc_expr:2004e5c49703", "EV:tcga_de:e1532aa1b09c", "EV:purity:e1532aa1b09c", "EV:tcga_survival:e1532aa1b09c", "EV:discovery:f53feb0aa597", "EV:sc_expr:2c86705a51fe", "EV:tcga_de:f53feb0aa597", "EV:purity:f53feb0aa597", "EV:alphafold:c7726f37155e", "EV:discovery:eb3ffaa04212", "EV:sc_expr:f29e7815378c", "EV:discovery:85b9825a2b63", "EV:discovery:bba941fb5229", "EV:discovery:3c9bb849285e"],
+   "numeric_claims": [
+    {"evidence_id": "EV:sc_expr:2004e5c49703", "field": ["share_of_tumor_transcripts"], "display": "0.881", "unit": "native"},
+    {"evidence_id": "EV:discovery:e1532aa1b09c", "field": ["rna_lfc_at_purity1"], "display": "4.88", "unit": "native"},
+    {"evidence_id": "EV:sc_expr:2c86705a51fe", "field": ["share_of_tumor_transcripts"], "display": "0.627", "unit": "native"}
+   ]},
+  {"text": "Pathway and germline context frame the list. Hypoxia, the VEGF pathway and the HIF-2 alpha factor EPAS1 are more active in tumour in both cohorts, which is the known axis and passed its pre-registered controls, so it anchors the analysis and is not a discovery. The ligand-receptor layer failed its pre-registered control, so every cell-cell circuit, including tumour-cell CD70 to CD27 on T cells, is a hypothesis built on co-expression. Germline Mendelian randomisation points to a lead for PIGR (genetically higher plasma PIGR goes with lower ccRCC risk and colocalises with the kidney cancer GWAS), but the plasma control was not met and the direction argues against inhibiting it, so it is an aetiology lead only.",
+   "evidence_ids": ["EV:pathway_activity:2dff0fb8bf66", "EV:pathway_activity:5aed088f1c1e", "EV:tf_activity:6a657326c9fd", "EV:communication:3869127e1057", "EV:germline_etiology_mr:aee2da71f005", "EV:tcga_de:6d388106d837"]}
+ ],
+ "sections": {
+  "omics": [
+   {"gene": "CA9", "text": "CA9 is up in tumour at every layer of the CPTAC cohort, at RNA [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=6.312] and at protein [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.269] (log2 fold change), and the RNA rise replicates in TCGA-KIRC. Its safety profile is the weak point: the GTEx proteome flags it as enriched in the stomach, with a tissue-specificity score of [gene=CA9; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=5.19], above the on-target off-tumour threshold.",
+    "evidence_ids": ["EV:omics_de:b269736afdb0", "EV:omics_de:5afe18b4024b", "EV:tcga_de:225a767ebcb5", "EV:normal_proteome:225a767ebcb5"],
+    "numeric_claims": [
+     {"evidence_id": "EV:omics_de:b269736afdb0", "field": ["log2fc"], "display": "6.312", "unit": "native"},
+     {"evidence_id": "EV:omics_de:5afe18b4024b", "field": ["log2fc"], "display": "2.269", "unit": "native"},
+     {"evidence_id": "EV:normal_proteome:225a767ebcb5", "field": ["vital_protein_ts_max"], "display": "5.19", "unit": "native"}
+    ]},
+   {"gene": "CD70", "text": "CD70 protein is up in tumour (log2 fold change [gene=CD70; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.421]), its RNA rise replicates in TCGA-KIRC, and its vital-organ proteome is not enriched (maximum tissue-specificity score [gene=CD70; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=0.34]), a more favourable profile than CA9. ENPP3 shows the same pattern of tumour-up protein with a replicated RNA change and no vital-organ enrichment.",
+    "evidence_ids": ["EV:omics_de:8a1dc0572ead", "EV:tcga_de:908e84663f6a", "EV:normal_proteome:908e84663f6a"],
+    "numeric_claims": [
+     {"evidence_id": "EV:omics_de:8a1dc0572ead", "field": ["log2fc"], "display": "2.421", "unit": "native"},
+     {"evidence_id": "EV:normal_proteome:908e84663f6a", "field": ["vital_protein_ts_max"], "display": "0.34", "unit": "native"}
+    ]},
+   {"gene": "NNMT", "text": "NNMT protein is up in tumour (log2 fold change [gene=NNMT; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.709]) and higher expression goes with worse overall survival in TCGA-KIRC (log hazard ratio per SD [gene=NNMT; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=0.301]), which supports a prognostic tissue-biomarker role.",
+    "evidence_ids": ["EV:omics_de:de39cc0c5ed8", "EV:tcga_de:7dbf93860d9f", "EV:tcga_survival:7dbf93860d9f"],
+    "numeric_claims": [
+     {"evidence_id": "EV:omics_de:de39cc0c5ed8", "field": ["log2fc"], "display": "2.709", "unit": "native"},
+     {"evidence_id": "EV:tcga_survival:7dbf93860d9f", "field": ["log_hr_per_sd"], "display": "0.301", "unit": "native"}
+    ]},
+   {"gene": "SCARB1", "text": "SCARB1 tops the target profile (up in tumour, replicated in TCGA-KIRC RNA with log2 fold change [gene=SCARB1; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=3.989]) but its protein is enriched in the adrenal gland (tissue-specificity score [gene=SCARB1; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=5.08]), a safety concern that weakens it as a target.",
+    "evidence_ids": ["EV:tcga_de:2d66f8e78d0c", "EV:normal_proteome:2d66f8e78d0c"],
+    "numeric_claims": [
+     {"evidence_id": "EV:tcga_de:2d66f8e78d0c", "field": ["log2fc"], "display": "3.989", "unit": "native"},
+     {"evidence_id": "EV:normal_proteome:2d66f8e78d0c", "field": ["vital_protein_ts_max"], "display": "5.08", "unit": "native"}
+    ]},
+   {"gene": "PSAT1", "text": "PSAT1 leads the biomarker profile as a down-regulated gene: protein log2 fold change [gene=PSAT1; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=-1.963], with RNA and phospho concordant and a replicated TCGA-KIRC change. As a loss-of-expression marker it is a biomarker, not a target. ALDOB and SLC12A1 are proximal-tubule and loop-of-Henle identity genes that fall in tumour and read as biomarkers of lost tubule identity, and the approved diuretics of SLC12A1 inhibit its normal function, so it is not a therapeutic target.",
+    "evidence_ids": ["EV:omics_de:8fa49cbb1760", "EV:tcga_de:58119698ea36", "EV:tcga_survival:58119698ea36"],
+    "numeric_claims": [
+     {"evidence_id": "EV:omics_de:8fa49cbb1760", "field": ["log2fc"], "display": "-1.963", "unit": "native"}
+    ]},
+   {"gene": "FCER1G", "text": "FCER1G looks up in bulk tumour but is largely infiltration: its RNA correlates negatively with tumour purity (rho [gene=FCER1G; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_purity_rho=-0.692]) and its log2 fold change extrapolated to a pure tumour shrinks to [gene=FCER1G; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=1.061], so it is an immune-cell signal, not a tumour-cell target.",
+    "evidence_ids": ["EV:purity:e5780c87a2a7"],
+    "numeric_claims": [
+     {"evidence_id": "EV:purity:e5780c87a2a7", "field": ["rna_purity_rho"], "display": "-0.692", "unit": "native"},
+     {"evidence_id": "EV:purity:e5780c87a2a7", "field": ["rna_lfc_at_purity1"], "display": "1.061", "unit": "native"}
+    ]},
+   {"gene": "VHL", "text": "VHL shows copy-number loss in most CPTAC tumours (loss frequency [gene=VHL; type=omics_cnv; source=DATASET:CPTAC-CCRCC-CNV; arm=3p; loss_freq=0.791]) with a positive cis dosage effect and recurrent somatic mutation, consistent with VHL loss as the founding event rather than a direct drug target. No ranked gene shows a selective DepMap dependency in ccRCC lines other than EPAS1, so the target ranking rests on expression, replication, purity and tractability, not on functional essentiality.",
+    "evidence_ids": ["EV:omics_cnv:52e5aeb6c197", "EV:somatic_recurrence:52e5aeb6c197", "EV:cis_dosage:52e5aeb6c197"],
+    "numeric_claims": [
+     {"evidence_id": "EV:omics_cnv:52e5aeb6c197", "field": ["loss_freq"], "display": "0.791", "unit": "native"}
+    ]}
+  ],
+  "literature": [
+   {"gene": "CA9", "text": "CA9 has the most clinically oriented literature: a CA9-targeted PET study reports preferential enrichment in ccRCC tumour cells with low background in normal kidney and proof-of-concept non-invasive discrimination, but it calls for prospective validation, so it is a single early imaging study, not a validated clinical biomarker. High CA9-PET uptake was associated with PBRM1 loss of function. Open Targets lists girentuximab, an antibody, at the most advanced clinical stage.",
+    "evidence_ids": ["EV:literature:534430b0156d", "EV:literature:7f2628a50d15", "EV:literature:687723b4e539", "EV:open_targets_drug:e1e0c664ada3"]},
+   {"gene": "CD70", "text": "The literature supports CD70 as a tumour-selective target: it is commonly overexpressed in RCC with minimal expression in normal tissue, correlates with hypoxia-pathway proteins, and has been used to develop gallium-labelled single-domain antibody radiotracers. The data agree on tumour-up expression (TCGA-KIRC paired log2 fold change [gene=CD70; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=7.09]). The literature links it to survival, but the TCGA Cox association is not significant in this atlas, so the survival claim rests on the literature alone.",
+    "evidence_ids": ["EV:literature:92dc16d8b33c", "EV:literature:012242579349", "EV:literature:3db6a5b218c7", "EV:tcga_de:908e84663f6a"],
+    "numeric_claims": [
+     {"evidence_id": "EV:tcga_de:908e84663f6a", "field": ["log2fc"], "display": "7.09", "unit": "native"}
+    ]},
+   {"gene": "NNMT", "text": "A recent paper reports NNMT significantly upregulated in ccRCC with worse overall and disease-specific survival at high expression, and calls it a promising prognostic biomarker and potential therapeutic target; selective nanomolar NNMT inhibitors exist as chemistry, not as ccRCC clinical data. The data replicate the prognosis: the TCGA-KIRC hazard ratio per SD is [gene=NNMT; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; hr_per_sd=1.351], worse with higher expression. NNMT is one of the few genes where literature and data both support a tumour-up, adverse-prognosis candidate with no approved drug.",
+    "evidence_ids": ["EV:literature:111b19cdfe29", "EV:literature:c57be95f20a6", "EV:tcga_survival:7dbf93860d9f"],
+    "numeric_claims": [
+     {"evidence_id": "EV:tcga_survival:7dbf93860d9f", "field": ["hr_per_sd"], "display": "1.351", "unit": "native"}
+    ]},
+   {"gene": "COXFA4L2", "text": "NDUFA4L2 (COXFA4L2) has the densest mechanistic literature among the top genes: it is HIF-induced, drives glycolysis and suppresses ferroptosis together with LDHB, and the data agree on tumour-intrinsic expression (log2 fold change extrapolated to a pure tumour [gene=COXFA4L2; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=8.173]). These are preclinical studies, and the literature survival claim was not checked against survival data here.",
+    "evidence_ids": ["EV:literature:1f4e8bd4d272", "EV:literature:533012368b9c", "EV:purity:f0a8d64901b6"],
+    "numeric_claims": [
+     {"evidence_id": "EV:purity:f0a8d64901b6", "field": ["rna_lfc_at_purity1"], "display": "8.173", "unit": "native"}
+    ]},
+   {"gene": "FCER1G", "text": "FCER1G looks tumour-up in bulk data, but the literature ties it to macrophage infiltration, T cell suppression and unfavourable prognosis, with prognostic value under nivolumab but not everolimus. The data profile agrees that this is an immune signal, so it should not be treated as a tumour-cell target.",
+    "evidence_ids": ["EV:literature:4acd42679460", "EV:literature:d1d97e1a9042"]},
+   {"gene": "MT1G", "text": "The MT1G literature is contradictory: it is downregulated in ccRCC tissue yet high MT1G correlates with advanced stage and poorer prognosis, and it is described both as a negative regulator of ferroptosis and as a growth promoter. The direction of effect is unresolved, so it is a weak target despite its position in the convergence ranking.",
+    "evidence_ids": ["EV:literature:01828633a99d", "EV:literature:de9d334b7b1c", "EV:literature:0a8bb8c4711b"]},
+   {"gene": "EPAS1", "text": "EPAS1 (HIF-2 alpha) has an approved drug in Open Targets (belzutifan) and a strong genetic association, but the literature corpus holds no relation sentence for it, so the literature stream is silent despite the drug. It is already treated, so it is not a first-in-class candidate.",
+    "evidence_ids": ["EV:open_targets_drug:199c475802ce", "EV:open_targets_assoc:61983038a898"]}
+  ],
+  "external": [
+   {"text": "Approved and clinical-stage targets separate from tractable but untested genes. EPAS1 has belzutifan at approval and is the only gene checked with a selective ccRCC dependency in DepMap, which makes it the positive control of that layer. CA9 (girentuximab, advanced clinical stage), CD70 (cusatuzumab and vorsetuzumab mafodotin) and ENPP3 (the conjugate AGS-16C3F) have antibody or conjugate agents, but ccRCC lines are not dependent on any of them, so they are antigen and biomarker candidates, not inhibitor targets. SCARB1, SLC16A3 and NNMT have predicted tractability but no drug and no selective dependency. Germline Mendelian randomisation was run only for SCARB1, which has no instrument, and PIGR: genetically higher plasma PIGR lowers ccRCC risk and colocalises with the kidney cancer GWAS, a lead about the risk of developing ccRCC and not about the tumour state, and the plasma positive control was not met. The mouse-phenotype and PRISM layers were not queried for this run.",
+    "evidence_ids": ["EV:open_targets_drug:199c475802ce", "EV:depmap_dependency:6a657326c9fd", "EV:open_targets_drug:e1e0c664ada3", "EV:open_targets_drug:fcadbe214e8c", "EV:open_targets_drug:49872cd86a77", "EV:depmap_dependency:225a767ebcb5", "EV:depmap_dependency:908e84663f6a", "EV:depmap_dependency:d5aee88146ed", "EV:open_targets_tract:2d66f8e78d0c", "EV:open_targets_tract:11298113327b", "EV:depmap_dependency:7dbf93860d9f", "EV:germline_etiology_mr:aee2da71f005"]}
+  ],
+  "cells": [
+   {"gene": "CA9", "text": "CA9 is the clearest tumour-intrinsic case: RCC cells hold a share of tumour transcripts of [gene=CA9; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; share_of_tumor_transcripts=0.976] and [gene=CA9; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; pct_expressing=54.7] percent of RCC cells express it, with essentially no expression in proximal tubule cells. The bulk signal is tumour-intrinsic and the purity extrapolation agrees.",
+    "evidence_ids": ["EV:sc_expr:35b84fee998f", "EV:sc_tvp:225a767ebcb5", "EV:purity:225a767ebcb5"],
+    "numeric_claims": [
+     {"evidence_id": "EV:sc_expr:35b84fee998f", "field": ["share_of_tumor_transcripts"], "display": "0.976", "unit": "native"},
+     {"evidence_id": "EV:sc_expr:35b84fee998f", "field": ["pct_expressing"], "display": "54.7", "unit": "native"}
+    ]},
+   {"gene": "EPAS1", "text": "EPAS1 (HIF-2 alpha) transcripts in tumour are held mostly outside tumour cells: endothelium holds a share of [gene=EPAS1; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=Endothelial; tissue=tumor; share_of_tumor_transcripts=0.365] against only [gene=EPAS1; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; share_of_tumor_transcripts=0.051] for RCC cells, so bulk EPAS1 RNA is not a clean tumour-cell readout.",
+    "evidence_ids": ["EV:sc_expr:d00e4a293c7f", "EV:sc_expr:ffb74b11de1d"],
+    "numeric_claims": [
+     {"evidence_id": "EV:sc_expr:d00e4a293c7f", "field": ["share_of_tumor_transcripts"], "display": "0.365", "unit": "native"},
+     {"evidence_id": "EV:sc_expr:ffb74b11de1d", "field": ["share_of_tumor_transcripts"], "display": "0.051", "unit": "native"}
+    ]},
+   {"gene": "KDR", "text": "KDR is an endothelial target, not a tumour-cell target: endothelium holds a share of tumour transcripts of [gene=KDR; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=Endothelial; tissue=tumor; share_of_tumor_transcripts=0.951] and no other cell group is a relevant source.",
+    "evidence_ids": ["EV:sc_expr:801fa5377cb7"],
+    "numeric_claims": [
+     {"evidence_id": "EV:sc_expr:801fa5377cb7", "field": ["share_of_tumor_transcripts"], "display": "0.951", "unit": "native"}
+    ]},
+   {"gene": "MET", "text": "MET is mainly a tumour-cell transcript (RCC share [gene=MET; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; share_of_tumor_transcripts=0.935]), so unlike KDR it is a tumour-cell-side kinase target, though only a minority of RCC cells carry a UMI.",
+    "evidence_ids": ["EV:sc_expr:114c287fd103"],
+    "numeric_claims": [
+     {"evidence_id": "EV:sc_expr:114c287fd103", "field": ["share_of_tumor_transcripts"], "display": "0.935", "unit": "native"}
+    ]},
+   {"gene": "CD74", "text": "CD74 is an immune gene: macrophages hold a share of tumour transcripts of [gene=CD74; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=Macrophage; tissue=tumor; share_of_tumor_transcripts=0.436] and CD8 T cells [gene=CD74; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=CD8_T; tissue=tumor; share_of_tumor_transcripts=0.345], so a bulk rise reflects infiltration, not tumour cells. The same holds for CXCR4 (carried by lymphocytes) and for FCER1G (monocytes and macrophages).",
+    "evidence_ids": ["EV:sc_expr:a2ae18752f02", "EV:sc_expr:4f6619c493da"],
+    "numeric_claims": [
+     {"evidence_id": "EV:sc_expr:a2ae18752f02", "field": ["share_of_tumor_transcripts"], "display": "0.436", "unit": "native"},
+     {"evidence_id": "EV:sc_expr:4f6619c493da", "field": ["share_of_tumor_transcripts"], "display": "0.345", "unit": "native"}
+    ]},
+   {"gene": "SCARB1", "text": "SCARB1 is called tumour-intrinsic by the purity model, but the single-cell attribution is mixed: macrophages hold a share of [gene=SCARB1; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=Macrophage; tissue=tumor; share_of_tumor_transcripts=0.384] and endothelium [gene=SCARB1; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=Endothelial; tissue=tumor; share_of_tumor_transcripts=0.116], and the dominant group differs between the two single-cell datasets, so the cell of origin of the bulk signal is not unambiguous. NNMT and PCK1, in contrast, are attributed to tumour cells in both datasets.",
+    "evidence_ids": ["EV:sc_expr:189beb2f1a3d", "EV:sc_expr:7469f2ef52df", "EV:sc_replication:2d66f8e78d0c"],
+    "numeric_claims": [
+     {"evidence_id": "EV:sc_expr:189beb2f1a3d", "field": ["share_of_tumor_transcripts"], "display": "0.384", "unit": "native"},
+     {"evidence_id": "EV:sc_expr:7469f2ef52df", "field": ["share_of_tumor_transcripts"], "display": "0.116", "unit": "native"}
+    ]}
+  ],
+  "pathways": [
+   {"text": "Hypoxia is more active in tumour in both cohorts (CPTAC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=34.23]; TCGA-KIRC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=36.81]), and the VEGF pathway and the HIF-2 alpha factor EPAS1 follow, with HIF1A also more active in both. This is the known, already drugged axis (VEGF, mTOR, HIF-2 alpha); it passed its pre-registered controls and serves as an anchor, not a discovery. JAK-STAT, NFkB, TNFa, PI3K, MAPK, EGFR, TGFb, WNT, Estrogen and Trail are also more active in both cohorts, which fits an inflamed, immune-infiltrated tumour, and part of that signal may come from infiltrating immune cells. Androgen and p53 are lower in both cohorts. Among transcription factors HDGF rises and DLX1 falls most in both cohorts; these regulons often reflect broad proliferative or tubular-identity programmes, so they are hypotheses, not targets.",
+    "evidence_ids": ["EV:pathway_activity:2dff0fb8bf66", "EV:pathway_activity:5aed088f1c1e", "EV:tf_activity:6a657326c9fd", "EV:tf_activity:ccac2e79153d", "EV:pathway_activity:f22c2605df7f", "EV:pathway_activity:26c4b49f5c57", "EV:tf_activity:25ed04e48065", "EV:tf_activity:780a4cf10dc7"],
+    "numeric_claims": [
+     {"evidence_id": "EV:pathway_activity:2dff0fb8bf66", "field": ["per_cohort", "CPTAC", "t"], "display": "34.23", "unit": "native"},
+     {"evidence_id": "EV:pathway_activity:2dff0fb8bf66", "field": ["per_cohort", "TCGA-KIRC", "t"], "display": "36.81", "unit": "native"}
+    ]},
+   {"text": "The communication layer failed its pre-registered control, because the known VEGFA to KDR pair was not among the top pairs, so every circuit is a hypothesis and co-expression is not proof of signalling. The one circuit reported is CD70 to CD27, with tumour cells as sender and CD8 T cells as the top receiver (tumour score [type=cell_communication; source=ANALYSIS:communication; score_tumor=20.31], no score in adjacent normal); Treg and other T cells are further receivers. Unlike the VEGF, mTOR and HIF-2 alpha axes, this circuit is untargeted.",
+    "evidence_ids": ["EV:communication:3869127e1057", "EV:communication:7362c6f1a053", "EV:communication:e182667b251c"],
+    "numeric_claims": [
+     {"evidence_id": "EV:communication:3869127e1057", "field": ["score_tumor"], "display": "20.31", "unit": "native"}
+    ]}
+  ],
+  "spatial": [
+   {"gene": "CA9", "text": "In Visium, the neighbours of high-CA9 spots are enriched in RCC cells (log2 enrichment [gene=CA9; type=spatial_neighborhood; source=DATASET:LI2022-VISIUM; cell_group=RCC; log2_enrichment=0.381]), and the decomposition assigns the CA9 transcripts to RCC cells, so the signal is spatially tumour-cell-borne rather than stromal.",
+    "evidence_ids": ["EV:spatial_nb:35b84fee998f", "EV:spatial_summary:225a767ebcb5"],
+    "numeric_claims": [
+     {"evidence_id": "EV:spatial_nb:35b84fee998f", "field": ["log2_enrichment"], "display": "0.381", "unit": "native"}
+    ]}
+  ],
+  "structure": [
+   {"gene": "CA9", "text": "The AlphaFold model of CA9 has a mean pLDDT of [gene=CA9; type=alphafold_model; source=DATASET:ALPHAFOLD-DB; mean_plddt=76.56], its best cavity has a volume of [gene=CA9; type=structural_context; source=DATASET:ALPHAFOLD-DB; volume_a3=126.8] cubic angstrom, and cavity detection recovers part of the experimental ligand-contact residues (recall [gene=CA9; type=ligand_site_validation; source=PDBe-KB ligand sites (experimental holo structures); recall=0.5]). This is a descriptive monomer heuristic, not evidence of a degron, of ligase compatibility or of degrader feasibility.",
+    "evidence_ids": ["EV:alphafold:6b2a466ed88e", "EV:structural_context:cacfae1940f6", "EV:ligand_sites:93360ddb9195"],
+    "numeric_claims": [
+     {"evidence_id": "EV:alphafold:6b2a466ed88e", "field": ["mean_plddt"], "display": "76.56", "unit": "native"},
+     {"evidence_id": "EV:structural_context:cacfae1940f6", "field": ["volume_a3"], "display": "126.8", "unit": "native"},
+     {"evidence_id": "EV:ligand_sites:93360ddb9195", "field": ["recall"], "display": "0.5", "unit": "native"}
+    ]}
+  ],
+  "discovery": [
+   {"gene": "COL23A1", "text": "COL23A1 is the leading tumour-track candidate, a collagen-family gene with few ccRCC papers and no clinical drug. Its transcripts come mainly from tumour cells, with an RCC share of [gene=COL23A1; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; share_of_tumor_transcripts=0.881]. The increase replicates in TCGA-KIRC and persists when extrapolated to a pure tumour, so it is not infiltration-driven (log2 fold change at full purity [gene=COL23A1; type=discovery_profile; source=Europe PMC + Open Targets + UniProt + CPTAC + scRNA-seq; track=tumor; rna_lfc_at_purity1=4.88]). It is not enriched in vital-organ proteome. What is missing is a settled surface call (UniProt says membrane, SURFY says non-surface and the surface proteome did not observe it), a selective dependency, a prognostic signal, evidence that more than a minority of RCC cells express it, and a confident structural pocket. It is a data-ranked hypothesis, identified and prioritised for experimental validation.",
+    "evidence_ids": ["EV:discovery:e1532aa1b09c", "EV:sc_expr:2004e5c49703", "EV:tcga_de:e1532aa1b09c", "EV:purity:e1532aa1b09c", "EV:tcga_survival:e1532aa1b09c", "EV:normal_proteome:e1532aa1b09c", "EV:alphafold:4f8072787076", "EV:structural_context:3a4161457d4f"],
+    "numeric_claims": [
+     {"evidence_id": "EV:sc_expr:2004e5c49703", "field": ["share_of_tumor_transcripts"], "display": "0.881", "unit": "native"},
+     {"evidence_id": "EV:discovery:e1532aa1b09c", "field": ["rna_lfc_at_purity1"], "display": "4.88", "unit": "native"}
+    ]},
+   {"gene": "RAB42", "text": "RAB42 is the second tumour-track candidate, a small GTPase of the Rab family. RCC cells hold a share of its tumour transcripts of [gene=RAB42; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; share_of_tumor_transcripts=0.627], with a meaningful macrophage contribution. It replicates in TCGA-KIRC, is purity-robust, and carries no adverse survival signal and no selective dependency. It is an internal protein, so antibody access is not possible, and its best pocket is small, which makes it a weaker case than COL23A1.",
+    "evidence_ids": ["EV:discovery:f53feb0aa597", "EV:sc_expr:2c86705a51fe", "EV:tcga_de:f53feb0aa597", "EV:purity:f53feb0aa597", "EV:tcga_survival:f53feb0aa597", "EV:alphafold:c7726f37155e", "EV:structural_context:99d1b16599f0"],
+    "numeric_claims": [
+     {"evidence_id": "EV:sc_expr:2c86705a51fe", "field": ["share_of_tumor_transcripts"], "display": "0.627", "unit": "native"}
+    ]},
+   {"gene": "OLFML2A", "text": "In the stroma track, OLFML2A is a secreted fibroblast gene (fibroblast share of tumour transcripts [gene=OLFML2A; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=Fibroblast; tissue=tumor; share_of_tumor_transcripts=0.647]). It replicates in TCGA-KIRC and is purity-robust, with few ccRCC papers and no clinical drug, but it is a microenvironment target with no adverse survival signal, detectable expression in the colon and no dependency evidence.",
+    "evidence_ids": ["EV:discovery:eb3ffaa04212", "EV:sc_expr:f29e7815378c", "EV:tcga_de:eb3ffaa04212", "EV:purity:eb3ffaa04212", "EV:tcga_survival:eb3ffaa04212"],
+    "numeric_claims": [
+     {"evidence_id": "EV:sc_expr:f29e7815378c", "field": ["share_of_tumor_transcripts"], "display": "0.647", "unit": "native"}
+    ]},
+   {"gene": "JAG2", "text": "JAG2 is an endothelial surface ligand of the Notch pathway (endothelial source share [gene=JAG2; type=discovery_profile; source=Europe PMC + Open Targets + UniProt + CPTAC + scRNA-seq; track=stroma; source_share=0.487]). It replicates in TCGA-KIRC and is purity-robust with a favourable, not adverse, survival association. The effect size is modest, it is expressed in heart muscle and no dependency data support it, so it is an angiogenic-niche hypothesis only.",
+    "evidence_ids": ["EV:discovery:85b9825a2b63", "EV:tcga_de:85b9825a2b63", "EV:purity:85b9825a2b63", "EV:tcga_survival:85b9825a2b63"],
+    "numeric_claims": [
+     {"evidence_id": "EV:discovery:85b9825a2b63", "field": ["source_share"], "display": "0.487", "unit": "native"}
+    ]},
+   {"gene": "MILR1", "text": "In the immune track, MILR1 is a macrophage-derived surface protein with no ccRCC papers and no clinical drug and an adverse survival association in TCGA, but it is infiltration-driven: its log2 fold change at full purity collapses to [gene=MILR1; type=discovery_profile; source=Europe PMC + Open Targets + UniProt + CPTAC + scRNA-seq; track=immune; rna_lfc_at_purity1=0.414]. The bulk rise mostly reflects more macrophages, not higher expression per cell.",
+    "evidence_ids": ["EV:discovery:bba941fb5229", "EV:tcga_de:bba941fb5229", "EV:purity:bba941fb5229", "EV:tcga_survival:bba941fb5229"],
+    "numeric_claims": [
+     {"evidence_id": "EV:discovery:bba941fb5229", "field": ["rna_lfc_at_purity1"], "display": "0.414", "unit": "native"}
+    ]},
+   {"gene": "LILRB4", "text": "LILRB4 is a macrophage-made surface candidate (macrophage share of tumour transcripts [gene=LILRB4; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=Macrophage; tissue=tumor; share_of_tumor_transcripts=0.933]) that replicates in TCGA-KIRC, but its log2 fold change at full purity falls to [gene=LILRB4; type=discovery_profile; source=Europe PMC + Open Targets + UniProt + CPTAC + scRNA-seq; track=immune; rna_lfc_at_purity1=0.508] and it is flagged infiltration-driven. It is a myeloid immune-checkpoint-type hypothesis, not a tumour-cell target.",
+    "evidence_ids": ["EV:discovery:3c9bb849285e", "EV:sc_expr:82212e942efd", "EV:tcga_de:3c9bb849285e", "EV:purity:3c9bb849285e"],
+    "numeric_claims": [
+     {"evidence_id": "EV:sc_expr:82212e942efd", "field": ["share_of_tumor_transcripts"], "display": "0.933", "unit": "native"},
+     {"evidence_id": "EV:discovery:3c9bb849285e", "field": ["rna_lfc_at_purity1"], "display": "0.508", "unit": "native"}
+    ]}
+  ],
+  "validation": [
+   {"text": "Independent layers strengthen some candidates and weaken others. In TCGA-KIRC the RNA rise replicates for CA9, CD70, ENPP3, SLC16A3 and SCARB1, and higher NNMT goes with worse survival. In the confirmatory CPTAC cohort, which uses different patients and a different technology, the protein change replicates for NNMT (log2 fold change [gene=NNMT; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_log2fc=4.776]), SLC16A3 ([gene=SLC16A3; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_log2fc=3.551]), SCARB1 ([gene=SCARB1; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_log2fc=2.334]), and for the lost biomarkers PSAT1 ([gene=PSAT1; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_log2fc=-3.946]) and PCK1 ([gene=PCK1; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_log2fc=-4.819]). Replication supports the protein change; it does not show safety, efficacy or tumour-cell specificity.",
+    "evidence_ids": ["EV:tcga_de:225a767ebcb5", "EV:tcga_de:908e84663f6a", "EV:tcga_de:d5aee88146ed", "EV:tcga_de:11298113327b", "EV:tcga_de:2d66f8e78d0c", "EV:tcga_survival:7dbf93860d9f", "EV:confirmatory_replication:7dbf93860d9f", "EV:confirmatory_replication:11298113327b", "EV:confirmatory_replication:2d66f8e78d0c", "EV:confirmatory_replication:58119698ea36", "EV:confirmatory_replication:fd99b19fe8a6"],
+    "numeric_claims": [
+     {"evidence_id": "EV:confirmatory_replication:7dbf93860d9f", "field": ["protein_conf_log2fc"], "display": "4.776", "unit": "native"},
+     {"evidence_id": "EV:confirmatory_replication:11298113327b", "field": ["protein_conf_log2fc"], "display": "3.551", "unit": "native"},
+     {"evidence_id": "EV:confirmatory_replication:2d66f8e78d0c", "field": ["protein_conf_log2fc"], "display": "2.334", "unit": "native"},
+     {"evidence_id": "EV:confirmatory_replication:58119698ea36", "field": ["protein_conf_log2fc"], "display": "-3.946", "unit": "native"},
+     {"evidence_id": "EV:confirmatory_replication:fd99b19fe8a6", "field": ["protein_conf_log2fc"], "display": "-4.819", "unit": "native"}
+    ]},
+   {"text": "Two target-profile candidates are weakened. HK2 does not replicate at protein level in the confirmatory cohort (adjusted p [gene=HK2; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_padj=0.074]) and the direction is opposite to discovery, so its RNA-driven rank deserves caution. PPP1R1A is also not significant there (adjusted p [gene=PPP1R1A; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_padj=0.17]), although the direction agrees, which may reflect low power. CA9 and CD70 were not tested in the confirmatory cohort (absent or too sparse), which is a gap, not a failure. The purity check weakens the immune genes: FCER1G shrinks toward the noise level when extrapolated to a pure tumour, while CA9, CD70 and COL23A1 keep a large tumour-intrinsic change. No candidate has a selective DepMap dependency in ccRCC lines except EPAS1, and 2D culture misses HIF-2 biology, so the absence of dependency does not rule out a tumour-bearing role. PRISM drug-response and protein-adjusted kinase layers were not queried for these candidates.",
+    "evidence_ids": ["EV:confirmatory_replication:c5d66c7fafe1", "EV:confirmatory_replication:3e933275c7cd", "EV:purity:e5780c87a2a7", "EV:purity:225a767ebcb5", "EV:purity:908e84663f6a", "EV:purity:e1532aa1b09c", "EV:depmap_dependency:6a657326c9fd"],
+    "numeric_claims": [
+     {"evidence_id": "EV:confirmatory_replication:c5d66c7fafe1", "field": ["protein_conf_padj"], "display": "0.074", "unit": "native"},
+     {"evidence_id": "EV:confirmatory_replication:3e933275c7cd", "field": ["protein_conf_padj"], "display": "0.17", "unit": "native"}
+    ]}
+  ],
+  "robustness": [
+   {"text": "Under random re-weighting of the streams, CA9 and COXFA4L2 are the two most robust genes of the overall ranking, with ALDOB, CD70 and SLC22A8 next; their position stays in the top ten in most draws and their rank interval is narrow. In the target profile the robust set is SCARB1, CA9, SLC16A3, CD70, NNMT, ENPP3 and FABP6, with CYP2J2 close behind. In the biomarker profile the robust set is PSAT1, PCK1, SLC6A19, ALDH6A1 and PPP1R1A. By contrast NNMT, UMOD, FABP1, MT1G, HILPDA and ENO2 sit lower in the overall ranking and depend more on the chosen weights, and several candidates lose their top-25 place if one stream (literature, genetics or omics) is removed: SCARB1 and PIGR without genetics, NNMT and UMOD without literature, and SLC16A3 without omics, literature or replication. Robustness to weights is a statement about the ranking, not about the biology: HK2 and PPP1R1A are fairly robust in rank yet weakened by the confirmatory cohort.",
+    "evidence_ids": ["EV:omics_de:b269736afdb0", "EV:purity:f0a8d64901b6", "EV:tcga_de:a46f337f2987", "EV:tcga_de:908e84663f6a", "EV:tcga_de:2d66f8e78d0c", "EV:tcga_de:11298113327b", "EV:tcga_de:7dbf93860d9f", "EV:tcga_de:d5aee88146ed", "EV:tcga_de:52f5e4eeb4a8", "EV:tcga_de:800c9f294545", "EV:tcga_de:58119698ea36", "EV:confirmatory_replication:fd99b19fe8a6", "EV:tcga_de:a68c82cb3c87", "EV:tcga_de:df75d3108dd0", "EV:confirmatory_replication:3e933275c7cd", "EV:tcga_de:6d388106d837"]}
+  ],
+  "treatment": [
+   {"gene": "CD70", "text": "In IMmotion150 (atezolizumab plus bevacizumab versus sunitinib), CD70 is associated with longer benefit on the combination, but not significantly (adjusted p [gene=CD70; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.atezolizumab_bevacizumab.padj=0.166]); the arms do not differ after correction, so this is a lead from one arm only.",
+    "evidence_ids": ["EV:treatment_response:908e84663f6a"],
+    "numeric_claims": [
+     {"evidence_id": "EV:treatment_response:908e84663f6a", "field": ["arms", "atezolizumab_bevacizumab", "padj"], "display": "0.166", "unit": "native"}
+    ]},
+   {"gene": "CA9", "text": "CA9 is associated with, not predictive of, trial outcome: in IMmotion150 the sunitinib-arm log hazard ratio per SD is [gene=CA9; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.sunitinib.log_hr_per_sd=-0.336] (not significant after correction), the combination-versus-sunitinib difference has adjusted p [gene=CA9; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.difference_between_arms.padj=0.917], and the CheckMate 025 trial (nivolumab versus everolimus) also shows no difference between arms.",
+    "evidence_ids": ["EV:treatment_response:225a767ebcb5"],
+    "numeric_claims": [
+     {"evidence_id": "EV:treatment_response:225a767ebcb5", "field": ["arms", "sunitinib", "log_hr_per_sd"], "display": "-0.336", "unit": "native"},
+     {"evidence_id": "EV:treatment_response:225a767ebcb5", "field": ["arms", "difference_between_arms", "padj"], "display": "0.917", "unit": "native"}
+    ]},
+   {"gene": "NNMT", "text": "NNMT has no IMmotion150 record; in CheckMate 025 (nivolumab versus everolimus) it does not differ between arms (adjusted p [gene=NNMT; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.difference_nivolumab_vs_everolimus.padj=0.999]), and higher expression goes with earlier progression in both arms, so it carries no treatment-selection signal. No gene separates the arms of either trial; all treatment results are associations from small arms and are leads only.",
+    "evidence_ids": ["EV:treatment_response:7dbf93860d9f"],
+    "numeric_claims": [
+     {"evidence_id": "EV:treatment_response:7dbf93860d9f", "field": ["arms", "difference_nivolumab_vs_everolimus", "padj"], "display": "0.999", "unit": "native"}
+    ]}
+  ],
+  "subtypes": [
+   {"gene": "CA9", "text": "CA9 is a subgroup target candidate for PBRM1 mutation: it is higher in mutants in CPTAC RNA, CPTAC protein and TCGA-KIRC (TCGA-KIRC mutant minus wild-type log2 difference [gene=CA9; type=subtype_profile; source=CPTAC and TCGA-KIRC tumours split by driver mutation and ccA/ccB; PBRM1.tcga_rna.mutant_minus_wildtype_log2=1.148]), and it is lower in ccB than in ccA, so it marks the ccA state.",
+    "evidence_ids": ["EV:subtype_profile:225a767ebcb5"],
+    "numeric_claims": [
+     {"evidence_id": "EV:subtype_profile:225a767ebcb5", "field": ["PBRM1", "tcga_rna", "mutant_minus_wildtype_log2"], "display": "1.148", "unit": "native"}
+    ]},
+   {"gene": "SCARB1", "text": "SCARB1 is not a subgroup target candidate for VHL, PBRM1, BAP1 or SETD2: it is lower in BAP1-mutant tumours in TCGA-KIRC RNA (mutant minus wild-type [gene=SCARB1; type=subtype_profile; source=CPTAC and TCGA-KIRC tumours split by driver mutation and ccA/ccB; BAP1.tcga_rna.mutant_minus_wildtype_log2=-0.907]) but not in CPTAC protein.",
+    "evidence_ids": ["EV:subtype_profile:2d66f8e78d0c"],
+    "numeric_claims": [
+     {"evidence_id": "EV:subtype_profile:2d66f8e78d0c", "field": ["BAP1", "tcga_rna", "mutant_minus_wildtype_log2"], "display": "-0.907", "unit": "native"}
+    ]},
+   {"gene": "PSAT1", "text": "PSAT1 is higher in the aggressive ccB subtype: the TCGA-KIRC RNA ccB minus ccA log2 difference is [gene=PSAT1; type=subtype_profile; source=CPTAC and TCGA-KIRC tumours split by driver mutation and ccA/ccB; ccA_ccB.tcga_rna.ccB_minus_ccA_log2=2.364], and it is higher in BAP1 mutants in RNA. It is a biomarker, not a target, since it is down in tumours overall. Subtype differences in bulk RNA can partly reflect infiltration.",
+    "evidence_ids": ["EV:subtype_profile:58119698ea36"],
+    "numeric_claims": [
+     {"evidence_id": "EV:subtype_profile:58119698ea36", "field": ["ccA_ccB", "tcga_rna", "ccB_minus_ccA_log2"], "display": "2.364", "unit": "native"}
+    ]}
+  ],
+  "adc": [
+   {"gene": "SCARB1", "text": "SCARB1 is a surface protein but is enriched in a vital organ: the GTEx proteome tissue-specificity score in adrenal gland is [gene=SCARB1; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; vital_organ_protein_ts_max=5.08], and staining is high in adrenal gland and moderate in kidney. In the weakest quarter of donors only [gene=SCARB1; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; tumour_cells_expressing_pct_weakest_quarter_of_donors=7.1] percent of tumour cells express it, so a conjugate would be an on-target, off-tumour safety concern and would miss many tumour cells.",
+    "evidence_ids": ["EV:adc_profile:2d66f8e78d0c", "EV:normal_proteome:2d66f8e78d0c"],
+    "numeric_claims": [
+     {"evidence_id": "EV:adc_profile:2d66f8e78d0c", "field": ["vital_organ_protein_ts_max"], "display": "5.08", "unit": "native"},
+     {"evidence_id": "EV:adc_profile:2d66f8e78d0c", "field": ["tumour_cells_expressing_pct_weakest_quarter_of_donors"], "display": "7.1", "unit": "native"}
+    ]},
+   {"gene": "CD70", "text": "CD70 is among the best-scoring surface candidates for a conjugate (suitability score [gene=CD70; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; suitability=0.746]) and its vital-organ proteome shows no enrichment, but Human Protein Atlas staining data are not available for it, so normal-tissue safety is unconfirmed. A high suitability score does not show that a conjugate would work.",
+    "evidence_ids": ["EV:adc_profile:908e84663f6a"],
+    "numeric_claims": [
+     {"evidence_id": "EV:adc_profile:908e84663f6a", "field": ["suitability"], "display": "0.746", "unit": "native"}
+    ]},
+   {"gene": "CA9", "text": "CA9 is a known target used as a control; its conjugate suitability score is [gene=CA9; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; suitability=0.647], but staining is high in stomach (a vital organ whose proteome is enriched) and the surface proteome did not observe it at the cell surface.",
+    "evidence_ids": ["EV:adc_profile:225a767ebcb5"],
+    "numeric_claims": [
+     {"evidence_id": "EV:adc_profile:225a767ebcb5", "field": ["suitability"], "display": "0.647", "unit": "native"}
+    ]},
+   {"gene": "SLC16A3", "text": "SLC16A3 is expressed in a large share of tumour cells even in the weakest quarter of donors ([gene=SLC16A3; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; tumour_cells_expressing_pct_weakest_quarter_of_donors=43.7] percent), but it is a multi-pass transporter with few extracellular residues, the surface proteome did not observe it, and staining is high in adrenal gland, so antibody access and safety are open questions.",
+    "evidence_ids": ["EV:adc_profile:11298113327b"],
+    "numeric_claims": [
+     {"evidence_id": "EV:adc_profile:11298113327b", "field": ["tumour_cells_expressing_pct_weakest_quarter_of_donors"], "display": "43.7", "unit": "native"}
+    ]},
+   {"gene": "ENPP3", "text": "ENPP3, a known conjugate target used as a control, has high Human Protein Atlas kidney staining (level [gene=ENPP3; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; kidney_staining_level=3.0]) and high duodenum staining, so normal kidney would be exposed; its vital-organ proteome shows no enrichment and the protein increase replicates in the confirmatory cohort.",
+    "evidence_ids": ["EV:adc_profile:d5aee88146ed", "EV:confirmatory_replication:d5aee88146ed"],
+    "numeric_claims": [
+     {"evidence_id": "EV:adc_profile:d5aee88146ed", "field": ["kidney_staining_level"], "display": "3.0", "unit": "native"}
+    ]}
+  ],
+  "immune": [
+   {"gene": "CD70", "text": "Much of the CD70 tumour transcript comes from immune cells: the immune-cell share is [gene=CD70; type=immune_profile; source=CPTAC CIBERSORT and xCell immune deconvolution; immune_cell_share_of_tumour_transcripts=0.654], and it correlates positively with CD8 T cells and regulatory T cells, so its tumour increase partly reflects infiltration and the target is not purely tumour-intrinsic. This sits against its tumour-cell attribution in the single-cell data and its purity-robust change, and the two readings are reported side by side.",
+    "evidence_ids": ["EV:immune_profile:908e84663f6a"],
+    "numeric_claims": [
+     {"evidence_id": "EV:immune_profile:908e84663f6a", "field": ["immune_cell_share_of_tumour_transcripts"], "display": "0.654", "unit": "native"}
+    ]},
+   {"gene": "FCGR3A", "text": "FCGR3A is almost entirely an immune-cell transcript (immune-cell share of tumour transcripts [gene=FCGR3A; type=immune_profile; source=CPTAC CIBERSORT and xCell immune deconvolution; immune_cell_share_of_tumour_transcripts=0.999]), so it reports infiltration, not a tumour-cell target; FCER1G, CD74, CXCR4, MILR1 and LILRB4 are likewise immune-cell genes whose bulk rise tracks hot, myeloid-rich tumours.",
+    "evidence_ids": ["EV:immune_profile:af56881a4234"],
+    "numeric_claims": [
+     {"evidence_id": "EV:immune_profile:af56881a4234", "field": ["immune_cell_share_of_tumour_transcripts"], "display": "0.999", "unit": "native"}
+    ]}
+  ],
+  "integration": [
+   {"text": "Read together, the layers give three kinds of candidate. First, tumour-intrinsic surface antigens with antibody or conjugate agents (CA9, CD70, ENPP3), where omics, literature, drug records and single-cell attribution agree but dependency and normal-tissue exposure are open. Second, tumour-up enzymes and transporters with replicated protein change (NNMT, SLC16A3, FABP6, CYP2J2), where biology is plausible but no drug exists and no dependency was found. Third, biomarkers of lost proximal-tubule identity (PSAT1, PCK1, ALDOB, ALDH6A1, SLC6A19) that replicate across cohorts and carry prognostic information. The known HIF axis (EPAS1, VEGF, KDR) anchors the picture but is largely carried by endothelium and stroma, not tumour cells. Immune and stromal genes that rank well in bulk (FCER1G, CD74, FCGR3A) are infiltration signals.",
+    "evidence_ids": ["EV:tcga_de:225a767ebcb5", "EV:tcga_de:908e84663f6a", "EV:tcga_de:d5aee88146ed", "EV:tcga_de:7dbf93860d9f", "EV:tcga_de:11298113327b", "EV:tcga_de:52f5e4eeb4a8", "EV:tcga_de:800c9f294545", "EV:tcga_de:58119698ea36", "EV:confirmatory_replication:fd99b19fe8a6", "EV:tcga_de:a46f337f2987", "EV:tcga_de:df75d3108dd0", "EV:tcga_de:a68c82cb3c87", "EV:sc_expr:d00e4a293c7f", "EV:sc_expr:801fa5377cb7", "EV:purity:e5780c87a2a7", "EV:sc_expr:a2ae18752f02", "EV:immune_profile:af56881a4234"]}
+  ]
+ },
+ "targets": [
+  {"gene": "CA9", "category": "target_and_biomarker", "rationale": "Top of the convergence ranking and robust in both profiles: up in tumour at RNA and protein, replicated in TCGA-KIRC, produced almost entirely by tumour cells, and with an antibody (girentuximab) at an advanced clinical stage. It is a known target and imaging biomarker, not a new one, and the proteome flags enrichment in stomach, which is a safety concern; ccRCC lines are not dependent on it.",
+   "evidence_ids": ["EV:omics_de:b269736afdb0", "EV:omics_de:5afe18b4024b", "EV:tcga_de:225a767ebcb5", "EV:sc_expr:35b84fee998f", "EV:open_targets_drug:e1e0c664ada3", "EV:normal_proteome:225a767ebcb5"]},
+  {"gene": "CD70", "category": "target", "rationale": "Ranked above its numeric position for target calls because it combines a replicated, purity-robust tumour rise, no vital-organ proteome enrichment and clinical-stage antibody and conjugate agents; the literature supports tumour selectivity. Caveats: a large immune-cell share of its transcript, no dependency, and a CD27 circuit that is only a hypothesis. It is an antigen for conjugate or cell-therapy approaches, not an inhibitor target.",
+   "evidence_ids": ["EV:omics_de:8a1dc0572ead", "EV:tcga_de:908e84663f6a", "EV:purity:908e84663f6a", "EV:normal_proteome:908e84663f6a", "EV:open_targets_drug:fcadbe214e8c", "EV:immune_profile:908e84663f6a"]},
+  {"gene": "NNMT", "category": "target_and_biomarker", "rationale": "Robust in the target profile; the only candidate where data and literature both support a tumour-up, adverse-prognosis gene: protein rise replicated in the confirmatory cohort, hazard ratio worse with high expression in TCGA-KIRC, tumour-cell origin in both single-cell datasets. No approved drug, no selective dependency and no treatment-selection signal, so it is stronger as a prognostic biomarker than as a drug target.",
+   "evidence_ids": ["EV:omics_de:de39cc0c5ed8", "EV:tcga_survival:7dbf93860d9f", "EV:confirmatory_replication:7dbf93860d9f", "EV:sc_replication:7dbf93860d9f", "EV:literature:111b19cdfe29", "EV:depmap_dependency:7dbf93860d9f"]},
+  {"gene": "ENPP3", "category": "target", "rationale": "Robust in the target profile: tumour-up protein with replicated RNA change, no vital-organ proteome enrichment, a conjugate (AGS-16C3F) at a clinical stage and replication in the confirmatory cohort. Limits: high kidney and duodenum staining exposes normal tissue, ccRCC lines are not dependent on it, and no literature relation exists in the corpus.",
+   "evidence_ids": ["EV:omics_de:fad29d44ef95", "EV:tcga_de:d5aee88146ed", "EV:open_targets_drug:49872cd86a77", "EV:depmap_dependency:d5aee88146ed", "EV:adc_profile:d5aee88146ed", "EV:confirmatory_replication:d5aee88146ed"]},
+  {"gene": "EPAS1", "category": "target", "rationale": "Placed high despite a modest expression change because it is the established ccRCC drug target (belzutifan at approval) and the only gene with a selective DepMap dependency, so it validates the dependency layer. Bulk EPAS1 RNA is held mostly by endothelium, not tumour cells, so its omics rank understates the biology and overstates tumour-cell specificity.",
+   "evidence_ids": ["EV:open_targets_drug:199c475802ce", "EV:open_targets_assoc:61983038a898", "EV:depmap_dependency:6a657326c9fd", "EV:sc_expr:d00e4a293c7f", "EV:tf_activity:6a657326c9fd"]},
+  {"gene": "SLC16A3", "category": "target", "rationale": "Robust in the target profile: tumour-up lactate transporter, tumour-intrinsic, replicated at RNA and protein, expressed in a large share of tumour cells even in weak donors. No drug, no selective dependency, and antibody access is doubtful because it is a multi-pass transporter with few extracellular residues; a small-molecule route is the more plausible one.",
+   "evidence_ids": ["EV:tcga_de:11298113327b", "EV:confirmatory_replication:11298113327b", "EV:adc_profile:11298113327b", "EV:depmap_dependency:11298113327b", "EV:open_targets_tract:11298113327b"]},
+  {"gene": "SCARB1", "category": "target", "rationale": "Leads the target profile and is robust to re-weighting, but placed below its numeric position because its protein is enriched in adrenal gland, few tumour cells express it in weak donors, its cell of origin is mixed between tumour and myeloid cells across datasets, and there is no drug, dependency or literature relation. The protein rise does replicate in the confirmatory cohort.",
+   "evidence_ids": ["EV:tcga_de:2d66f8e78d0c", "EV:normal_proteome:2d66f8e78d0c", "EV:adc_profile:2d66f8e78d0c", "EV:confirmatory_replication:2d66f8e78d0c", "EV:sc_expr:189beb2f1a3d"]},
+  {"gene": "COXFA4L2", "category": "target_and_biomarker", "rationale": "Second in the overall ranking and robust, with the densest mechanistic literature (HIF-induced, glycolysis, ferroptosis) and a very large tumour-intrinsic change after purity extrapolation. It is a mitochondrial protein without a surface epitope or drug, the literature is preclinical, and its survival claim was not matched here, so it is a mechanistic and biomarker candidate more than a near-term target.",
+   "evidence_ids": ["EV:purity:f0a8d64901b6", "EV:literature:1f4e8bd4d272", "EV:literature:533012368b9c"]},
+  {"gene": "PSAT1", "category": "biomarker", "rationale": "Leads the biomarker profile and is the most robust gene of that list: protein loss replicated in the confirmatory cohort, concordant RNA, higher in the aggressive ccB subtype. It is down in tumour, so it is a biomarker, not a target.",
+   "evidence_ids": ["EV:omics_de:8fa49cbb1760", "EV:tcga_de:58119698ea36", "EV:confirmatory_replication:58119698ea36", "EV:subtype_profile:58119698ea36"]},
+  {"gene": "PCK1", "category": "biomarker", "rationale": "Robust in the biomarker profile: its loss is tumour-cell intrinsic in both single-cell datasets and the protein decrease and both shared phosphosites replicate in the confirmatory cohort. A loss-of-expression biomarker of lost gluconeogenic identity, not a target.",
+   "evidence_ids": ["EV:confirmatory_replication:fd99b19fe8a6", "EV:sc_replication:fd99b19fe8a6"]},
+  {"gene": "ALDOB", "category": "biomarker", "rationale": "Third in the overall ranking and robust: a proximal-tubule identity gene strongly lost in tumour, with a positive copy-number cis effect and literature proposing it as a prognostic marker. Single bioinformatic and immunohistochemical studies support the literature, and a down-regulated gene is not a drug target.",
+   "evidence_ids": ["EV:tcga_de:a46f337f2987", "EV:omics_de:1f7150068d77", "EV:cis_dosage:a46f337f2987", "EV:literature:dd489b3df02e"]},
+  {"gene": "FABP6", "category": "target", "rationale": "Robust in the target profile only: tumour-up, tumour-intrinsic and replicated, but it sits well outside the top of the overall ranking, has no drug, no literature relation and no dependency, and a borderline adverse prognosis. Treated as a data-driven candidate whose position depends on the target-profile weights.",
+   "evidence_ids": ["EV:omics_de:0ea3d10905b2", "EV:tcga_de:52f5e4eeb4a8", "EV:purity:52f5e4eeb4a8", "EV:open_targets_tract:52f5e4eeb4a8"]},
+  {"gene": "CYP2J2", "category": "target", "rationale": "Robust in the target profile: tumour-up, tumour-intrinsic and replicated, with a favourable rather than adverse survival association, but with no drug, no literature relation, no dependency and a position far down the overall ranking. A data-ranked candidate that needs functional work.",
+   "evidence_ids": ["EV:omics_de:8504d0e4bd6d", "EV:tcga_de:800c9f294545", "EV:tcga_survival:800c9f294545", "EV:purity:800c9f294545"]},
+  {"gene": "ALDH6A1", "category": "biomarker", "rationale": "Robust in the biomarker profile: lost in tumour at RNA and protein, with a strong prognostic association and a positive copy-number cis effect. A metabolic biomarker, not a target; it has no literature relation in the corpus.",
+   "evidence_ids": ["EV:omics_de:1c73c0e9eeb3", "EV:tcga_de:df75d3108dd0", "EV:tcga_survival:df75d3108dd0", "EV:cis_dosage:df75d3108dd0"]},
+  {"gene": "SLC6A19", "category": "biomarker", "rationale": "Robust in the biomarker profile: a proximal-tubule amino-acid transporter lost in tumour, with a prognostic association, an advanced-subtype association and two literature relations. Loss of tubule identity makes it a biomarker, not a target.",
+   "evidence_ids": ["EV:omics_de:a685c4c3e10e", "EV:tcga_de:a68c82cb3c87", "EV:tcga_survival:a68c82cb3c87", "EV:literature:29e37c391729"]},
+  {"gene": "PIGR", "category": "biomarker", "rationale": "Placed by its germline lead rather than by omics: genetically higher plasma PIGR lowers ccRCC risk and colocalises with the kidney cancer GWAS, and it is down in tumour. The plasma control was not met and the direction argues against inhibition, so it is an aetiology lead and a candidate biomarker, with no drug and no literature relation.",
+   "evidence_ids": ["EV:germline_etiology_mr:aee2da71f005", "EV:tcga_de:6d388106d837", "EV:open_targets_assoc:1170ea2f4d6c"]},
+  {"gene": "HK2", "category": "target", "rationale": "Kept in the list because it is robust in the target profile, but placed low because its protein change does not replicate in the confirmatory cohort and the direction is opposite there, so its RNA-driven rank should be treated with caution.",
+   "evidence_ids": ["EV:confirmatory_replication:c5d66c7fafe1"]},
+  {"gene": "PPP1R1A", "category": "biomarker", "rationale": "Robust in the biomarker profile, but the protein change is not significant in the confirmatory cohort (direction agrees, few matched pairs), so support is weak and may reflect low power.",
+   "evidence_ids": ["EV:confirmatory_replication:3e933275c7cd"]},
+  {"gene": "COL23A1", "category": "target", "rationale": "Exploratory: the best tumour-track discovery candidate, made by tumour cells, replicated in TCGA-KIRC, large after purity extrapolation, with few ccRCC papers and no clinical drug. Main limitation: the surface call is contradictory, with no selective dependency, no prognostic signal, expression in only a minority of tumour cells and no confident pocket.",
+   "evidence_ids": ["EV:discovery:e1532aa1b09c", "EV:sc_expr:2004e5c49703", "EV:tcga_de:e1532aa1b09c", "EV:purity:e1532aa1b09c"]},
+  {"gene": "RAB42", "category": "target", "rationale": "Exploratory: second tumour-track discovery candidate, replicated and purity-robust with no adverse survival signal. Main limitation: it is an internal protein with a small pocket, so antibody access is not possible, it has a macrophage contribution, and it has no dependency evidence.",
+   "evidence_ids": ["EV:discovery:f53feb0aa597", "EV:sc_expr:2c86705a51fe", "EV:tcga_de:f53feb0aa597", "EV:purity:f53feb0aa597"]}
+ ],
+ "limitations": [
+  {"text": "The decision_pool.json file was not present in the run folder, so no decision-pool gene was reviewed separately by any specialist; only the convergence ranking, the target and biomarker profiles and the discovery tracks were covered."},
+  {"text": "No ranked gene other than EPAS1 shows a selective DepMap dependency in ccRCC cell lines, so the target ranking rests on expression, replication, purity and tractability, not functional essentiality. 2D culture misses HIF-2 biology. The PRISM drug-response, kinase-activity and mouse-phenotype layers were not queried for the candidates, and Mendelian randomisation was run only for SCARB1 and PIGR with the plasma control unmet, so those results are leads."},
+  {"text": "Discovery candidates are data-ranked hypotheses: literature is counted by gene symbol, none has dependency or functional evidence, and none is shown to help a patient. Novel means at most a handful of ccRCC papers and no clinical drug."},
+  {"text": "SLC22A8, UMOD and FABP1 are robust or high-ranking proximal-tubule genes lost in tumour that are left out of the twenty because they are biomarkers by loss with no specialist-reviewed evidence collected in this run and little therapeutic rationale; ANGPTL4 is left out because it is the least robust of the target-profile top ten, and MT1G because its literature direction is contradictory and the data give it no target score."},
+  {"text": "FCER1G, CD74, CXCR4, FCGR3A, MILR1 and LILRB4 are immune-cell genes and EPAS1 and KDR are largely endothelial; they are left out of the targets as tumour-cell candidates, or placed with the caveat stated. SLC12A1 is a loop-of-Henle gene whose approved drugs inhibit its normal function."},
+  {"text": "Single-cell shares depend on how many cells of each type were captured, the second single-cell dataset has only a few paired donors, and CD70, NNMT and JAG2 single-cell records are partly missing from the graph. Structural-context scores are descriptive monomer heuristics and say nothing about degrons, ligase compatibility or degrader feasibility."},
+  {"text": "Pathway and transcription-factor activity are inferred from expression in two cohorts, and the ligand-receptor layer failed its pre-registered control, so every circuit is a hypothesis; JAK-STAT, NFkB and TNFa increases may partly reflect immune infiltration. Treatment-response results come from small trial arms, no gene separates the arms of either trial after correction, and they are leads only."},
+  {"text": "Several specialist findings were rewritten during verification to remove numbers that could not be bound to a record, so some quantities (for example the Mendelian randomisation odds ratio and the VHL mutation frequency) are described in words. Passing the automatic checks is not complete scientific validation."}
+ ]
+}

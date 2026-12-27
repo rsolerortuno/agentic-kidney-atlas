@@ -10,6 +10,7 @@ param(
   [ValidateSet('team', 'single', 'full')][string]$Mode = 'team',
   [string]$Model = 'claude-sonnet-5-5',          # the orchestrator: write the model in the pre-registration, it is not a default of the design
   [double]$MaxBudgetUsd = 0,                     # --max-budget-usd of the call; 0 = the cap of the pre-registration for the mode (team 15, single 10, full 60)
+  [string]$SubagentModel = 'claude-haiku-5-5',   # -Mode team: the model every subagent is forced to (amendment 3: less powerful than the single agent); 'inherit' = the earlier variant
   [string]$Prompt = ''                           # test only: replaces the command with a prompt (a smoke test of the permissions); the run is not a run of the design
 )
 $ErrorActionPreference = "Stop"
@@ -51,6 +52,10 @@ else {
 }
 if ($Prompt -ne "") { $cmd = $Prompt; $allowed = "$tools,Bash(uv run python -m ccrcc.*),PowerShell(uv run python -m ccrcc.*),Agent,Task" }
 if ($MaxBudgetUsd -gt 0) { $cap = $MaxBudgetUsd }
+# The author's rule (2026-12-27, amendment 3 of the pre-registration): the subagents of the team arm are less powerful than the single agent. The orchestrator keeps -Model; every subagent is
+# forced to -SubagentModel (CLAUDE_CODE_SUBAGENT_MODEL_FORCE makes the variable win over the `model:` of the agent definitions). The single agent and the complete run force nothing.
+Remove-Item Env:CLAUDE_CODE_SUBAGENT_MODEL, Env:CLAUDE_CODE_SUBAGENT_MODEL_FORCE -ErrorAction SilentlyContinue
+if ($Mode -eq "team" -and $SubagentModel -ne "inherit") { $env:CLAUDE_CODE_SUBAGENT_MODEL = $SubagentModel; $env:CLAUDE_CODE_SUBAGENT_MODEL_FORCE = "1" }
 & $claude -p $cmd --model $Model --mcp-config .mcp.json --allowedTools $allowed --max-budget-usd $cap --output-format json | Out-File -Encoding utf8 (Join-Path $runDir "session.json")
 $code = $LASTEXITCODE
 Copy-Item -Force $graphCopy $graph
