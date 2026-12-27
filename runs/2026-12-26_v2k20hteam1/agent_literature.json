@@ -1,0 +1,118 @@
+{
+  "agent": "agente-literatura",
+  "findings": [
+    {
+      "gene": "CA9",
+      "role": "target_and_biomarker",
+      "key": true,
+      "statement": "CA9 is reported as preferentially enriched in ccRCC tumour cells, with low background expression in normal kidney (PMID:42473996). CA9-targeted PET uptake is associated with PBRM1 loss-of-function alterations, reduced B cell infiltration and enhanced angiogenic activity, and the authors describe the PET as proof-of-concept for noninvasive discrimination of ccRCC pending prospective validation (PMID:42473996). In the CPTAC paired RNA data CA9 is higher in tumour than in normal tissue [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=6.31]. Open Targets records girentuximab (phase 3) as targeting CA9; the therapeutic evidence in the graph is antibody- and radiotracer-based. Literature support for CA9 as a ccRCC marker is consistent across the sentences retrieved.",
+      "evidence_ids": ["EV:literature:534430b0156d", "EV:literature:7f2628a50d15", "EV:literature:687723b4e539", "EV:omics_de:b269736afdb0", "EV:open_targets_drug:646a0aec5b64", "EV:chunk:c9bef5b2882d"],
+      "numeric_claims": [
+        {"evidence_id": "EV:omics_de:b269736afdb0", "field": ["log2fc"], "display": "6.31", "unit": "native"}
+      ]
+    },
+    {
+      "gene": "COXFA4L2",
+      "role": "mechanism",
+      "statement": "In the TRACK mouse model of early ccRCC, mitochondrial Ndufa4l2 enhanced deposition of lipids and expression of Ca9 (PMID:34970493). Knockdown of Ndufa4l2 reduced neutral renal lipid and was associated with decreased levels of CA9 and ENO1 in the same study (PMID:34970493). The graph links this mechanism to COXFA4L2, which ranks high in the convergence list; the evidence is from a mouse model, not from human tumours.",
+      "evidence_ids": ["EV:literature:b324d5280bd3", "EV:chunk:08beb1b6737f"]
+    },
+    {
+      "gene": "CD70",
+      "role": "target",
+      "key": true,
+      "statement": "CD70 is described as consistently expressed in primary and metastatic clear cell RCC, with a significantly lower expression rate in papillary RCC (PMID:38195301), and as minimally expressed in normal human tissue, which makes it a potential therapeutic target (PMID:38195301). In the CPTAC paired RNA data CD70 is higher in tumour than in normal tissue [gene=CD70; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=4.46]. Open Targets lists vorsetuzumab, vorsetuzumab mafodotin and MDX-1411 as CD70-targeting agents at phase 1, and cusatuzumab at phase 2. Evidence is from expression studies and antibody programmes; no CD70 clinical efficacy result is in the graph.",
+      "evidence_ids": ["EV:chunk:ce3a6ba71e37", "EV:literature:92dc16d8b33c", "EV:chunk:d9f9c3966ddb", "EV:omics_de:97c97f6d7d62", "EV:open_targets_drug:fcadbe214e8c", "EV:open_targets_drug:0a02c566ec75"],
+      "numeric_claims": [
+        {"evidence_id": "EV:omics_de:97c97f6d7d62", "field": ["log2fc"], "display": "4.46", "unit": "native"}
+      ]
+    },
+    {
+      "gene": "CD70",
+      "role": "biomarker",
+      "statement": "A CD70 expression study reported that CD70 expression was associated with sex, tumour differentiation, tumour thrombus, necrosis, distant metastasis and overall survival of RCC patients (PMID:39510586), a single retrospective study. CD70 expression also correlated with hypoxia pathway proteins in ccRCC, consistent with CD70 being a downstream target of HIF (PMID:38195301). A CD70-specific single-domain antibody pair was labelled with 68Ga to develop radiotracers (PMID:39510586), and the same study calls CD70 a potential diagnostic and therapeutic target.",
+      "evidence_ids": ["EV:literature:e23d2f8cb981", "EV:literature:012242579349", "EV:literature:453d456e73e3", "EV:literature:3db6a5b218c7"]
+    },
+    {
+      "gene": "VHL",
+      "role": "mechanism",
+      "statement": "Loss of function of the VHL tumour suppressor is described as a hallmark of ccRCC (PMID:37069149), and inactivation of VHL leads to accumulation of HIF-2alpha, which is the pathway targeted by belzutifan (PMID:42422841). VHL has no literature_relation record in the graph; these statements rest on sentence chunks retrieved by search, and the tumour-heterogeneity paper on VHL and metastasis (PMID:37069149) is the one that addresses its role in progression.",
+      "evidence_ids": ["EV:chunk:999caa44c983", "EV:chunk:726228166de6", "EV:chunk:a989b6870f5a"]
+    },
+    {
+      "gene": "EPAS1",
+      "role": "target",
+      "key": true,
+      "statement": "Belzutifan is recorded in Open Targets as an approved drug that targets EPAS1 (HIF-2alpha). A review sentence in the corpus states that belzutifan has been approved by the FDA for ccRCC because of its specificity in blocking HIF-2alpha signalling (PMID:42422841). Counter-signals in the atlas data: in TCGA-KIRC higher EPAS1 expression is associated with better overall survival [gene=EPAS1; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=-0.381]. In DepMap the mean effect in ccRCC lines is negative [gene=EPAS1; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; mean_effect_ccrcc=-0.143], while the mean effect in other lines is positive [gene=EPAS1; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; mean_effect_other=0.157]. This suggests that ccRCC lines are not selectively dependent on EPAS1 in this atlas, which does not match the clinical rationale for belzutifan; the graph has no literature_relation record for EPAS1.",
+      "evidence_ids": ["EV:open_targets_drug:199c475802ce", "EV:chunk:b27db0e77426", "EV:chunk:726228166de6", "EV:tcga_survival:6a657326c9fd", "EV:depmap_dependency:6a657326c9fd"],
+      "numeric_claims": [
+        {"evidence_id": "EV:tcga_survival:6a657326c9fd", "field": ["log_hr_per_sd"], "display": "-0.381", "unit": "native"},
+        {"evidence_id": "EV:depmap_dependency:6a657326c9fd", "field": ["mean_effect_ccrcc"], "display": "-0.143", "unit": "native"},
+        {"evidence_id": "EV:depmap_dependency:6a657326c9fd", "field": ["mean_effect_other"], "display": "0.157", "unit": "native"}
+      ]
+    },
+    {
+      "gene": "NNMT",
+      "role": "target_and_biomarker",
+      "key": true,
+      "statement": "NNMT is reported as significantly upregulated in ccRCC tumour tissue (PMID:41399267) and as a promising prognostic biomarker and potential therapeutic target, supported by transcriptomic, clinical and functional validation (PMID:41399267). High NNMT expression correlated with worse overall and disease-specific survival (PMID:41399267). NNMT knockdown reduced viability of ccRCC cell lines (PMID:41399267), and NNMT is described as sustaining angiogenesis through the SDF-1/CXCR4-ERK-CCL20 axis (PMID:41171368). Two NNMT inhibitors, II559 and II802, showed high selectivity for NNMT over related methyltransferases (PMID:37523719); no clinical NNMT drug is recorded in the graph. In CPTAC paired RNA NNMT is higher in tumour [gene=NNMT; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=4.67].",
+      "evidence_ids": ["EV:literature:111b19cdfe29", "EV:literature:c57be95f20a6", "EV:literature:8945a590eaca", "EV:chunk:0972aaf4953c", "EV:chunk:e48d0bf930e2", "EV:literature:5d5690eab84a", "EV:omics_de:aefc373d6072"],
+      "numeric_claims": [
+        {"evidence_id": "EV:omics_de:aefc373d6072", "field": ["log2fc"], "display": "4.67", "unit": "native"}
+      ]
+    },
+    {
+      "gene": "SLC16A3",
+      "role": "mechanism",
+      "statement": "SLC16A3-induced lactate remodelling is reported to drive immune evasion in ccRCC through an autocrine GPR81-ERK-c-MYC feedback loop (PMID:42028950). SLC16A3-mediated lactate export activated macrophage ERK signalling in a GPR81-dependent manner, promoted M2 macrophage polarisation and suppressed CD8+ T cell function (PMID:42028950). This is a mechanistic, largely preclinical finding; it supports a tumour-intrinsic route to immune suppression rather than a direct drug target, and the graph records no SLC16A3 drug.",
+      "evidence_ids": ["EV:literature:40d5741774e9", "EV:literature:9fd0ce3fec73"]
+    },
+    {
+      "gene": "ENO2",
+      "role": "biomarker",
+      "statement": "ENO2 is reported as a potential biomarker for the diagnosis of ccRCC that can independently predict clinical prognosis (PMID:37760940), and as promoting ccRCC progression by increasing glycolysis through the Warburg effect (PMID:37760940). Interference with ENO2 expression inhibited glycolysis, promoted ferroptosis and affected mitochondrial function in ccRCC cell lines (PMID:39091581). Neuron-specific enolase, the ENO2 protein, was an independent risk factor for intraocular metastasis in renal cell carcinoma in one study (PMID:34467977). The graph records no ENO2 drug.",
+      "evidence_ids": ["EV:literature:cfa400884c1b", "EV:literature:26df25eedf25", "EV:literature:262711d3dcf3", "EV:literature:078ba2a5ff38"]
+    },
+    {
+      "gene": "HILPDA",
+      "role": "biomarker",
+      "statement": "HILPDA is reported as significantly upregulated in ccRCC tumour tissue together with NNMT (PMID:41399267), and as a ccRCC biomarker from analysis of tumour and healthy renal samples (PMID:38335255). HILPDA was identified as the key driver of MYC-driven lipid droplet accumulation, and its downregulation impaired proliferation, lipid droplet formation and tumour growth (PMID:38335255). The corpus therefore supports a lipid-metabolism mechanism, but the evidence is retrospective and experimental, and the graph records no HILPDA drug.",
+      "evidence_ids": ["EV:literature:70a193fc9239", "EV:literature:9b19b1358d92", "EV:literature:df7bcc5d951d"]
+    },
+    {
+      "gene": "ALDOB",
+      "role": "biomarker",
+      "statement": "ALDOB is reported as lower in ccRCC samples than in adjacent normal tissue by IHC (PMID:40852386), and as a prognostic biomarker and potential immunotherapy target for ccRCC (PMID:40852386). A correlation of ALDOB with infiltrating Treg, Th17 cells and neutrophils was also reported (PMID:40852386), so part of the signal may reflect immune infiltration rather than tumour cells. In CPTAC paired RNA ALDOB is strongly lower in tumour [gene=ALDOB; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=-7.03], and in TCGA-KIRC higher ALDOB is associated with better overall survival [gene=ALDOB; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=-0.358]. The direction makes ALDOB a candidate biomarker, not a target for inhibition.",
+      "evidence_ids": ["EV:literature:c73e5613ede3", "EV:literature:f834882a57a7", "EV:literature:58d7b6f6e786", "EV:omics_de:1f7150068d77", "EV:tcga_survival:a46f337f2987"],
+      "numeric_claims": [
+        {"evidence_id": "EV:omics_de:1f7150068d77", "field": ["log2fc"], "display": "-7.03", "unit": "native"},
+        {"evidence_id": "EV:tcga_survival:a46f337f2987", "field": ["log_hr_per_sd"], "display": "-0.358", "unit": "native"}
+      ]
+    },
+    {
+      "gene": "CHL1",
+      "role": "biomarker",
+      "statement": "CHL1 expression was significantly lower in ccRCC tissue than in adjacent normal tissue and correlated with TNM stage, Fuhrman grade and lymphovascular invasion (PMID:35262525). Low CHL1 expression was reported to predict poor overall survival in ccRCC (PMID:35262525). The direction is opposite to the up-regulated candidates, and the evidence comes from a single retrospective study.",
+      "evidence_ids": ["EV:literature:7c4f640e79c0", "EV:literature:a072e3f76c04", "EV:chunk:6921ce3b75ad"]
+    },
+    {
+      "gene": "PLIN2",
+      "role": "biomarker",
+      "statement": "PLIN2 is among the genes reported as most consistently upregulated in ccRCC (PMID:36901940). Its diagnostic potential was validated by semi-quantitative immunohistochemistry on tissue microarrays together with TUBB3, LAMP1 and HK1 (PMID:34482820). A bioinformatic survival analysis linked PLIN2 expression to prognosis in KIRC (PMID:35314744). The evidence is mostly expression and bioinformatic; no PLIN2 drug is recorded in the graph.",
+      "evidence_ids": ["EV:literature:dbfbe45c8391", "EV:literature:e3ae1997555f", "EV:literature:821636f02856"]
+    }
+  ],
+  "caveats": [
+    "The corpus is about 320 ccRCC abstracts; literature relations are single-sentence extractions. Most candidates have only one to seven relations, and many are supported by bioinformatic (TCGA or CPTAC re-analysis) or single retrospective studies rather than validated clinical biomarkers.",
+    "Validated clinical therapy in this corpus is limited to belzutifan (HIF-2alpha, EPAS1) and VEGF or HIF-directed therapy, which appear only in review-type sentences. CA9, CD70 and NNMT targeting rests on antibodies, radiotracers or preclinical inhibitors.",
+    "VHL and EPAS1 have no literature_relation records in the graph; their statements rest on sentence chunks and Open Targets records. VHL is high in the convergence list largely through copy-number and mutation evidence, and it is not in the stored top of the target or biomarker profiles, so the data-only profiles do not support it as a biomarker or target.",
+    "CA9 is in the stored top of the target profile but is lower in the biomarker profile; its literature is the most consistent of the candidates in this corpus.",
+    "CD70 has a tumour-up expression signal and several antibody programmes, but its TCGA-KIRC survival association is not significant in the atlas, while the literature reports an overall survival association from one retrospective study. The survival claim is therefore not replicated in the data.",
+    "EPAS1: the clinical rationale for belzutifan does not match the DepMap pattern in this atlas (negative mean effect in ccRCC lines). Treat this as a discrepancy to resolve, not as evidence against belzutifan.",
+    "ALDOB, CHL1 and PLIN2 are mostly bioinformatic or single-centre IHC results. ALDOB is down in tumour and the literature frames it as a prognostic biomarker, so it is not a candidate for inhibition.",
+    "The convergence list contains immune-cell genes (for example FCER1G and TYROBP) whose signal may come from macrophages rather than tumour cells; this literature pass did not interrogate them and the statement is interpretation only.",
+    "The decision pool file RUN/decision_pool.json was not found at the run folder path (runs/2026-12-26_v2k20hteam1), so pool genes were not assessed individually beyond the genes above.",
+    "The mouse Ndufa4l2 study (PMID:34970493) is preclinical and recorded against COXFA4L2; it does not establish a human association.",
+    "No clinical trial registry or ChEMBL lookup was performed for these genes; drug stages are those recorded in Open Targets."
+  ]
+}
