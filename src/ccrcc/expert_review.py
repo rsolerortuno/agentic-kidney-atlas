@@ -61,7 +61,7 @@ def _brief(dossier: dict) -> dict:
     """The dossier as the card shows it, without evidence ids."""
     keep = ("group", "direction", "stability", "cell_family", "track", "rna_log2fc", "ccrcc_papers", "lights", "proposed_experiment", "drugs",
             "drug_stage", "layer", "odds_ratio_per_sd", "q", "colocalises", "tumour_replicated_increase", "genomic_window",
-            "fragile_to_heterogeneity_q", "note")
+            "fragile_to_heterogeneity_q", "note", "literature_classified")
     return {k: dossier[k] for k in keep if k in dossier}
 
 

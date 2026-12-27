@@ -23,6 +23,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from .graph import evidence_id
 from .lists import PER_LIST, SCHEMES, TOP
 from .paths import PROCESSED
 from .report_lists import TITLES, _genetic, _list_rows
@@ -42,6 +43,15 @@ RULE_TEXT = (f"The orchestrator chooses up to {PER_LIST} genes from group A of e
              f"and an LLM-assisted reviewer gives a verdict on each, with PubMed citations for every fact it adds.")
 
 
+LC_KEYS = ("light", "verdict", "papers_about_gene", "functional", "pathogenic", "protective", "by_kind", "key_papers")
+
+
+def _classified(gene: str) -> dict | None:
+    """What the classified literature says about the gene (shortlist_literature, B18 v2 L1), or None when the registry does not hold it."""
+    from .shortlist_literature import classified_of
+    return classified_of(gene)
+
+
 def _dossier(key: str, r: dict, from_group_b: bool) -> dict:
     d = {"gene": r["gene"], "list": key, "group": r["group"], "from_group_b": from_group_b, "evidence_ids": list(r["evidence_ids"])}
     d.update({"direction": "inhibit (rises in the tumour)" if r["log2fc"] > 0 else "restore (falls in the tumour)",
@@ -49,6 +59,10 @@ def _dossier(key: str, r: dict, from_group_b: bool) -> dict:
               "rna_log2fc": r["log2fc"], "ccrcc_papers": r["papers"], "points": r["score"],
               "lights": {k: {"light": v[0], "detail": v[1]} for k, v in r["criteria"].items()},
               "proposed_experiment": r["experiment"], "drugs": r["drugs"] or None, "drug_stage": r["stage"]})
+    lc = _classified(r["gene"])
+    if lc:       # the table of what the papers say, next to the count light of the lists, which it does not replace; its record is citable once load() has put it in the working graph
+        d["literature_classified"] = {k: lc[k] for k in LC_KEYS}
+        d["evidence_ids"].append(evidence_id(lc["evidence_type"], r["gene"]))
     return d
 
 
@@ -150,7 +164,12 @@ def check(findings: dict) -> dict:
             "conditional_coverage": round(valid_targets / non_abstained, 4) if non_abstained > 0 else None, "problems": problems}
 
 
-def write(run_dir: Path) -> Path:
+def write(run_dir: Path, load_literature: bool = False) -> Path:
+    """RUN/decision_pool.json. `load_literature`: first write the registry of the classified literature into the working graph (the launcher restores the graph file after a run),
+    so that the evidence ids of the dossiers resolve; the command line does it, a test does not."""
+    if load_literature:
+        from .shortlist_literature import load
+        load()
     P = pool()
     out = Path(run_dir) / "decision_pool.json"
     out.write_text(json.dumps({"rule": RULE_TEXT, "per_list": PER_LIST, "criteria": CRITERIA,
@@ -191,6 +210,6 @@ if __name__ == "__main__":
 
     from .integrate import current_run, run_dir
     d = run_dir(sys.argv[1]) if len(sys.argv) > 1 else current_run()
-    p = write(d)
+    p = write(d, load_literature=True)
     r = json.loads(p.read_text(encoding="utf-8"))
     print(f"{p}: " + ", ".join(f"{L['key']} {len(L['pool'])}" for L in r["lists"]))

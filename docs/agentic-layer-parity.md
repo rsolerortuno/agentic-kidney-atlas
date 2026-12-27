@@ -11,12 +11,12 @@ The page is generated from `docs/agentic-layer-contract.json` by `scripts/agenti
 | | Colitis | ccRCC |
 |---|---|---|
 | Analysis agents | 6 | 6 |
-| Support roles | 4 | 3 |
+| Support roles | 4 | 4 |
 | Specialist MCP servers | 5 | 5 |
 | MCP tools | 43 | 48 |
 | Commands | 4 | 4 |
 | Pipeline steps built | 14 of 14 | 13 of 14 |
-| Audit modules built | 10 of 10 | 8 of 10 |
+| Audit modules built | 10 of 10 | 9 of 10 |
 
 ## Specialist agents and support roles
 
@@ -33,7 +33,7 @@ The analysis agents each write one `agent_*.json` of findings; the support roles
 | Literature relation extractor | `extractor-relaciones` | `extractor-relaciones` | same |
 | Claim reader (checks each claim against the evidence it cites) | `lector-afirmaciones` | `lector-afirmaciones` | same |
 | Expert reviewer of the summary and the decision | `revisor-experto` | `revisor-experto` | In ccRCC it reads as a kidney-cancer oncologist. |
-| Literature classifier for the shortlist | `clasificador-literatura` | `not_implemented` | ccRCC: The ccRCC literature light counts verbatim-validated relations and papers; no classifier agent. |
+| Literature classifier for the shortlist | `clasificador-literatura` | `clasificador-literatura` | same |
 
 ## MCP servers
 
@@ -126,4 +126,4 @@ Read from `.claude/commands/informe.md`; a step is present when the command runs
 | Verbatim PubMed quote registry | `pubmed_quotes` | `pubmed_quotes` | same |
 | Decision rule checked by the final verification | `decision` | `decision` | same |
 | Rank context records for comparative claims | `rank_context` | `not_applicable_construct` | ccRCC: ccRCC records ranks in its own record types (analysis_ranking, convergence_v4, immune_profile, adc_profile), which the specialists cite for a comparison; no separate rank_context record is built. |
-| Literature classification of the shortlist | `shortlist_literature` | `not_implemented` | ccRCC: The ccRCC literature light counts verbatim-validated relations and papers. |
+| Literature classification of the shortlist | `shortlist_literature` | `shortlist_literature` | same |

@@ -95,3 +95,34 @@ def test_the_report_shows_the_decision_only_when_the_run_has_one(run_copy, tmp_p
     assert "free-form selection of the published run" not in html and "No language-model orchestrator and no reviewer were run" not in html
     published = (ROOT / "reports" / "ccrcc_report.html").read_text(encoding="utf-8")
     assert "free-form selection of the published run" in published and "The orchestrator's decision" not in published
+
+
+def _fake_row():
+    c = {k: ["green", "x"] for k in ("reproducible", "protein", "tissue", "cell", "genetics", "druggable", "safety", "literature", "mouse")}
+    return {"gene": "GENEX", "group": "A", "evidence_ids": ["EV:a:1"], "log2fc": 1.5, "stability": 6, "lineage": "RCC", "track": "tumor", "papers": 7, "score": 9, "criteria": c,
+            "experiment": "e", "drugs": "", "stage": None}
+
+
+def test_the_dossier_carries_the_classified_literature_and_its_record_when_the_registry_holds_the_gene(monkeypatch):
+    from ccrcc import shortlist_literature as S
+    from ccrcc.graph import evidence_id
+    entry = {"set": "known", "evidence_type": "known_literature", "light": "green", "verdict": "1 functional study with a pathogenic role", "papers_about_gene": 3, "functional": 1,
+             "pathogenic": 1, "protective": 0, "by_kind": {"functional": 1}, "key_papers": [{"pmid": "1", "quote": "q"}]}
+    monkeypatch.setattr(S, "classified_of", lambda g: entry if g == "GENEX" else None)
+    d = decision._dossier("known", _fake_row(), False)
+    assert d["literature_classified"]["light"] == "green" and d["literature_classified"]["key_papers"][0]["pmid"] == "1" and "set" not in d["literature_classified"]
+    assert d["evidence_ids"] == ["EV:a:1", evidence_id("known_literature", "GENEX")]
+    monkeypatch.setattr(S, "classified_of", lambda g: None)
+    plain = decision._dossier("known", _fake_row(), False)
+    assert "literature_classified" not in plain and plain["evidence_ids"] == ["EV:a:1"]
+
+
+def test_the_command_line_loads_the_registry_into_the_working_graph_and_a_plain_write_does_not(monkeypatch, tmp_path):
+    from ccrcc import shortlist_literature as S
+    calls = []
+    monkeypatch.setattr(S, "load", lambda store=None: calls.append(1) or 0)
+    monkeypatch.setattr(decision, "pool", lambda: {k: [] for k, _ in decision.LISTS})
+    decision.write(tmp_path)
+    assert calls == []
+    decision.write(tmp_path, load_literature=True)
+    assert calls == [1]
