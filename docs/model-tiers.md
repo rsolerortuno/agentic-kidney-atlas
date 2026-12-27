@@ -47,4 +47,4 @@ The measures of `scripts/arms_k20_agents.py` (colitis) and `scripts/arms_k20_age
 
 ## What the rule does not govern
 
-The complete `/informe` runs (X3, X6 of Block 18 v2), where the team is the product and nothing is compared with a single agent, and the paired normal and blinded runs (X5), where the comparison is the masking: they keep the models of the agent definitions (`sonnet` for the specialists, `opus` for the expert reviewer). Their entries say so.
+The complete `/informe` runs (X3, X6 of Block 18 v2), where the team is the product and nothing is compared with a single agent, and the paired normal and blinded runs (X5), where the comparison is the masking: they keep the models of the agent definitions (`sonnet` for the specialists, and for the expert reviewer `sonnet` at `effort: high`: Opus 5.5 refused its first turn, amendment 7). Their entries say so.

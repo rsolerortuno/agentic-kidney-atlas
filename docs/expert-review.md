@@ -6,7 +6,7 @@ as a tumour dependency, a failed drug class presented as open. The expert review
 a language-model step, so it is measured like one (below), and it is built so that it cannot add an uncited fact to the report.
 
 This is the ccRCC counterpart of the colitis review (`docs/expert-review-redo.md` in the colitis repository). The module is `src/ccrcc/expert_review.py`;
-the reviewer is `.claude/agents/revisor-experto.md` (`model: opus`; it reads as a kidney-cancer oncologist with trial experience).
+the reviewer is `.claude/agents/revisor-experto.md` (`model: sonnet`, `effort: high`; Opus 5.5 stopped its first turn on the safeguards of the model, on 2026-12-24 and again on 2026-12-27; it reads as a kidney-cancer oncologist with trial experience).
 
 ## What the reviewer reads
 
