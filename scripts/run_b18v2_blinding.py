@@ -74,12 +74,15 @@ def specialist_prompt(agent: str, run_dir: str, out_file: str, blinded: bool) ->
     return f"Run specialist {agent} for run {run_dir}. Cite real EV:... IDs verbatim and write findings to {run_dir}/{out_file}."
 
 
-def synthesis_prompt(run_dir: str, n_files: int, blinded: bool) -> str:
+def synthesis_prompt(run_dir: str, files: list[str], blinded: bool) -> str:
+    """The synthesis session has Read and Write only and cannot list a folder (the smoke test of 2026-12-27 failed on it), so the prompt names every specialist file."""
     gene_note = " Every gene is GENE_XXXXX." if blinded else ""
-    return (f"Synthesize the {n_files} specialist files in {run_dir} (agent_*.json) into {run_dir}/findings.json. Write JSON with one key, \"targets\": a list of exactly {K} distinct genes, "
+    listed = ", ".join(f"{run_dir}/{f}" for f in files)
+    return (f"Synthesize the {len(files)} specialist files {listed} into one JSON file. Write JSON with one key, \"targets\": a list of exactly {K} distinct genes, "
             f"the candidate therapeutic targets and biomarkers with the strongest convergent evidence, in your order of priority. Each item: "
             f"{{\"gene\": symbol, \"role\": \"target\" or \"biomarker\" or \"target_and_biomarker\", \"rationale\": one or two sentences, "
-            f"\"evidence_ids\": [EV ids copied from the specialist files]}}. Use only the specialist files (no filesystem search outside {run_dir}, no literature search).{gene_note}")
+            f"\"evidence_ids\": [EV ids copied from the specialist files]}}. Use only those files (no filesystem search outside {run_dir}, no literature search).{gene_note} "
+            f"Write the result to {run_dir}/findings.json.")
 
 
 def result_of(transcript: Path) -> dict:
@@ -127,7 +130,7 @@ def run(args) -> dict:
         out_file = agent_output(agent)
         plan.append({"name": agent, "output": out_file, "prompt": specialist_prompt(agent, rd, out_file, blinded),
                      "cmd": base + ["--agent", agent, "--mcp-config", ".mcp.json", "--allowedTools", allowed_tools()]})
-    plan.append({"name": "synthesis", "output": "findings.json", "prompt": synthesis_prompt(rd, len(args.agents), blinded),
+    plan.append({"name": "synthesis", "output": "findings.json", "prompt": synthesis_prompt(rd, [agent_output(x) for x in args.agents], blinded),
                  "cmd": base + ["--tools", "Read,Write", "--mcp-config", NO_MCP, "--strict-mcp-config", "--allowedTools", "Read,Write"]})
     if args.dry_run:
         for c in plan:

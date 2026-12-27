@@ -41,7 +41,7 @@ def _texts(content) -> list[str]:
 
 
 def replies(transcript: Path):
-    """Yield (tool name, tool_use_id, reply text) for every tool reply of one stream-json transcript."""
+    """Yield (tool name, tool_use_id, reply text, is_error) for every tool reply of one stream-json transcript."""
     names: dict[str, str] = {}
     for line in Path(transcript).read_text(encoding="utf-8-sig", errors="replace").splitlines():
         line = line.strip()
@@ -61,7 +61,7 @@ def replies(transcript: Path):
                 names[block.get("id", "")] = block.get("name", "?")
             elif block.get("type") == "tool_result":
                 for text in _texts(block.get("content")):
-                    yield names.get(block.get("tool_use_id", ""), "?"), block.get("tool_use_id", ""), text
+                    yield names.get(block.get("tool_use_id", ""), "?"), block.get("tool_use_id", ""), text, bool(block.get("is_error"))
 
 
 def _strings(obj):
@@ -107,12 +107,15 @@ def exposed_terms(blinder, text: str) -> list[str]:
 def audit(blinder, transcripts: list[Path]) -> dict:
     per_file, by_tool_total, by_tool_exposed = [], Counter(), Counter()
     symbols, protein_or_drug, examples = Counter(), Counter(), []
-    n_total = n_exposed = 0
+    n_total = n_exposed = n_errors = 0
     for tp in transcripts:
         t_total = t_exposed = 0
-        for tool, _, text in replies(tp):
+        for tool, _, text, is_error in replies(tp):
             t_total += 1
             by_tool_total[tool] += 1
+            if is_error:       # a refusal or a missing file written by the harness, not a reply of a data tool: counted, not audited (the smoke test of 2026-12-27 flagged the word "Bash" of such a message)
+                n_errors += 1
+                continue
             terms = exposed_terms(blinder, text)
             if not terms:
                 continue
@@ -125,8 +128,9 @@ def audit(blinder, transcripts: list[Path]) -> dict:
         per_file.append({"transcript": Path(tp).name, "tool_replies": t_total, "exposed_replies": t_exposed})
         n_total += t_total
         n_exposed += t_exposed
-    return {"transcripts": len(per_file), "tool_replies": n_total, "exposed_replies": n_exposed,
-            "exposed_share": round(n_exposed / n_total, 4) if n_total else None,
+    audited = n_total - n_errors
+    return {"transcripts": len(per_file), "tool_replies": n_total, "error_replies_not_audited": n_errors, "audited_replies": audited, "exposed_replies": n_exposed,
+            "exposed_share": round(n_exposed / audited, 4) if audited else None,
             "distinct_real_symbols": len(symbols), "real_symbols": dict(symbols.most_common(40)),
             "other_exposed_terms": dict(protein_or_drug.most_common(20)),
             "by_tool": {t: {"replies": by_tool_total[t], "exposed": by_tool_exposed[t]} for t in sorted(by_tool_total)},

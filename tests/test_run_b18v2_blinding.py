@@ -66,8 +66,10 @@ def test_the_two_conditions_differ_only_in_the_sentence_about_opaque_ids():
     n = D.specialist_prompt("agente-x", "runs/r", "agent_x.json", blinded=False)
     b = D.specialist_prompt("agente-x", "runs/r", "agent_x.json", blinded=True)
     assert "opaque" not in n and "opaque ID (GENE_XXXXX)" in b and "agent_x.json" in n and "agent_x.json" in b
-    sn, sb = D.synthesis_prompt("runs/r", 5, False), D.synthesis_prompt("runs/r", 5, True)
-    assert "exactly 20 distinct genes" in sn and "GENE_XXXXX" not in sn and sb.endswith("Every gene is GENE_XXXXX.")
+    files = [f"agent_{n}.json" for n in "abcde"]
+    sn, sb = D.synthesis_prompt("runs/r", files, False), D.synthesis_prompt("runs/r", files, True)
+    assert "exactly 20 distinct genes" in sn and "GENE_XXXXX" not in sn and "Every gene is GENE_XXXXX." in sb
+    assert all(f"runs/r/{f}" in sn for f in files) and sn.endswith("Write the result to runs/r/findings.json.") and sb.endswith("Write the result to runs/r/findings.json.")
 
 
 def test_a_normal_run_calls_each_specialist_then_the_synthesis_and_keeps_the_record(workspace):
