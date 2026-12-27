@@ -38,8 +38,8 @@ The measures of `scripts/arms_k20_agents.py` (colitis) and `scripts/arms_k20_age
 | Colitis, B15, 2026-12-24, k = 20, structure v1 | Sonnet 5.5 for every role (team 2.73 to 3.57 USD, single 1.98 USD) | the single agent yes; the team no (equal power) | none: superseded by Block 18 v2 |
 | Colitis, Block 18 v2 X1, 2026-12-26, `v2k20team1`, `team2`, `team3c` | Sonnet 5.5 orchestrator and subagents (2.88 to 3.09 USD) | no: `team_equal_power` | kept as that arm; the team arm is `v2k20hteam1` to `3` |
 | Colitis, Block 18 v2 X1, `v2k20single` | Sonnet 5.5, 2.05 USD | yes | none |
-| Colitis, Block 18 v2 X1, `v2k20hteam1` to `3` | Sonnet 5.5 orchestrator, Haiku 5.5 subagents | yes | to run |
-| ccRCC, Block 18 v2 X1 | `v2k20team1` (Sonnet 5.5 for every role, cut by the usage limit): incomplete, `team_equal_power`; `v2k20hteam1` to `3` and `v2k20single` follow the rule | the new runs yes | running |
+| Colitis, Block 18 v2 X1, `v2k20hteam1`, `hteam2b`, `hteam3` | Sonnet 5.5 orchestrator, Haiku 5.5 subagents (2.12 to 2.41 USD a run) | yes | done: `evals/block13/b18v2_agent_arms_k20_uc.json` |
+| ccRCC, Block 18 v2 X1 | `v2k20team1` (Sonnet 5.5 for every role, cut by the usage limit): incomplete, `team_equal_power`; `v2k20hteam1`, `hteam2b`, `hteam3` (2.29 to 2.66 USD a run) and `v2k20single` (1.17 USD) follow the rule | the new runs yes | done: `evals/block13/b18v2_agent_arms_k20_ccrcc.json` (ccRCC repository) |
 | ccRCC, four-option benchmark (`benchmarks/architecture_v2`, Experiment 1) | the same model, Sonnet 5.5, for the single agent, the specialists and the orchestrator | no | repeat the arms of specialists (C) and of specialists with orchestrator (D) with the weak tier for the specialists |
 | Colitis, four-option benchmark | not built | n/a | built with the tiers from the start (X2 of Block 18 v2) |
 | Codex, Block 18 v1 (`b18/codex`) | one GPT model for the orchestrator, the specialists and the single agent | team no | repeat the team arms with weaker specialists on the structure of Block 18 v2 |

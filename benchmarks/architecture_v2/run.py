@@ -29,7 +29,8 @@ from .build import FROZEN, QUESTIONS, VERDICTS, verdict
 HERE = Path(__file__).parent
 RUNS = HERE / "runs"
 SETTINGS = {"model": "claude-sonnet-5-5", "effort": "medium", "max_output_tokens": 16000, "budget_usd_per_call": 2.0,
-            "timeout_s": 1200, "batch_size": 4, "parallel_calls": 4, "structured": False}
+            "timeout_s": 1200, "batch_size": 4, "parallel_calls": 4, "structured": False,
+            "specialist_model": None}   # None: every role on "model" (the runs of 2026-11-04); a model id: the specialist calls on it
 SPECIALISTS = {
     "expression": (["cptac_expression", "tcga_expression", "confirmatory_protein"], ["protein_up", "replicated"]),
     "cells": (["single_cell_tumour", "purity_adjustment"], ["tumour_intrinsic"]),
@@ -119,11 +120,14 @@ def parse(text, ids, questions, with_verdict):
     return list(got.values())
 
 
-def call(claude: Path, path: Path, prompt: str, ids, questions, with_verdict, h: str) -> dict:
+def call(claude: Path, path: Path, prompt: str, ids, questions, with_verdict, h: str, model: str | None = None) -> dict:
+    model = model or SETTINGS["model"]
     if path.exists():
         rec = json.loads(path.read_text(encoding="utf-8"))
-        # identical prompt (same frozen cases, protocol and role text) = same input: reuse a successful response
-        if rec.get("status") == "ok" and rec.get("prompt_sha256") == hashlib.sha256(prompt.encode()).hexdigest():
+        # identical prompt (same frozen cases, protocol and role text) and the same model = same input: reuse a successful
+        # response (a record written before the model was saved was made with SETTINGS["model"])
+        if (rec.get("status") == "ok" and rec.get("prompt_sha256") == hashlib.sha256(prompt.encode()).hexdigest()
+                and rec.get("model", SETTINGS["model"]) == model):
             return rec
         prior = rec
     if not path.exists():
@@ -133,11 +137,11 @@ def call(claude: Path, path: Path, prompt: str, ids, questions, with_verdict, h:
     env["CLAUDE_CODE_MAX_OUTPUT_TOKENS"] = str(SETTINGS["max_output_tokens"])
     env.pop("CCRCC_RUN_DIR", None)
     rec = {"study_hash": h, "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(), "status": "failed",
-           "case_ids": list(ids)}
+           "case_ids": list(ids), "model": model}
     with tempfile.TemporaryDirectory(prefix="arch-v2-", ignore_cleanup_errors=True) as tmp:
         mcp = Path(tmp) / "mcp.json"
         mcp.write_text('{"mcpServers":{}}', encoding="utf-8")
-        cmd = [str(claude), "-p", "--model", SETTINGS["model"], "--effort", SETTINGS["effort"], "--output-format", "json",
+        cmd = [str(claude), "-p", "--model", model, "--effort", SETTINGS["effort"], "--output-format", "json",
                "--tools", "", "--strict-mcp-config", "--mcp-config", str(mcp), "--disable-slash-commands",
                "--setting-sources", "", "--no-session-persistence", "--system-prompt", SYSTEM,
                "--max-budget-usd", str(SETTINGS["budget_usd_per_call"])]
@@ -185,7 +189,8 @@ def run_batch(claude, rep, bi, batch, h, root=RUNS):
     spec = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=SETTINGS["parallel_calls"]) as pool:
         fb = pool.submit(single)
-        fs = {n: pool.submit(call, claude, d / f"C_{n}.json", prompt_specialist(batch, n), ids, SPECIALISTS[n][1], False, h)
+        fs = {n: pool.submit(call, claude, d / f"C_{n}.json", prompt_specialist(batch, n), ids, SPECIALISTS[n][1], False, h,
+                             SETTINGS["specialist_model"])
               for n in SPECIALISTS}
         spec = {n: f.result() for n, f in fs.items()}
         b = fb.result()
@@ -263,11 +268,17 @@ def main():
     ap.add_argument("--reparse", action="store_true", help="re-parse saved responses, rebuild answers; no model calls")
     ap.add_argument("--structured", action="store_true",
                     help="validated structured output (--json-schema); writes to runs_structured*")
+    ap.add_argument("--specialist-model", default=None,
+                    help="model of the four specialist calls (arms C and D); B and the orchestrator keep the strong model "
+                         "(the model tiers of docs/model-tiers.md); writes to runs_*_tiered")
     a = ap.parse_args()
     root = RUNS if a.batch_size == 4 else RUNS.parent / f"runs_load{a.batch_size}"
     if a.structured:
         SETTINGS["structured"] = True
         root = root.parent / root.name.replace("runs", "runs_structured", 1)
+    if a.specialist_model:
+        SETTINGS["specialist_model"] = a.specialist_model
+        root = root.parent / (root.name + "_tiered")
     SETTINGS["batch_size"] = a.batch_size
     if a.reparse:
         print("re-parsed:", reparse(root))
@@ -277,7 +288,7 @@ def main():
     h = study_hash()
     if not a.execute:
         print(json.dumps({"study_hash": h, "settings": SETTINGS, "cases": len(cases),
-                          "calls_per_replicate": 6 * len(batches(cases, 1))}, indent=1))
+                          "calls_per_replicate": 6 * len(batches(cases, 1, a.batch_size))}, indent=1))
         return
     for rep in a.reps:
         bb = batches(cases, rep, a.batch_size)
