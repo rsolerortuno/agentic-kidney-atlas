@@ -106,6 +106,7 @@ def test_the_client_configurations_are_valid_json_and_toml(tmp_path):
     srv = toml["mcp_servers"]["kidney_atlas"]
     assert srv["startup_timeout_sec"] == 30 and srv["args"] == ["-m", "ccrcc.atlas_app.mcp_server"] and srv["env"]["PYTHONUNBUFFERED"] == "1"
     assert M.render_mcp_config("claude-code-command").startswith("claude mcp add kidney-atlas --scope user")
+    assert "\\\\" not in M.render_mcp_config("claude-code-command") and "-e PYTHONUNBUFFERED=1 -- \"" in M.render_mcp_config("claude-code-command")
     with pytest.raises(ValueError):
         M.render_mcp_config("vscode")
     assert "ucatlas" not in M.render_mcp_config("generic") and "agentic-atlas" not in M.render_mcp_config("generic")

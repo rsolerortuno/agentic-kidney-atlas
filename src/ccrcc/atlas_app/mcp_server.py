@@ -345,8 +345,8 @@ def render_mcp_config(client: str = "generic", home: Path | None = None, server_
         lines += [f"{k} = {json.dumps(v)}" for k, v in env.items()]
         return "\n".join(lines) + "\n"
     if client_norm == "claude-code-command":
-        flags = " ".join(f"-e {k}={json.dumps(v)}" for k, v in env.items())
-        return f"claude mcp add {server_name} --scope user {flags} -- {json.dumps(py_exe)} {' '.join(args)}\n"
+        flags = " ".join(f"-e {k}={v}" for k, v in env.items())
+        return f'claude mcp add {server_name} --scope user {flags} -- "{py_exe}" {" ".join(args)}\n'
     entry: dict[str, Any] = {"command": py_exe, "args": args, "env": env}
     if client_norm == "claude-code":
         entry = {"type": "stdio", **entry}
