@@ -104,7 +104,7 @@ Merged into `main` and pushed on 2026-12-26 with the author's approval; develope
 | README, guide, architecture picture, history | `b691c40`, `592ba17`, `1d4adb1` | ✅ passed | `assets/architecture.svg` is generated from the code and a test keeps it current. |
 
 ## Block 18 v2: the Claude arm on structure v2 (2026-12-26 to 2026-12-28)
-On the branch `b18v2/work` (not merged until the author says so). Everything was pre-registered in `evals/history.md` before the runs it covers, with nine amendments (the model tiers of the author's rule of 2026-12-27, a launcher context sentence, the usage limit, a fault of my queue scripts that let two calls overlap for half an hour, the reviewer's model). The single agent and the orchestrator are `claude-sonnet-5-5`, the subagents of the team arms `claude-haiku-5-5` (`docs/model-tiers.md`; Codex and Gemini have to repeat their arms with the same rule).
+Developed on the branch `b18v2/work` and merged into `main` and pushed on 2026-12-28 with the author's approval. Everything was pre-registered in `evals/history.md` before the runs it covers, with nine amendments (the model tiers of the author's rule of 2026-12-27, a launcher context sentence, the usage limit, a fault of my queue scripts that let two calls overlap for half an hour, the reviewer's model). The single agent and the orchestrator are `claude-sonnet-5-5`, the subagents of the team arms `claude-haiku-5-5` (`docs/model-tiers.md`; Codex and Gemini have to repeat their arms with the same rule).
 
 | Step | Status | Notes |
 |---|---|---|
