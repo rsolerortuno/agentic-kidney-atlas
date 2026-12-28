@@ -94,7 +94,7 @@ def test_with_the_real_hgnc_table_the_zero_leak_gates_pass_and_families_attach(t
 def test_the_blinded_specialists_exist_and_the_literature_agent_is_left_out():
     for name in BLINDED_SPECIALISTS:
         assert (ROOT / ".claude" / "agents" / f"{name}.md").exists(), name
-    assert "agente-literatura" not in BLINDED_SPECIALISTS and len(BLINDED_SPECIALISTS) == 5
+    assert "literature-agent" not in BLINDED_SPECIALISTS and len(BLINDED_SPECIALISTS) == 5
 
 
 def test_a_reply_that_never_went_through_clean_is_blinded_too(tmp_path: Path, monkeypatch):

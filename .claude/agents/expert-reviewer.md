@@ -1,5 +1,5 @@
 ---
-name: revisor-experto
+name: expert-reviewer
 description: Reads the summary (front page) and the orchestrator's decision (five targets to test first from each list of ccRCC targets with no therapy) of the ccRCC atlas as a kidney-cancer oncologist and translational scientist would; gives a verdict per candidate and objections, every fact it adds cited to a PubMed paper with a verbatim abstract sentence. Used by src/ccrcc/expert_review.py.
 model: sonnet
 effort: high

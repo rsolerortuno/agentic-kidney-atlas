@@ -1,8 +1,8 @@
-# One run of Block 18 v2 on ccRCC: an agent arm at k = 20 (the design of the colitis arms of B15) or the complete /informe run (X3 of the pre-registration in evals/history.md).
+# One run of Block 18 v2 on ccRCC: an agent arm at k = 20 (the design of the colitis arms of B15) or the complete /report run (X3 of the pre-registration in evals/history.md).
 # Headless, with the Claude Code subscription login, one run at a time (never two claude -p at once):
-#   scripts/run_informe_k20.ps1 -Run 2026-12-26_v2k20team1 -Mode team
-#   scripts/run_informe_k20.ps1 -Run 2026-12-26_v2k20single -Mode single
-#   scripts/run_informe_k20.ps1 -Run 2026-12-26_v2decision1 -Mode full       # the whole /informe with the decision, the reading checks and the expert review, no render step
+#   scripts/run_report_k20.ps1 -Run 2026-12-26_v2k20team1 -Mode team
+#   scripts/run_report_k20.ps1 -Run 2026-12-26_v2k20single -Mode single
+#   scripts/run_report_k20.ps1 -Run 2026-12-26_v2decision1 -Mode full       # the whole /report with the decision, the reading checks and the expert review, no render step
 # CCRCC_RUN_DIR isolates the run in runs/<Run> (the MCP servers of .mcp.json and the scripts read it), so the published run,
 # runs/.current and the published report are not touched. Pre-register the design in evals/history.md before the first run.
 param(
@@ -35,7 +35,7 @@ $graph = Join-Path (Get-Location) "data/graph/kg.sqlite"
 $graphBefore = (Get-FileHash $graph -Algorithm SHA256).Hash
 $graphCopy = "$graph.before_$Run"
 Copy-Item $graph $graphCopy
-# step 6 of /informe runs the sabotage test and the summary of the reading checks, which write published result files: the version of the run is kept under the run's name
+# step 6 of /report runs the sabotage test and the summary of the reading checks, which write published result files: the version of the run is kept under the run's name
 # (evals/block13/<Run>_<file>) and the published file is put back, or removed when it did not exist
 $protect = @("evals/verifier_sabotage.json", "evals/claim_check.json")
 $saved = @{}
@@ -52,11 +52,11 @@ $checks = "Bash(echo *),Bash(cat runs/*),Bash(ls *),Bash(head *),Bash(git status
 $tools = "$tools,$checks"
 # Amendment 5 of the Block 18 v2 pre-registration: the orchestrator is told, after the command, what the command already says about its run folder, so that it does not stop to check it
 $context = " Launcher context, not a change of the instructions: CCRCC_RUN_DIR is already set to $Run, the folder runs/$Run exists, ATLAS_TARGET_RULE is front_page and the launcher restores the graph file when the run ends; start with step 1."
-if ($Mode -eq "team") { $cmd = "/informe_k20$context"; $allowed = "$tools,Agent,Task"; $cap = 15 }
-elseif ($Mode -eq "single") { $cmd = "/informe_single_k20$context"; $allowed = $tools; $cap = 10 }
+if ($Mode -eq "team") { $cmd = "/report_k20$context"; $allowed = "$tools,Agent,Task"; $cap = 15 }
+elseif ($Mode -eq "single") { $cmd = "/report_single_k20$context"; $allowed = $tools; $cap = 10 }
 else {
   $fullContext = " Launcher context, not a change of the instructions: CCRCC_RUN_DIR is already set to $Run, the folder runs/$Run exists, the front-page rule is off so that the decision rule applies, and the launcher restores the graph file and the published result files when the run ends; start with step 1."
-  $cmd = "/informe Do not run step 7 (rendering): the published report must not be overwritten; after step 6 reply with the run folder path.$fullContext"
+  $cmd = "/report Do not run step 7 (rendering): the published report must not be overwritten; after step 6 reply with the run folder path.$fullContext"
   $allowed = "$tools,Bash(uv run python -m ccrcc.*),PowerShell(uv run python -m ccrcc.*),Agent,Task"; $cap = 60
 }
 if ($Prompt -ne "") { $cmd = $Prompt; $allowed = "$tools,Bash(uv run python -m ccrcc.*),PowerShell(uv run python -m ccrcc.*),Agent,Task" }

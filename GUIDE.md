@@ -31,9 +31,9 @@ A target and a biomarker need different evidence, so the project scores them sep
 
 ## 2. How the method works
 
-![Architecture of the atlas: public data layers, deterministic analysis, evidence graph, MCP servers, agents, checks and the interactive report](assets/architecture.svg)
+![Architecture of the atlas: public data layers, deterministic analysis, evidence graph, MCP servers, agents, checks and the interactive report](assets/architecture.png)
 
-*To change this picture:* edit `scripts/make_architecture_svg.py` (the same file in both atlas repositories), run it, then **render the interactive report again** (`scripts/render.py`): the overview of the report embeds this file, and a test fails when the two differ. Do the same in the other atlas.
+*To change this picture:* the figure of the README, of this guide and of the overview of both interactive reports is the illustrated `assets/architecture.png`. `assets/architecture.svg`, made by `scripts/make_architecture_svg.py` (the same file in both atlas repositories), is the checked drawing of what it must say (agents, servers, tools, tabs and numbers). When the SVG changes, redraw the PNG, then **render the report again** (`scripts/render.py`) and do the same in the other atlas: a test fails when the report holds an older PNG.
 
 The idea is **convergence**. Any single test can mislead, so a gene is ranked highly only when independent kinds of
 evidence point to it. There are four stages.
@@ -190,7 +190,7 @@ evidence from a clean-machine run in which 43 result tables matched exactly, are
 To regenerate the agent findings and the summary (about half an hour, uses a Claude subscription):
 
 ```bash
-./scripts/run_informe.sh        # Windows: ./scripts/run_informe.ps1
+./scripts/run_report.sh        # Windows: ./scripts/run_report.ps1
 ```
 
 The online report is published automatically from `reports/ccrcc_report.html` by

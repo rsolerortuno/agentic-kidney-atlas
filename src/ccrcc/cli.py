@@ -4,7 +4,7 @@ run-all rebuilds every deterministic artifact from scratch (data -> omics -> cli
 literature tables and validation -> external enrichment -> graph -> cell/structure/discovery layers -> convergence v3,
 profiles and sensitivity -> assembly -> semantic verification -> HTML -> validation). LLM steps
 (relation extraction, agent analyses, narrative) are not re-run: their saved, verified outputs are reused, and
-`claude -p "/informe"` (scripts/run_informe.ps1) regenerates them.
+`claude -p "/report"` (scripts/run_report.ps1) regenerates them.
 """
 from __future__ import annotations
 
@@ -98,7 +98,7 @@ def _run_all(fresh: bool = True, frozen: bool = True) -> int:
     print("    discovery claims:", _step("M12 load discovery profiles into the graph", discovery.load_graph))
     runs = sorted(p.parent for p in RUNS.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/narrative.json"))
     if not runs:
-        print("No saved agent run (runs/<date>/narrative.json). Run scripts/run_informe.ps1 first.")
+        print("No saved agent run (runs/<date>/narrative.json). Run scripts/run_report.ps1 first.")
         return 1
     if frozen:
         from .paths import ROOT

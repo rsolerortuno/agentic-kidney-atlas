@@ -97,7 +97,7 @@ repository; a tool is addressed as `mcp__<server>__<tool>` (for example `mcp__om
 
 - **Interactive:** open the repository in Claude Code and approve the project servers. The six specialists and the reviewer each have the tools of their own
   front matter; the orchestrator calls the specialists with `Agent`.
-- **Headless:** the launchers (`scripts/run_informe.ps1` and `.sh` for the complete command, `scripts/run_informe_k20.ps1` for the k = 20 benchmark runs and the
+- **Headless:** the launchers (`scripts/run_report.ps1` and `.sh` for the complete command, `scripts/run_report_k20.ps1` for the k = 20 benchmark runs and the
   complete run of Block 18 v2) call `claude -p` with `--mcp-config .mcp.json` and an allow-list. A server missing from the allow-list has its tools denied in
   headless mode, so the specialists that need it cannot work; `tests/test_launchers_allow_every_server.py` fails when a launcher forgets one.
 - **By hand:** `uv run python -m ccrcc.mcp_servers.omics` starts a server on standard input and output; it is meant for a client, not for a person.

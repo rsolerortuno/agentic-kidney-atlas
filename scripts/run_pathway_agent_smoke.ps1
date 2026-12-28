@@ -1,5 +1,5 @@
-# Short live test of the ccRCC pathway specialist (agente-vias): one headless Claude Code run with the subscription login
-# (the pattern of run_informe.ps1). The orchestrator only delegates to the subagent, which has the tools of its own frontmatter.
+# Short live test of the ccRCC pathway specialist (pathway-agent): one headless Claude Code run with the subscription login
+# (the pattern of run_report.ps1). The orchestrator only delegates to the subagent, which has the tools of its own frontmatter.
 # The run folder is a copy of the basis of the published run, CCRCC_RUN_DIR points at it, the graph is read only and its SHA-256
 # is compared afterwards. The prompt goes through standard input: Windows PowerShell 5.1 mangles quotes inside a command-line
 # argument (attempt 1 in runs/2026-12-26_pathways_smoke1 lost the question and the output path that way).
@@ -28,7 +28,7 @@ $graph = Join-Path $repo 'data\graph\kg.sqlite'
 $before = (Get-FileHash $graph -Algorithm SHA256).Hash
 $out = ($run -replace '\\', '/') + '/agent_pathways.json'
 $question = 'What are the candidate therapeutic targets and biomarkers in ccRCC with the strongest convergent evidence?'
-$prompt = "Launch the agente-vias subagent once. Give it exactly this prompt: Question: $question Write your output to $out . Do nothing else. When it finishes, reply with its one-line summary."
+$prompt = "Launch the pathway-agent subagent once. Give it exactly this prompt: Question: $question Write your output to $out . Do nothing else. When it finishes, reply with its one-line summary."
 $allowed = "mcp__pathway-mcp,mcp__kg-mcp,mcp__cell-mcp,Read,Write,Agent,Task"
 $started = Get-Date
 $OutputEncoding = [Text.UTF8Encoding]::new($false)

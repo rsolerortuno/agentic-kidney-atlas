@@ -3,9 +3,9 @@
 The interpretation benchmark (`../architecture_v2`) handed the evidence to the agents. Here each arm must **find** the
 evidence itself with the project's MCP tools and write the full analysis, as the production pipeline does.
 
-- **Multi-agent (M):** `/informe` as published: an Opus 5.5 orchestrator launches the five Sonnet 5.5 specialists in
+- **Multi-agent (M):** `/report` as published: an Opus 5.5 orchestrator launches the five Sonnet 5.5 specialists in
   parallel, verifies their findings and writes the narrative.
-- **Single agent (S):** `/informe_single` (`.claude/commands/informe_single.md`), the same instructions except step 2:
+- **Single agent (S):** `/report_single` (`.claude/commands/report_single.md`), the same instructions except step 2:
   one Opus 5.5 agent reads the five specialist definitions and does all five jobs itself with the same MCP tools,
   writing one findings file. No subagents.
 - Same question, data, graph, tools, verifier and narrative requirements; two runs per arm, interleaved
@@ -58,7 +58,7 @@ What the numbers say:
 **Diagnosis.** The multi-agent arm did not lose points for lack of evidence: its specialists had found HK2's
 non-replication, the CheckMate 025 results and the PRISM screen, but the orchestrator left them out of the report.
 The narratives cited 57 % and 70 % of the specialists' verified evidence, against 83 % and 76 % for the single agent
-(`finding_evidence_cited_share`). The narrative guidance in `/informe` also predated the newest data layers.
+(`finding_evidence_cited_share`). The narrative guidance in `/report` also predated the newest data layers.
 
 **Changes (general rules, not answers):**
 

@@ -1,5 +1,5 @@
 ---
-name: lector-afirmaciones
+name: claim-reader
 description: Checks each claim of a ccRCC atlas statement against the evidence it cites (JSONL in, JSONL out). Used by src/ccrcc/claim_check.py.
 model: sonnet
 tools: Read, Write

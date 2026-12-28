@@ -2,11 +2,11 @@
 
 The Verifier (`verify.py`) and the reading check (`claim_check.py`) prove that each claim is in the evidence it cites. They cannot see a claim that is
 true of its record and still wrong or misleading to an oncologist: an antibody called a drug of a pathway it does not touch, a germline association read
-as a tumour dependency, a failed drug class presented as open. The expert review is the step of `/informe` (step 4c) that asks for that reading. It is
+as a tumour dependency, a failed drug class presented as open. The expert review is the step of `/report` (step 4c) that asks for that reading. It is
 a language-model step, so it is measured like one (below), and it is built so that it cannot add an uncited fact to the report.
 
 This is the ccRCC counterpart of the colitis review (`docs/expert-review-redo.md` in the colitis repository). The module is `src/ccrcc/expert_review.py`;
-the reviewer is `.claude/agents/revisor-experto.md` (`model: sonnet`, `effort: high`; Opus 5.5 stopped its first turn on the safeguards of the model, on 2026-12-24 and again on 2026-12-27; it reads as a kidney-cancer oncologist with trial experience).
+the reviewer is `.claude/agents/expert-reviewer.md` (`model: sonnet`, `effort: high`; Opus 5.5 stopped its first turn on the safeguards of the model, on 2026-12-24 and again on 2026-12-27; it reads as a kidney-cancer oncologist with trial experience).
 
 ## What the reviewer reads
 
@@ -67,7 +67,7 @@ The review was used on the first real ccRCC decision in Block 18 v2 (run `2026-1
 
 1. Keep the previous review for comparison (`review.json`, `input.json`, `key.json`, `expert_verdicts.json`, `revisions_expert.json` under their own names).
 2. `uv run python -m ccrcc.expert_review prepare <run>`; run the reviewer on `data/expert_review/<run>/input.json`; `uv run python -m ccrcc.expert_review validate <run>`.
-3. Apply the kept objections to `runs/<run>/narrative.json` once, then repeat steps 4d to 6 of `/informe`: `claim_check prepare-narrative`, the readers,
+3. Apply the kept objections to `runs/<run>/narrative.json` once, then repeat steps 4d to 6 of `/report`: `claim_check prepare-narrative`, the readers,
    `claim_check revisions-narrative`, `scripts/assemble.py`, `scripts/verify.py final`, `claim_check prepare`, the readers, `python -m ccrcc.sabotage`,
    `claim_check summarize`; then `scripts/render.py` if the report is to be regenerated.
 4. To measure the reviewer again: `expert_review seed <run>`, the reviewer on the two batches, `expert_review score <run>`.

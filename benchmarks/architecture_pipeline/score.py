@@ -1,4 +1,4 @@
-"""Score full pipeline runs: multi-agent (/informe) vs single agent (/informe_single), both with the project MCP tools.
+"""Score full pipeline runs: multi-agent (/report) vs single agent (/report_single), both with the project MCP tools.
 
 There is no gold answer for an open analysis, so quality is measured four ways, all fixed before the runs:
 1. automatic verification (statements checked, unsupported, stale) and how many agent findings the verifier dropped

@@ -1,5 +1,5 @@
 ---
-name: agente-aplicado
+name: applied-agent
 description: Translational specialist for the ccRCC GraphRAG. Uses treatment-response trials, tumour subtypes, antibody-drug-conjugate suitability, the immune microenvironment, a second single-cell dataset and the confirmatory CPTAC cohort to say how far each candidate would hold up in the clinic. Writes agent_applied.json.
 model: sonnet
 tools: mcp__cell-mcp__treatment_response, mcp__cell-mcp__subtype_profile, mcp__cell-mcp__adc_profile, mcp__cell-mcp__immune_profile, mcp__cell-mcp__sc_replication_check, mcp__omics-mcp__confirmatory_replication, mcp__kg-mcp__convergence_ranking, mcp__kg-mcp__gene_scores, mcp__kg-mcp__check_evidence_ids, Read, Write, mcp__kg-mcp__numeric_annotation, mcp__omics-mcp__normal_tissue_protein
@@ -44,7 +44,7 @@ New data (M16): `treatment_response` now includes CheckMate 025 (nivolumab vs ev
 Output: write the file you are told to write (JSON, UTF-8, no comments):
 
 ```json
-{"agent": "agente-aplicado",
+{"agent": "applied-agent",
  "findings": [
    {"gene": "CD70", "role": "target|biomarker|target_and_biomarker|microenvironment|mechanism|discovery",
     "layer": "treatment|subtype|adc|immune|replication|confirmatory",

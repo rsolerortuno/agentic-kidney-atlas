@@ -18,7 +18,7 @@ FRONT_PAGE_K = 20
 
 
 def front_page_rule() -> bool:
-    """The k = 20 benchmark runs (informe_k20.md) put exactly 20 targets on the front page; their launcher sets
+    """The k = 20 benchmark runs (report_k20.md) put exactly 20 targets on the front page; their launcher sets
     ATLAS_TARGET_RULE=front_page. The published run never does."""
     import os
     return os.environ.get("ATLAS_TARGET_RULE") == "front_page"

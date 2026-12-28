@@ -53,12 +53,12 @@ def make_run(root: Path, name: str, genes: list[str], blinded: bool, with_transc
     shown = [ids.get(g, g) if blinded else g for g in genes]
     (rd / "findings.json").write_text(json.dumps({"targets": [{"gene": g, "role": "target", "rationale": f"{g} rises", "evidence_ids": ["EV:x:1"]} for g in shown]}), encoding="utf-8")
     (rd / "agent_uno.json").write_text(json.dumps({"findings": [{"gene": shown[0], "statement": f"{shown[0]} is up", "evidence_ids": ["EV:x:1"]}, {"gene": shown[0], "statement": "x", "evidence_ids": []}]}), encoding="utf-8")
-    (rd / "b18v2_run.json").write_text(json.dumps({"complete": True, "total_cost_usd": 1.25, "calls": [{"name": "agente-uno", "cost_usd": 1.25, "turns": 3}]}), encoding="utf-8")
+    (rd / "b18v2_run.json").write_text(json.dumps({"complete": True, "total_cost_usd": 1.25, "calls": [{"name": "agent-one", "cost_usd": 1.25, "turns": 3}]}), encoding="utf-8")
     if with_transcript:
         reply = json.dumps({"gene": "AAA" if (leak or not blinded) else "GENE_00001", "log2fc": 1.0})
         lines = [json.dumps({"type": "assistant", "message": {"content": [{"type": "tool_use", "id": "t1", "name": "mcp__kg-mcp__gene_scores", "input": {}}]}}),
                  json.dumps({"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "t1", "content": [{"type": "text", "text": reply}]}]}})]
-        (rd / "transcripts" / "agente-uno.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        (rd / "transcripts" / "agent-one.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return rd
 
 
@@ -84,7 +84,7 @@ def test_a_blinded_run_is_unblinded_with_the_map_and_its_statements_are_checked(
     assert loaded["findings"]["agent_findings"]["agent_uno"]["findings"][0]["statement"] == "AAA is up"
     m = S.run_measures("v2blind1", loaded, fake_ctx(), FakeVerifier(), fake_statements)
     assert m["distinct_targets"] == 3 and m["clinical_hits"]["k"] == 2 and m["genes"] == ["AAA", "BBB", "CCC"]
-    assert m["verification"] == {"statements": 5, "unsupported": 1} and m["cost_usd"] == 1.25 and m["calls"][0]["name"] == "agente-uno"
+    assert m["verification"] == {"statements": 5, "unsupported": 1} and m["cost_usd"] == 1.25 and m["calls"][0]["name"] == "agent-one"
     normal = S.load_run(make_run(tmp_path, "2026-12-26_v2normal1", ["AAA", "CCC"], blinded=False))
     assert [t["gene"] for t in normal["findings"]["targets"]] == ["AAA", "CCC"]
 

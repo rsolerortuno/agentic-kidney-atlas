@@ -29,7 +29,7 @@ if __name__ == "__main__":
         if rep.get("basis") is None:
             print("note: no basis.json for this run (agent step predates M14): staleness not checked")
         if rep.get("stale"):
-            print("the graph changed after the agents wrote this run: re-run /informe (scripts/run_informe.*)")
+            print("the graph changed after the agents wrote this run: re-run /report (scripts/run_report.*)")
         if rep["unsupported"]:
             print(json.dumps(rep["detail"][:10], indent=1))
             sys.exit(1)

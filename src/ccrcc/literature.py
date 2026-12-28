@@ -1,6 +1,6 @@
 """M3: literature ingestion from PubTator3 (normalized annotations) + extraction batches + validation.
 
-Relation extraction itself is done by the `extractor-relaciones` Claude Code subagent on the batches
+Relation extraction itself is done by the `relation-extractor` Claude Code subagent on the batches
 written here; `validate_extractions()` keeps only relations whose literal sentence appears in the abstract.
 """
 from __future__ import annotations

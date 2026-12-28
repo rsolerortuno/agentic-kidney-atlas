@@ -23,7 +23,7 @@ is built for ccRCC and what is not measured yet.
   `unit` and `method` stay as they are: they were found by rewriting the strings of the v4 graph, and what the blinder changes in them now is
   gene, protein and drug names (and the targets named in a mechanism of action, `EGFR inhibitor`).
 - The map is written outside the run folder, in `data/blinding/seed_<seed>/map.json`, which no MCP tool reads and which is not tracked.
-- **Scope:** the five numerical specialists (`agente-omico`, `agente-celular`, `agente-vias`, `agente-externo`, `agente-aplicado`). The
+- **Scope:** the five numerical specialists (`omics-agent`, `cell-agent`, `pathway-agent`, `external-agent`, `applied-agent`). The
   literature agent is left out: its verbatim abstract quotes name the gene, and redacting them would break the literal check.
 
 It is **off by default**. `ATLAS_BLINDING_MAP` must point to the map; without it the reply of every tool is what the tool returned and

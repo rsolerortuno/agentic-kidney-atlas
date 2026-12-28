@@ -14,7 +14,7 @@ PUBMED:<pmid>) and added to the run's evidence basis, and the new evidence ids a
 checks as any other.
 
 These records exist only in the working graph of a run: the committed v4 graph does not hold them, and the graph file is restored from its pinned
-copy after the run (scripts/run_informe_k20.ps1 does it for the k = 20 runs). load() writes the stored entries into a graph again.
+copy after the run (scripts/run_report_k20.ps1 does it for the k = 20 runs). load() writes the stored entries into a graph again.
 """
 from __future__ import annotations
 

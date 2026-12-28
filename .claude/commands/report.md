@@ -20,19 +20,19 @@ Follow these steps exactly. All numbers come from tools/scripts; you never compu
 
 2. Launch the six subagents **in parallel** (one message, six Agent/Task calls), each with this prompt
    (replace RUN with the absolute path):
-   - `agente-omico`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_omics.json."
-   - `agente-literatura`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_literature.json."
-   - `agente-externo`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_external.json."
-   - `agente-celular`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_cells.json."
-   - `agente-vias`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_pathways.json."
-   - `agente-aplicado`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_applied.json."
+   - `omics-agent`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_omics.json."
+   - `literature-agent`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_literature.json."
+   - `external-agent`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_external.json."
+   - `cell-agent`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_cells.json."
+   - `pathway-agent`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_pathways.json."
+   - `applied-agent`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_applied.json."
 
 3. Run `uv run python scripts/verify.py agents`. It removes evidence ids that do not exist or are not linked to
    the gene and drops unsupported findings, writing `*.verified.json`.
 
 3b. Reading check of the agents (revision loop). Run `uv run python -m ccrcc.claim_check prepare-agents <RUN date>`.
    It writes batches of the verified findings with their cited records to `data/claim_check/<RUN date>/agents/batches/`
-   and prints them. Launch `lector-afirmaciones` agents in parallel (one per two or three batches; prompt: "Process
+   and prints them. Launch `claim-reader` agents in parallel (one per two or three batches; prompt: "Process
    <input> -> <output>" with the outputs in `data/claim_check/<RUN date>/agents/read/`, same file names). Then run
    `uv run python -m ccrcc.claim_check revisions <RUN date>`: it writes `RUN/revisions_<agent>.json` with each
    finding's claims that are contradicted or not in the cited evidence. For each agent with revisions, resume that
@@ -148,7 +148,7 @@ Follow these steps exactly. All numbers come from tools/scripts; you never compu
    arms) are findings: report them. Re-run the script until no key finding is left uncited without a reason.
 
 4c. Expert review of the summary and the decision. Run `uv run python -m ccrcc.expert_review prepare <RUN date>`, then launch one
-   `revisor-experto` agent with: "Process <input> -> <output>" (the paths it printed). Then run
+   `expert-reviewer` agent with: "Process <input> -> <output>" (the paths it printed). Then run
    `uv run python -m ccrcc.expert_review validate <RUN date>`: it keeps factual objections and factual verdict
    reasons only when their PubMed quote is verbatim and the paper peer-reviewed (and registers the quote as citable
    evidence), keeps framing objections and judgement reasons, and writes `RUN/revisions_expert.json` and
@@ -162,7 +162,7 @@ Follow these steps exactly. All numbers come from tools/scripts; you never compu
    printed paths, and run `uv run python -m ccrcc.expert_review validate <RUN date> --second-pass`. Once.
 
 4d. Reading check of the narrative. Run `uv run python -m ccrcc.claim_check prepare-narrative <RUN date>`, launch
-   `lector-afirmaciones` agents on its batches as in 3b (outputs in `data/claim_check/<RUN date>/narrative/read/`),
+   `claim-reader` agents on its batches as in 3b (outputs in `data/claim_check/<RUN date>/narrative/read/`),
    then `uv run python -m ccrcc.claim_check revisions-narrative <RUN date>`, which writes
    `RUN/revisions_narrative.json`. Fix each listed claim in `narrative.json` (cite the supporting record, correct, or
    remove). Once.
@@ -173,7 +173,7 @@ Follow these steps exactly. All numbers come from tools/scripts; you never compu
    and re-run agent verification when its inputs change. Inspect all dropped statements; do not discard substantive results merely to obtain `unsupported claims: 0`.
 
 6. Final reading check, for the report: `uv run python -m ccrcc.claim_check prepare <RUN date>`, launch
-   `lector-afirmaciones` agents on `data/claim_check/<RUN date>/batches/` (outputs in `.../read/`), then
+   `claim-reader` agents on `data/claim_check/<RUN date>/batches/` (outputs in `.../read/`), then
    `uv run python -m ccrcc.sabotage <RUN date>` and `uv run python -m ccrcc.claim_check summarize <RUN date>`. Claims
    still contradicted or not in the cited evidence are shown in the report, not hidden.
 

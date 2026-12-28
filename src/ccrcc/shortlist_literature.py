@@ -6,7 +6,7 @@ The ccRCC literature light of the lists counts verbatim-validated relations and 
    gene anywhere in the text and the gene in the title or abstract (the search that counts `ccrcc_papers`), for the other two sets the second only; the most cited first, at most
    60 (first-in-class) or 25 records per gene. For each record the title and abstract and, for open-access papers whose abstract does not name the gene, up to four full-text
    sentences that do. Written as JSONL batches of 25 for the classifier. Nothing is written into data/raw or data/cache (frozen trees): data/literature/lists/.
-2. The classifier subagent (.claude/agents/clasificador-literatura.md) reads each record and writes one JSON line: whether the paper is about the gene, the kind of evidence (list
+2. The classifier subagent (.claude/agents/literature-classifier.md) reads each record and writes one JSON line: whether the paper is about the gene, the kind of evidence (list
    mention, expression, biomarker, functional, genetic, review), the system, the direction for a drug that would inhibit the gene (pathogenic: higher activity promotes the tumour or its
    resistance, or blocking it slows it; protective: the gene restrains the tumour, or its loss accelerates it; neutral; unclear) and one sentence copied verbatim from the text given.
 3. validate(): keeps the lines whose sentence is verbatim in the record text (case and spaces ignored) with allowed values; the rest is rejected with a reason.

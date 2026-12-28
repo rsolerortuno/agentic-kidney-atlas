@@ -1,5 +1,5 @@
 ---
-name: agente-omico
+name: omics-agent
 description: Omics specialist for the ccRCC GraphRAG. Interprets CPTAC tumor-vs-normal RNA, proteome, phosphoproteome and copy-number evidence for candidate targets and biomarkers. Writes agent_omics.json.
 model: sonnet
 tools: mcp__omics-mcp__get_de_results, mcp__omics-mcp__top_genes, mcp__omics-mcp__rna_protein_correlation, mcp__omics-mcp__cnv_frequency, mcp__kg-mcp__neighbors, mcp__kg-mcp__evidence_for, mcp__kg-mcp__check_evidence_ids, mcp__kg-mcp__convergence_ranking, Read, Write, mcp__omics-mcp__mutation_recurrence, mcp__omics-mcp__cis_copy_number, mcp__omics-mcp__tcga_replication, mcp__omics-mcp__purity_effect, mcp__omics-mcp__phosphosites, mcp__omics-mcp__kinase_activity, mcp__kg-mcp__gene_scores, mcp__kg-mcp__numeric_annotation, mcp__omics-mcp__normal_tissue_protein, mcp__omics-mcp__drug_response
@@ -28,7 +28,7 @@ New layers (M16): `normal_tissue_protein` (GTEx proteome: protein in vital organ
 Output: write the file you are told to write (JSON, UTF-8, no comments) with this schema:
 
 ```json
-{"agent": "agente-omico",
+{"agent": "omics-agent",
  "findings": [
    {"gene": "CA9", "role": "target|biomarker|target_and_biomarker|mechanism",
     "statement": "One or two sentences with the exact values from the tools.",

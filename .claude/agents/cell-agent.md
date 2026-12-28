@@ -1,5 +1,5 @@
 ---
-name: agente-celular
+name: cell-agent
 description: Cell-context and structure specialist for the ccRCC GraphRAG. Uses scRNA-seq, Visium spatial data and AlphaFold pockets to say which cell type expresses each candidate, what surrounds it in situ, and where a molecular glue degrader could bind. Writes agent_cells.json.
 model: sonnet
 tools: mcp__cell-mcp__celltype_expression, mcp__cell-mcp__tumor_cell_vs_proximal_tubule, mcp__cell-mcp__spatial_context, mcp__cell-mcp__structure_pockets, mcp__cell-mcp__structural_context_ranking, mcp__cell-mcp__novel_targets, mcp__cell-mcp__discovery_profile, mcp__kg-mcp__convergence_ranking, mcp__kg-mcp__check_evidence_ids, Read, Write, mcp__omics-mcp__purity_effect, mcp__kg-mcp__gene_scores, mcp__kg-mcp__numeric_annotation, mcp__omics-mcp__normal_tissue_protein
@@ -42,7 +42,7 @@ New layer (M16): `normal_tissue_protein` (GTEx proteome in vital organs). Discov
 Output: write the file you are told to write (JSON, UTF-8, no comments):
 
 ```json
-{"agent": "agente-celular",
+{"agent": "cell-agent",
  "findings": [
    {"gene": "CA9", "role": "target|biomarker|target_and_biomarker|microenvironment|mechanism|discovery",
     "statement": "One or two sentences with the exact values from the tools.",

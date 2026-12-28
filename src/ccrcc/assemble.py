@@ -13,8 +13,8 @@ from .paths import CONFIG, RAW
 from .verify import AGENT_FILES, Verifier
 
 MODELS = {"orchestrator": "Claude Opus 5.5 (effort medium) — Claude Code main session",
-          "agents": "Claude Sonnet 5.5 — Claude Code subagents (agente-omico, agente-literatura, agente-externo, agente-celular, agente-aplicado)",
-          "relation_extraction": "Claude Sonnet 5.5 — extractor-relaciones subagent"}
+          "agents": "Claude Sonnet 5.5 — Claude Code subagents (omics-agent, literature-agent, external-agent, cell-agent, applied-agent)",
+          "relation_extraction": "Claude Sonnet 5.5 — relation-extractor subagent"}
 
 
 def assemble(run_dir: Path) -> dict:

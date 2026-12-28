@@ -9,7 +9,7 @@ record's values (everything except the build date). It is written when the agent
 the convergence ids) and completed after the agents finish (`verify.py agents`: the ids they cite). Ids already in the
 basis are never overwritten, so a later `run-all` cannot refresh it. `verify.py final` then fails every statement that
 cites an id whose current fingerprint differs from the basis, or that is missing from the basis (fail closed): the
-narrative must be regenerated with `/informe`.
+narrative must be regenerated with `/report`.
 """
 from __future__ import annotations
 

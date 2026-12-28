@@ -2,12 +2,12 @@
 
 The verifier and the reading check (verify.py, claim_check.py) prove that each claim is in the evidence it cites. They cannot see a claim that
 is true of its record but wrong or misleading to an oncologist: an antibody called a drug of the pathway it does not touch, a germline
-association read as a tumour dependency, a failed drug class presented as open. This module makes that review a step of /informe:
+association read as a tumour dependency, a failed drug class presented as open. This module makes that review a step of /report:
 
 1. prepare(run): what a reader sees, from RUN/narrative.json: the summary paragraphs (front page) and the orchestrator's decision (five targets
    per list of targets with no therapy in ccRCC, decision.py), each card with its list, the gene's dossier and the orchestrator's rationale,
    numbers written out, in data/expert_review/<run>/input.json, with opaque ids (key.json maps them back).
-2. The reviewer subagent (.claude/agents/revisor-experto.md) reads it as an oncologist would, with PubMed search, and writes review.json: a
+2. The reviewer subagent (.claude/agents/expert-reviewer.md) reads it as an oncologist would, with PubMed search, and writes review.json: a
    verdict per decision card (support, concerns or against, with reasons; a reason that states a fact needs a PMID and a verbatim abstract
    sentence) and objections to the text. Two kinds of objection:
    - factual: the text says something the literature contradicts, or leaves out a fact a clinician would expect. It must give a PMID and a

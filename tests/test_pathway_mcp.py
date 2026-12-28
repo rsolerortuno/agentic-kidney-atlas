@@ -27,18 +27,18 @@ def test_the_sixth_specialist_is_wired():
     assert "agent_pathways.json" in AGENT_FILES and "agent_pathways.json" in OPTIONAL_AGENT_FILES
     servers = json.loads(_text(".mcp.json"))["mcpServers"]
     assert "ccrcc.mcp_servers.pathway" in " ".join(servers["pathway-mcp"]["args"])
-    agent = _text(".claude", "agents", "agente-vias.md")
+    agent = _text(".claude", "agents", "pathway-agent.md")
     assert "Writes agent_pathways.json" in agent
     for tool in TOOLS:
         assert f"mcp__pathway-mcp__{tool}" in agent
-    for command in ("informe.md", "informe_single.md"):
+    for command in ("report.md", "report_single.md"):
         text = _text(".claude", "commands", command)
-        assert "agente-vias" in text and '"pathways": [...]' in text
-    assert "agent_pathways.json" in _text(".claude", "commands", "informe.md")
+        assert "pathway-agent" in text and '"pathways": [...]' in text
+    assert "agent_pathways.json" in _text(".claude", "commands", "report.md")
 
 
 def test_the_prompts_keep_the_rules_the_live_test_taught():
-    agent = _text(".claude", "agents", "agente-vias.md")
+    agent = _text(".claude", "agents", "pathway-agent.md")
     assert "carries NO\n  `gene` field" in agent and "Never type a value you annotated" in agent
     assert "Do not quote the control's numbers" in agent or "do not quote the control's numbers" in _text("src", "ccrcc", "mcp_servers", "pathway.py")
 

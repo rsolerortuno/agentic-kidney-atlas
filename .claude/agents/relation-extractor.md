@@ -1,5 +1,5 @@
 ---
-name: extractor-relaciones
+name: relation-extractor
 description: Extracts closed-schema biomedical relations from a batch of ccRCC PubMed abstracts (JSONL in, JSONL out). Use for M3 literature relation extraction.
 model: sonnet
 tools: Read, Write

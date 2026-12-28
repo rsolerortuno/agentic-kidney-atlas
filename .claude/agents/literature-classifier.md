@@ -1,5 +1,5 @@
 ---
-name: clasificador-literatura
+name: literature-classifier
 description: Classifies what each paper says about one candidate gene of the ccRCC target lists in relation to clear cell renal cell carcinoma (JSONL in, JSONL out). Used by src/ccrcc/shortlist_literature.py.
 model: sonnet
 tools: Read, Write

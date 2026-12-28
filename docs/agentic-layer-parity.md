@@ -24,22 +24,22 @@ The analysis agents each write one `agent_*.json` of findings; the support roles
 
 | Slot | Colitis | ccRCC | Why they differ |
 |---|---|---|---|
-| Bulk expression / omics specialist | `agente-expresion` | `agente-omico` | Same slot: bulk biopsy expression in colitis; tumour omics (RNA, protein, phosphorylation, copy number) in ccRCC. |
-| Cell and tissue-section specialist | `agente-celular` | `agente-celular` | same |
-| Literature specialist | `agente-literatura` | `agente-literatura` | same |
-| External knowledge specialist (Open Targets, STRING, UniProt, genetics) | `agente-externo` | `agente-externo` | The colitis agent also reads target safety (see the tools). |
-| Pathway and cell-signalling specialist | `agente-vias` | `agente-vias` | ccRCC reads two cohorts (CPTAC, TCGA-KIRC) against eight in colitis, and its communication layer is unvalidated. |
-| Translational specialist (treatment response, biomarkers, new targets) | `agente-aplicado` | `agente-aplicado` | In ccRCC it also reads tumour subtypes, antibody-drug-conjugate suitability and the immune environment. |
-| Literature relation extractor | `extractor-relaciones` | `extractor-relaciones` | same |
-| Claim reader (checks each claim against the evidence it cites) | `lector-afirmaciones` | `lector-afirmaciones` | same |
-| Expert reviewer of the summary and the decision | `revisor-experto` | `revisor-experto` | In ccRCC it reads as a kidney-cancer oncologist. |
-| Literature classifier for the shortlist | `clasificador-literatura` | `clasificador-literatura` | same |
+| Omics specialist | `omics-agent` | `omics-agent` | Same slot: bulk biopsy expression in colitis; tumour omics (RNA, protein, phosphorylation, copy number) in ccRCC. |
+| Cell and tissue-section specialist | `cell-agent` | `cell-agent` | same |
+| Literature specialist | `literature-agent` | `literature-agent` | same |
+| External knowledge specialist (Open Targets, STRING, UniProt, genetics) | `external-agent` | `external-agent` | The colitis agent also reads target safety (see the tools). |
+| Pathway and cell-signalling specialist | `pathway-agent` | `pathway-agent` | ccRCC reads two cohorts (CPTAC, TCGA-KIRC) against eight in colitis, and its communication layer is unvalidated. |
+| Translational specialist (treatment response, biomarkers, new targets) | `applied-agent` | `applied-agent` | In ccRCC it also reads tumour subtypes, antibody-drug-conjugate suitability and the immune environment. |
+| Literature relation extractor | `relation-extractor` | `relation-extractor` | same |
+| Claim reader (checks each claim against the evidence it cites) | `claim-reader` | `claim-reader` | same |
+| Expert reviewer of the summary and the decision | `expert-reviewer` | `expert-reviewer` | In ccRCC it reads as a kidney-cancer oncologist. |
+| Literature classifier for the shortlist | `literature-classifier` | `literature-classifier` | same |
 
 ## MCP servers
 
 | Slot | Colitis | ccRCC | Why they differ |
 |---|---|---|---|
-| Expression / omics server | `expression-mcp` | `omics-mcp` | Same slot under another name. |
+| Omics server | `omics-mcp` | `omics-mcp` | same |
 | Cell, tissue-section and discovery server | `cell-mcp` | `cell-mcp` | same |
 | Pathway and signalling server | `pathway-mcp` | `pathway-mcp` | same |
 | Knowledge-graph server | `kg-mcp` | `kg-mcp` | same |
@@ -52,17 +52,17 @@ Each row is a question the agents can ask; a cell lists the tools and their serv
 
 | Slot | Colitis | ccRCC | Why they differ |
 |---|---|---|---|
-| Differential expression and ranking | `get_de_results`, `top_genes` · `expression-mcp` | `get_de_results`, `top_genes` · `omics-mcp` | Same tools on the expression server in colitis and the omics server in ccRCC. |
-| Pooled meta-analysis across cohorts | `meta_analysis` · `expression-mcp` | `not_implemented` | ccRCC: ccRCC reports each replication cohort on its own (TCGA-KIRC, four GEO cohorts, the confirmatory proteome); it does not pool them. |
-| Replication in other cohorts | `replication` · `expression-mcp` | `tcga_replication`, `confirmatory_replication` · `omics-mcp` | Colitis replicates across its eight cohorts; ccRCC against TCGA-KIRC and the confirmatory proteome. |
-| Protein-level evidence | `protein_level` · `expression-mcp` | `rna_protein_correlation` · `omics-mcp` | Mucosal proteomics in colitis; CPTAC RNA-protein concordance in ccRCC. |
-| Adjustment for cell mix or tumour purity | `adjusted_change`, `composition_effect` · `cell-mcp`, `expression-mcp` | `purity_effect` · `omics-mcp` | Cell composition of the biopsy in colitis; tumour purity in ccRCC. |
+| Differential expression and ranking | `get_de_results`, `top_genes` · `omics-mcp` | `get_de_results`, `top_genes` · `omics-mcp` | Same tools on the expression server in colitis and the omics server in ccRCC. |
+| Pooled meta-analysis across cohorts | `meta_analysis` · `omics-mcp` | `not_implemented` | ccRCC: ccRCC reports each replication cohort on its own (TCGA-KIRC, four GEO cohorts, the confirmatory proteome); it does not pool them. |
+| Replication in other cohorts | `replication` · `omics-mcp` | `tcga_replication`, `confirmatory_replication` · `omics-mcp` | Colitis replicates across its eight cohorts; ccRCC against TCGA-KIRC and the confirmatory proteome. |
+| Protein-level evidence | `protein_level` · `omics-mcp` | `rna_protein_correlation` · `omics-mcp` | Mucosal proteomics in colitis; CPTAC RNA-protein concordance in ccRCC. |
+| Adjustment for cell mix or tumour purity | `adjusted_change`, `composition_effect` · `cell-mcp`, `omics-mcp` | `purity_effect` · `omics-mcp` | Cell composition of the biopsy in colitis; tumour purity in ccRCC. |
 | Copy number (frequency and cis effect) | `not_applicable_construct` | `cnv_frequency`, `cis_copy_number` · `omics-mcp` | Colitis: Copy-number layers describe tumours. |
 | Somatic mutation recurrence | `not_applicable_construct` | `mutation_recurrence` · `omics-mcp` | Colitis: Somatic mutations describe tumours. |
 | Cancer-cell-line dependency (DepMap CRISPR) | `not_applicable_construct` | `depmap_dependency` · `omics-mcp` | Colitis: Cancer-cell-line screens do not model colitis. |
 | Cell-line drug response (PRISM) | `not_applicable_construct` | `drug_response` · `omics-mcp` | Colitis: Cell-line drug screens describe cancer cells. |
 | Phosphorylation and kinase activity | `unavailable_data` | `phosphosites`, `kinase_activity` · `omics-mcp` | Colitis: No public UC mucosal phosphoproteome exists (a declared gap). |
-| Protein in normal organs (safety) | `normal_tissue_protein` · `expression-mcp` | `normal_tissue_protein` · `omics-mcp` | Same tool (GTEx proteome, vital organs) on the expression server in colitis and the omics server in ccRCC. |
+| Protein in normal organs (safety) | `normal_tissue_protein` · `omics-mcp` | `normal_tissue_protein` · `omics-mcp` | Same tool (GTEx proteome, vital organs) on the expression server in colitis and the omics server in ccRCC. |
 | Cell type, spatial context and discovery screen | `celltype_expression`, `spatial_context`, `discovery_profile`, `novel_targets` · `cell-mcp` | `celltype_expression`, `spatial_context`, `discovery_profile`, `novel_targets` · `cell-mcp` | same |
 | Neutrophil genes | `neutrophil_genes` · `cell-mcp` | `not_applicable_construct` | ccRCC: Neutrophil influx is a feature of inflamed mucosa. |
 | Tumour cell against normal proximal tubule | `not_applicable_construct` | `tumor_cell_vs_proximal_tubule` · `cell-mcp` | Colitis: A tumour-cell contrast. |
@@ -87,14 +87,14 @@ Each row is a question the agents can ask; a cell lists the tools and their serv
 
 | Slot | Colitis | ccRCC | Why they differ |
 |---|---|---|---|
-| Team analysis command | `informe` | `informe` | same |
-| Single-agent analysis command | `informe_single` | `informe_single` | same |
-| Team command with a front page of exactly 20 targets | `informe_k20` | `informe_k20` | same |
-| Single-agent command with a front page of exactly 20 targets | `informe_single_k20` | `informe_single_k20` | same |
+| Team analysis command | `report` | `report` | same |
+| Single-agent analysis command | `report_single` | `report_single` | same |
+| Team command with a front page of exactly 20 targets | `report_k20` | `report_k20` | same |
+| Single-agent command with a front page of exactly 20 targets | `report_single_k20` | `report_single_k20` | same |
 
 ## Steps of the analysis command
 
-Read from `.claude/commands/informe.md`; a step is present when the command runs it.
+Read from `.claude/commands/report.md`; a step is present when the command runs it.
 
 | Slot | Colitis | ccRCC | Why they differ |
 |---|---|---|---|
