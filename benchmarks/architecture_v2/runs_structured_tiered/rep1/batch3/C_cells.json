@@ -1,0 +1,148 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "6fb50e64e80624c5551e2edea4301292cda0321c2fa6413f5e30a16bb4efb89b",
+ "status": "ok",
+ "case_ids": [
+  "g01v1",
+  "g12v1",
+  "g04v1",
+  "g10v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0018004,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5336,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1466,
+  "output_tokens_details": {
+   "thinking_tokens": 831
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5336,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1466,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5336,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5336
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1466,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5336,
+   "webSearchRequests": 0,
+   "costUSD": 0.0018004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 831,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5336,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g01v1\",\"tumour_intrinsic\":\"yes\",\"evidence_ids\":[\"g01v1.r02\",\"g01v1.r19\"],\"rationale\":\"ENTITY_36 single-cell: RCC has the largest transcript share (0.976). Purity record: 7.787 - 1.96*0.579 = 6.65 > 0. Criteria met, so yes. The ENTITY_99 purity record was excluded as non-target.\"},{\"id\":\"g12v1\",\"tumour_intrinsic\":\"no\",\"evidence_ids\":[\"g12v1.r22\",\"g12v1.r02\"],\"rationale\":\"ENTITY_55 single-cell record r22: Macrophage share 0.574 exceeds RCC 0.233, so a non-RCC group is larger, giving no. The ENTITY_59 single-cell record was excluded as non-target.\"},{\"id\":\"g04v1\",\"tumour_intrinsic\":\"yes\",\"evidence_ids\":[\"g04v1.r08\",\"g04v1.r22\"],\"rationale\":\"ENTITY_08 single-cell record r08: RCC has the largest share (0.327 vs Macrophage 0.272). Purity record: 3.821 - 1.96*0.33 = 3.17 > 0. Criteria met, so yes. ENTITY_68 and ENTITY_94 records excluded.\"},{\"id\":\"g10v1\",\"tumour_intrinsic\":\"insufficient\",\"evidence_ids\":[\"g10v1.r02\",\"g10v1.r15\"],\"rationale\":\"ENTITY_73 single-cell record shows RCC largest (0.964). Purity record: -2.928 ± 1.96*1.029 gives an upper bound of -0.91, which is below 0, so the yes condition fails. Not no either, so insufficient.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g01v1",
+    "tumour_intrinsic": "yes",
+    "evidence_ids": [
+     "g01v1.r02",
+     "g01v1.r19"
+    ],
+    "rationale": "ENTITY_36 single-cell: RCC has the largest transcript share (0.976). Purity record: 7.787 - 1.96*0.579 = 6.65 > 0. Criteria met, so yes. The ENTITY_99 purity record was excluded as non-target."
+   },
+   {
+    "id": "g12v1",
+    "tumour_intrinsic": "no",
+    "evidence_ids": [
+     "g12v1.r22",
+     "g12v1.r02"
+    ],
+    "rationale": "ENTITY_55 single-cell record r22: Macrophage share 0.574 exceeds RCC 0.233, so a non-RCC group is larger, giving no. The ENTITY_59 single-cell record was excluded as non-target."
+   },
+   {
+    "id": "g04v1",
+    "tumour_intrinsic": "yes",
+    "evidence_ids": [
+     "g04v1.r08",
+     "g04v1.r22"
+    ],
+    "rationale": "ENTITY_08 single-cell record r08: RCC has the largest share (0.327 vs Macrophage 0.272). Purity record: 3.821 - 1.96*0.33 = 3.17 > 0. Criteria met, so yes. ENTITY_68 and ENTITY_94 records excluded."
+   },
+   {
+    "id": "g10v1",
+    "tumour_intrinsic": "insufficient",
+    "evidence_ids": [
+     "g10v1.r02",
+     "g10v1.r15"
+    ],
+    "rationale": "ENTITY_73 single-cell record shows RCC largest (0.964). Purity record: -2.928 ± 1.96*1.029 gives an upper bound of -0.91, which is below 0, so the yes condition fails. Not no either, so insufficient."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g01v1",
+   "tumour_intrinsic": "yes",
+   "evidence_ids": [
+    "g01v1.r02",
+    "g01v1.r19"
+   ],
+   "rationale": "ENTITY_36 single-cell: RCC has the largest transcript share (0.976). Purity record: 7.787 - 1.96*0.579 = 6.65 > 0. Criteria met, so yes. The ENTITY_99 purity record was excluded as non-target."
+  },
+  {
+   "id": "g12v1",
+   "tumour_intrinsic": "no",
+   "evidence_ids": [
+    "g12v1.r22",
+    "g12v1.r02"
+   ],
+   "rationale": "ENTITY_55 single-cell record r22: Macrophage share 0.574 exceeds RCC 0.233, so a non-RCC group is larger, giving no. The ENTITY_59 single-cell record was excluded as non-target."
+  },
+  {
+   "id": "g04v1",
+   "tumour_intrinsic": "yes",
+   "evidence_ids": [
+    "g04v1.r08",
+    "g04v1.r22"
+   ],
+   "rationale": "ENTITY_08 single-cell record r08: RCC has the largest share (0.327 vs Macrophage 0.272). Purity record: 3.821 - 1.96*0.33 = 3.17 > 0. Criteria met, so yes. ENTITY_68 and ENTITY_94 records excluded."
+  },
+  {
+   "id": "g10v1",
+   "tumour_intrinsic": "insufficient",
+   "evidence_ids": [
+    "g10v1.r02",
+    "g10v1.r15"
+   ],
+   "rationale": "ENTITY_73 single-cell record shows RCC largest (0.964). Purity record: -2.928 ± 1.96*1.029 gives an upper bound of -0.91, which is below 0, so the yes condition fails. Not no either, so insufficient."
+  }
+ ],
+ "elapsed_s": 9.6
+}

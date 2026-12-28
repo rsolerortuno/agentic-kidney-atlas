@@ -130,3 +130,14 @@ python -m benchmarks.architecture_v2.evaluate main     # or: first_attempt, load
 ```
 
 Running `--execute` again retries only failed calls (successful responses with the same prompt are reused).
+
+## Model tiers (2026-12-28): weak specialists, strong single agent and orchestrator
+The author's rule of 2026-12-27 (`docs/model-tiers.md`): in a team against a single agent, the single agent and the orchestrator are the same strong model and the subagents a weaker one. The runs above used `claude-sonnet-5-5` for every role. The same suite was run again (`--structured --specialist-model claude-haiku-5-5`; folders `runs_structured_tiered` and `runs_structured_load12_tiered`; pre-registration and result in `evals/history.md`):
+
+| Arm | Verdict correct, 4 per context | 12 per context | Cost per dossier, 4 per context |
+|---|---|---|---|
+| B single agent (Sonnet 5.5) | 100 % | 100 % | $0.0187 |
+| C weak specialists (Haiku 5.5) with the rule | 97.2 % | 98.6 % | $0.0018 |
+| D weak specialists and a Sonnet orchestrator | 100 % | 100 % | $0.0214 |
+
+No difference is detectable (the paired intervals contain 0). With weak specialists the orchestrator design costs 1.1 times the single agent, against 2.5 times with strong specialists, and ties it. The same benchmark in colitis (`benchmarks/architecture_v2` of the colitis repository) is at 100 % for every arm.

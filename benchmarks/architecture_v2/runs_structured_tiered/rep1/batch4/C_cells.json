@@ -1,0 +1,142 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "588036aaf381a1209822203c8c5c6d3d689b2c3ead7c01d462b1dd6354319b83",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g07v1",
+  "g06v1",
+  "g09v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0017699,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4781,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1627,
+  "output_tokens_details": {
+   "thinking_tokens": 960
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4781,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1627,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4781,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4781
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1627,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4781,
+   "webSearchRequests": 0,
+   "costUSD": 0.0017699,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 960,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4781,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"tumour_intrinsic\":\"no\",\"evidence_ids\":[\"g11v1.r17\"],\"rationale\":\"Target ENTITY_57 single-cell record: Macrophage share 0.436 and CD8_T 0.345 both exceed RCC 0.023, so the no rule applies. Purity interval (0.561 ± 1.96×0.351) includes 0, which would otherwise give insufficient. ENTITY_04 record r16 excluded as non-target.\"},{\"id\":\"g07v1\",\"tumour_intrinsic\":\"yes\",\"evidence_ids\":[\"g07v1.r01\",\"g07v1.r09\"],\"rationale\":\"Target ENTITY_19: RCC share 0.881 is largest in single-cell record r01. Purity r09 gives 4.88 − 1.96×0.598 ≈ 3.71 > 0, so yes. ENTITY_37 record r02 excluded as non-target.\"},{\"id\":\"g06v1\",\"tumour_intrinsic\":\"no\",\"evidence_ids\":[\"g06v1.r16\"],\"rationale\":\"Target ENTITY_26 single-cell record r16: CD8_T share 0.6 exceeds RCC share 0.2, so the no rule applies. The no rule takes precedence over the purity check (r03 lower bound ≈ 0.385 > 0). Records for ENTITY_28 and ENTITY_75 excluded as non-target.\"},{\"id\":\"g09v1\",\"tumour_intrinsic\":\"no\",\"evidence_ids\":[\"g09v1.r25\"],\"rationale\":\"Target ENTITY_45 single-cell record r25: CD8_T share 0.737 exceeds RCC share 0.072, so the no rule applies. Purity r01 interval (−3.224 ± 1.96×0.78) lies below 0, which would otherwise be insufficient.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "tumour_intrinsic": "no",
+    "evidence_ids": [
+     "g11v1.r17"
+    ],
+    "rationale": "Target ENTITY_57 single-cell record: Macrophage share 0.436 and CD8_T 0.345 both exceed RCC 0.023, so the no rule applies. Purity interval (0.561 ± 1.96×0.351) includes 0, which would otherwise give insufficient. ENTITY_04 record r16 excluded as non-target."
+   },
+   {
+    "id": "g07v1",
+    "tumour_intrinsic": "yes",
+    "evidence_ids": [
+     "g07v1.r01",
+     "g07v1.r09"
+    ],
+    "rationale": "Target ENTITY_19: RCC share 0.881 is largest in single-cell record r01. Purity r09 gives 4.88 − 1.96×0.598 ≈ 3.71 > 0, so yes. ENTITY_37 record r02 excluded as non-target."
+   },
+   {
+    "id": "g06v1",
+    "tumour_intrinsic": "no",
+    "evidence_ids": [
+     "g06v1.r16"
+    ],
+    "rationale": "Target ENTITY_26 single-cell record r16: CD8_T share 0.6 exceeds RCC share 0.2, so the no rule applies. The no rule takes precedence over the purity check (r03 lower bound ≈ 0.385 > 0). Records for ENTITY_28 and ENTITY_75 excluded as non-target."
+   },
+   {
+    "id": "g09v1",
+    "tumour_intrinsic": "no",
+    "evidence_ids": [
+     "g09v1.r25"
+    ],
+    "rationale": "Target ENTITY_45 single-cell record r25: CD8_T share 0.737 exceeds RCC share 0.072, so the no rule applies. Purity r01 interval (−3.224 ± 1.96×0.78) lies below 0, which would otherwise be insufficient."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "tumour_intrinsic": "no",
+   "evidence_ids": [
+    "g11v1.r17"
+   ],
+   "rationale": "Target ENTITY_57 single-cell record: Macrophage share 0.436 and CD8_T 0.345 both exceed RCC 0.023, so the no rule applies. Purity interval (0.561 ± 1.96×0.351) includes 0, which would otherwise give insufficient. ENTITY_04 record r16 excluded as non-target."
+  },
+  {
+   "id": "g07v1",
+   "tumour_intrinsic": "yes",
+   "evidence_ids": [
+    "g07v1.r01",
+    "g07v1.r09"
+   ],
+   "rationale": "Target ENTITY_19: RCC share 0.881 is largest in single-cell record r01. Purity r09 gives 4.88 − 1.96×0.598 ≈ 3.71 > 0, so yes. ENTITY_37 record r02 excluded as non-target."
+  },
+  {
+   "id": "g06v1",
+   "tumour_intrinsic": "no",
+   "evidence_ids": [
+    "g06v1.r16"
+   ],
+   "rationale": "Target ENTITY_26 single-cell record r16: CD8_T share 0.6 exceeds RCC share 0.2, so the no rule applies. The no rule takes precedence over the purity check (r03 lower bound ≈ 0.385 > 0). Records for ENTITY_28 and ENTITY_75 excluded as non-target."
+  },
+  {
+   "id": "g09v1",
+   "tumour_intrinsic": "no",
+   "evidence_ids": [
+    "g09v1.r25"
+   ],
+   "rationale": "Target ENTITY_45 single-cell record r25: CD8_T share 0.737 exceeds RCC share 0.072, so the no rule applies. Purity r01 interval (−3.224 ± 1.96×0.78) lies below 0, which would otherwise be insufficient."
+  }
+ ],
+ "elapsed_s": 8.9
+}

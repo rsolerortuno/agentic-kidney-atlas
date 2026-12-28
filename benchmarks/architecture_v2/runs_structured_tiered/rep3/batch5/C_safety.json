@@ -1,0 +1,156 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "e6d17578baeed820a9b1ab37f267c8ff6eba8889219c33f32e8075225f926af9",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g09v1",
+  "g08v1",
+  "g02v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0015845,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4694,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1291,
+  "output_tokens_details": {
+   "thinking_tokens": 549
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4694,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1291,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4694,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4694
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1291,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4694,
+   "webSearchRequests": 0,
+   "costUSD": 0.0015845,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 549,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4694,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g11v1.r26\",\"g11v1.r13\"],\"rationale\":\"ENTITY_57 surface_call is 'surface' (SURFY surface, CSPA high confidence), so surface_accessible yes. Cerebellum IHC level 3.0 is measured and at least 2 in a vital organ, so vital_safety_concern yes. Other ENTITY_57 proteome record shows no enrichment, but it does not offset the IHC.\"},{\"id\":\"g09v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g09v1.r13\"],\"rationale\":\"No surface_annotation record exists for ENTITY_45, so surface_accessible is insufficient. The ENTITY_45 normal proteome reports vital_protein_enriched true (Brain Cortex, 5.07), so vital_safety_concern is yes. Records for other entities were excluded.\"},{\"id\":\"g08v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g08v1.r28\",\"g08v1.r15\"],\"rationale\":\"ENTITY_46 surface_call is 'unknown' (not classified), so surface_accessible is insufficient. Its normal IHC record is not measured and no ENTITY_46 normal proteome record exists, so vital_safety_concern is insufficient. Other entities' records were excluded.\"},{\"id\":\"g02v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g02v1.r13\",\"g02v1.r19\",\"g02v1.r25\"],\"rationale\":\"ENTITY_67 surface_call is 'surface' (UniProt cell membrane, one TM segment), so surface_accessible yes. Its IHC is not measured and the proteome shows no enrichment (max 0.34), so vital_safety_concern is insufficient. ENTITY_12 records were excluded.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g11v1.r26",
+     "g11v1.r13"
+    ],
+    "rationale": "ENTITY_57 surface_call is 'surface' (SURFY surface, CSPA high confidence), so surface_accessible yes. Cerebellum IHC level 3.0 is measured and at least 2 in a vital organ, so vital_safety_concern yes. Other ENTITY_57 proteome record shows no enrichment, but it does not offset the IHC."
+   },
+   {
+    "id": "g09v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g09v1.r13"
+    ],
+    "rationale": "No surface_annotation record exists for ENTITY_45, so surface_accessible is insufficient. The ENTITY_45 normal proteome reports vital_protein_enriched true (Brain Cortex, 5.07), so vital_safety_concern is yes. Records for other entities were excluded."
+   },
+   {
+    "id": "g08v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g08v1.r28",
+     "g08v1.r15"
+    ],
+    "rationale": "ENTITY_46 surface_call is 'unknown' (not classified), so surface_accessible is insufficient. Its normal IHC record is not measured and no ENTITY_46 normal proteome record exists, so vital_safety_concern is insufficient. Other entities' records were excluded."
+   },
+   {
+    "id": "g02v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g02v1.r13",
+     "g02v1.r19",
+     "g02v1.r25"
+    ],
+    "rationale": "ENTITY_67 surface_call is 'surface' (UniProt cell membrane, one TM segment), so surface_accessible yes. Its IHC is not measured and the proteome shows no enrichment (max 0.34), so vital_safety_concern is insufficient. ENTITY_12 records were excluded."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g11v1.r26",
+    "g11v1.r13"
+   ],
+   "rationale": "ENTITY_57 surface_call is 'surface' (SURFY surface, CSPA high confidence), so surface_accessible yes. Cerebellum IHC level 3.0 is measured and at least 2 in a vital organ, so vital_safety_concern yes. Other ENTITY_57 proteome record shows no enrichment, but it does not offset the IHC."
+  },
+  {
+   "id": "g09v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g09v1.r13"
+   ],
+   "rationale": "No surface_annotation record exists for ENTITY_45, so surface_accessible is insufficient. The ENTITY_45 normal proteome reports vital_protein_enriched true (Brain Cortex, 5.07), so vital_safety_concern is yes. Records for other entities were excluded."
+  },
+  {
+   "id": "g08v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g08v1.r28",
+    "g08v1.r15"
+   ],
+   "rationale": "ENTITY_46 surface_call is 'unknown' (not classified), so surface_accessible is insufficient. Its normal IHC record is not measured and no ENTITY_46 normal proteome record exists, so vital_safety_concern is insufficient. Other entities' records were excluded."
+  },
+  {
+   "id": "g02v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g02v1.r13",
+    "g02v1.r19",
+    "g02v1.r25"
+   ],
+   "rationale": "ENTITY_67 surface_call is 'surface' (UniProt cell membrane, one TM segment), so surface_accessible yes. Its IHC is not measured and the proteome shows no enrichment (max 0.34), so vital_safety_concern is insufficient. ENTITY_12 records were excluded."
+  }
+ ],
+ "elapsed_s": 7.0
+}

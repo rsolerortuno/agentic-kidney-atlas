@@ -1,0 +1,168 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "8c7e4efd9540a5c22efeb2337374a310f58b97322a7cf54462f1061021d1051f",
+ "status": "ok",
+ "case_ids": [
+  "g04v0",
+  "g06v0",
+  "g09v0",
+  "g08v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0019144000000000001,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5071,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1800,
+  "output_tokens_details": {
+   "thinking_tokens": 998
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5071,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1800,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5071,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5071
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1800,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5071,
+   "webSearchRequests": 0,
+   "costUSD": 0.0019144000000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 998,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5071,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g04v0\",\"protein_up\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g04v0.r06\",\"g04v0.r15\",\"g04v0.r16\",\"g04v0.r10\"],\"rationale\":\"CPTAC protein for ENTITY_02 is up (log2fc 2.28, padj 5.4e-47). Reference CPTAC RNA is up (padj 3.3e-49). TCGA RNA (padj 7.7e-28) and confirmatory protein (padj 1.5e-20) are both up, with no opposite-direction signal.\"},{\"id\":\"g06v0\",\"protein_up\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g06v0.r12\",\"g06v0.r23\",\"g06v0.r01\"],\"rationale\":\"CPTAC protein for ENTITY_51 is up (log2fc 1.83, padj 2.2e-27). Reference CPTAC RNA is up (padj 3.0e-12). TCGA RNA is up (padj 2.5e-11). No confirmatory protein record exists for ENTITY_51, and no opposite-direction signal.\"},{\"id\":\"g09v0\",\"protein_up\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g09v0.r06\",\"g09v0.r12\",\"g09v0.r10\",\"g09v0.r08\"],\"rationale\":\"CPTAC protein for ENTITY_06 is down (log2fc -1.96, padj 1.8e-33). Reference CPTAC RNA is down (padj 2.5e-29). TCGA RNA (padj 1.5e-11) and confirmatory protein (padj 9.7e-23) are both down, with no opposite-direction signal for ENTITY_06.\"},{\"id\":\"g08v0\",\"protein_up\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g08v0.r09\",\"g08v0.r11\",\"g08v0.r04\"],\"rationale\":\"CPTAC protein for ENTITY_77 is up (log2fc 1.90, padj 8.7e-26). Reference CPTAC RNA is up (padj 3.7e-29). TCGA RNA is up (padj 4.0e-25). No confirmatory protein record exists for ENTITY_77, and no opposite-direction signal.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g04v0",
+    "protein_up": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g04v0.r06",
+     "g04v0.r15",
+     "g04v0.r16",
+     "g04v0.r10"
+    ],
+    "rationale": "CPTAC protein for ENTITY_02 is up (log2fc 2.28, padj 5.4e-47). Reference CPTAC RNA is up (padj 3.3e-49). TCGA RNA (padj 7.7e-28) and confirmatory protein (padj 1.5e-20) are both up, with no opposite-direction signal."
+   },
+   {
+    "id": "g06v0",
+    "protein_up": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g06v0.r12",
+     "g06v0.r23",
+     "g06v0.r01"
+    ],
+    "rationale": "CPTAC protein for ENTITY_51 is up (log2fc 1.83, padj 2.2e-27). Reference CPTAC RNA is up (padj 3.0e-12). TCGA RNA is up (padj 2.5e-11). No confirmatory protein record exists for ENTITY_51, and no opposite-direction signal."
+   },
+   {
+    "id": "g09v0",
+    "protein_up": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g09v0.r06",
+     "g09v0.r12",
+     "g09v0.r10",
+     "g09v0.r08"
+    ],
+    "rationale": "CPTAC protein for ENTITY_06 is down (log2fc -1.96, padj 1.8e-33). Reference CPTAC RNA is down (padj 2.5e-29). TCGA RNA (padj 1.5e-11) and confirmatory protein (padj 9.7e-23) are both down, with no opposite-direction signal for ENTITY_06."
+   },
+   {
+    "id": "g08v0",
+    "protein_up": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g08v0.r09",
+     "g08v0.r11",
+     "g08v0.r04"
+    ],
+    "rationale": "CPTAC protein for ENTITY_77 is up (log2fc 1.90, padj 8.7e-26). Reference CPTAC RNA is up (padj 3.7e-29). TCGA RNA is up (padj 4.0e-25). No confirmatory protein record exists for ENTITY_77, and no opposite-direction signal."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g04v0",
+   "protein_up": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g04v0.r06",
+    "g04v0.r15",
+    "g04v0.r16",
+    "g04v0.r10"
+   ],
+   "rationale": "CPTAC protein for ENTITY_02 is up (log2fc 2.28, padj 5.4e-47). Reference CPTAC RNA is up (padj 3.3e-49). TCGA RNA (padj 7.7e-28) and confirmatory protein (padj 1.5e-20) are both up, with no opposite-direction signal."
+  },
+  {
+   "id": "g06v0",
+   "protein_up": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g06v0.r12",
+    "g06v0.r23",
+    "g06v0.r01"
+   ],
+   "rationale": "CPTAC protein for ENTITY_51 is up (log2fc 1.83, padj 2.2e-27). Reference CPTAC RNA is up (padj 3.0e-12). TCGA RNA is up (padj 2.5e-11). No confirmatory protein record exists for ENTITY_51, and no opposite-direction signal."
+  },
+  {
+   "id": "g09v0",
+   "protein_up": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g09v0.r06",
+    "g09v0.r12",
+    "g09v0.r10",
+    "g09v0.r08"
+   ],
+   "rationale": "CPTAC protein for ENTITY_06 is down (log2fc -1.96, padj 1.8e-33). Reference CPTAC RNA is down (padj 2.5e-29). TCGA RNA (padj 1.5e-11) and confirmatory protein (padj 9.7e-23) are both down, with no opposite-direction signal for ENTITY_06."
+  },
+  {
+   "id": "g08v0",
+   "protein_up": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g08v0.r09",
+    "g08v0.r11",
+    "g08v0.r04"
+   ],
+   "rationale": "CPTAC protein for ENTITY_77 is up (log2fc 1.90, padj 8.7e-26). Reference CPTAC RNA is up (padj 3.7e-29). TCGA RNA is up (padj 4.0e-25). No confirmatory protein record exists for ENTITY_77, and no opposite-direction signal."
+  }
+ ],
+ "elapsed_s": 8.5
+}

@@ -40,8 +40,8 @@ The measures of `scripts/arms_k20_agents.py` (colitis) and `scripts/arms_k20_age
 | Colitis, Block 18 v2 X1, `v2k20single` | Sonnet 5.5, 2.05 USD | yes | none |
 | Colitis, Block 18 v2 X1, `v2k20hteam1`, `hteam2b`, `hteam3` | Sonnet 5.5 orchestrator, Haiku 5.5 subagents (2.12 to 2.41 USD a run) | yes | done: `evals/block13/b18v2_agent_arms_k20_uc.json` |
 | ccRCC, Block 18 v2 X1 | `v2k20team1` (Sonnet 5.5 for every role, cut by the usage limit): incomplete, `team_equal_power`; `v2k20hteam1`, `hteam2b`, `hteam3` (2.29 to 2.66 USD a run) and `v2k20single` (1.17 USD) follow the rule | the new runs yes | done: `evals/block13/b18v2_agent_arms_k20_ccrcc.json` (ccRCC repository) |
-| ccRCC, four-option benchmark (`benchmarks/architecture_v2`, Experiment 1) | the same model, Sonnet 5.5, for the single agent, the specialists and the orchestrator | no | repeat the arms of specialists (C) and of specialists with orchestrator (D) with the weak tier for the specialists |
-| Colitis, four-option benchmark | not built | n/a | built with the tiers from the start (X2 of Block 18 v2) |
+| ccRCC, four-option benchmark (`benchmarks/architecture_v2`, Experiment 1) | the same model, Sonnet 5.5, for every role (2026-11-04); the version with the tiers: single agent and orchestrator Sonnet 5.5, specialists Haiku 5.5 | the tiered runs yes | done: `evals/history.md` (2026-12-28, X2 ccRCC) and `benchmarks/architecture_v2/README.md` |
+| Colitis, four-option benchmark (`benchmarks/architecture_v2`, X2) | both versions: every role Sonnet 5.5, and single agent and orchestrator Sonnet 5.5 with specialists Haiku 5.5 | the tiered version yes | done: `evals/history.md` (2026-12-28, X2 colitis); all arms at 100 % |
 | Codex, Block 18 v1 (`b18/codex`) | one GPT model for the orchestrator, the specialists and the single agent | team no | repeat the team arms with weaker specialists on the structure of Block 18 v2 |
 | Gemini, Block 18 v1 (`b18/gemini`) | `gemini-4-neon-high` for the orchestrator and every subagent | team no | repeat the team arms with lighter subagents on the structure of Block 18 v2 |
 

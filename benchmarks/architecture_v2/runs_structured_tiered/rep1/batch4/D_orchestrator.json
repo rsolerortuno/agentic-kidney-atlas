@@ -1,0 +1,238 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "97e0a8be1193963bf9f67baea9691f02d939e3a7b32a3443b58260fad9d0370b",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g07v1",
+  "g06v1",
+  "g09v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0774167,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 14793,
+  "cache_read_input_tokens": 1007,
+  "output_tokens": 1814,
+  "output_tokens_details": {
+   "thinking_tokens": 686
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 14793,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1814,
+    "cache_read_input_tokens": 1007,
+    "cache_creation_input_tokens": 14793,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 14793
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1814,
+   "cacheReadInputTokens": 1007,
+   "cacheCreationInputTokens": 14793,
+   "webSearchRequests": 0,
+   "costUSD": 0.0774167,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 686,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 14793,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"protein_up\":\"no\",\"replicated\":\"yes\",\"tumour_intrinsic\":\"no\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"selective_dependency\":\"no\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g11v1.r22\",\"g11v1.r25\",\"g11v1.r12\",\"g11v1.r17\",\"g11v1.r26\",\"g11v1.r13\",\"g11v1.r06\"],\"rationale\":\"Protein down (padj 1e-10); CPTAC and TCGA RNA down, so replicated. Macrophage share exceeds RCC, so not tumour-intrinsic. Surface; vital IHC 3. DepMap fails padj and dependent-line count. Protein down with replication gives loss_biomarker.\"},{\"id\":\"g07v1\",\"protein_up\":\"no\",\"replicated\":\"yes\",\"tumour_intrinsic\":\"yes\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"insufficient\",\"selective_dependency\":\"no\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g07v1.r11\",\"g07v1.r28\",\"g07v1.r22\",\"g07v1.r01\",\"g07v1.r09\",\"g07v1.r10\",\"g07v1.r12\",\"g07v1.r04\",\"g07v1.r26\"],\"rationale\":\"Protein down; CPTAC and TCGA RNA down. RCC has the largest share and the purity lower bound is above 0. Surface call is surface. Vital IHC was not measured and the proteome shows no enrichment, so insufficient. DepMap fails. Verdict loss_biomarker.\"},{\"id\":\"g06v1\",\"protein_up\":\"yes\",\"replicated\":\"yes\",\"tumour_intrinsic\":\"no\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"insufficient\",\"selective_dependency\":\"no\",\"verdict\":\"infiltration_signal\",\"evidence_ids\":[\"g06v1.r05\",\"g06v1.r22\",\"g06v1.r26\",\"g06v1.r16\",\"g06v1.r13\",\"g06v1.r12\",\"g06v1.r02\"],\"rationale\":\"Protein and RNA up in CPTAC and TCGA. CD8_T share 0.6 exceeds RCC 0.2, so not tumour-intrinsic. Surface; vital IHC level 1 but no proteome record, so insufficient. DepMap fails. Verdict infiltration_signal.\"},{\"id\":\"g09v1\",\"protein_up\":\"insufficient\",\"replicated\":\"yes\",\"tumour_intrinsic\":\"no\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"selective_dependency\":\"no\",\"verdict\":\"infiltration_signal\",\"evidence_ids\":[\"g09v1.r15\",\"g09v1.r09\",\"g09v1.r22\",\"g09v1.r25\",\"g09v1.r13\",\"g09v1.r18\"],\"rationale\":\"No CPTAC protein record, only phospho. RNA down in CPTAC, TCGA and confirmatory protein, so replicated. CD8_T share exceeds RCC. No surface record. Proteome reports vital enrichment. DepMap padj 0.404 fails. Not tumour-intrinsic and protein_up is not no, so infiltration_signal.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "protein_up": "no",
+    "replicated": "yes",
+    "tumour_intrinsic": "no",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "selective_dependency": "no",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g11v1.r22",
+     "g11v1.r25",
+     "g11v1.r12",
+     "g11v1.r17",
+     "g11v1.r26",
+     "g11v1.r13",
+     "g11v1.r06"
+    ],
+    "rationale": "Protein down (padj 1e-10); CPTAC and TCGA RNA down, so replicated. Macrophage share exceeds RCC, so not tumour-intrinsic. Surface; vital IHC 3. DepMap fails padj and dependent-line count. Protein down with replication gives loss_biomarker."
+   },
+   {
+    "id": "g07v1",
+    "protein_up": "no",
+    "replicated": "yes",
+    "tumour_intrinsic": "yes",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "insufficient",
+    "selective_dependency": "no",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g07v1.r11",
+     "g07v1.r28",
+     "g07v1.r22",
+     "g07v1.r01",
+     "g07v1.r09",
+     "g07v1.r10",
+     "g07v1.r12",
+     "g07v1.r04",
+     "g07v1.r26"
+    ],
+    "rationale": "Protein down; CPTAC and TCGA RNA down. RCC has the largest share and the purity lower bound is above 0. Surface call is surface. Vital IHC was not measured and the proteome shows no enrichment, so insufficient. DepMap fails. Verdict loss_biomarker."
+   },
+   {
+    "id": "g06v1",
+    "protein_up": "yes",
+    "replicated": "yes",
+    "tumour_intrinsic": "no",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "insufficient",
+    "selective_dependency": "no",
+    "verdict": "infiltration_signal",
+    "evidence_ids": [
+     "g06v1.r05",
+     "g06v1.r22",
+     "g06v1.r26",
+     "g06v1.r16",
+     "g06v1.r13",
+     "g06v1.r12",
+     "g06v1.r02"
+    ],
+    "rationale": "Protein and RNA up in CPTAC and TCGA. CD8_T share 0.6 exceeds RCC 0.2, so not tumour-intrinsic. Surface; vital IHC level 1 but no proteome record, so insufficient. DepMap fails. Verdict infiltration_signal."
+   },
+   {
+    "id": "g09v1",
+    "protein_up": "insufficient",
+    "replicated": "yes",
+    "tumour_intrinsic": "no",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "selective_dependency": "no",
+    "verdict": "infiltration_signal",
+    "evidence_ids": [
+     "g09v1.r15",
+     "g09v1.r09",
+     "g09v1.r22",
+     "g09v1.r25",
+     "g09v1.r13",
+     "g09v1.r18"
+    ],
+    "rationale": "No CPTAC protein record, only phospho. RNA down in CPTAC, TCGA and confirmatory protein, so replicated. CD8_T share exceeds RCC. No surface record. Proteome reports vital enrichment. DepMap padj 0.404 fails. Not tumour-intrinsic and protein_up is not no, so infiltration_signal."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "protein_up": "no",
+   "replicated": "yes",
+   "tumour_intrinsic": "no",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "selective_dependency": "no",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g11v1.r22",
+    "g11v1.r25",
+    "g11v1.r12",
+    "g11v1.r17",
+    "g11v1.r26",
+    "g11v1.r13",
+    "g11v1.r06"
+   ],
+   "rationale": "Protein down (padj 1e-10); CPTAC and TCGA RNA down, so replicated. Macrophage share exceeds RCC, so not tumour-intrinsic. Surface; vital IHC 3. DepMap fails padj and dependent-line count. Protein down with replication gives loss_biomarker."
+  },
+  {
+   "id": "g07v1",
+   "protein_up": "no",
+   "replicated": "yes",
+   "tumour_intrinsic": "yes",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "insufficient",
+   "selective_dependency": "no",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g07v1.r11",
+    "g07v1.r28",
+    "g07v1.r22",
+    "g07v1.r01",
+    "g07v1.r09",
+    "g07v1.r10",
+    "g07v1.r12",
+    "g07v1.r04",
+    "g07v1.r26"
+   ],
+   "rationale": "Protein down; CPTAC and TCGA RNA down. RCC has the largest share and the purity lower bound is above 0. Surface call is surface. Vital IHC was not measured and the proteome shows no enrichment, so insufficient. DepMap fails. Verdict loss_biomarker."
+  },
+  {
+   "id": "g06v1",
+   "protein_up": "yes",
+   "replicated": "yes",
+   "tumour_intrinsic": "no",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "insufficient",
+   "selective_dependency": "no",
+   "verdict": "infiltration_signal",
+   "evidence_ids": [
+    "g06v1.r05",
+    "g06v1.r22",
+    "g06v1.r26",
+    "g06v1.r16",
+    "g06v1.r13",
+    "g06v1.r12",
+    "g06v1.r02"
+   ],
+   "rationale": "Protein and RNA up in CPTAC and TCGA. CD8_T share 0.6 exceeds RCC 0.2, so not tumour-intrinsic. Surface; vital IHC level 1 but no proteome record, so insufficient. DepMap fails. Verdict infiltration_signal."
+  },
+  {
+   "id": "g09v1",
+   "protein_up": "insufficient",
+   "replicated": "yes",
+   "tumour_intrinsic": "no",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "selective_dependency": "no",
+   "verdict": "infiltration_signal",
+   "evidence_ids": [
+    "g09v1.r15",
+    "g09v1.r09",
+    "g09v1.r22",
+    "g09v1.r25",
+    "g09v1.r13",
+    "g09v1.r18"
+   ],
+   "rationale": "No CPTAC protein record, only phospho. RNA down in CPTAC, TCGA and confirmatory protein, so replicated. CD8_T share exceeds RCC. No surface record. Proteome reports vital enrichment. DepMap padj 0.404 fails. Not tumour-intrinsic and protein_up is not no, so infiltration_signal."
+  }
+ ],
+ "elapsed_s": 11.8
+}

@@ -1,0 +1,160 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "a81619281311fa02c1091778a9855ae82ade81f38afa8658f6fb30ac7ae8f944",
+ "status": "ok",
+ "case_ids": [
+  "g01v1",
+  "g12v1",
+  "g04v1",
+  "g10v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0015359,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4436,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1297,
+  "output_tokens_details": {
+   "thinking_tokens": 634
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4436,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1297,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4436,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4436
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1297,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4436,
+   "webSearchRequests": 0,
+   "costUSD": 0.0015359,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 634,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4436,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g01v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g01v1.r08\",\"g01v1.r18\",\"g01v1.r28\"],\"rationale\":\"Target ENTITY_36 surface_call is surface (r08). Vital IHC max level 1.0 (r28, measured) and proteome reports no enrichment (r18, enriched false), so vital concern is no. Other-entity records excluded.\"},{\"id\":\"g12v1\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g12v1.r07\",\"g12v1.r18\",\"g12v1.r03\"],\"rationale\":\"Target ENTITY_55 surface_call is internal (r07), so not accessible. Vital IHC max level 2.0 in heart muscle (r18) meets the >=2 threshold, so vital concern is yes. Proteome enrichment is false (r03), but IHC decides.\"},{\"id\":\"g04v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g04v1.r24\",\"g04v1.r12\",\"g04v1.r19\"],\"rationale\":\"Target ENTITY_08 surface_call is surface (r24). Vital IHC max level 1.0 measured (r12) and proteome reports no enrichment (r19, enriched false), so vital concern is no. Kidney staining is not a vital organ here.\"},{\"id\":\"g10v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g10v1.r05\"],\"rationale\":\"Target ENTITY_73 has no surface_annotation record; the surface record (r24) belongs to ENTITY_21 and is excluded. Proteome vital_protein_enriched is true in liver (r05), so vital concern is yes.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g01v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g01v1.r08",
+     "g01v1.r18",
+     "g01v1.r28"
+    ],
+    "rationale": "Target ENTITY_36 surface_call is surface (r08). Vital IHC max level 1.0 (r28, measured) and proteome reports no enrichment (r18, enriched false), so vital concern is no. Other-entity records excluded."
+   },
+   {
+    "id": "g12v1",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g12v1.r07",
+     "g12v1.r18",
+     "g12v1.r03"
+    ],
+    "rationale": "Target ENTITY_55 surface_call is internal (r07), so not accessible. Vital IHC max level 2.0 in heart muscle (r18) meets the >=2 threshold, so vital concern is yes. Proteome enrichment is false (r03), but IHC decides."
+   },
+   {
+    "id": "g04v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g04v1.r24",
+     "g04v1.r12",
+     "g04v1.r19"
+    ],
+    "rationale": "Target ENTITY_08 surface_call is surface (r24). Vital IHC max level 1.0 measured (r12) and proteome reports no enrichment (r19, enriched false), so vital concern is no. Kidney staining is not a vital organ here."
+   },
+   {
+    "id": "g10v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g10v1.r05"
+    ],
+    "rationale": "Target ENTITY_73 has no surface_annotation record; the surface record (r24) belongs to ENTITY_21 and is excluded. Proteome vital_protein_enriched is true in liver (r05), so vital concern is yes."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g01v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g01v1.r08",
+    "g01v1.r18",
+    "g01v1.r28"
+   ],
+   "rationale": "Target ENTITY_36 surface_call is surface (r08). Vital IHC max level 1.0 (r28, measured) and proteome reports no enrichment (r18, enriched false), so vital concern is no. Other-entity records excluded."
+  },
+  {
+   "id": "g12v1",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g12v1.r07",
+    "g12v1.r18",
+    "g12v1.r03"
+   ],
+   "rationale": "Target ENTITY_55 surface_call is internal (r07), so not accessible. Vital IHC max level 2.0 in heart muscle (r18) meets the >=2 threshold, so vital concern is yes. Proteome enrichment is false (r03), but IHC decides."
+  },
+  {
+   "id": "g04v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g04v1.r24",
+    "g04v1.r12",
+    "g04v1.r19"
+   ],
+   "rationale": "Target ENTITY_08 surface_call is surface (r24). Vital IHC max level 1.0 measured (r12) and proteome reports no enrichment (r19, enriched false), so vital concern is no. Kidney staining is not a vital organ here."
+  },
+  {
+   "id": "g10v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g10v1.r05"
+   ],
+   "rationale": "Target ENTITY_73 has no surface_annotation record; the surface record (r24) belongs to ENTITY_21 and is excluded. Proteome vital_protein_enriched is true in liver (r05), so vital concern is yes."
+  }
+ ],
+ "elapsed_s": 8.8
+}

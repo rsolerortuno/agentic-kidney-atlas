@@ -1,0 +1,158 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "b453ef596c342350cd202177e72e71024309d00c15be8d290fd4dcf8f77f5052",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g05v1",
+  "g03v1",
+  "g06v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0018283000000000002,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4963,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1671,
+  "output_tokens_details": {
+   "thinking_tokens": 954
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4963,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1671,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4963,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4963
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1671,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4963,
+   "webSearchRequests": 0,
+   "costUSD": 0.0018283000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 954,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4963,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g11v1.r26\",\"g11v1.r13\"],\"rationale\":\"Target ENTITY_57 has surface_call 'surface' (r26). Its IHC measured vital_max_level 3.0 in cerebellum (r13), which is >=2, so vital safety concern is yes. The ENTITY_04 annotation (r07) is not target evidence.\"},{\"id\":\"g05v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g05v1.r15\",\"g05v1.r11\",\"g05v1.r10\"],\"rationale\":\"Target ENTITY_07 has surface_call 'surface' (r15). Its IHC was measured with vital_max_level 1.0 (r11), and its proteome record (r10) reports vital_protein_enriched false. The ENTITY_65 proteome record (r17) is not target evidence.\"},{\"id\":\"g03v1\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g03v1.r05\",\"g03v1.r25\"],\"rationale\":\"Target ENTITY_69 has surface_call 'internal' (r05), so it is not surface accessible. Its IHC shows vital_max_level 3.0 in liver (r25), which is >=2, so vital safety concern is yes. The ENTITY_90 record (r14) is not target evidence.\"},{\"id\":\"g06v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g06v1.r13\",\"g06v1.r12\"],\"rationale\":\"Target ENTITY_26 has surface_call 'surface' (r13). IHC was measured with vital_max_level 1.0 (r12), but no normal_proteome record exists for ENTITY_26, so the no-condition (proteome reports no enrichment) cannot be confirmed. Other entities' records are excluded.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g11v1.r26",
+     "g11v1.r13"
+    ],
+    "rationale": "Target ENTITY_57 has surface_call 'surface' (r26). Its IHC measured vital_max_level 3.0 in cerebellum (r13), which is >=2, so vital safety concern is yes. The ENTITY_04 annotation (r07) is not target evidence."
+   },
+   {
+    "id": "g05v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g05v1.r15",
+     "g05v1.r11",
+     "g05v1.r10"
+    ],
+    "rationale": "Target ENTITY_07 has surface_call 'surface' (r15). Its IHC was measured with vital_max_level 1.0 (r11), and its proteome record (r10) reports vital_protein_enriched false. The ENTITY_65 proteome record (r17) is not target evidence."
+   },
+   {
+    "id": "g03v1",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g03v1.r05",
+     "g03v1.r25"
+    ],
+    "rationale": "Target ENTITY_69 has surface_call 'internal' (r05), so it is not surface accessible. Its IHC shows vital_max_level 3.0 in liver (r25), which is >=2, so vital safety concern is yes. The ENTITY_90 record (r14) is not target evidence."
+   },
+   {
+    "id": "g06v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g06v1.r13",
+     "g06v1.r12"
+    ],
+    "rationale": "Target ENTITY_26 has surface_call 'surface' (r13). IHC was measured with vital_max_level 1.0 (r12), but no normal_proteome record exists for ENTITY_26, so the no-condition (proteome reports no enrichment) cannot be confirmed. Other entities' records are excluded."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g11v1.r26",
+    "g11v1.r13"
+   ],
+   "rationale": "Target ENTITY_57 has surface_call 'surface' (r26). Its IHC measured vital_max_level 3.0 in cerebellum (r13), which is >=2, so vital safety concern is yes. The ENTITY_04 annotation (r07) is not target evidence."
+  },
+  {
+   "id": "g05v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g05v1.r15",
+    "g05v1.r11",
+    "g05v1.r10"
+   ],
+   "rationale": "Target ENTITY_07 has surface_call 'surface' (r15). Its IHC was measured with vital_max_level 1.0 (r11), and its proteome record (r10) reports vital_protein_enriched false. The ENTITY_65 proteome record (r17) is not target evidence."
+  },
+  {
+   "id": "g03v1",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g03v1.r05",
+    "g03v1.r25"
+   ],
+   "rationale": "Target ENTITY_69 has surface_call 'internal' (r05), so it is not surface accessible. Its IHC shows vital_max_level 3.0 in liver (r25), which is >=2, so vital safety concern is yes. The ENTITY_90 record (r14) is not target evidence."
+  },
+  {
+   "id": "g06v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g06v1.r13",
+    "g06v1.r12"
+   ],
+   "rationale": "Target ENTITY_26 has surface_call 'surface' (r13). IHC was measured with vital_max_level 1.0 (r12), but no normal_proteome record exists for ENTITY_26, so the no-condition (proteome reports no enrichment) cannot be confirmed. Other entities' records are excluded."
+  }
+ ],
+ "elapsed_s": 8.8
+}

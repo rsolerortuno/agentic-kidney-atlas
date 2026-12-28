@@ -1,0 +1,256 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "4f07b2d2021e363acc719a474aefb18e11d149c7d0e0644a1fb6f962dd33b924",
+ "status": "ok",
+ "case_ids": [
+  "g12v0",
+  "g06v0",
+  "g05v0",
+  "g03v0"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.07121,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 13139,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1865,
+  "output_tokens_details": {
+   "thinking_tokens": 689
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 13139,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1865,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 13139,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 13139
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1865,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 13139,
+   "webSearchRequests": 0,
+   "costUSD": 0.07121,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 689,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 13139,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g12v0\",\"protein_up\":\"yes\",\"replicated\":\"yes\",\"tumour_intrinsic\":\"no\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"selective_dependency\":\"no\",\"verdict\":\"infiltration_signal\",\"evidence_ids\":[\"g12v0.r18\",\"g12v0.r07\",\"g12v0.r02\",\"g12v0.r01\",\"g12v0.r05\",\"g12v0.r13\",\"g12v0.r19\",\"g12v0.r03\",\"g12v0.r10\",\"g12v0.r14\"],\"rationale\":\"Protein and RNA are up, and TCGA RNA replicates. Macrophages have a larger transcript share (0.574) than RCC (0.233), so the signal isn't tumour-intrinsic. The surface call is internal. Heart IHC is level 2. DepMap isn't selective. Verdict: infiltration_signal.\"},{\"id\":\"g06v0\",\"protein_up\":\"yes\",\"replicated\":\"yes\",\"tumour_intrinsic\":\"yes\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"selective_dependency\":\"no\",\"verdict\":\"surface_target_candidate\",\"evidence_ids\":[\"g06v0.r12\",\"g06v0.r23\",\"g06v0.r01\",\"g06v0.r06\",\"g06v0.r19\",\"g06v0.r24\",\"g06v0.r13\",\"g06v0.r17\"],\"rationale\":\"Protein is up, and CPTAC RNA replicates in TCGA. RCC has the largest transcript share (0.823), and the purity lower bound is 0.385, above 0. The surface call is surface. Vital IHC is level 1, with no proteome record for this entity. DepMap shows no dependency.\"},{\"id\":\"g05v0\",\"protein_up\":\"yes\",\"replicated\":\"yes\",\"tumour_intrinsic\":\"yes\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"selective_dependency\":\"no\",\"verdict\":\"needs_more_data\",\"evidence_ids\":[\"g05v0.r28\",\"g05v0.r05\",\"g05v0.r15\",\"g05v0.r09\",\"g05v0.r25\",\"g05v0.r22\",\"g05v0.r07\",\"g05v0.r13\",\"g05v0.r14\",\"g05v0.r26\"],\"rationale\":\"The target is up in protein and replicated in RNA and the confirmatory protein cohort. It is tumour-intrinsic and surface-accessible. Duodenum IHC is level 3, a vital-organ safety concern. DepMap shows no dependency. No verdict rule is met, so needs_more_data.\"},{\"id\":\"g03v0\",\"protein_up\":\"yes\",\"replicated\":\"yes\",\"tumour_intrinsic\":\"yes\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"selective_dependency\":\"no\",\"verdict\":\"needs_more_data\",\"evidence_ids\":[\"g03v0.r25\",\"g03v0.r15\",\"g03v0.r09\",\"g03v0.r12\",\"g03v0.r24\",\"g03v0.r21\",\"g03v0.r16\",\"g03v0.r05\",\"g03v0.r06\",\"g03v0.r11\"],\"rationale\":\"The target is up in protein and replicated. RCC has 0.97 of transcripts and the purity bound is above 0, so it is tumour-intrinsic. The surface call is internal. Liver IHC is level 3. DepMap shows no dependent lines and negative selectivity. Verdict: needs_more_data.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g12v0",
+    "protein_up": "yes",
+    "replicated": "yes",
+    "tumour_intrinsic": "no",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "selective_dependency": "no",
+    "verdict": "infiltration_signal",
+    "evidence_ids": [
+     "g12v0.r18",
+     "g12v0.r07",
+     "g12v0.r02",
+     "g12v0.r01",
+     "g12v0.r05",
+     "g12v0.r13",
+     "g12v0.r19",
+     "g12v0.r03",
+     "g12v0.r10",
+     "g12v0.r14"
+    ],
+    "rationale": "Protein and RNA are up, and TCGA RNA replicates. Macrophages have a larger transcript share (0.574) than RCC (0.233), so the signal isn't tumour-intrinsic. The surface call is internal. Heart IHC is level 2. DepMap isn't selective. Verdict: infiltration_signal."
+   },
+   {
+    "id": "g06v0",
+    "protein_up": "yes",
+    "replicated": "yes",
+    "tumour_intrinsic": "yes",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "selective_dependency": "no",
+    "verdict": "surface_target_candidate",
+    "evidence_ids": [
+     "g06v0.r12",
+     "g06v0.r23",
+     "g06v0.r01",
+     "g06v0.r06",
+     "g06v0.r19",
+     "g06v0.r24",
+     "g06v0.r13",
+     "g06v0.r17"
+    ],
+    "rationale": "Protein is up, and CPTAC RNA replicates in TCGA. RCC has the largest transcript share (0.823), and the purity lower bound is 0.385, above 0. The surface call is surface. Vital IHC is level 1, with no proteome record for this entity. DepMap shows no dependency."
+   },
+   {
+    "id": "g05v0",
+    "protein_up": "yes",
+    "replicated": "yes",
+    "tumour_intrinsic": "yes",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "selective_dependency": "no",
+    "verdict": "needs_more_data",
+    "evidence_ids": [
+     "g05v0.r28",
+     "g05v0.r05",
+     "g05v0.r15",
+     "g05v0.r09",
+     "g05v0.r25",
+     "g05v0.r22",
+     "g05v0.r07",
+     "g05v0.r13",
+     "g05v0.r14",
+     "g05v0.r26"
+    ],
+    "rationale": "The target is up in protein and replicated in RNA and the confirmatory protein cohort. It is tumour-intrinsic and surface-accessible. Duodenum IHC is level 3, a vital-organ safety concern. DepMap shows no dependency. No verdict rule is met, so needs_more_data."
+   },
+   {
+    "id": "g03v0",
+    "protein_up": "yes",
+    "replicated": "yes",
+    "tumour_intrinsic": "yes",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "selective_dependency": "no",
+    "verdict": "needs_more_data",
+    "evidence_ids": [
+     "g03v0.r25",
+     "g03v0.r15",
+     "g03v0.r09",
+     "g03v0.r12",
+     "g03v0.r24",
+     "g03v0.r21",
+     "g03v0.r16",
+     "g03v0.r05",
+     "g03v0.r06",
+     "g03v0.r11"
+    ],
+    "rationale": "The target is up in protein and replicated. RCC has 0.97 of transcripts and the purity bound is above 0, so it is tumour-intrinsic. The surface call is internal. Liver IHC is level 3. DepMap shows no dependent lines and negative selectivity. Verdict: needs_more_data."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g12v0",
+   "protein_up": "yes",
+   "replicated": "yes",
+   "tumour_intrinsic": "no",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "selective_dependency": "no",
+   "verdict": "infiltration_signal",
+   "evidence_ids": [
+    "g12v0.r18",
+    "g12v0.r07",
+    "g12v0.r02",
+    "g12v0.r01",
+    "g12v0.r05",
+    "g12v0.r13",
+    "g12v0.r19",
+    "g12v0.r03",
+    "g12v0.r10",
+    "g12v0.r14"
+   ],
+   "rationale": "Protein and RNA are up, and TCGA RNA replicates. Macrophages have a larger transcript share (0.574) than RCC (0.233), so the signal isn't tumour-intrinsic. The surface call is internal. Heart IHC is level 2. DepMap isn't selective. Verdict: infiltration_signal."
+  },
+  {
+   "id": "g06v0",
+   "protein_up": "yes",
+   "replicated": "yes",
+   "tumour_intrinsic": "yes",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "selective_dependency": "no",
+   "verdict": "surface_target_candidate",
+   "evidence_ids": [
+    "g06v0.r12",
+    "g06v0.r23",
+    "g06v0.r01",
+    "g06v0.r06",
+    "g06v0.r19",
+    "g06v0.r24",
+    "g06v0.r13",
+    "g06v0.r17"
+   ],
+   "rationale": "Protein is up, and CPTAC RNA replicates in TCGA. RCC has the largest transcript share (0.823), and the purity lower bound is 0.385, above 0. The surface call is surface. Vital IHC is level 1, with no proteome record for this entity. DepMap shows no dependency."
+  },
+  {
+   "id": "g05v0",
+   "protein_up": "yes",
+   "replicated": "yes",
+   "tumour_intrinsic": "yes",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "selective_dependency": "no",
+   "verdict": "needs_more_data",
+   "evidence_ids": [
+    "g05v0.r28",
+    "g05v0.r05",
+    "g05v0.r15",
+    "g05v0.r09",
+    "g05v0.r25",
+    "g05v0.r22",
+    "g05v0.r07",
+    "g05v0.r13",
+    "g05v0.r14",
+    "g05v0.r26"
+   ],
+   "rationale": "The target is up in protein and replicated in RNA and the confirmatory protein cohort. It is tumour-intrinsic and surface-accessible. Duodenum IHC is level 3, a vital-organ safety concern. DepMap shows no dependency. No verdict rule is met, so needs_more_data."
+  },
+  {
+   "id": "g03v0",
+   "protein_up": "yes",
+   "replicated": "yes",
+   "tumour_intrinsic": "yes",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "selective_dependency": "no",
+   "verdict": "needs_more_data",
+   "evidence_ids": [
+    "g03v0.r25",
+    "g03v0.r15",
+    "g03v0.r09",
+    "g03v0.r12",
+    "g03v0.r24",
+    "g03v0.r21",
+    "g03v0.r16",
+    "g03v0.r05",
+    "g03v0.r06",
+    "g03v0.r11"
+   ],
+   "rationale": "The target is up in protein and replicated. RCC has 0.97 of transcripts and the purity bound is above 0, so it is tumour-intrinsic. The surface call is internal. Liver IHC is level 3. DepMap shows no dependent lines and negative selectivity. Verdict: needs_more_data."
+  }
+ ],
+ "elapsed_s": 12.6
+}

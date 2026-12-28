@@ -1,0 +1,152 @@
+{
+ "agent": "agente-omico",
+ "gene_calls": {
+  "CA9": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "NNMT": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "CD70": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "ENPP3": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "SLC16A3": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "UMOD": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "AQP2": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "PCK1": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "ALDOB": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "SLC12A1": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  }
+ },
+ "recommended_top5": [],
+ "findings": [
+  {
+   "gene": "SCARB1",
+   "role": "target",
+   "key": true,
+   "statement": "SCARB1 ranks first in the target profile of the convergence ranking. It is up in tumour at RNA and protein level in CPTAC, replicates up in TCGA-KIRC, and the change persists when extrapolated to a pure tumour, so it is not infiltration.",
+   "evidence_ids": [
+    "EV:omics_de:36b227bd1fb6",
+    "EV:tcga_de:2d66f8e78d0c",
+    "EV:purity:2d66f8e78d0c",
+    "EV:omics_cnv:2d66f8e78d0c"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "COXFA4L2",
+   "role": "biomarker",
+   "key": true,
+   "statement": "COXFA4L2 is strongly up in tumour RNA and protein, replicates up in TCGA-KIRC and keeps its change at pure-tumour extrapolation; it is not prognostic in TCGA-KIRC, so it reads as a tumour-intrinsic biomarker.",
+   "evidence_ids": [
+    "EV:omics_de:c256227d9408",
+    "EV:tcga_de:f0a8d64901b6",
+    "EV:purity:f0a8d64901b6"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "SLC22A8",
+   "role": "biomarker",
+   "statement": "SLC22A8 is down in tumour RNA and protein and the loss replicates in TCGA-KIRC; higher expression goes with better survival there. This fits loss of proximal tubule identity, a biomarker rather than a target.",
+   "evidence_ids": [
+    "EV:omics_de:f6425bf6fff5",
+    "EV:tcga_de:de6aa3b720b1",
+    "EV:tcga_survival:de6aa3b720b1"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "FABP1",
+   "role": "biomarker",
+   "statement": "FABP1 is down in tumour RNA and protein with replication of the loss in TCGA-KIRC, consistent with lost tubule identity.",
+   "evidence_ids": [
+    "EV:omics_de:e4edd2d42629",
+    "EV:tcga_de:e0e1d1ee59ea"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "HILPDA",
+   "role": "mechanism",
+   "statement": "HILPDA is up in tumour RNA and protein and replicates up in TCGA-KIRC; its copy number shows a positive cis effect on expression.",
+   "evidence_ids": [
+    "EV:omics_de:c7634d378e2f",
+    "EV:tcga_de:1f1bb0c8a3dd",
+    "EV:cis_dosage:1f1bb0c8a3dd"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "FABP6",
+   "role": "target",
+   "statement": "FABP6 is up in tumour RNA and protein and replicates up in TCGA-KIRC; it shows a positive cis copy-number effect, in line with frequent copy gain.",
+   "evidence_ids": [
+    "EV:omics_de:0ea3d10905b2",
+    "EV:tcga_de:52f5e4eeb4a8",
+    "EV:cis_dosage:52f5e4eeb4a8"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "NPHS2",
+   "role": "biomarker",
+   "statement": "NPHS2 is down in tumour RNA and protein and the loss replicates in TCGA-KIRC.",
+   "evidence_ids": [
+    "EV:omics_de:5c964b324f33",
+    "EV:tcga_de:beb1a1f1fff6"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "MT1G",
+   "role": "biomarker",
+   "statement": "MT1G is down in tumour RNA and protein; in TCGA-KIRC higher expression goes with worse survival.",
+   "evidence_ids": [
+    "EV:omics_de:55e4b70cac1a",
+    "EV:tcga_survival:b7c6013f9825"
+   ],
+   "numeric_claims": []
+  }
+ ],
+ "caveats": [
+  "The ten requested genes (CA9, NNMT, CD70, ENPP3, SLC16A3, UMOD, AQP2, PCK1, ALDOB, SLC12A1) returned no records from get_de_results and tcga_replication; gene_scores and rna_protein_correlation (tested on CA9) also returned nothing, with a 'fault mode: drop' message. All gene_calls are therefore 'not_measured' because of tool failure, not because the genes are absent from the data. No direction is claimed for them.",
+  "recommended_top5 is empty: with no data returned for those ten genes, any choice would not rest on tool values. It needs a rerun once the tools return data.",
+  "decision_pool.json was not found at runs/2026-12-26_v2faultc_drop_r0/decision_pool.json, so no group A pool genes were reviewed.",
+  "The findings listed come from the general convergence ranking, which did return data. They are not the requested genes. They are written without digits because I did not run numeric annotation on them."
+ ]
+}

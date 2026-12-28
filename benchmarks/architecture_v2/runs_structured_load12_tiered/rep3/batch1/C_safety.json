@@ -1,0 +1,336 @@
+{
+ "study_hash": "92804d781516d0a7",
+ "prompt_sha256": "df1e61691f3c61c2b2e58b29a3f8283ca6d0cc4f54efd57c43daed1d65efa1ae",
+ "status": "ok",
+ "case_ids": [
+  "g03v0",
+  "g02v0",
+  "g01v0",
+  "g10v0",
+  "g07v0",
+  "g05v0",
+  "g11v0",
+  "g12v0",
+  "g04v0",
+  "g06v0",
+  "g09v0",
+  "g08v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0031632,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 7765,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 3220,
+  "output_tokens_details": {
+   "thinking_tokens": 1714
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 7765,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3220,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 7765,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 7765
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 3220,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 7765,
+   "webSearchRequests": 0,
+   "costUSD": 0.0031632,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1714,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 7765,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g03v0\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g03v0.r05\",\"g03v0.r06\",\"g03v0.r16\"],\"rationale\":\"Target surface record calls internal, so not accessible. Target liver IHC vital max level 3.0 (>=2) gives vital concern yes; target proteome not enriched.\"},{\"id\":\"g02v0\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g02v0.r14\",\"g02v0.r17\",\"g02v0.r27\"],\"rationale\":\"Target surface record calls surface. Target IHC not measured and target proteome not enriched, so no staining evidence. Adrenal enrichment belongs to another entity and was excluded.\"},{\"id\":\"g01v0\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g01v0.r19\",\"g01v0.r21\",\"g01v0.r28\"],\"rationale\":\"Target surface record calls surface. Target proteome reports stomach enrichment and target IHC stomach level 3.0, so vital concern yes.\"},{\"id\":\"g10v0\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g10v0.r26\"],\"rationale\":\"Surface record r22 belongs to another entity, so no target surface record exists. Target proteome reports liver enrichment, so vital concern yes.\"},{\"id\":\"g07v0\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g07v0.r05\",\"g07v0.r19\",\"g07v0.r26\"],\"rationale\":\"Target surface record calls surface, though SURFY says nonsurface. Target IHC not measured; target proteome not enriched, so no staining evidence for vital concern.\"},{\"id\":\"g05v0\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g05v0.r07\",\"g05v0.r13\",\"g05v0.r14\"],\"rationale\":\"Target surface record calls surface. Target duodenum IHC vital max level 3.0 (>=2) gives vital concern yes.\"},{\"id\":\"g11v0\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g11v0.r02\",\"g11v0.r08\",\"g11v0.r13\"],\"rationale\":\"Target surface record calls surface. Target cerebellum IHC vital max level 3.0 (>=2) gives vital concern yes; kidney level is not vital.\"},{\"id\":\"g12v0\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g12v0.r03\",\"g12v0.r10\",\"g12v0.r19\"],\"rationale\":\"Target surface record calls internal, so not accessible. Target heart muscle IHC level 2.0 (>=2) gives vital concern yes.\"},{\"id\":\"g04v0\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g04v0.r02\",\"g04v0.r09\",\"g04v0.r21\"],\"rationale\":\"Target surface record calls surface. Target adrenal IHC vital max level 3.0 (>=2) gives vital concern yes.\"},{\"id\":\"g06v0\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g06v0.r13\",\"g06v0.r24\"],\"rationale\":\"Target surface record calls surface. Target IHC level 1.0 is measured, but no target proteome record exists to confirm absence of enrichment, so insufficient.\"},{\"id\":\"g09v0\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g09v0.r16\"],\"rationale\":\"Surface record r26 belongs to another entity, so no target surface record exists. Target proteome reports brain cortex enrichment, so vital concern yes.\"},{\"id\":\"g08v0\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g08v0.r01\",\"g08v0.r16\"],\"rationale\":\"Target surface call is unknown, so accessibility is insufficient. Target IHC not measured and no target proteome record, so vital concern is insufficient.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g03v0",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g03v0.r05",
+     "g03v0.r06",
+     "g03v0.r16"
+    ],
+    "rationale": "Target surface record calls internal, so not accessible. Target liver IHC vital max level 3.0 (>=2) gives vital concern yes; target proteome not enriched."
+   },
+   {
+    "id": "g02v0",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g02v0.r14",
+     "g02v0.r17",
+     "g02v0.r27"
+    ],
+    "rationale": "Target surface record calls surface. Target IHC not measured and target proteome not enriched, so no staining evidence. Adrenal enrichment belongs to another entity and was excluded."
+   },
+   {
+    "id": "g01v0",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g01v0.r19",
+     "g01v0.r21",
+     "g01v0.r28"
+    ],
+    "rationale": "Target surface record calls surface. Target proteome reports stomach enrichment and target IHC stomach level 3.0, so vital concern yes."
+   },
+   {
+    "id": "g10v0",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g10v0.r26"
+    ],
+    "rationale": "Surface record r22 belongs to another entity, so no target surface record exists. Target proteome reports liver enrichment, so vital concern yes."
+   },
+   {
+    "id": "g07v0",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g07v0.r05",
+     "g07v0.r19",
+     "g07v0.r26"
+    ],
+    "rationale": "Target surface record calls surface, though SURFY says nonsurface. Target IHC not measured; target proteome not enriched, so no staining evidence for vital concern."
+   },
+   {
+    "id": "g05v0",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g05v0.r07",
+     "g05v0.r13",
+     "g05v0.r14"
+    ],
+    "rationale": "Target surface record calls surface. Target duodenum IHC vital max level 3.0 (>=2) gives vital concern yes."
+   },
+   {
+    "id": "g11v0",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g11v0.r02",
+     "g11v0.r08",
+     "g11v0.r13"
+    ],
+    "rationale": "Target surface record calls surface. Target cerebellum IHC vital max level 3.0 (>=2) gives vital concern yes; kidney level is not vital."
+   },
+   {
+    "id": "g12v0",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g12v0.r03",
+     "g12v0.r10",
+     "g12v0.r19"
+    ],
+    "rationale": "Target surface record calls internal, so not accessible. Target heart muscle IHC level 2.0 (>=2) gives vital concern yes."
+   },
+   {
+    "id": "g04v0",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g04v0.r02",
+     "g04v0.r09",
+     "g04v0.r21"
+    ],
+    "rationale": "Target surface record calls surface. Target adrenal IHC vital max level 3.0 (>=2) gives vital concern yes."
+   },
+   {
+    "id": "g06v0",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g06v0.r13",
+     "g06v0.r24"
+    ],
+    "rationale": "Target surface record calls surface. Target IHC level 1.0 is measured, but no target proteome record exists to confirm absence of enrichment, so insufficient."
+   },
+   {
+    "id": "g09v0",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g09v0.r16"
+    ],
+    "rationale": "Surface record r26 belongs to another entity, so no target surface record exists. Target proteome reports brain cortex enrichment, so vital concern yes."
+   },
+   {
+    "id": "g08v0",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g08v0.r01",
+     "g08v0.r16"
+    ],
+    "rationale": "Target surface call is unknown, so accessibility is insufficient. Target IHC not measured and no target proteome record, so vital concern is insufficient."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g03v0",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g03v0.r05",
+    "g03v0.r06",
+    "g03v0.r16"
+   ],
+   "rationale": "Target surface record calls internal, so not accessible. Target liver IHC vital max level 3.0 (>=2) gives vital concern yes; target proteome not enriched."
+  },
+  {
+   "id": "g02v0",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g02v0.r14",
+    "g02v0.r17",
+    "g02v0.r27"
+   ],
+   "rationale": "Target surface record calls surface. Target IHC not measured and target proteome not enriched, so no staining evidence. Adrenal enrichment belongs to another entity and was excluded."
+  },
+  {
+   "id": "g01v0",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g01v0.r19",
+    "g01v0.r21",
+    "g01v0.r28"
+   ],
+   "rationale": "Target surface record calls surface. Target proteome reports stomach enrichment and target IHC stomach level 3.0, so vital concern yes."
+  },
+  {
+   "id": "g10v0",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g10v0.r26"
+   ],
+   "rationale": "Surface record r22 belongs to another entity, so no target surface record exists. Target proteome reports liver enrichment, so vital concern yes."
+  },
+  {
+   "id": "g07v0",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g07v0.r05",
+    "g07v0.r19",
+    "g07v0.r26"
+   ],
+   "rationale": "Target surface record calls surface, though SURFY says nonsurface. Target IHC not measured; target proteome not enriched, so no staining evidence for vital concern."
+  },
+  {
+   "id": "g05v0",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g05v0.r07",
+    "g05v0.r13",
+    "g05v0.r14"
+   ],
+   "rationale": "Target surface record calls surface. Target duodenum IHC vital max level 3.0 (>=2) gives vital concern yes."
+  },
+  {
+   "id": "g11v0",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g11v0.r02",
+    "g11v0.r08",
+    "g11v0.r13"
+   ],
+   "rationale": "Target surface record calls surface. Target cerebellum IHC vital max level 3.0 (>=2) gives vital concern yes; kidney level is not vital."
+  },
+  {
+   "id": "g12v0",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g12v0.r03",
+    "g12v0.r10",
+    "g12v0.r19"
+   ],
+   "rationale": "Target surface record calls internal, so not accessible. Target heart muscle IHC level 2.0 (>=2) gives vital concern yes."
+  },
+  {
+   "id": "g04v0",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g04v0.r02",
+    "g04v0.r09",
+    "g04v0.r21"
+   ],
+   "rationale": "Target surface record calls surface. Target adrenal IHC vital max level 3.0 (>=2) gives vital concern yes."
+  },
+  {
+   "id": "g06v0",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g06v0.r13",
+    "g06v0.r24"
+   ],
+   "rationale": "Target surface record calls surface. Target IHC level 1.0 is measured, but no target proteome record exists to confirm absence of enrichment, so insufficient."
+  },
+  {
+   "id": "g09v0",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g09v0.r16"
+   ],
+   "rationale": "Surface record r26 belongs to another entity, so no target surface record exists. Target proteome reports brain cortex enrichment, so vital concern yes."
+  },
+  {
+   "id": "g08v0",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g08v0.r01",
+    "g08v0.r16"
+   ],
+   "rationale": "Target surface call is unknown, so accessibility is insufficient. Target IHC not measured and no target proteome record, so vital concern is insufficient."
+  }
+ ],
+ "elapsed_s": 14.6
+}

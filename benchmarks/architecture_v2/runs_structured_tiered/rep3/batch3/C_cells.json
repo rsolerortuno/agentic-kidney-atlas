@@ -1,0 +1,146 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "815308f224d4d4da6e4ac1525cc47a16600a6b200ce9714c990e55fba372b550",
+ "status": "ok",
+ "case_ids": [
+  "g03v0",
+  "g02v0",
+  "g01v0",
+  "g10v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0017412999999999999,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5128,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1431,
+  "output_tokens_details": {
+   "thinking_tokens": 801
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5128,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1431,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5128,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5128
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1431,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5128,
+   "webSearchRequests": 0,
+   "costUSD": 0.0017412999999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 801,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5128,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g03v0\",\"tumour_intrinsic\":\"yes\",\"evidence_ids\":[\"g03v0.r24\",\"g03v0.r21\"],\"rationale\":\"ENTITY_22 single-cell: RCC share 0.970, largest; no non-RCC group exceeds it. Purity record: rna_lfc_at_purity1 5.256, SE 0.617; lower bound 5.256-1.96*0.617 = 4.047 > 0. Meets yes rule.\"},{\"id\":\"g02v0\",\"tumour_intrinsic\":\"no\",\"evidence_ids\":[\"g02v0.r24\"],\"rationale\":\"ENTITY_52 single-cell: CD8_T share 0.533 exceeds RCC share 0.345, so a non-RCC group has the larger transcript share. Meets no rule regardless of purity record.\"},{\"id\":\"g01v0\",\"tumour_intrinsic\":\"yes\",\"evidence_ids\":[\"g01v0.r23\",\"g01v0.r01\"],\"rationale\":\"ENTITY_96 single-cell: RCC share 0.976, largest. Purity record: rna_lfc_at_purity1 7.787, SE 0.579; lower bound 7.787-1.96*0.579 = 6.652 > 0. Meets yes rule.\"},{\"id\":\"g10v0\",\"tumour_intrinsic\":\"insufficient\",\"evidence_ids\":[\"g10v0.r10\",\"g10v0.r17\"],\"rationale\":\"ENTITY_63 single-cell: RCC share 0.964 is largest, so no non-RCC override. Purity record g10v0.r17: lfc -2.928, SE 1.029; upper bound -2.928+2.017 = -0.911 < 0, so the interval is below 0. Yes not met.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g03v0",
+    "tumour_intrinsic": "yes",
+    "evidence_ids": [
+     "g03v0.r24",
+     "g03v0.r21"
+    ],
+    "rationale": "ENTITY_22 single-cell: RCC share 0.970, largest; no non-RCC group exceeds it. Purity record: rna_lfc_at_purity1 5.256, SE 0.617; lower bound 5.256-1.96*0.617 = 4.047 > 0. Meets yes rule."
+   },
+   {
+    "id": "g02v0",
+    "tumour_intrinsic": "no",
+    "evidence_ids": [
+     "g02v0.r24"
+    ],
+    "rationale": "ENTITY_52 single-cell: CD8_T share 0.533 exceeds RCC share 0.345, so a non-RCC group has the larger transcript share. Meets no rule regardless of purity record."
+   },
+   {
+    "id": "g01v0",
+    "tumour_intrinsic": "yes",
+    "evidence_ids": [
+     "g01v0.r23",
+     "g01v0.r01"
+    ],
+    "rationale": "ENTITY_96 single-cell: RCC share 0.976, largest. Purity record: rna_lfc_at_purity1 7.787, SE 0.579; lower bound 7.787-1.96*0.579 = 6.652 > 0. Meets yes rule."
+   },
+   {
+    "id": "g10v0",
+    "tumour_intrinsic": "insufficient",
+    "evidence_ids": [
+     "g10v0.r10",
+     "g10v0.r17"
+    ],
+    "rationale": "ENTITY_63 single-cell: RCC share 0.964 is largest, so no non-RCC override. Purity record g10v0.r17: lfc -2.928, SE 1.029; upper bound -2.928+2.017 = -0.911 < 0, so the interval is below 0. Yes not met."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g03v0",
+   "tumour_intrinsic": "yes",
+   "evidence_ids": [
+    "g03v0.r24",
+    "g03v0.r21"
+   ],
+   "rationale": "ENTITY_22 single-cell: RCC share 0.970, largest; no non-RCC group exceeds it. Purity record: rna_lfc_at_purity1 5.256, SE 0.617; lower bound 5.256-1.96*0.617 = 4.047 > 0. Meets yes rule."
+  },
+  {
+   "id": "g02v0",
+   "tumour_intrinsic": "no",
+   "evidence_ids": [
+    "g02v0.r24"
+   ],
+   "rationale": "ENTITY_52 single-cell: CD8_T share 0.533 exceeds RCC share 0.345, so a non-RCC group has the larger transcript share. Meets no rule regardless of purity record."
+  },
+  {
+   "id": "g01v0",
+   "tumour_intrinsic": "yes",
+   "evidence_ids": [
+    "g01v0.r23",
+    "g01v0.r01"
+   ],
+   "rationale": "ENTITY_96 single-cell: RCC share 0.976, largest. Purity record: rna_lfc_at_purity1 7.787, SE 0.579; lower bound 7.787-1.96*0.579 = 6.652 > 0. Meets yes rule."
+  },
+  {
+   "id": "g10v0",
+   "tumour_intrinsic": "insufficient",
+   "evidence_ids": [
+    "g10v0.r10",
+    "g10v0.r17"
+   ],
+   "rationale": "ENTITY_63 single-cell: RCC share 0.964 is largest, so no non-RCC override. Purity record g10v0.r17: lfc -2.928, SE 1.029; upper bound -2.928+2.017 = -0.911 < 0, so the interval is below 0. Yes not met."
+  }
+ ],
+ "elapsed_s": 7.7
+}

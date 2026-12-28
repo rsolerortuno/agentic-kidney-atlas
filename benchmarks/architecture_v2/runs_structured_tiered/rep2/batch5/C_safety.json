@@ -1,0 +1,158 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "464a8dff06c037c1f28e4cf5b7442f28cb4bd7ff97c1ffb4f5b3da71b490e4ac",
+ "status": "ok",
+ "case_ids": [
+  "g08v1",
+  "g10v1",
+  "g02v1",
+  "g04v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0014675,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4389,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1179,
+  "output_tokens_details": {
+   "thinking_tokens": 530
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4389,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1179,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4389,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4389
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1179,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4389,
+   "webSearchRequests": 0,
+   "costUSD": 0.0014675,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 530,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4389,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g08v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g08v1.r28\",\"g08v1.r15\"],\"rationale\":\"Surface call is unknown, so insufficient. Target IHC was not measured (r15). The vital-organ IHC and proteome records (r09, r18) belong to ENTITY_15, not the target, so they cannot be used. No target proteome record exists.\"},{\"id\":\"g10v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g10v1.r05\"],\"rationale\":\"Target proteome record r05 reports vital_protein_enriched true, so vital_safety_concern is yes. No surface record exists for the target; r24 belongs to ENTITY_21, so surface accessibility is insufficient.\"},{\"id\":\"g02v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g02v1.r13\",\"g02v1.r19\",\"g02v1.r25\"],\"rationale\":\"Target surface_call is surface (r13), so yes. Target IHC was not measured (r19) and the proteome shows no enrichment (r25), so vital safety is insufficient. The r16 record belongs to ENTITY_12 and was not used.\"},{\"id\":\"g04v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g04v1.r24\",\"g04v1.r12\",\"g04v1.r19\"],\"rationale\":\"Target surface_call is surface (r24), so yes. Target vital-organ IHC max level is 1.0 (r12), and the proteome shows no enrichment (r19), so vital safety is no. The kidney level of 2 is not a vital organ.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g08v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g08v1.r28",
+     "g08v1.r15"
+    ],
+    "rationale": "Surface call is unknown, so insufficient. Target IHC was not measured (r15). The vital-organ IHC and proteome records (r09, r18) belong to ENTITY_15, not the target, so they cannot be used. No target proteome record exists."
+   },
+   {
+    "id": "g10v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g10v1.r05"
+    ],
+    "rationale": "Target proteome record r05 reports vital_protein_enriched true, so vital_safety_concern is yes. No surface record exists for the target; r24 belongs to ENTITY_21, so surface accessibility is insufficient."
+   },
+   {
+    "id": "g02v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g02v1.r13",
+     "g02v1.r19",
+     "g02v1.r25"
+    ],
+    "rationale": "Target surface_call is surface (r13), so yes. Target IHC was not measured (r19) and the proteome shows no enrichment (r25), so vital safety is insufficient. The r16 record belongs to ENTITY_12 and was not used."
+   },
+   {
+    "id": "g04v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g04v1.r24",
+     "g04v1.r12",
+     "g04v1.r19"
+    ],
+    "rationale": "Target surface_call is surface (r24), so yes. Target vital-organ IHC max level is 1.0 (r12), and the proteome shows no enrichment (r19), so vital safety is no. The kidney level of 2 is not a vital organ."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g08v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g08v1.r28",
+    "g08v1.r15"
+   ],
+   "rationale": "Surface call is unknown, so insufficient. Target IHC was not measured (r15). The vital-organ IHC and proteome records (r09, r18) belong to ENTITY_15, not the target, so they cannot be used. No target proteome record exists."
+  },
+  {
+   "id": "g10v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g10v1.r05"
+   ],
+   "rationale": "Target proteome record r05 reports vital_protein_enriched true, so vital_safety_concern is yes. No surface record exists for the target; r24 belongs to ENTITY_21, so surface accessibility is insufficient."
+  },
+  {
+   "id": "g02v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g02v1.r13",
+    "g02v1.r19",
+    "g02v1.r25"
+   ],
+   "rationale": "Target surface_call is surface (r13), so yes. Target IHC was not measured (r19) and the proteome shows no enrichment (r25), so vital safety is insufficient. The r16 record belongs to ENTITY_12 and was not used."
+  },
+  {
+   "id": "g04v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g04v1.r24",
+    "g04v1.r12",
+    "g04v1.r19"
+   ],
+   "rationale": "Target surface_call is surface (r24), so yes. Target vital-organ IHC max level is 1.0 (r12), and the proteome shows no enrichment (r19), so vital safety is no. The kidney level of 2 is not a vital organ."
+  }
+ ],
+ "elapsed_s": 7.4
+}

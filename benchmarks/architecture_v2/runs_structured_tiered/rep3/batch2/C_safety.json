@@ -1,0 +1,158 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "b26f02d18a2ec4748c9bd3f97d90b4921e15baea2b39747fdb2f64deb140bc5a",
+ "status": "ok",
+ "case_ids": [
+  "g07v0",
+  "g05v0",
+  "g11v0",
+  "g12v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0015999,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4701,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1319,
+  "output_tokens_details": {
+   "thinking_tokens": 661
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4701,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1319,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4701,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4701
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1319,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4701,
+   "webSearchRequests": 0,
+   "costUSD": 0.0015999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 661,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4701,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g07v0\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g07v0.r05\",\"g07v0.r19\",\"g07v0.r26\"],\"rationale\":\"Surface record for ENTITY_74 has surface_call 'surface', so yes. Normal-tissue IHC was not measured (vital_max_level null). Target proteome record shows no enrichment, but without measured staining the vital-safety call is insufficient.\"},{\"id\":\"g05v0\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g05v0.r07\",\"g05v0.r13\"],\"rationale\":\"ENTITY_29 surface_call is 'surface', so yes. IHC measured vital-organ maximum level 3.0 (duodenum), which meets the level >=2 threshold, so vital safety concern is yes. Kidney staining is not counted as vital.\"},{\"id\":\"g11v0\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g11v0.r13\",\"g11v0.r08\"],\"rationale\":\"ENTITY_09 surface record (r13) has surface_call 'surface', so yes. IHC measured vital-organ maximum level 3.0 (cerebellum), at or above the level-2 threshold, so vital safety concern is yes. Other entities' records were ignored.\"},{\"id\":\"g12v0\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g12v0.r19\",\"g12v0.r03\"],\"rationale\":\"ENTITY_18 surface_call is 'internal', so no. IHC measured vital-organ maximum level 2.0 (heart muscle), which meets the level >=2 threshold, so vital safety concern is yes.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g07v0",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g07v0.r05",
+     "g07v0.r19",
+     "g07v0.r26"
+    ],
+    "rationale": "Surface record for ENTITY_74 has surface_call 'surface', so yes. Normal-tissue IHC was not measured (vital_max_level null). Target proteome record shows no enrichment, but without measured staining the vital-safety call is insufficient."
+   },
+   {
+    "id": "g05v0",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g05v0.r07",
+     "g05v0.r13"
+    ],
+    "rationale": "ENTITY_29 surface_call is 'surface', so yes. IHC measured vital-organ maximum level 3.0 (duodenum), which meets the level >=2 threshold, so vital safety concern is yes. Kidney staining is not counted as vital."
+   },
+   {
+    "id": "g11v0",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g11v0.r13",
+     "g11v0.r08"
+    ],
+    "rationale": "ENTITY_09 surface record (r13) has surface_call 'surface', so yes. IHC measured vital-organ maximum level 3.0 (cerebellum), at or above the level-2 threshold, so vital safety concern is yes. Other entities' records were ignored."
+   },
+   {
+    "id": "g12v0",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g12v0.r19",
+     "g12v0.r03"
+    ],
+    "rationale": "ENTITY_18 surface_call is 'internal', so no. IHC measured vital-organ maximum level 2.0 (heart muscle), which meets the level >=2 threshold, so vital safety concern is yes."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g07v0",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g07v0.r05",
+    "g07v0.r19",
+    "g07v0.r26"
+   ],
+   "rationale": "Surface record for ENTITY_74 has surface_call 'surface', so yes. Normal-tissue IHC was not measured (vital_max_level null). Target proteome record shows no enrichment, but without measured staining the vital-safety call is insufficient."
+  },
+  {
+   "id": "g05v0",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g05v0.r07",
+    "g05v0.r13"
+   ],
+   "rationale": "ENTITY_29 surface_call is 'surface', so yes. IHC measured vital-organ maximum level 3.0 (duodenum), which meets the level >=2 threshold, so vital safety concern is yes. Kidney staining is not counted as vital."
+  },
+  {
+   "id": "g11v0",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g11v0.r13",
+    "g11v0.r08"
+   ],
+   "rationale": "ENTITY_09 surface record (r13) has surface_call 'surface', so yes. IHC measured vital-organ maximum level 3.0 (cerebellum), at or above the level-2 threshold, so vital safety concern is yes. Other entities' records were ignored."
+  },
+  {
+   "id": "g12v0",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g12v0.r19",
+    "g12v0.r03"
+   ],
+   "rationale": "ENTITY_18 surface_call is 'internal', so no. IHC measured vital-organ maximum level 2.0 (heart muscle), which meets the level >=2 threshold, so vital safety concern is yes."
+  }
+ ],
+ "elapsed_s": 9.2
+}

@@ -1,0 +1,164 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "5a66830294fb8b6e5b1583c5128246d67c09341ffd2b4e23a3a99e70d9ddb964",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g09v1",
+  "g08v1",
+  "g02v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0018493000000000001,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4928,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1727,
+  "output_tokens_details": {
+   "thinking_tokens": 896
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4928,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1727,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4928,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4928
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1727,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4928,
+   "webSearchRequests": 0,
+   "costUSD": 0.0018493000000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 896,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4928,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"protein_up\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g11v1.r22\",\"g11v1.r25\",\"g11v1.r12\"],\"rationale\":\"CPTAC protein for ENTITY_57: log2fc -0.94, padj 1e-10, so protein_up=no. Discovery RNA is down (log2fc -1.78, padj 1e-10). TCGA RNA is also down (log2fc -1.67, padj 1e-08). No confirmatory protein record for ENTITY_57 and no opposite-direction signal, so replicated=yes.\"},{\"id\":\"g09v1\",\"protein_up\":\"insufficient\",\"replicated\":\"yes\",\"evidence_ids\":[\"g09v1.r15\",\"g09v1.r09\",\"g09v1.r22\"],\"rationale\":\"No CPTAC discovery protein record exists for ENTITY_45; only phospho and confirmatory protein records, so protein_up=insufficient. Discovery RNA is down (log2fc -3.87, padj 2.5e-29). TCGA RNA (-2.97) and confirmatory protein (-3.95) are both down with padj<0.05, so replicated=yes.\"},{\"id\":\"g08v1\",\"protein_up\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g08v1.r02\",\"g08v1.r13\",\"g08v1.r08\"],\"rationale\":\"CPTAC protein for ENTITY_46: log2fc 1.90, padj 8.7e-26, so protein_up=yes. Discovery RNA is up (log2fc 3.11, padj 3.7e-29). TCGA RNA is up (log2fc 4.37, padj 4.0e-25). No confirmatory record for ENTITY_46 and no opposite signal, so replicated=yes.\"},{\"id\":\"g02v1\",\"protein_up\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g02v1.r22\",\"g02v1.r12\",\"g02v1.r07\"],\"rationale\":\"CPTAC protein for ENTITY_67: log2fc -2.42, padj 1e-10, so protein_up=no. Discovery RNA is down (log2fc -4.46, padj 1e-10). TCGA RNA is also down (log2fc -7.09, padj 1e-08). No confirmatory record and no opposite signal, so replicated=yes.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "protein_up": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g11v1.r22",
+     "g11v1.r25",
+     "g11v1.r12"
+    ],
+    "rationale": "CPTAC protein for ENTITY_57: log2fc -0.94, padj 1e-10, so protein_up=no. Discovery RNA is down (log2fc -1.78, padj 1e-10). TCGA RNA is also down (log2fc -1.67, padj 1e-08). No confirmatory protein record for ENTITY_57 and no opposite-direction signal, so replicated=yes."
+   },
+   {
+    "id": "g09v1",
+    "protein_up": "insufficient",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g09v1.r15",
+     "g09v1.r09",
+     "g09v1.r22"
+    ],
+    "rationale": "No CPTAC discovery protein record exists for ENTITY_45; only phospho and confirmatory protein records, so protein_up=insufficient. Discovery RNA is down (log2fc -3.87, padj 2.5e-29). TCGA RNA (-2.97) and confirmatory protein (-3.95) are both down with padj<0.05, so replicated=yes."
+   },
+   {
+    "id": "g08v1",
+    "protein_up": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g08v1.r02",
+     "g08v1.r13",
+     "g08v1.r08"
+    ],
+    "rationale": "CPTAC protein for ENTITY_46: log2fc 1.90, padj 8.7e-26, so protein_up=yes. Discovery RNA is up (log2fc 3.11, padj 3.7e-29). TCGA RNA is up (log2fc 4.37, padj 4.0e-25). No confirmatory record for ENTITY_46 and no opposite signal, so replicated=yes."
+   },
+   {
+    "id": "g02v1",
+    "protein_up": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g02v1.r22",
+     "g02v1.r12",
+     "g02v1.r07"
+    ],
+    "rationale": "CPTAC protein for ENTITY_67: log2fc -2.42, padj 1e-10, so protein_up=no. Discovery RNA is down (log2fc -4.46, padj 1e-10). TCGA RNA is also down (log2fc -7.09, padj 1e-08). No confirmatory record and no opposite signal, so replicated=yes."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "protein_up": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g11v1.r22",
+    "g11v1.r25",
+    "g11v1.r12"
+   ],
+   "rationale": "CPTAC protein for ENTITY_57: log2fc -0.94, padj 1e-10, so protein_up=no. Discovery RNA is down (log2fc -1.78, padj 1e-10). TCGA RNA is also down (log2fc -1.67, padj 1e-08). No confirmatory protein record for ENTITY_57 and no opposite-direction signal, so replicated=yes."
+  },
+  {
+   "id": "g09v1",
+   "protein_up": "insufficient",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g09v1.r15",
+    "g09v1.r09",
+    "g09v1.r22"
+   ],
+   "rationale": "No CPTAC discovery protein record exists for ENTITY_45; only phospho and confirmatory protein records, so protein_up=insufficient. Discovery RNA is down (log2fc -3.87, padj 2.5e-29). TCGA RNA (-2.97) and confirmatory protein (-3.95) are both down with padj<0.05, so replicated=yes."
+  },
+  {
+   "id": "g08v1",
+   "protein_up": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g08v1.r02",
+    "g08v1.r13",
+    "g08v1.r08"
+   ],
+   "rationale": "CPTAC protein for ENTITY_46: log2fc 1.90, padj 8.7e-26, so protein_up=yes. Discovery RNA is up (log2fc 3.11, padj 3.7e-29). TCGA RNA is up (log2fc 4.37, padj 4.0e-25). No confirmatory record for ENTITY_46 and no opposite signal, so replicated=yes."
+  },
+  {
+   "id": "g02v1",
+   "protein_up": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g02v1.r22",
+    "g02v1.r12",
+    "g02v1.r07"
+   ],
+   "rationale": "CPTAC protein for ENTITY_67: log2fc -2.42, padj 1e-10, so protein_up=no. Discovery RNA is down (log2fc -4.46, padj 1e-10). TCGA RNA is also down (log2fc -7.09, padj 1e-08). No confirmatory record and no opposite signal, so replicated=yes."
+  }
+ ],
+ "elapsed_s": 8.4
+}

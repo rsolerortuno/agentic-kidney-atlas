@@ -1,0 +1,148 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "633fa7ead587ecb3e52cc983579d53a238a8f8bc6d9748b94edca85ac42ab03c",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g05v1",
+  "g03v1",
+  "g06v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0018292,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5040,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1642,
+  "output_tokens_details": {
+   "thinking_tokens": 1012
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5040,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1642,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5040,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5040
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1642,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5040,
+   "webSearchRequests": 0,
+   "costUSD": 0.0018292,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1012,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5040,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"tumour_intrinsic\":\"no\",\"evidence_ids\":[\"g11v1.r17\",\"g11v1.r14\"],\"rationale\":\"Target ENTITY_57 single-cell record: Macrophage share 0.436 and CD8_T 0.345 both exceed RCC 0.023, so a non-RCC group has the larger share, giving no. Purity lower bound is negative (0.561-1.96*0.351 = -0.127), but this does not change the no call.\"},{\"id\":\"g05v1\",\"tumour_intrinsic\":\"yes\",\"evidence_ids\":[\"g05v1.r25\",\"g05v1.r20\"],\"rationale\":\"Target ENTITY_07: RCC share 0.949 is the largest (next highest 0.019). Purity rna_lfc_at_purity1 5.278 with SE 0.665 gives lower bound 3.975 > 0, so yes.\"},{\"id\":\"g03v1\",\"tumour_intrinsic\":\"yes\",\"evidence_ids\":[\"g03v1.r18\",\"g03v1.r16\"],\"rationale\":\"Target ENTITY_69: RCC share 0.97 is the largest (next highest 0.009). Purity rna_lfc_at_purity1 5.256 with SE 0.617 gives lower bound 4.047 > 0, so yes.\"},{\"id\":\"g06v1\",\"tumour_intrinsic\":\"no\",\"evidence_ids\":[\"g06v1.r16\",\"g06v1.r03\"],\"rationale\":\"Target ENTITY_26: CD8_T transcript share 0.6 exceeds RCC share 0.2, so a non-RCC group has the larger share, giving no. The purity lower bound (2.057-1.96*0.853 = 0.385) is positive but does not change this.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "tumour_intrinsic": "no",
+    "evidence_ids": [
+     "g11v1.r17",
+     "g11v1.r14"
+    ],
+    "rationale": "Target ENTITY_57 single-cell record: Macrophage share 0.436 and CD8_T 0.345 both exceed RCC 0.023, so a non-RCC group has the larger share, giving no. Purity lower bound is negative (0.561-1.96*0.351 = -0.127), but this does not change the no call."
+   },
+   {
+    "id": "g05v1",
+    "tumour_intrinsic": "yes",
+    "evidence_ids": [
+     "g05v1.r25",
+     "g05v1.r20"
+    ],
+    "rationale": "Target ENTITY_07: RCC share 0.949 is the largest (next highest 0.019). Purity rna_lfc_at_purity1 5.278 with SE 0.665 gives lower bound 3.975 > 0, so yes."
+   },
+   {
+    "id": "g03v1",
+    "tumour_intrinsic": "yes",
+    "evidence_ids": [
+     "g03v1.r18",
+     "g03v1.r16"
+    ],
+    "rationale": "Target ENTITY_69: RCC share 0.97 is the largest (next highest 0.009). Purity rna_lfc_at_purity1 5.256 with SE 0.617 gives lower bound 4.047 > 0, so yes."
+   },
+   {
+    "id": "g06v1",
+    "tumour_intrinsic": "no",
+    "evidence_ids": [
+     "g06v1.r16",
+     "g06v1.r03"
+    ],
+    "rationale": "Target ENTITY_26: CD8_T transcript share 0.6 exceeds RCC share 0.2, so a non-RCC group has the larger share, giving no. The purity lower bound (2.057-1.96*0.853 = 0.385) is positive but does not change this."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "tumour_intrinsic": "no",
+   "evidence_ids": [
+    "g11v1.r17",
+    "g11v1.r14"
+   ],
+   "rationale": "Target ENTITY_57 single-cell record: Macrophage share 0.436 and CD8_T 0.345 both exceed RCC 0.023, so a non-RCC group has the larger share, giving no. Purity lower bound is negative (0.561-1.96*0.351 = -0.127), but this does not change the no call."
+  },
+  {
+   "id": "g05v1",
+   "tumour_intrinsic": "yes",
+   "evidence_ids": [
+    "g05v1.r25",
+    "g05v1.r20"
+   ],
+   "rationale": "Target ENTITY_07: RCC share 0.949 is the largest (next highest 0.019). Purity rna_lfc_at_purity1 5.278 with SE 0.665 gives lower bound 3.975 > 0, so yes."
+  },
+  {
+   "id": "g03v1",
+   "tumour_intrinsic": "yes",
+   "evidence_ids": [
+    "g03v1.r18",
+    "g03v1.r16"
+   ],
+   "rationale": "Target ENTITY_69: RCC share 0.97 is the largest (next highest 0.009). Purity rna_lfc_at_purity1 5.256 with SE 0.617 gives lower bound 4.047 > 0, so yes."
+  },
+  {
+   "id": "g06v1",
+   "tumour_intrinsic": "no",
+   "evidence_ids": [
+    "g06v1.r16",
+    "g06v1.r03"
+   ],
+   "rationale": "Target ENTITY_26: CD8_T transcript share 0.6 exceeds RCC share 0.2, so a non-RCC group has the larger share, giving no. The purity lower bound (2.057-1.96*0.853 = 0.385) is positive but does not change this."
+  }
+ ],
+ "elapsed_s": 8.5
+}

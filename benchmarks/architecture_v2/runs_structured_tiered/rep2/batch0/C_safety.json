@@ -1,0 +1,158 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "97a36d0eea942cb4cd8e79ce73095c4c91d46e6d1bb185565acdf96271ae5169",
+ "status": "ok",
+ "case_ids": [
+  "g05v0",
+  "g01v0",
+  "g06v0",
+  "g11v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0017266999999999998,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4840,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1517,
+  "output_tokens_details": {
+   "thinking_tokens": 800
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4840,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1517,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4840,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4840
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1517,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4840,
+   "webSearchRequests": 0,
+   "costUSD": 0.0017266999999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 800,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4840,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v0\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g05v0.r07\",\"g05v0.r13\"],\"rationale\":\"Target surface_call is 'surface' (r07). Target normal-tissue IHC has measured vital_max_level 3.0 in Duodenum (r13), which is at least 2, so vital_safety_concern is yes. The target proteome record (r14) reports no enrichment but does not override the IHC.\"},{\"id\":\"g01v0\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g01v0.r19\",\"g01v0.r21\",\"g01v0.r28\"],\"rationale\":\"Target surface_call is 'surface' (r19). Target proteome reports vital_protein_enriched true in Stomach (r21), and target IHC has vital_max_level 3.0 (r28). Either condition alone makes vital_safety_concern yes. Records for ENTITY_97 were excluded.\"},{\"id\":\"g06v0\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g06v0.r24\",\"g06v0.r13\"],\"rationale\":\"Target surface_call is 'surface' (r24). Target IHC was measured with vital_max_level 1.0 (r13), but no target normal_proteome record exists, so enrichment is unknown. Missing data cannot be treated as no, so vital_safety_concern is insufficient. Records for other entities were excluded.\"},{\"id\":\"g11v0\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g11v0.r13\",\"g11v0.r08\"],\"rationale\":\"Target surface_call is 'surface' (r13). Target IHC has measured vital_max_level 3.0 in Cerebellum (r08), which is at least 2, so vital_safety_concern is yes. The target proteome (r02) shows no enrichment but does not change this result.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v0",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g05v0.r07",
+     "g05v0.r13"
+    ],
+    "rationale": "Target surface_call is 'surface' (r07). Target normal-tissue IHC has measured vital_max_level 3.0 in Duodenum (r13), which is at least 2, so vital_safety_concern is yes. The target proteome record (r14) reports no enrichment but does not override the IHC."
+   },
+   {
+    "id": "g01v0",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g01v0.r19",
+     "g01v0.r21",
+     "g01v0.r28"
+    ],
+    "rationale": "Target surface_call is 'surface' (r19). Target proteome reports vital_protein_enriched true in Stomach (r21), and target IHC has vital_max_level 3.0 (r28). Either condition alone makes vital_safety_concern yes. Records for ENTITY_97 were excluded."
+   },
+   {
+    "id": "g06v0",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g06v0.r24",
+     "g06v0.r13"
+    ],
+    "rationale": "Target surface_call is 'surface' (r24). Target IHC was measured with vital_max_level 1.0 (r13), but no target normal_proteome record exists, so enrichment is unknown. Missing data cannot be treated as no, so vital_safety_concern is insufficient. Records for other entities were excluded."
+   },
+   {
+    "id": "g11v0",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g11v0.r13",
+     "g11v0.r08"
+    ],
+    "rationale": "Target surface_call is 'surface' (r13). Target IHC has measured vital_max_level 3.0 in Cerebellum (r08), which is at least 2, so vital_safety_concern is yes. The target proteome (r02) shows no enrichment but does not change this result."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v0",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g05v0.r07",
+    "g05v0.r13"
+   ],
+   "rationale": "Target surface_call is 'surface' (r07). Target normal-tissue IHC has measured vital_max_level 3.0 in Duodenum (r13), which is at least 2, so vital_safety_concern is yes. The target proteome record (r14) reports no enrichment but does not override the IHC."
+  },
+  {
+   "id": "g01v0",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g01v0.r19",
+    "g01v0.r21",
+    "g01v0.r28"
+   ],
+   "rationale": "Target surface_call is 'surface' (r19). Target proteome reports vital_protein_enriched true in Stomach (r21), and target IHC has vital_max_level 3.0 (r28). Either condition alone makes vital_safety_concern yes. Records for ENTITY_97 were excluded."
+  },
+  {
+   "id": "g06v0",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g06v0.r24",
+    "g06v0.r13"
+   ],
+   "rationale": "Target surface_call is 'surface' (r24). Target IHC was measured with vital_max_level 1.0 (r13), but no target normal_proteome record exists, so enrichment is unknown. Missing data cannot be treated as no, so vital_safety_concern is insufficient. Records for other entities were excluded."
+  },
+  {
+   "id": "g11v0",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g11v0.r13",
+    "g11v0.r08"
+   ],
+   "rationale": "Target surface_call is 'surface' (r13). Target IHC has measured vital_max_level 3.0 in Cerebellum (r08), which is at least 2, so vital_safety_concern is yes. The target proteome (r02) shows no enrichment but does not change this result."
+  }
+ ],
+ "elapsed_s": 9.2
+}
