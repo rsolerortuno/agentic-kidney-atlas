@@ -15,7 +15,7 @@ The page is generated from `docs/agentic-layer-contract.json` by `scripts/agenti
 | Specialist MCP servers | 5 | 5 |
 | MCP tools | 43 | 48 |
 | Commands | 4 | 4 |
-| Pipeline steps built | 14 of 14 | 13 of 14 |
+| Pipeline steps built | 15 of 15 | 14 of 15 |
 | Audit modules built | 10 of 10 | 9 of 10 |
 
 ## Specialist agents and support roles
@@ -103,6 +103,7 @@ Read from `.claude/commands/report.md`; a step is present when the command runs 
 | First-pass capture of every output before any repair | `docs/first-pass.md` | `not_implemented` | ccRCC: The first-pass capture (scripts/capture_draft.py and its guards in verify and coverage) is built for colitis only; the ccRCC k = 20 runs make no repair, so their first pass is the run itself. |
 | Verification of the specialists' findings | `scripts/verify.py agents` | `scripts/verify.py agents` | same |
 | Reading check of the specialists' findings | `claim_check prepare-agents` | `claim_check prepare-agents` | same |
+| Repair of the findings the verifier dropped | `3c. Repair of the dropped findings` | `3c. Repair of the dropped findings` | same |
 | Coverage of the specialists' key findings | `scripts/coverage.py` | `scripts/coverage.py` | same |
 | Expert review of the summary and the decision | `expert_review prepare` | `expert_review prepare` | same |
 | Registration of verbatim PubMed quotes | `pubmed_quotes` | `pubmed_quotes` | same |

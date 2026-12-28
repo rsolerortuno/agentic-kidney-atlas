@@ -82,6 +82,11 @@ class Verifier:
                 return None, log
         if valid and self.semantic_check:
             ev = self.store.get_evidence(valid)
+            text, removed = semantic.strip_adjacent_duplicates(text, resolve_gene(gene) or gene if gene else None, ev, stmt.get("numeric_claims"))
+            if removed:      # the plain copy of an annotated number was a format slip: removed, recorded, and the annotation is still checked below
+                tkey = next(k for k in ("statement", "text", "rationale") if stmt.get(k))
+                stmt = {**stmt, tkey: text}
+                log["duplicates_removed"] = removed
             sem = semantic.check(text, resolve_gene(gene) or gene if gene else None, ev,
                                  numeric_claims=stmt.get("numeric_claims"))
             log.update(sem)

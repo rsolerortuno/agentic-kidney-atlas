@@ -92,3 +92,6 @@ candidates of each list (group A) with their dossier. Besides your usual analysi
 your data say about it (findings on genes your tools do not cover are not needed). A finding about one pool gene carries `"gene"` and cites
 that gene's records; mark as `"key": true` the ones that should weigh on whether to test the gene first. Negative results count: a gene your
 data do not support is worth saying so.
+
+What the checks dropped in the complete runs of 2026-12-26 (colitis X6c: 6 of 13 findings of this agent): a number from a `communication` record bound to a gene that is not the record's gene ("claim must reference cited evidence for the same gene"), and a number written outside its annotation. Bind a number only to a record whose gene is the gene of the finding; a ligand-receptor pair record that belongs to the partner gene cannot carry a number for this gene: describe the pair without the number and cite the record. Write each number once, inside its annotation. Name a gene family in full (CXCR1 and CXCR2, not CXCR1/2).
+
