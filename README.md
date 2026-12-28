@@ -58,7 +58,25 @@ Every layer has one of three roles, defined under the table, so none is left out
 
 For a second route through the data, compare **CD70** and **ENPP3** with the biomarker candidates **PSAT1** and **PCK1**, then inspect the treatment-response evidence from IMmotion150 and CheckMate 025.
 
-To query the atlas from Claude Desktop, Claude Code or Codex, install the read-only package and print the configuration of your client: `uv run ccrcc-atlas install ccrcc`, then `uv run ccrcc-atlas mcp config --client claude-desktop` (also `claude-code`, `codex`, `antigravity`). The server `kidney-atlas` is independent of the colitis repository, needs no Docker or web service and makes no network call; its claim check is this repository's verifier ([setup](docs/mcp-setup.md)).
+
+## Ask it from your own AI app
+
+You can put this atlas inside Claude Desktop, Claude Code, Codex or Antigravity and ask it questions in plain words. The server (`kidney-atlas`) is read-only and offline: it opens a local copy of the evidence graph, never writes to it and makes no network call. Four steps, about five minutes:
+
+1. **Get the code and its environment** (you need [uv](https://docs.astral.sh/uv/)): `git clone https://github.com/rsolerortuno/agentic-kidney-atlas` then, inside the folder, `uv sync --frozen`.
+2. **Download the evidence package** (35 MB): [ccrcc-atlas-package-2026.11.03.zip](https://github.com/rsolerortuno/agentic-kidney-atlas/releases/download/atlas-package-2026.11.03/ccrcc-atlas-package-2026.11.03.zip). Check it before you use it: `Get-FileHash .\ccrcc-atlas-package-2026.11.03.zip -Algorithm SHA256` must print `07d053842a4740f877474da3d7d243c5063fc3ed284c96e55ab75ad7f3e5cb63`. The package holds the evidence graph of this atlas, the same records the report cites, without the verbatim PubMed sentences (publisher licences) and without the raw matrices or images.
+3. **Install it.** Nothing leaves your machine: `uv run ccrcc-atlas install ccrcc --source .\ccrcc-atlas-package-2026.11.03.zip`, then `uv run ccrcc-atlas doctor` (it re-checks the SHA-256 of every file).
+4. **Connect your app.** `uv run ccrcc-atlas mcp config --client claude-desktop` prints the block to paste into its configuration file (Claude Desktop: Settings, Developer, Edit config; then restart it). For Claude Code use `--client claude-code-command`; for Codex `--client codex`; for Antigravity `--client antigravity`. The Microsoft Store version of Claude Desktop keeps its file in another folder: see [docs/mcp-setup.md](docs/mcp-setup.md).
+
+Then ask. Three questions to start with; the tools return records with their evidence ids and the app writes the answer:
+
+| You ask | The atlas returns (real records of the installed package) |
+| --- | --- |
+| "With kidney-atlas, what does the atlas hold for CA9 in clear cell renal carcinoma? Cite the evidence ids." | RNA up in the CPTAC discovery tumours (log2FC 6.31, adjusted p 1.7e-49) and in TCGA-KIRC (log2FC 9.71); no survival association in TCGA-KIRC (hazard ratio per SD 0.99, adjusted p 0.93); not a DepMap dependency (mean effect 0.05) |
+| "Is ENPP3 up in more than one cohort?" | CPTAC RNA log2FC 3.90 (adjusted p 5.7e-33), TCGA-KIRC RNA log2FC 5.56, and the confirmatory CPTAC proteome +1.90 |
+| "Check this sentence against the atlas: CA9 RNA is lower in tumour than in normal kidney (log2FC 6.31)." | Rejected: the text says down next to a log2FC of the opposite sign. With "higher" the same sentence passes; with log2FC 9.99 it fails as an unmatched number |
+
+Every figure the app writes can be checked with the tool `verify_claims`, which is the same verifier the atlas uses on its own agents. The answers stand on the frozen evidence (each record names its cohort and date); this is a research tool, not clinical advice. Other commands, the eight tools and the two guided prompts are in [docs/mcp-setup.md](docs/mcp-setup.md).
 
 ## How far to trust it
 
