@@ -20,7 +20,7 @@ def test_the_roles_follow_the_rule_and_the_two_tiers_differ():
 
 def test_the_claude_launcher_uses_the_tiers_by_default():
     claude = TIERS["families"]["claude"]
-    text = (ROOT / "scripts" / "run_informe_k20.ps1").read_text(encoding="utf-8")
+    text = (ROOT / "scripts" / "run_report_k20.ps1").read_text(encoding="utf-8")
     assert f"[string]$Model = '{claude['strong']}'" in text, "the orchestrator and the single agent run on the strong tier by default"
     assert f"[string]$SubagentModel = '{claude['weak']}'" in text, "the subagents run on the weak tier by default"
     assert "CLAUDE_CODE_SUBAGENT_MODEL_FORCE" in text and '$Mode -eq "team"' in text

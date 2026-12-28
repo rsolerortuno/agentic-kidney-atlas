@@ -1,4 +1,4 @@
-"""The front-page rule of the k = 20 benchmark runs (informe_k20.md): ATLAS_TARGET_RULE=front_page makes the final
+"""The front-page rule of the k = 20 benchmark runs (report_k20.md): ATLAS_TARGET_RULE=front_page makes the final
 verification require exactly 20 distinct, named target genes. The published run never sets it."""
 import pytest
 

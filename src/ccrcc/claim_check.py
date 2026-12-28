@@ -9,7 +9,7 @@ a dependency score, a comparison of two cohorts). This module adds a reading che
    evidence with a PubMed id, the title and abstract (PubTator3, data/literature/pubtator). The same is written for the direction-flipped
    copies of the verifier sabotage test (sabotage.corrupt_direction), in separate batches with opaque ids (key.json says which is which).
    JSONL batches in data/claim_check/<run>/batches (not in the repository: they contain abstracts).
-2. The reader subagent (.claude/agents/lector-afirmaciones.md, Claude Code subscription) splits each statement into claims about data or
+2. The reader subagent (.claude/agents/claim-reader.md, Claude Code subscription) splits each statement into claims about data or
    papers and gives each one a verdict: supported, contradicted (the evidence says otherwise) or not_in_evidence (nothing cited says it),
    with a quote copied verbatim from the evidence for the first two. Interpretation, recommendations and placement in the ranking are not
    claims about the evidence and are skipped.
@@ -23,7 +23,7 @@ The reader is a language model, so its verdicts are measured (the sabotage copie
 checks; it does not remove evidence or fail the run. No run of this atlas has been read yet: the measurement belongs to the Block 18
 repetition on this structure, and evals/claim_check.json does not exist until a run is summarized.
 
-Revision loop (steps 3b and 4d of .claude/commands/informe.md): the same reader runs on the specialists' verified findings
+Revision loop (steps 3b and 4d of .claude/commands/report.md): the same reader runs on the specialists' verified findings
 (prepare_agents -> data/claim_check/<run>/agents/) and on the narrative before assembly (prepare_narrative -> .../narrative/);
 revisions() and revisions_narrative() write RUN/revisions_*.json with the claims to fix, which go back to the specialist or the
 orchestrator once, before verification and the final check above.
@@ -116,7 +116,7 @@ def _write_batches(groups: list[list[dict]], base: Path) -> int:
     return n
 
 
-# ------------------------------------------------------------------ revision loop inside /informe (2026-11-23)
+# ------------------------------------------------------------------ revision loop inside /report (2026-11-23)
 def _rows_for(statements: list[tuple[str, dict]], store) -> list[dict]:
     out = []
     for loc, s in statements:
@@ -293,7 +293,7 @@ def summarize(run: str, write: bool = True) -> dict:
     caught_locs = sorted(loc for loc in flip if loc in real and caught(loc))
     out = {
         "run": run,
-        "reader": ".claude/agents/lector-afirmaciones.md (Claude Code subscription)",
+        "reader": ".claude/agents/claim-reader.md (Claude Code subscription)",
         "statements": len(real),
         "claims": sum(len(r["claims"]) for r in real.values()),
         "claims_contradicted": sum(len(bad(r, "contradicted")) for r in real.values()),

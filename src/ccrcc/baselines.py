@@ -7,7 +7,7 @@
 2. Agents vs deterministic ranking. Which candidates the orchestrator promoted or left out relative to the numeric
    convergence rank, next to the M13 values behind those calls (purity-extrapolated log2FC, selective dependency,
    replication, target and biomarker profile scores).
-3. Run-to-run variability of the full agentic pipeline: the official run plus replicate runs of `/informe`
+3. Run-to-run variability of the full agentic pipeline: the official run plus replicate runs of `/report`
    (CCRCC_RUN_DIR=replicates/repN), compared by Jaccard and top-k agreement of the final target lists.
 4. No-agent baseline (added 2026-11-03): the same number of genes taken straight from the deterministic outputs,
    alternating target profile, biomarker profile and the tumour-cell track of the discovery screen (the three places

@@ -7,9 +7,9 @@ multi-agent version, yourself, with the same MCP tools. Do not launch subagents.
 "What are the candidate therapeutic targets and biomarkers in ccRCC with the strongest convergent evidence?"
 
 This is a k = 20 benchmark run (the design of the colitis arms of B15, applied to ccRCC): the instructions are those of
-/informe with a front page of exactly 20 targets instead of 10 to 14. The run folder is isolated by CCRCC_RUN_DIR (the MCP
+/report with a front page of exactly 20 targets instead of 10 to 14. The run folder is isolated by CCRCC_RUN_DIR (the MCP
 servers and the scripts read it), so the published run, `runs/.current` and the published report are not touched; the
-launcher `scripts/run_informe_k20.ps1` sets it, together with ATLAS_TARGET_RULE=front_page, and puts the graph file back
+launcher `scripts/run_report_k20.ps1` sets it, together with ATLAS_TARGET_RULE=front_page, and puts the graph file back
 afterwards.
 
 Follow these steps exactly. All numbers come from tools/scripts; you never compute or invent values.
@@ -18,8 +18,8 @@ Follow these steps exactly. All numbers come from tools/scripts; you never compu
    Call that directory RUN below. It also records RUN in `runs/.current`, so the later scripts use RUN by default even
    if a step is repeated on another day. Never run this script again in the same analysis: it deletes the agent files.
 
-2. Read the six specialist definitions in `.claude/agents/` (agente-omico, agente-literatura, agente-externo,
-   agente-celular, agente-vias, agente-aplicado): their goals, how they work, which tools they use, the role "discovery"
+2. Read the six specialist definitions in `.claude/agents/` (omics-agent, literature-agent, external-agent,
+   cell-agent, pathway-agent, applied-agent): their goals, how they work, which tools they use, the role "discovery"
    findings, and their output rules, including `numeric_annotation` for every number. Do all six jobs yourself
    with the MCP tools, covering every scope they cover, and write ONE file, RUN/agent_single.json, with the same
    schema (`{"agent": "single", "findings": [...], "caveats": [...]}`) holding all your findings (as many as the

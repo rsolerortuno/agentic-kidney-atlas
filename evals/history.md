@@ -738,3 +738,7 @@ Against the first pilot (the expectation written before this one was that the pa
 ### Publication of the complete run X3 as the ccRCC report (2026-12-28)
 
 Not a measurement: no model call, no number changed. `reports/ccrcc_report.html` was rendered from `runs/2026-12-28`, a byte-for-byte copy of `runs/2026-12-26_v2decision1` (the complete run of Block 18 v2, X3), instead of from `runs/2026-11-03`. What the report now shows that the earlier one did not: the orchestrator's decision (5 genes per list, 20 slots), the reading check (212 statements, 942 claims: 1 contradicted, 45 not in the cited record; 89 of 94 reversed copies caught by the reader against 15 of 54 by the deterministic checks) and the reviewer's verdicts. The lists, scores, weights, graph (SHA-256 `1c5a4e92…257030e`) and the held-out cohorts are unchanged. The sabotage experiment of the deterministic checks stays measured on the 118 statements of `runs/2026-11-03`.
+
+### Names changed to English (2026-12-28)
+
+Not a measurement. The entries above keep the names that existed when they were written. Mapping: agente-omico → omics-agent; agente-celular → cell-agent; agente-vias → pathway-agent; agente-externo → external-agent; agente-literatura → literature-agent; agente-aplicado → applied-agent; extractor-relaciones → relation-extractor; lector-afirmaciones → claim-reader; revisor-experto → expert-reviewer; clasificador-literatura → literature-classifier; /informe* → /report*; scripts/run_informe* → scripts/run_report*.

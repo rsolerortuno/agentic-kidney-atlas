@@ -286,11 +286,11 @@ def badges(f: dict) -> dict:
     return out
 
 
-def architecture_svg() -> str | None:
-    """The architecture picture of the README (assets/architecture.svg, generated from the repository) as base64, for the overview (None when the file is absent)."""
+def architecture_png() -> str | None:
+    """The architecture picture of the README (assets/architecture.png) as base64, for the overview (None when the file is absent)."""
     import base64
 
-    p = ROOT / "assets" / "architecture.svg"
+    p = ROOT / "assets" / "architecture.png"
     return base64.b64encode(p.read_bytes()).decode() if p.exists() else None
 
 
@@ -436,7 +436,7 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
         ab=build_agents_benchmark(),
         coverage_decls=list(load_coverage_declarations().values()),
         P=PW, CM=CM, G=GL, RP=RP, MO=MO, V4=V4, parity_html=parity_html(),
-        css=(ASSETS / "style.css").read_text(encoding="utf-8"), LS=LS, DEC=LS["decision"], SF=SF, architecture_svg=architecture_svg(),
+        css=(ASSETS / "style.css").read_text(encoding="utf-8"), LS=LS, DEC=LS["decision"], SF=SF, architecture_png=architecture_png(),
         nav=NAV, nav_text=NAV_TEXT,
     )
     out = out or REPORTS / "ccrcc_report.html"

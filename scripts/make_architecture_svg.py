@@ -6,7 +6,8 @@ is a sentence of the README of that atlas. One generator, the same file in both 
     uv run python scripts/make_architecture_svg.py            # writes assets/architecture.svg
     uv run python scripts/make_architecture_svg.py --check    # exit 1 when the committed file is not what the repository produces
 (tests/test_architecture_svg.py runs the check, so the picture cannot fall behind the agents, servers and tools of the code).
-The overview of each interactive report embeds the picture: after changing it, render the report of BOTH atlases again (tests/test_architecture_svg.py checks it).
+This SVG is the checked drawing of what the picture must say (agents, servers, tools, tabs, numbers). The picture shown in the READMEs, the guides and the overview of each
+interactive report is the illustrated assets/architecture.png: when this SVG changes, redraw the PNG and render the reports of BOTH atlases again (tests/test_architecture_svg.py checks that the report holds the current PNG).
 """
 from __future__ import annotations
 
@@ -20,11 +21,11 @@ W = 1600
 FONT = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 INK, MUTED = "#1c2430", "#4b5968"
 
-AGENT_NAMES = {"agente-expresion": "Expression", "agente-omico": "Omics", "agente-celular": "Cells", "agente-vias": "Pathways",
-               "agente-externo": "External genetics & drugs", "agente-literatura": "Literature", "agente-aplicado": "Translational"}
-ROLE_NAMES = {"extractor-relaciones": "Relation extractor", "lector-afirmaciones": "Claim reader", "revisor-experto": "Expert reviewer",
-              "clasificador-literatura": "Literature classifier"}
-ORDER = ["agente-expresion", "agente-omico", "agente-celular", "agente-vias", "agente-externo", "agente-literatura", "agente-aplicado"]
+AGENT_NAMES = {"omics-agent": "Omics", "cell-agent": "Cells", "pathway-agent": "Pathways",
+               "external-agent": "External genetics & drugs", "literature-agent": "Literature", "applied-agent": "Translational"}
+ROLE_NAMES = {"relation-extractor": "Relation extractor", "claim-reader": "Claim reader", "expert-reviewer": "Expert reviewer",
+              "literature-classifier": "Literature classifier"}
+ORDER = ["omics-agent", "cell-agent", "pathway-agent", "external-agent", "literature-agent", "applied-agent"]
 
 ATLASES = {
     "colitis": {
@@ -187,8 +188,8 @@ def build(root: Path, atlas: str) -> str:
     y += 30
 
     # 5 agents
-    role_text = {"extractor-relaciones": "reads abstracts into verified relations", "lector-afirmaciones": "splits every claim and checks it against its record",
-                 "revisor-experto": "reads the decision as an expert, with PubMed citations", "clasificador-literatura": "classifies what each paper says about a candidate"}
+    role_text = {"relation-extractor": "reads abstracts into verified relations", "claim-reader": "splits every claim and checks it against its record",
+                 "expert-reviewer": "reads the decision as an expert, with PubMed citations", "literature-classifier": "classifies what each paper says about a candidate"}
     a_items = [(AGENT_NAMES.get(a, a), "", None) for a in analysis]
     ha = max(Svg.measure((inner - (len(a_items) - 1) * 12) / len(a_items), t_, "", 15.5, 12) for t_, _, _ in a_items)
     r_items = [("Orchestrator", "chooses the targets to test first from the pools and writes the summary", None)]

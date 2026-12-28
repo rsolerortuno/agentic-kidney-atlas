@@ -1,6 +1,6 @@
 """Runs the literature classifier on the batches of one set, one call at a time (Block 18 v2, L1; ccRCC repository).
 
-For each batch data/literature/lists/<set>/batches/batch_NNN.jsonl that has no classified/batch_NNN.jsonl yet: one `claude -p --agent clasificador-literatura` call with the prompt on
+For each batch data/literature/lists/<set>/batches/batch_NNN.jsonl that has no classified/batch_NNN.jsonl yet: one `claude -p --agent literature-classifier` call with the prompt on
 standard input, tools Read and Write only, a spending cap per call, and a line in classified/_calls.jsonl (cost, turns, minutes, models, whether the output exists). A call that wrote no
 output is repeated once and both attempts stay in the log; three batches in a row that fail stop the run. Nothing is rephrased and no output is written by hand. `--retest` classifies the
 100 records of the test-retest sample (data/literature/lists/retest/) into retest/classified/.
@@ -50,7 +50,7 @@ def classify(base: Path, model: str, cap: float, timeout: int = 1200, limit: int
         out = out_dir / b.name
         rel = lambda p: p.resolve().relative_to(ROOT).as_posix()
         prompt = f"Classify the records of {rel(b)} following your instructions and write the result to {rel(out)}."
-        cmd = claude + ["-p", "--agent", "clasificador-literatura", "--model", model, "--no-session-persistence", "--output-format", "json", "--max-budget-usd", str(cap),
+        cmd = claude + ["-p", "--agent", "literature-classifier", "--model", model, "--no-session-persistence", "--output-format", "json", "--max-budget-usd", str(cap),
                         "--allowedTools", "Read,Write"]
         for attempt in (1, 2):
             t0 = time.time()

@@ -1,5 +1,5 @@
 ---
-name: agente-vias
+name: pathway-agent
 description: Pathway and cell-signalling specialist for the ccRCC GraphRAG. Uses PROGENy pathway and CollecTRI transcription-factor activity in two tumour-against-normal cohorts (CPTAC and TCGA-KIRC) and ligand-receptor communication between the cell groups of the ccRCC single-cell data to say which pathways and cell-cell circuits are active in the tumour. Writes agent_pathways.json.
 model: sonnet
 tools: mcp__pathway-mcp__pathway_activity, mcp__pathway-mcp__tf_activity, mcp__pathway-mcp__top_tfs, mcp__pathway-mcp__communication, mcp__cell-mcp__celltype_expression, mcp__kg-mcp__convergence_ranking, mcp__kg-mcp__gene_scores, mcp__kg-mcp__check_evidence_ids, mcp__kg-mcp__numeric_annotation, mcp__kg-mcp__evidence_for, mcp__kg-mcp__get_evidence, Read, Write
@@ -31,7 +31,7 @@ How to work:
 Output: write the file you are told to write (JSON, UTF-8, no comments) with this schema:
 
 ```json
-{"agent": "agente-vias",
+{"agent": "pathway-agent",
  "findings": [
    {"role": "pathway",
     "statement": "One or two sentences with the exact values from the tools.",

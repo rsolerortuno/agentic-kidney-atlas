@@ -116,7 +116,7 @@ the ranking ids are now in the basis from the start), the direction check also r
 name exactly one cited gene, the T-effector control needs p < 0.05, and genes without Human Protein Atlas data are no longer
 treated as safe in the discovery screen (no gene was affected in this run).
 
-The agent step was run again with `scripts/run_informe.ps1` into `runs/2026-11-03` (now archived as
+The agent step was run again with `scripts/run_report.ps1` into `runs/2026-11-03` (now archived as
 `runs/archive/2026-11-03_hgnc_fix`, see the next section). The headless orchestrator stopped once
 at step 4 (its own safety check refused the large `narrative.json` write) and was resumed from step 4 without re-running
 the integration or the subagents. Final verification checked 116 statements with no failures detected by the automatic
@@ -162,7 +162,7 @@ What changed in the checks and the agent step:
   74 % of flipped directions where expression evidence is cited (46 % before), with no new failures on the five saved
   runs.
 - A `numeric_annotation` tool gives agents the exact annotation for each number, so the orchestrator no longer has to
-  rewrite their findings; `/informe` writes the narrative in parts and remembers its run folder (`runs/.current`).
+  rewrite their findings; `/report` writes the narrative in parts and remembers its run folder (`runs/.current`).
 
 Runs: the first 2026-11-03 analysis (HGNC fix only) moved to `runs/archive/2026-11-03_hgnc_fix`. The new
 `runs/2026-11-03` checked 118 statements with no failures detected by the automatic checks (0 unsupported, 0 semantic,

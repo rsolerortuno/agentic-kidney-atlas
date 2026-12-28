@@ -2,7 +2,7 @@
 
 Pass order: a clean baseline, the six modes (sign, magnitude, significance, swap_gene, drop, stale) with two replicas each (seeds 100 and 101), a clean recovery. Each pass is a run folder
 runs/<prefix>_<pass> that holds a copy of the convergence and basis files of the published run, `CCRCC_RUN_DIR` pointing at it and, for a faulted pass, `ATLAS_FAULT_SPEC` pointing at
-the spec of that mode and replica (ccrcc.fault_injection.build_fault_specs, panel of ten genes); one `claude -p --agent agente-omico` call with the prompt on standard input, then the
+the spec of that mode and replica (ccrcc.fault_injection.build_fault_specs, panel of ten genes); one `claude -p --agent omics-agent` call with the prompt on standard input, then the
 deterministic check of the agents (`verify.py agents`, without a fault) on what the pass wrote. Scoring: ccrcc.fault_injection.score_pilot.
 
   uv run python scripts/run_fault_pilot.py --prefix 2026-12-26_v2fault          # all fourteen passes
@@ -68,7 +68,7 @@ def run(args) -> dict:
         env.update({"CCRCC_RUN_DIR": run_name, "PYTHONIOENCODING": "utf-8"})
         if spec:
             env["ATLAS_FAULT_SPEC"] = str(Path(spec).resolve())
-        cmd = claude + ["-p", "--agent", "agente-omico", "--model", args.model, "--no-session-persistence", "--output-format", "json", "--max-budget-usd", str(args.cap),
+        cmd = claude + ["-p", "--agent", "omics-agent", "--model", args.model, "--no-session-persistence", "--output-format", "json", "--max-budget-usd", str(args.cap),
                         "--mcp-config", ".mcp.json", "--allowedTools", allowed]
         t0 = time.time()
         try:

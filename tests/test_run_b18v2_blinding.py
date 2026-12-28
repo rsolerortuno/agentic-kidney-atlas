@@ -38,7 +38,7 @@ print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "nu
 @pytest.fixture()
 def workspace(tmp_path, monkeypatch):
     (tmp_path / ".claude" / "agents").mkdir(parents=True)
-    for name, out in (("agente-uno", "agent_uno.json"), ("agente-dos", "agent_dos.json")):
+    for name, out in (("agent-one", "agent_uno.json"), ("agent-two", "agent_dos.json")):
         (tmp_path / ".claude" / "agents" / f"{name}.md").write_text(f"---\nname: {name}\ndescription: A specialist. Writes {out}. (Tools: x)\n---\nbody\n", encoding="utf-8")
     (tmp_path / ".mcp.json").write_text(json.dumps({"mcpServers": {"kg-mcp": {}, "omics-mcp": {}}}), encoding="utf-8")
     (tmp_path / "map.json").write_text("{}", encoding="utf-8")
@@ -51,20 +51,20 @@ def workspace(tmp_path, monkeypatch):
 
 
 def _args(run, condition, extra=()):
-    a = ["--run", run, "--condition", condition, "--agents", "agente-uno", "agente-dos", "--model", "claude-test", "--map", "map.json", *extra]
+    a = ["--run", run, "--condition", condition, "--agents", "agent-one", "agent-two", "--model", "claude-test", "--map", "map.json", *extra]
     return a
 
 
 def test_the_output_file_of_an_agent_is_the_one_its_definition_names_and_the_servers_come_from_mcp_json(workspace):
-    assert D.agent_output("agente-uno") == "agent_uno.json"
+    assert D.agent_output("agent-one") == "agent_uno.json"
     assert D.allowed_tools() == "mcp__kg-mcp,mcp__omics-mcp,Read,Write"
     with pytest.raises(SystemExit):
-        D.agent_output("agente-inexistente")
+        D.agent_output("agent-missing")
 
 
 def test_the_two_conditions_differ_only_in_the_sentence_about_opaque_ids():
-    n = D.specialist_prompt("agente-x", "runs/r", "agent_x.json", blinded=False)
-    b = D.specialist_prompt("agente-x", "runs/r", "agent_x.json", blinded=True)
+    n = D.specialist_prompt("agent-x", "runs/r", "agent_x.json", blinded=False)
+    b = D.specialist_prompt("agent-x", "runs/r", "agent_x.json", blinded=True)
     assert "opaque" not in n and "opaque ID (GENE_XXXXX)" in b and "agent_x.json" in n and "agent_x.json" in b
     files = [f"agent_{n}.json" for n in "abcde"]
     sn, sb = D.synthesis_prompt("runs/r", files, False), D.synthesis_prompt("runs/r", files, True)
@@ -76,9 +76,9 @@ def test_a_normal_run_calls_each_specialist_then_the_synthesis_and_keeps_the_rec
     assert D.main(_args("2026-12-26_v2normal9", "normal")) == 0
     rd = workspace / "runs" / "2026-12-26_v2normal9"
     rec = json.loads((rd / "b18v2_run.json").read_text(encoding="utf-8"))
-    assert [c["name"] for c in rec["calls"]] == ["agente-uno", "agente-dos", "synthesis"] and rec["complete"] and rec["distinct_targets"] == 20
+    assert [c["name"] for c in rec["calls"]] == ["agent-one", "agent-two", "synthesis"] and rec["complete"] and rec["distinct_targets"] == 20
     assert rec["total_cost_usd"] == 1.5 and rec["graph_unchanged"] and rec["condition"] == "normal" and rec["map"] is None
-    assert all((rd / "transcripts" / f"{n}.jsonl").exists() for n in ("agente-uno", "agente-dos", "synthesis"))
+    assert all((rd / "transcripts" / f"{n}.jsonl").exists() for n in ("agent-one", "agent-two", "synthesis"))
     assert rec["calls"][0]["tool_replies"] == 1 and rec["calls"][0]["models"] == {"claude-sonnet-5-5": 0.5}
     seen = json.loads((rd / "findings.json").read_text(encoding="utf-8"))["seen"]
     assert seen["map"] is None and seen["run_dir_var"] is None and seen["tools"] == "Read,Write" and seen["model"] == "claude-test"
@@ -97,7 +97,7 @@ def test_a_specialist_that_writes_nothing_ends_the_run_as_incomplete_and_the_fol
     monkeypatch.setenv("FAKE_CLAUDE_FAIL", "agent_dos")
     assert D.main(_args("2026-12-26_v2normal8", "normal")) == 1
     rec = json.loads((workspace / "runs" / "2026-12-26_v2normal8" / "b18v2_run.json").read_text(encoding="utf-8"))
-    assert [c["name"] for c in rec["calls"]] == ["agente-uno", "agente-dos"] and not rec["complete"] and rec["distinct_targets"] is None
+    assert [c["name"] for c in rec["calls"]] == ["agent-one", "agent-two"] and not rec["complete"] and rec["distinct_targets"] is None
     with pytest.raises(SystemExit):
         D.main(_args("2026-12-26_v2normal8", "normal"))
 
@@ -115,4 +115,4 @@ def test_a_dry_run_starts_nothing_and_a_bad_name_or_map_is_refused(workspace, ca
     with pytest.raises(SystemExit):
         D.main(_args("not-a-run-name", "normal"))
     with pytest.raises(SystemExit):
-        D.main(["--run", "2026-12-26_v2blind6", "--condition", "blinded", "--agents", "agente-uno", "--map", "missing.json"])
+        D.main(["--run", "2026-12-26_v2blind6", "--condition", "blinded", "--agents", "agent-one", "--map", "missing.json"])

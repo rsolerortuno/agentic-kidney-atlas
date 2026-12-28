@@ -17,17 +17,17 @@
       "title": "Specialist agents and support roles",
       "slots": [
         {
-          "id": "agent.expression",
-          "title": "Bulk expression / omics specialist",
+          "id": "agent.omics",
+          "title": "Omics specialist",
           "kind": "analysis",
           "note": "Same slot: bulk biopsy expression in colitis; tumour omics (RNA, protein, phosphorylation, copy number) in ccRCC.",
           "colitis": {
             "state": "functional_real",
-            "agent": "agente-expresion"
+            "agent": "omics-agent"
           },
           "ccrcc": {
             "state": "functional_real",
-            "agent": "agente-omico"
+            "agent": "omics-agent"
           }
         },
         {
@@ -36,11 +36,11 @@
           "kind": "analysis",
           "colitis": {
             "state": "functional_real",
-            "agent": "agente-celular"
+            "agent": "cell-agent"
           },
           "ccrcc": {
             "state": "functional_real",
-            "agent": "agente-celular"
+            "agent": "cell-agent"
           }
         },
         {
@@ -49,11 +49,11 @@
           "kind": "analysis",
           "colitis": {
             "state": "functional_real",
-            "agent": "agente-literatura"
+            "agent": "literature-agent"
           },
           "ccrcc": {
             "state": "functional_real",
-            "agent": "agente-literatura"
+            "agent": "literature-agent"
           }
         },
         {
@@ -63,11 +63,11 @@
           "note": "The colitis agent also reads target safety (see the tools).",
           "colitis": {
             "state": "functional_real",
-            "agent": "agente-externo"
+            "agent": "external-agent"
           },
           "ccrcc": {
             "state": "functional_real",
-            "agent": "agente-externo"
+            "agent": "external-agent"
           }
         },
         {
@@ -77,11 +77,11 @@
           "note": "ccRCC reads two cohorts (CPTAC, TCGA-KIRC) against eight in colitis, and its communication layer is unvalidated.",
           "colitis": {
             "state": "functional_real",
-            "agent": "agente-vias"
+            "agent": "pathway-agent"
           },
           "ccrcc": {
             "state": "functional_real",
-            "agent": "agente-vias"
+            "agent": "pathway-agent"
           }
         },
         {
@@ -91,11 +91,11 @@
           "note": "In ccRCC it also reads tumour subtypes, antibody-drug-conjugate suitability and the immune environment.",
           "colitis": {
             "state": "functional_real",
-            "agent": "agente-aplicado"
+            "agent": "applied-agent"
           },
           "ccrcc": {
             "state": "functional_real",
-            "agent": "agente-aplicado"
+            "agent": "applied-agent"
           }
         },
         {
@@ -104,11 +104,11 @@
           "kind": "support",
           "colitis": {
             "state": "functional_real",
-            "agent": "extractor-relaciones"
+            "agent": "relation-extractor"
           },
           "ccrcc": {
             "state": "functional_real",
-            "agent": "extractor-relaciones"
+            "agent": "relation-extractor"
           }
         },
         {
@@ -117,11 +117,11 @@
           "kind": "support",
           "colitis": {
             "state": "functional_real",
-            "agent": "lector-afirmaciones"
+            "agent": "claim-reader"
           },
           "ccrcc": {
             "state": "functional_real",
-            "agent": "lector-afirmaciones"
+            "agent": "claim-reader"
           }
         },
         {
@@ -131,11 +131,11 @@
           "note": "In ccRCC it reads as a kidney-cancer oncologist.",
           "colitis": {
             "state": "functional_real",
-            "agent": "revisor-experto"
+            "agent": "expert-reviewer"
           },
           "ccrcc": {
             "state": "functional_real",
-            "agent": "revisor-experto"
+            "agent": "expert-reviewer"
           }
         },
         {
@@ -144,11 +144,11 @@
           "kind": "support",
           "colitis": {
             "state": "functional_real",
-            "agent": "clasificador-literatura"
+            "agent": "literature-classifier"
           },
           "ccrcc": {
             "state": "functional_real",
-            "agent": "clasificador-literatura"
+            "agent": "literature-classifier"
           }
         }
       ],
@@ -159,12 +159,12 @@
       "title": "MCP servers",
       "slots": [
         {
-          "id": "server.expression",
-          "title": "Expression / omics server",
-          "note": "Same slot under another name.",
+          "id": "server.omics",
+          "title": "Omics server",
+          "note": "same",
           "colitis": {
             "state": "functional_real",
-            "server": "expression-mcp"
+            "server": "omics-mcp"
           },
           "ccrcc": {
             "state": "functional_real",
@@ -246,11 +246,11 @@
             "state": "functional_real",
             "tools": [
               [
-                "expression-mcp",
+                "omics-mcp",
                 "get_de_results"
               ],
               [
-                "expression-mcp",
+                "omics-mcp",
                 "top_genes"
               ]
             ]
@@ -276,7 +276,7 @@
             "state": "functional_real",
             "tools": [
               [
-                "expression-mcp",
+                "omics-mcp",
                 "meta_analysis"
               ]
             ]
@@ -294,7 +294,7 @@
             "state": "functional_real",
             "tools": [
               [
-                "expression-mcp",
+                "omics-mcp",
                 "replication"
               ]
             ]
@@ -321,7 +321,7 @@
             "state": "functional_real",
             "tools": [
               [
-                "expression-mcp",
+                "omics-mcp",
                 "protein_level"
               ]
             ]
@@ -344,7 +344,7 @@
             "state": "functional_real",
             "tools": [
               [
-                "expression-mcp",
+                "omics-mcp",
                 "adjusted_change"
               ],
               [
@@ -464,7 +464,7 @@
             "state": "functional_real",
             "tools": [
               [
-                "expression-mcp",
+                "omics-mcp",
                 "normal_tissue_protein"
               ]
             ]
@@ -1026,51 +1026,51 @@
       "title": "Commands",
       "slots": [
         {
-          "id": "command.informe",
+          "id": "command.report",
           "title": "Team analysis command",
           "colitis": {
             "state": "functional_real",
-            "command": "informe"
+            "command": "report"
           },
           "ccrcc": {
             "state": "functional_real",
-            "command": "informe"
+            "command": "report"
           }
         },
         {
-          "id": "command.informe_single",
+          "id": "command.report_single",
           "title": "Single-agent analysis command",
           "colitis": {
             "state": "functional_real",
-            "command": "informe_single"
+            "command": "report_single"
           },
           "ccrcc": {
             "state": "functional_real",
-            "command": "informe_single"
+            "command": "report_single"
           }
         },
         {
-          "id": "command.informe_k20",
+          "id": "command.report_k20",
           "title": "Team command with a front page of exactly 20 targets",
           "colitis": {
             "state": "functional_real",
-            "command": "informe_k20"
+            "command": "report_k20"
           },
           "ccrcc": {
             "state": "functional_real",
-            "command": "informe_k20"
+            "command": "report_k20"
           }
         },
         {
-          "id": "command.informe_single_k20",
+          "id": "command.report_single_k20",
           "title": "Single-agent command with a front page of exactly 20 targets",
           "colitis": {
             "state": "functional_real",
-            "command": "informe_single_k20"
+            "command": "report_single_k20"
           },
           "ccrcc": {
             "state": "functional_real",
-            "command": "informe_single_k20"
+            "command": "report_single_k20"
           }
         }
       ]
@@ -1084,12 +1084,12 @@
           "title": "Deterministic integration",
           "colitis": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "scripts/integrate.py"
           },
           "ccrcc": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "scripts/integrate.py"
           }
         },
@@ -1098,12 +1098,12 @@
           "title": "Decision pool of the targets to test first",
           "colitis": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "-m {pkg}.decision"
           },
           "ccrcc": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "-m {pkg}.decision"
           }
         },
@@ -1112,7 +1112,7 @@
           "title": "First-pass capture of every output before any repair",
           "colitis": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "docs/first-pass.md"
           },
           "ccrcc": {
@@ -1125,12 +1125,12 @@
           "title": "Verification of the specialists' findings",
           "colitis": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "scripts/verify.py agents"
           },
           "ccrcc": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "scripts/verify.py agents"
           }
         },
@@ -1139,12 +1139,12 @@
           "title": "Reading check of the specialists' findings",
           "colitis": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "claim_check prepare-agents"
           },
           "ccrcc": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "claim_check prepare-agents"
           }
         },
@@ -1153,12 +1153,12 @@
           "title": "Coverage of the specialists' key findings",
           "colitis": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "scripts/coverage.py"
           },
           "ccrcc": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "scripts/coverage.py"
           }
         },
@@ -1167,12 +1167,12 @@
           "title": "Expert review of the summary and the decision",
           "colitis": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "expert_review prepare"
           },
           "ccrcc": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "expert_review prepare"
           }
         },
@@ -1181,12 +1181,12 @@
           "title": "Registration of verbatim PubMed quotes",
           "colitis": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "pubmed_quotes"
           },
           "ccrcc": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "pubmed_quotes"
           }
         },
@@ -1195,12 +1195,12 @@
           "title": "Reading check of the narrative",
           "colitis": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "claim_check prepare-narrative"
           },
           "ccrcc": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "claim_check prepare-narrative"
           }
         },
@@ -1209,12 +1209,12 @@
           "title": "Assembly of the run",
           "colitis": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "scripts/assemble.py"
           },
           "ccrcc": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "scripts/assemble.py"
           }
         },
@@ -1223,12 +1223,12 @@
           "title": "Final verification",
           "colitis": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "scripts/verify.py final"
           },
           "ccrcc": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "scripts/verify.py final"
           }
         },
@@ -1237,12 +1237,12 @@
           "title": "Final reading check for the report",
           "colitis": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "claim_check summarize"
           },
           "ccrcc": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "claim_check summarize"
           }
         },
@@ -1251,12 +1251,12 @@
           "title": "Verifier sabotage test on the run",
           "colitis": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "-m {pkg}.sabotage"
           },
           "ccrcc": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "-m {pkg}.sabotage"
           }
         },
@@ -1265,17 +1265,17 @@
           "title": "Rendering of the report",
           "colitis": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "scripts/render.py"
           },
           "ccrcc": {
             "state": "functional_real",
-            "command": "informe",
+            "command": "report",
             "contains": "scripts/render.py"
           }
         }
       ],
-      "intro": "Read from `.claude/commands/informe.md`; a step is present when the command runs it."
+      "intro": "Read from `.claude/commands/report.md`; a step is present when the command runs it."
     },
     {
       "id": "audits",

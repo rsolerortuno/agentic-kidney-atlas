@@ -120,7 +120,7 @@ def build(store: GraphStore | None = None) -> dict:
             ev = store.add_evidence(evidence_id("literature", r.relation_id), "literature_relation", pid, TODAY,
                                     relation_id=r.relation_id, pmid=int(r.pmid), sentence=r.literal_sentence,
                                     confidence=float(r.confidence), subject_text=r.subject, object_text=r.object,
-                                    extractor="extractor-relaciones (Claude Sonnet 5.5), verbatim-validated")
+                                    extractor="relation-extractor (Claude Sonnet 5.5), verbatim-validated")
             store.add_claim(s, r.relation, o, ev)
             store.add_claim(pid, "reports", s, ev)
 

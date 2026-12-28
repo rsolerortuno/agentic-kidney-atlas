@@ -213,9 +213,9 @@ def test_new_agent_is_registered_everywhere():
     from ccrcc.verify import AGENT_FILES
     root = pathlib.Path(__file__).parents[1]
     assert "agent_applied.json" in AGENT_FILES
-    agent = (root / ".claude" / "agents" / "agente-aplicado.md").read_text(encoding="utf-8")
-    cmd = (root / ".claude" / "commands" / "informe.md").read_text(encoding="utf-8")
-    assert "agente-aplicado" in cmd and "agent_applied.json" in cmd
+    agent = (root / ".claude" / "agents" / "applied-agent.md").read_text(encoding="utf-8")
+    cmd = (root / ".claude" / "commands" / "report.md").read_text(encoding="utf-8")
+    assert "applied-agent" in cmd and "agent_applied.json" in cmd
     for tool in ("treatment_response", "subtype_profile", "adc_profile", "immune_profile", "sc_replication_check",
                  "confirmatory_replication"):
         assert tool in agent

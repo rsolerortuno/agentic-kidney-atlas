@@ -31,8 +31,8 @@ def test_the_picture_names_every_specialist_agent_and_server_of_the_code():
 
 
 def test_the_committed_report_embeds_the_current_picture():
-    """Whenever the picture changes, the interactive report of the atlas has to be rendered again: its overview embeds the file."""
+    """The README, the guide and the overview of the interactive report show assets/architecture.png: when it changes, render the report again."""
     import base64
     report = next((ROOT / "reports").glob("*_report.html"))
-    svg = base64.b64encode((ROOT / "assets" / "architecture.svg").read_bytes()).decode()
-    assert f"data:image/svg+xml;base64,{svg}" in report.read_text(encoding="utf-8"), "render the report again (scripts/render.py) and commit it: it embeds an older picture"
+    png = base64.b64encode((ROOT / "assets" / "architecture.png").read_bytes()).decode()
+    assert f"data:image/png;base64,{png}" in report.read_text(encoding="utf-8"), "render the report again (scripts/render.py) and commit it: it embeds an older picture"

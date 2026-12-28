@@ -48,6 +48,6 @@ The Block 13 audits (M59, M66, M69) made these declarations; the germline slots 
 
 ## Not to be confused with the integration coverage of a run
 
-`scripts/coverage.py <run>` (`src/ccrcc/coverage.py`, step 4b of `/informe`) is a different check: it lists the key findings of the specialists that the orchestrator's
+`scripts/coverage.py <run>` (`src/ccrcc/coverage.py`, step 4b of `/report`) is a different check: it lists the key findings of the specialists that the orchestrator's
 narrative does not cite and the evidence types it never mentions, and writes `RUN/coverage.json`. It is advisory (the orchestrator integrates each item or says in
 `limitations` why not) and says nothing about which layers the atlas has.

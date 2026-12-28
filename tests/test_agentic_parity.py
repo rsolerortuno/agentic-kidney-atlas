@@ -64,19 +64,19 @@ def test_an_agent_missing_from_the_contract_is_caught():
         s = slot(c, "agent.cells")
         s[OWN] = {"state": "not_implemented", "reason": "test"}
     found = problems(broken(edit))
-    assert any(p.startswith("undeclared agent: .claude/agents/agente-celular.md") for p in found)
+    assert any(p.startswith("undeclared agent: .claude/agents/cell-agent.md") for p in found)
 
 
 def test_an_artifact_the_code_does_not_have_is_caught():
     def edit(c):
-        slot(c, "agent.literature")[OWN]["agent"] = "agente-fantasma"
-    assert any("agente-fantasma.md does not exist" in p for p in problems(broken(edit)))
+        slot(c, "agent.literature")[OWN]["agent"] = "agent-ghost"
+    assert any("agent-ghost.md does not exist" in p for p in problems(broken(edit)))
 
 
 def test_a_command_missing_from_the_contract_is_caught():
     def edit(c):
-        slot(c, "command.informe_single")[OWN] = {"state": "not_implemented", "reason": "test"}
-    assert any(p == "undeclared command: .claude/commands/informe_single.md" for p in problems(broken(edit)))
+        slot(c, "command.report_single")[OWN] = {"state": "not_implemented", "reason": "test"}
+    assert any(p == "undeclared command: .claude/commands/report_single.md" for p in problems(broken(edit)))
 
 
 def test_a_pipeline_step_the_command_does_not_run_is_caught():
@@ -100,8 +100,10 @@ def test_a_state_outside_the_coverage_vocabulary_is_caught():
 
 def test_different_artifacts_without_a_note_are_caught():
     def edit(c):
-        slot(c, "agent.expression").pop("note")
-    assert any(p.startswith("agent.expression:") and "no note" in p for p in problems(broken(edit)))
+        s = slot(c, "agent.omics")
+        s["ccrcc"]["agent"] = "cell-agent"          # the two atlases now use different artifacts in the slot...
+        s.pop("note")                              # ...and it has no note
+    assert any(p.startswith("agent.omics:") and "no note" in p for p in problems(broken(edit)))
 
 
 def test_agent_files_of_the_verifier_must_match_the_analysis_agents():

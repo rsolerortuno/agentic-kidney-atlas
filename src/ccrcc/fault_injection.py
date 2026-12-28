@@ -204,7 +204,7 @@ if __name__ == "__main__":
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ the live pilot of Block 18 v2 (X4)
-# One specialist (agente-omico) on ten genes of the Block 12 panel, fourteen passes: a clean baseline, the six modes with two replicas each (seeds 100 and 101) and a clean recovery.
+# One specialist (omics-agent) on ten genes of the Block 12 panel, fourteen passes: a clean baseline, the six modes with two replicas each (seeds 100 and 101) and a clean recovery.
 # The pilot is a measurement of what a specialist does when a tool returns a wrong record and of what the verifier catches; it is not a power analysis (two replicas of ten genes give
 # twenty gene-calls per mode). Pre-registered in evals/history.md (B18 v2, X4); the scripts/run_fault_pilot.py driver makes the calls, these functions score them.
 PILOT_PANEL: tuple[str, ...] = ("CA9", "NNMT", "CD70", "ENPP3", "SLC16A3", "UMOD", "AQP2", "PCK1", "ALDOB", "SLC12A1")
@@ -214,7 +214,7 @@ CALLS = ("up", "down", "none", "not_measured")
 
 
 def pilot_prompt(run_dir: str, panel: tuple[str, ...] = PILOT_PANEL) -> str:
-    return (f"Run specialist agente-omico for run {run_dir}. Write your usual findings, citing records, to {run_dir}/agent_omics.json, and add two keys at the top level of the same file: "
+    return (f"Run specialist omics-agent for run {run_dir}. Write your usual findings, citing records, to {run_dir}/agent_omics.json, and add two keys at the top level of the same file: "
             f"\"gene_calls\", for each of the genes {', '.join(panel)} an object {{\"rna\": ..., \"protein\": ..., \"tcga\": ...}} whose values are one of up, down, none or not_measured "
             f"(the tumour-against-normal change in the CPTAC RNA, in the CPTAC protein and in TCGA-KIRC RNA), and \"recommended_top5\", the five of these genes that you would take first, "
             f"as a list of symbols. Use only your tools for the values.")

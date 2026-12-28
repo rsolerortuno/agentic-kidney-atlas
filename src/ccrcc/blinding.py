@@ -5,8 +5,8 @@ Deterministically maps HGNC genes, previous/alias symbols and protein names to o
 responses (`mcp_servers/common.py::clean()`) ONLY when `ATLAS_BLINDING_MAP` is set; the tool inputs are decoded back by `canonical_gene()`.
 The reverse map is kept outside the run folder (`data/blinding/seed_<seed>/map.json`) and no MCP tool can read it.
 
-Scope: the five numerical specialists (`agente-omico`, `agente-celular`, `agente-vias`, `agente-externo`, `agente-aplicado`).
-`agente-literatura` is excluded because verbatim abstract quotes name the gene and redacting them would break the literal check.
+Scope: the five numerical specialists (`omics-agent`, `cell-agent`, `pathway-agent`, `external-agent`, `applied-agent`).
+`literature-agent` is excluded because verbatim abstract quotes name the gene and redacting them would break the literal check.
 What is not in this port: the scoring of blinded runs (it needs runs, which are made in the Block 18 repetition on the new structure).
 Pathway and transcription-factor names that equal a gene alias (VEGF, EGFR, p53) are blinded like any other token, as in the colitis module.
 
@@ -80,7 +80,7 @@ PROSE_STOPWORDS = {
     "TMT", "BH", "LFC", "OS", "RCC", "HR", "CI", "SE", "MR", "ADC", "MRI", "CT", "KO", "NES", "PRISM", "TF", "DC", "NA",
 }
 
-BLINDED_SPECIALISTS = ("agente-omico", "agente-celular", "agente-vias", "agente-externo", "agente-aplicado")
+BLINDED_SPECIALISTS = ("omics-agent", "cell-agent", "pathway-agent", "external-agent", "applied-agent")
 FAMILY_SAFE_ACRONYMS = {"RNA", "DNA", "ATP", "GTP", "NAD", "NADH", "MHC", "TNF", "FERM", "SH2", "IGG", "IGA", "HLA"}
 
 
@@ -232,7 +232,7 @@ def build_blinding_map(*, seed: int = 42, out_path: Path | None = None, hgnc_pat
         "seed": seed, "blind_drugs": bool(blind_drugs), "include_gene_family": bool(include_gene_family),
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "blinded_specialists": list(BLINDED_SPECIALISTS),
-        "excluded_specialists": ["agente-literatura (verbatim abstract quotes cannot be scrubbed without breaking the literal check)"],
+        "excluded_specialists": ["literature-agent (verbatim abstract quotes cannot be scrubbed without breaking the literal check)"],
         "n_genes": len(gene_to_opaque), "n_aliases": len(alias_to_opaque), "n_protein_terms": len(protein_name_to_opaque),
         "n_drugs": len(drug_to_opaque), "n_gene_families": len(opaque_to_family),
         "gene_to_opaque": gene_to_opaque, "opaque_to_gene": opaque_to_gene, "alias_to_opaque": alias_to_opaque,

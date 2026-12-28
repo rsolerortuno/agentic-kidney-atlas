@@ -19,11 +19,11 @@ def _text(*parts):
 def test_the_tools_are_defined_and_the_external_agent_may_call_them():
     tools = re.findall(r"@mcp\.tool\([^)]*\)\s*\n\s*def\s+(\w+)", _text("src", "ccrcc", "mcp_servers", "external.py"))
     assert "mendelian_randomization" in tools and "mr_hits" in tools
-    agent = _text(".claude", "agents", "agente-externo.md")
+    agent = _text(".claude", "agents", "external-agent.md")
     for t in ("mendelian_randomization", "mr_hits", "mouse_phenotype"):
         assert f"mcp__external-mcp__{t}" in agent
     assert "never that inhibiting the gene treats an established" in agent
-    for command in ("informe.md", "informe_single.md"):
+    for command in ("report.md", "report_single.md"):
         assert "germline Mendelian randomisation shows" in _text(".claude", "commands", command)
 
 

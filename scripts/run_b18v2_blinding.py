@@ -25,8 +25,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = "ccrcc" if (ROOT / "src" / "ccrcc").exists() else "ucatlas"
-SPECIALISTS = {"ccrcc": ["agente-omico", "agente-celular", "agente-vias", "agente-externo", "agente-aplicado"],
-               "ucatlas": ["agente-expresion", "agente-celular", "agente-vias", "agente-externo", "agente-aplicado"]}[PACKAGE]
+SPECIALISTS = {"ccrcc": ["omics-agent", "cell-agent", "pathway-agent", "external-agent", "applied-agent"],
+               "ucatlas": ["omics-agent", "cell-agent", "pathway-agent", "external-agent", "applied-agent"]}[PACKAGE]
 ISOLATION_VARS = ("ATLAS_RUN_DIR", "CCRCC_RUN_DIR", "ATLAS_TARGET_RULE", "ATLAS_FAULT_SPEC", "ATLAS_BLINDING_MAP")
 DEFAULT_MAP = ROOT / "data" / "blinding" / "seed_42" / "map.json"
 K = 20

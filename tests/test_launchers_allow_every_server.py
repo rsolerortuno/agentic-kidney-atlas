@@ -6,8 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = "ccrcc" if (ROOT / "src" / "ccrcc").exists() else "ucatlas"
-AGENT_LAUNCHERS = ["scripts/run_informe.ps1", "scripts/run_informe.sh", "scripts/run_informe_k20.ps1", "scripts/run_b18v2_blinding.ps1"]
-FULL_COMMAND_LAUNCHERS = ["scripts/run_informe.ps1", "scripts/run_informe.sh"]
+AGENT_LAUNCHERS = ["scripts/run_report.ps1", "scripts/run_report.sh", "scripts/run_report_k20.ps1", "scripts/run_b18v2_blinding.ps1"]
+FULL_COMMAND_LAUNCHERS = ["scripts/run_report.ps1", "scripts/run_report.sh"]
 
 
 def _specialist_servers() -> list[str]:
@@ -33,7 +33,7 @@ def test_every_launcher_allows_every_specialist_server():
 
 
 def test_the_full_command_launchers_allow_the_module_steps_of_the_command():
-    steps = set(re.findall(rf"uv run python -m ({PACKAGE}\.\w+)", (ROOT / ".claude" / "commands" / "informe.md").read_text(encoding="utf-8-sig")))
+    steps = set(re.findall(rf"uv run python -m ({PACKAGE}\.\w+)", (ROOT / ".claude" / "commands" / "report.md").read_text(encoding="utf-8-sig")))
     assert steps, "the command has no python -m step"
     for rel in FULL_COMMAND_LAUNCHERS:
         text = (ROOT / rel).read_text(encoding="utf-8-sig")
