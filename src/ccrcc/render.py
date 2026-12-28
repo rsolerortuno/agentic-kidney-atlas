@@ -294,6 +294,21 @@ def architecture_png() -> str | None:
     return base64.b64encode(p.read_bytes()).decode() if p.exists() else None
 
 
+def reviewer_label(run: Path, verdicts: dict | None) -> str | None:
+    """Who gave the verdicts: the name the verdict file carries, else the model of the run when its session used one model only (the reviewer then ran on it)."""
+    if verdicts and verdicts.get("reviewer"):
+        return str(verdicts["reviewer"])
+    p = run / "session.json"
+    if not p.exists():
+        return None
+    models = list(json.loads(p.read_text(encoding="utf-8-sig")).get("modelUsage", {}))
+    if len(models) != 1:
+        return None
+    import re
+    m = re.fullmatch(r"claude-(sonnet|opus|haiku)-(\d+)-(\d+)", models[0])
+    return f"Claude {m.group(1).title()} {m.group(2)}.{m.group(3)}" if m else models[0]
+
+
 def render(findings_path: Path, out: Path | None = None) -> Path:
     f = json.loads(findings_path.read_text(encoding="utf-8"))
     store = run_store(findings_path.parent) or GraphStore()
@@ -419,7 +434,10 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
         claim_check = None
     from . import decision as _decision
     vf = findings_path.parent / "expert_verdicts.json"
-    DECV = _decision.view(f, json.loads(vf.read_text(encoding="utf-8")) if vf.exists() else None)    # None for a run without a decision: the published report is unchanged
+    vjson = json.loads(vf.read_text(encoding="utf-8")) if vf.exists() else {}
+    DECV = _decision.view(f, vjson.get("verdicts", {}) if vf.exists() else None)    # None for a run without a decision: the published report is unchanged
+    if DECV:
+        DECV["reviewer"] = reviewer_label(findings_path.parent, vjson)
     html_out = tpl.render(
         degradation=degradation_data, claim_check=claim_check, DECV=DECV,
         candidate_evidence=build_candidate_evidence(cand),

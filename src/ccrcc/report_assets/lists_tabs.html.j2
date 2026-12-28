@@ -156,10 +156,11 @@ table.sl td.c .lt{cursor:help}
 <!-- ================================================================ B14 DECISION POOL -->
 <section class="panel" id="tab-decision" data-name="decision">
 {{ plain('decision') }}
-<h2>Decision pool: targets to test first {{ q('decision') }}</h2>
+<h2>{% if DECV %}Orchestrator decision{% else %}Decision pool{% endif %}: targets to test first {{ q('decision') }}</h2>
 {{ question('decision') }}
-<p class="lede">Five genes from each of the four lists, twenty in all, chosen by a fixed rule from the stable group A of each list (filled from group B when it has fewer than five; one gene per genomic window in the genetics list). {{ DEC.n }} genes from a pool of {{ DEC.pool }}. {% if DECV %}This is the data side of the decision: the orchestrator's choice from these pools, with its reasons and the reviewer's verdicts, follows the pools.{% else %}<strong>No language-model orchestrator and no reviewer were run for ccRCC</strong>: the selection is the rule, the cards show the values each list measured and the proposed first experiment, and there are no written reasons or reviewer verdicts. The colitis atlas has both.{% endif %}</p>
+{% if DECV %}<p class="lede">{{ DECV.rule }} The cards below show, for each chosen gene, the values its list measured, the orchestrator's reasons and the reviewer's verdict with its citations. {{ DECV.n }} genes chosen from a pool of {{ DECV.pool }}{% if DECV.abstained %}; {{ DECV.abstained }} slots left as explicit abstentions{% endif %}. Every sentence cites evidence records and passed the automatic checks; the reviewer's verdicts are a language model's, with PubMed citations for every fact it adds.</p>{% else %}<p class="lede">Five genes from each of the four lists, twenty in all, chosen by a fixed rule from the stable group A of each list (filled from group B when it has fewer than five; one gene per genomic window in the genetics list). {{ DEC.n }} genes from a pool of {{ DEC.pool }}. <strong>No language-model orchestrator and no reviewer were run for ccRCC</strong>: the selection is the rule, the cards show the values each list measured and the proposed first experiment, and there are no written reasons or reviewer verdicts. The colitis atlas has both.</p>{% endif %}
 {{ legend() }}
+{% if not DECV %}
 {% for B in DEC.blocks %}
 <h3 class="group" id="decision-{{ B.key }}">{{ B.title }}</h3>
 <div class="grid">
@@ -179,9 +180,8 @@ table.sl td.c .lt{cursor:help}
 </div>
 {% if B.not_chosen %}<p class="small"><strong>Also in group A, not chosen:</strong> {% for r in B.not_chosen %}{{ r.gene }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
 {% endfor %}
+{% endif %}
 {% if DECV %}
-<h3>The orchestrator's decision</h3>
-<p class="small">{{ DECV.rule }} {{ DECV.n }} genes chosen from a pool of {{ DECV.pool }}{% if DECV.abstained %}; {{ DECV.abstained }} slots left as explicit abstentions{% endif %}. Every sentence cites evidence records and passed the automatic checks; the reviewer's verdicts are a language model's, with PubMed citations for every fact it adds.</p>
 <div class="sl-legend"><span><span class="tag ok">reviewer: support</span></span><span><span class="tag warn">reviewer: concerns</span></span><span><span class="tag bad">reviewer: against</span></span></div>
 {% for B in DECV.blocks %}
 <h3 class="group" id="decision-chosen-{{ B.key }}">{{ B.title }}</h3>
@@ -201,7 +201,7 @@ table.sl td.c .lt{cursor:help}
   {% elif d.layer %}<p class="small">{{ d.direction }} ({{ d.layer }}): OR {{ d.odds_ratio_per_sd }} per SD, q {{ "%.1e" | format(d.q) }}{% if d.colocalises %}, colocalises{% endif %}. Window {{ d.genomic_window or "—" }}. {{ d.evidence_ids | cite | safe }}</p>{% endif %}
   <p><strong>Why the orchestrator chose it.</strong> {{ t | statement_html | safe }} {{ t.evidence_ids | cite | safe }}</p>
   {% if d.proposed_experiment %}<p class="small"><strong>Proposed first experiment:</strong> {{ d.proposed_experiment }}</p>{% endif %}
-  {% if v %}<div class="howbox"><h4>Reviewer: {{ v.verdict }}</h4>{% if v.summary %}<p class="small">{{ v.summary }}</p>{% endif %}
+  {% if v %}<div class="howbox"><h4>Reviewer{% if DECV.reviewer %} ({{ DECV.reviewer }}){% endif %}: {{ v.verdict }}</h4>{% if v.summary %}<p class="small">{{ v.summary }}</p>{% endif %}
   <ul class="small">{% for r in v.reasons %}<li>{% if r.kind == 'judgement' %}<em>Judgement:</em> {{ r.text }}{% else %}{{ r.text }} <a href="https://pubmed.ncbi.nlm.nih.gov/{{ r.pmid }}/" target="_blank" rel="noopener">PMID {{ r.pmid }}</a>{% if r.journal %} ({{ r.journal }}{% if r.year %}, {{ r.year }}{% endif %}){% endif %}: “{{ r.quote }}” {{ (r.evidence_ids or []) | cite | safe }}{% endif %}</li>{% endfor %}</ul></div>{% endif %}
 </div>
 {% endfor %}
