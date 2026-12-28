@@ -1,0 +1,197 @@
+{
+ "agent_file": "agent_literature.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 0,
+   "statement": "ENPP3 is a negative-clinical-result candidate. Preclinically, an anti-ENPP3 antibody-drug conjugate inhibited tumour growth in three RCC xenograft models (PMID 26589436), and a phase I study in metastatic RCC reported durable partial responses with dose-limiting keratopathy (PMID 29848572). However, the randomised phase II trial reports 'The investigational compound, AGS-16C3F, did not meet the primary endpoint of this trial' and had shorter progression-free survival than axitinib (PMID 33289953). The omics support is strong (tumour-intrinsic, high RNA), but the ADC route has already failed a randomised trial in this corpus; any new ENPP3 test should be framed as a different modality or payload, not a first-in-class discovery. The graph holds no literature_relation record for ENPP3, so these facts come only from the classified repurposing record.",
+   "claims": [
+    {
+     "claim": "The omics support is strong (tumour-intrinsic, high RNA)",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No omics record cited."
+    }
+   ]
+  },
+  {
+   "finding": 1,
+   "statement": "COL23A1 has one ccRCC functional paper: it is raised in ccRCC, predicts shorter survival, and 'COL23A1 knockdown repressed proliferation of ccRCC cell lines by blocking cell cycle progression' (PMID 28852123). A 2013 expression study (PMID 23526956) lists it as increased in ccRCC versus normal in the Czech and TCGA cohorts. Evidence is a single in vitro study plus expression lists; no in vivo or antibody-blocking data. The pool shows no genetic instrument and no Open Targets association, so support is expression, cell and literature only. A transmembrane collagen is a plausible antibody target, but this is interpretation.",
+   "claims": [
+    {
+     "claim": "no in vivo or antibody-blocking data",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Record does not state absence of in vivo data."
+    }
+   ]
+  },
+  {
+   "finding": 2,
+   "statement": "HILPDA: PMID 38335255 identifies it as 'the key driver for induction of MYC-driven LD accumulation' with proliferation, lipid droplet formation and tumour growth impaired on downregulation, and postulates it as 'a specific ccRCC biomarker'. PMID 41399267 reports it upregulated in tumour tissue but with 'no prognostic impact', so it is a diagnostic rather than prognostic marker. A phase I peptide vaccine derived from HIG2 (the old name for HILPDA) induced peptide-specific CTL responses in most metastatic RCC patients and was well tolerated (PMID 27757561), a vaccine precedent that is a different route from antibody blockade. Pool lights show amber cardiac expression safety.",
+   "claims": [
+    {
+     "claim": "Pool lights show amber cardiac expression safety",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No safety light for heart in cited records."
+    }
+   ]
+  },
+  {
+   "finding": 3,
+   "statement": "CA9 (rank 1 in the convergence ranking) is supported in the corpus as a ccRCC imaging biomarker rather than as a therapeutic target: PMID 42473996 states 'CA9 is preferentially enriched in ccRCC tumor cells with low background expression in normal kidney tissue' and that CA9-targeted PET gives 'proof-of-concept evidence for noninvasive discrimination of ccRCC ... warranting prospective validation'. High CA9 PET uptake was associated with PBRM1 loss-of-function alterations. These are a single PET study and are described as needing prospective validation. Open Targets lists drug records for CA9 including girentuximab, but the corpus sentences returned do not describe their clinical outcome, so no efficacy claim is made.",
+   "claims": [
+    {
+     "claim": "Open Targets lists drug records for CA9 including girentuximab",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No Open Targets record cited."
+    }
+   ]
+  },
+  {
+   "finding": 4,
+   "statement": "JAG2 is the only first-in-class gene with a selective loss-of-viability signal in ccRCC: in an RNAi screen, silencing JAG2 reduced cell number in a panel of eight ccRCC cell lines but not in HEK293 (PMID 22362593). It is also one of three genes in an angiogenesis-related prognostic signature (PMID 34629897, in silico) and is high in RCC tissues that formed organoids (PMID 35802820). The evidence is one screen from 2012 plus bioinformatic signatures; the graph holds no literature_relation record, and the pool notes that the Li 2022 single-cell attribution to endothelium is not confirmed in the Zhang 2021 dataset.",
+   "claims": [
+    {
+     "claim": "JAG2 is the only first-in-class gene with a selective loss-of-viability signal in ccRCC",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No comparison with other genes cited."
+    },
+    {
+     "claim": "the Li 2022 single-cell attribution to endothelium is not confirmed in the Zhang 2021 dataset",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No single-cell record cited."
+    }
+   ]
+  },
+  {
+   "finding": 6,
+   "statement": "TLR3 has no ccRCC paper in the classified corpus ('no paper about the gene in ccRCC') despite a large keyword count of ccRCC papers in the pool, so the count reflects name matches, not gene-specific work. Strong omics support (tumour-intrinsic increase, protein increase in both cohorts) therefore comes with no literature to indicate direction of benefit. The drugs listed are agonists and an siRNA, so an inhibitory hypothesis fits poorly; this is interpretation. Low priority for a first test on literature grounds.",
+   "claims": [
+    {
+     "claim": "a large keyword count of ccRCC papers in the pool",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No discovery record cited."
+    },
+    {
+     "claim": "tumour-intrinsic increase, protein increase in both cohorts",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No omics record cited."
+    },
+    {
+     "claim": "The drugs listed are agonists and an siRNA",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No drug record cited."
+    }
+   ]
+  },
+  {
+   "finding": 7,
+   "statement": "CSF1R has ccRCC-relevant functional support in macrophage biology: in ccRCC cell-macrophage coculture, knocking down or inhibiting M-CSFR suppressed Stat3 activation in cancer cells (PMID 21453387). A phase I trial combined the CSF1R inhibitor cabiralizumab with a CD40 agonist in anti-PD-1-resistant melanoma, NSCLC and RCC, reported as safe with one partial response and mostly progression (PMID 34140403). Evidence is therefore a single coculture study and a mixed-tumour phase I with a modest response; the pool lists several approved multikinase drugs as binders, which does not make the CSF1R-specific effect testable with them.",
+   "claims": [
+    {
+     "claim": "the pool lists several approved multikinase drugs as binders",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No drug record cited."
+    }
+   ]
+  },
+  {
+   "finding": 8,
+   "statement": "TYMP is the lead genetics-first candidate but is protective: plasma pQTL Mendelian randomisation shows that a higher TYMP level lowers ccRCC risk, with colocalisation with the kidney cancer GWAS and tumour replication of an increase. The record itself notes that this is germline evidence about cause, not about a target in an established tumour. No TYMP literature_relation was retrieved in this corpus, so the literature neither confirms nor contradicts it. Because the protective direction implies activation rather than inhibition, it should not be treated as an inhibitory target.",
+   "claims": [
+    {
+     "claim": "tumour replication of an increase",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No tumour DE record cited."
+    }
+   ]
+  },
+  {
+   "finding": 9,
+   "statement": "RNF149 has a recent functional paper: it is upregulated in ccRCC, promoted ccRCC growth in vivo and in vitro, and 'induced CD8+ T cells an exhaustion-associated phenotype in TME by catalyzing RBM25 ubiquitination and activating PD-L1 transcription' (PMID 42432400). An earlier meta-analysis (PMID 24318988) found it up in ccRCC but qPCR validation showed overexpression in only one tumour specimen. So: a single 2026 paper with a tumour and T-cell mechanism, with a validation discordance in the older study. The other first-in-class immune genes (PAG1, PILRA, IGSF6, RECQL) have only list mentions or expression lines in ccRCC.",
+   "claims": [
+    {
+     "claim": "The other first-in-class immune genes (PAG1, PILRA, IGSF6, RECQL) have only list mentions or expression lines in ccRCC",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No records for those genes cited."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": [
+  {
+   "gene": "NNMT",
+   "text_start": "NNMT has the most complete literature package among the well-known no-drug genes. PMID 41399267 reports 'NNMT and HILPDA were significantly upregulated in tumor",
+   "why": {
+    "unmatched_numbers": [
+     "5000"
+    ]
+   }
+  },
+  {
+   "gene": "MYOF",
+   "text_start": "Myoferlin is the best-documented gene of the first-in-class list, yet it is not first-in-class in the literature. Two ccRCC knockdown studies report reduced pro",
+   "why": {
+    "unmatched_numbers": [
+     "31477752",
+     "32487606",
+     "29179496",
+     "31421995"
+    ]
+   }
+  },
+  {
+   "gene": "NPTX2",
+   "text_start": "NPTX2 has a coherent ccRCC target story in the classified literature: it is overexpressed in ccRCC primary tumours and metastases, supports tumour cell viabilit",
+   "why": {
+    "unmatched_numbers": [
+     "786",
+     "35310907",
+     "34565284"
+    ]
+   }
+  },
+  {
+   "gene": "PFKP",
+   "text_start": "PFKP has five verbatim-validated ccRCC relations, but they are not concordant on prognosis. PMID 36901940 lists it among the most consistently upregulated genes",
+   "why": {
+    "unmatched_numbers": [
+     "5",
+     "10"
+    ]
+   }
+  },
+  {
+   "gene": "TLR7",
+   "text_start": "TLR7 is flagged red by the classified literature: nanoparticles carrying TLR7/8 agonists boosted antitumour CTL responses and reduced growth in mouse tumour mod",
+   "why": {
+    "unmatched_numbers": [
+     "8"
+    ]
+   }
+  }
+ ]
+}

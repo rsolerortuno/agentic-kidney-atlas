@@ -1,0 +1,79 @@
+{
+ "agent_file": "agent_omics.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 3,
+   "statement": "COL23A1 is the most strongly tumour-up first-in-class candidate with protein confirmation (protein log2FC [gene=COL23A1; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.512]) and TCGA-KIRC replication of the RNA rise (log2FC [gene=COL23A1; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=5.829]). Against it, TCGA-KIRC survival association is not established (BH q [gene=COL23A1; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; padj=0.1017]), and no genetic or driver support exists in the pool dossier. The vital-organ proteome shows no enrichment (record states not enriched).",
+   "claims": [
+    {
+     "claim": "COL23A1 is the most strongly tumour-up first-in-class candidate",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No cited record compares COL23A1 with other candidates."
+    }
+   ]
+  },
+  {
+   "finding": 4,
+   "statement": "MYOF protein is raised in tumours (log2FC [gene=MYOF; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=0.958]) and the RNA change persists at pure tumour (log2FC [gene=MYOF; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=1.75]), so it is not only infiltration despite macrophage single-cell weight. TCGA-KIRC survival association is not established (BH q [gene=MYOF; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; padj=0.2763]).",
+   "claims": [
+    {
+     "claim": "macrophage single-cell weight",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No single-cell record cited."
+    }
+   ]
+  },
+  {
+   "finding": 6,
+   "statement": "HILPDA is strongly raised at RNA (record EV:omics_de:c7634d378e2f) and in protein (log2FC [gene=HILPDA; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.736]), but proteome data cover only a subset of pairs. It is not detected in the GTEx vital-organ proteome, so no safety signal can be read from that layer (absence is not proof of absence).",
+   "claims": [
+    {
+     "claim": "It is not detected in the GTEx vital-organ proteome",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No normal_proteome record cited."
+    }
+   ]
+  },
+  {
+   "finding": 7,
+   "statement": "CA9 is the top gene of the convergence ranking: RNA log2FC [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=6.312] and protein log2FC [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.269] agree in direction across layers, making it the benchmark tumour-tissue biomarker. The ranking records no prognostic association for it.",
+   "claims": [
+    {
+     "claim": "CA9 is the top gene of the convergence ranking",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No ranking record cited."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": [
+  {
+   "gene": "NNMT",
+   "text_start": "NNMT protein is raised in tumour versus normal (log2FC [gene=NNMT; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.709]) and the RNA",
+   "why": {
+    "unmatched_numbers": [
+     "4"
+    ]
+   }
+  },
+  {
+   "gene": "ALOX5",
+   "text_start": "ALOX5 protein is raised in tumours (log2FC [gene=ALOX5; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=1.64]) and the protein change ",
+   "why": {
+    "unmatched_numbers": [
+     "5"
+    ],
+    "direction_contradiction": "text says down, cited omics evidence says up"
+   }
+  }
+ ]
+}

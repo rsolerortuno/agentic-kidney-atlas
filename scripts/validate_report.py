@@ -10,7 +10,9 @@ import sys
 from html.parser import HTMLParser
 
 from ccrcc.graph import GraphStore
+from ccrcc.integrate import current_run
 from ccrcc.paths import REPORTS
+from ccrcc.provenance import run_store
 from ccrcc.render import anchor
 
 
@@ -41,7 +43,7 @@ def main(path=REPORTS / "ccrcc_report.html") -> int:
     if empty:
         errors.append(f"{empty} claim(s) without evidence ids")
     ids = sorted({i for c in s.claims for i in c})
-    chk = GraphStore().check_evidence_ids(ids)
+    chk = (run_store(current_run()) or GraphStore()).check_evidence_ids(ids)
     if chk["invalid"]:
         errors.append(f"{len(chk['invalid'])} evidence id(s) not in graph: {chk['invalid'][:5]}")
     missing_anchor = [i for i in ids if anchor(i) not in s.anchors]

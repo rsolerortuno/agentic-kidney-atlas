@@ -1,0 +1,112 @@
+{
+ "agent_file": "agent_pathways.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 2,
+   "statement": "Beyond the hypoxia/VEGF axis, JAK-STAT (CPTAC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=26.09]) and NFkB (CPTAC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=15.9]) are the strongest further pathways more active in both cohorts; EGFR, TNFa, MAPK, PI3K, TGFb, WNT, Estrogen and Trail are also more active in both. JAK-STAT and NFkB are not currently exploited as ccRCC drug axes in this atlas and are candidate leads, with the caveat that immune infiltration inflates these signatures in bulk tumour.",
+   "claims": [
+    {
+     "claim": "JAK-STAT and NFkB are the strongest further pathways beyond hypoxia/VEGF",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Other pathways not cited, so ranking cannot be checked."
+    },
+    {
+     "claim": "EGFR, TNFa, MAPK, PI3K, WNT, Estrogen and Trail are also more active in both cohorts",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No records for these pathways cited."
+    }
+   ]
+  },
+  {
+   "finding": 3,
+   "statement": "p53 (TCGA-KIRC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=-13.41]) and Androgen (TCGA-KIRC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=-22.08]) are the only pathways less active in the tumour, in both cohorts.",
+   "claims": [
+    {
+     "claim": "p53 and Androgen are the only pathways less active in the tumour",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Exclusivity cannot be checked from two records."
+    }
+   ]
+  },
+  {
+   "finding": 4,
+   "statement": "The transcription factors with the largest consistent increase are HDGF (TCGA-KIRC [type=tf_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=50]) and BRD4 (TCGA-KIRC [type=tf_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=33.41]), both up in both cohorts; the strongest decreases include DLX1 and HIF3A, down in both cohorts. These are regulon-inferred scores (proliferation/transcription-machinery programmes), not measured activity, and are not direct drug-target evidence.",
+   "claims": [
+    {
+     "claim": "HDGF and BRD4 are the transcription factors with the largest consistent increase",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Other TFs not cited, ranking cannot be checked."
+    }
+   ]
+  },
+  {
+   "finding": 5,
+   "statement": "Hypothesis: a tumour-cell CD70 to CD27 circuit acting on CD8 T cells (score in tumour [type=cell_communication; source=ANALYSIS:communication; score_tumor=20.31], absent in adjacent normal), with Treg and other T cells as further receivers. The score is co-expression of pseudobulk values, not proof of signalling, and the communication layer failed its pre-registered control, so this is unvalidated.",
+   "claims": [
+    {
+     "claim": "Treg and other T cells are further receivers",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Only CD8_T receiver in the record."
+    },
+    {
+     "claim": "the communication layer failed its pre-registered control",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No control result cited."
+    }
+   ]
+  },
+  {
+   "finding": 6,
+   "statement": "Hypothesis only: TGFB1 from NK cells to ITGB1 on fibroblasts has a higher score in tumour ([type=cell_communication; source=ANALYSIS:communication; score_tumor=23.222]) than in adjacent normal ([type=cell_communication; source=ANALYSIS:communication; score_normal=15.507]), in line with TGFb pathway activity being higher in both cohorts. The sender is an immune cell, not the tumour cell, and the layer failed its control, so this is weak, co-expression-level evidence.",
+   "claims": [
+    {
+     "claim": "the layer failed its control",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No control result cited."
+    }
+   ]
+  },
+  {
+   "finding": 7,
+   "statement": "HILPDA, in the well-known-no-drug pool, is higher in CPTAC tumour RNA ([gene=HILPDA; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=5.1233]) and replicates in TCGA-KIRC; in single-cell data nearly all its tumour transcripts are in RCC tumour cells, so the signal is tumour-intrinsic and HIF-driven (fits the hypoxia axis). Its pool record flags amber safety (heart muscle expression) and no drug.",
+   "claims": [
+    {
+     "claim": "its pool record flags amber safety",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No colour label; safety component is 0.0."
+    }
+   ]
+  },
+  {
+   "finding": 9,
+   "statement": "FCER1G is higher in CPTAC tumour RNA ([gene=FCER1G; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=2.4986]) and in TCGA-KIRC, but single-cell data place most of its transcripts in macrophages, with monocytes, NK and mast cells also expressing it, so the bulk signal reflects infiltrating immune cells rather than tumour cells. The pool record flags red safety (high bone marrow expression); weak as a tumour-cell target.",
+   "claims": [
+    {
+     "claim": "monocytes, NK and mast cells also express it",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Only the top cell group is given."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": []
+}

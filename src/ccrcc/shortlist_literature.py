@@ -341,8 +341,9 @@ def classified_of(gene: str) -> dict | None:
     return None
 
 
-def load(store=None) -> int:
-    """Write the registry into the working graph (evidence of the gene, claim gene -has_literature_review_in-> dataset). The v4 graph file is never committed with them."""
+def load(store=None, day: str | None = None) -> int:
+    """Write the registry into the working graph (evidence of the gene, claim gene -has_literature_review_in-> dataset). The v4 graph file is never committed with them.
+    `day` dates the records (default: today); the fingerprint of a record does not include it."""
     from .graph import GraphStore, evidence_id
     store = store or GraphStore()
     n = 0
@@ -353,7 +354,7 @@ def load(store=None) -> int:
                 node = store.resolve(g)
                 if not node or node["type"] != "Gene":
                     continue
-                ev = store.add_evidence(evidence_id(s["evidence_type"], g), s["evidence_type"], s["dataset"][0], date.today().isoformat(), gene=g, light=r["light"], verdict=r["verdict"],
+                ev = store.add_evidence(evidence_id(s["evidence_type"], g), s["evidence_type"], s["dataset"][0], day or date.today().isoformat(), gene=g, light=r["light"], verdict=r["verdict"],
                                         papers_about_gene=r["papers_about_gene"], functional=r["functional"], pathogenic=r["pathogenic"], protective=r["protective"], key_papers=r["key_papers"])
                 store.add_claim(node["id"], "has_literature_review_in", s["dataset"][0], ev)
                 n += 1

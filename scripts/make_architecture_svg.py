@@ -6,6 +6,7 @@ is a sentence of the README of that atlas. One generator, the same file in both 
     uv run python scripts/make_architecture_svg.py            # writes assets/architecture.svg
     uv run python scripts/make_architecture_svg.py --check    # exit 1 when the committed file is not what the repository produces
 (tests/test_architecture_svg.py runs the check, so the picture cannot fall behind the agents, servers and tools of the code).
+The overview of each interactive report embeds the picture: after changing it, render the report of BOTH atlases again (tests/test_architecture_svg.py checks it).
 """
 from __future__ import annotations
 
@@ -34,10 +35,9 @@ ATLASES = {
                   ("Human genetics", "Open Targets · Mendelian randomisation · DNA-sequence effects"), ("Disease activity", "genes that follow severity"),
                   ("Pathways · signalling · treatment", "circuits and response to four biologics"), ("Literature", "checked word for word"),
                   ("Drugs · structure · safety · mouse", "tractability and colitis models")],
-        "streams": "six streams", "lists": "five lists", "decision": "4 genes per list, from group A",
+        "streams": "six streams", "lists": "five lists", "decision": "4 genes per list in the published run (the rule is now 5), from group A",
         "heldout": "Held-out validation: Spearman rho 0.83 and 0.77 in two colitis cohorts",
         "verifier": "none of 140 statements flagged; a reading check found 6 of 677 claims unsupported",
-        "built_not_run": False,
     },
     "ccrcc": {
         "title": "ccRCC multi-omic GraphRAG", "subtitle": "Evidence from tumour, cell and genetic layers, scored on one scale, read by agents and checked sentence by sentence",
@@ -49,8 +49,7 @@ ATLASES = {
                   ("Treatment · pathways · signalling", "two trials · circuits"), ("Literature · drugs · safety · mouse", "tractability, surface proteins, normal organs")],
         "streams": "seven streams", "lists": "five lists", "decision": "5 genes per list (k = 20), from group A",
         "heldout": "Held-out validation: Spearman rho 0.86, 0.81 and 0.68 in three cohorts",
-        "verifier": "none of 118 statements flagged by the automatic checks",
-        "built_not_run": True,
+        "verifier": "none of 212 statements flagged; a reading check found 46 of 942 claims unsupported",
     },
 }
 
@@ -193,7 +192,7 @@ def build(root: Path, atlas: str) -> str:
     a_items = [(AGENT_NAMES.get(a, a), "", None) for a in analysis]
     ha = max(Svg.measure((inner - (len(a_items) - 1) * 12) / len(a_items), t_, "", 15.5, 12) for t_, _, _ in a_items)
     r_items = [("Orchestrator", "chooses the targets to test first from the pools and writes the summary", None)]
-    r_items += [(ROLE_NAMES[r], role_text[r], "run once, not in this report" if (A["built_not_run"] and r in ("lector-afirmaciones", "revisor-experto")) else None) for r in roles]
+    r_items += [(ROLE_NAMES[r], role_text[r], None) for r in roles]
     hr = max(Svg.measure((inner - (len(r_items) - 1) * 12) / len(r_items), t_, b_, 15.5, 13, tag) for t_, b_, tag in r_items)
     s.layer(y, 44 + ha + 12 + hr + 14, f"Claude Code orchestration: {len(analysis)} specialist agents and {len(roles)} support roles", "#fdf2de", "#f0a030")
     s.row(44, y + 44, inner, a_items, "#ffffff", "#f5cb8a", gap=12, tsize=15.5, bsize=12, min_h=ha)
@@ -204,8 +203,8 @@ def build(root: Path, atlas: str) -> str:
 
     # 6 checks
     checks = [("Verifier", "record exists and belongs to the gene · number, unit and sign · direction · cohort scope · record not changed · " + A["verifier"], None),
-              ("Reading check", "every claim of every finding and paragraph read against the record it cites; a quote must be verbatim", "run once, not in this report" if A["built_not_run"] else None),
-              ("Expert review", "a verdict per decision card; every fact it adds is a verbatim sentence of a peer-reviewed abstract", "run once, not in this report" if A["built_not_run"] else None),
+              ("Reading check", "every claim of every finding and paragraph read against the record it cites; a quote must be verbatim", None),
+              ("Expert review", "a verdict per decision card; every fact it adds is a verbatim sentence of a peer-reviewed abstract", None),
               ("Audits", "sabotage test of the verifier · tool fault injection, six modes · epistemic blinding of gene and drug names", None)]
     h = max(Svg.measure((inner - 3 * 14) / 4, t_, b_, 16, 13, tag) for t_, b_, tag in checks)
     s.layer(y, 44 + h + 14, "Checks that no agent can skip", "#fbe9ee", "#e0607e")

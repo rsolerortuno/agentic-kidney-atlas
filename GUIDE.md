@@ -33,6 +33,8 @@ A target and a biomarker need different evidence, so the project scores them sep
 
 ![Architecture of the atlas: public data layers, deterministic analysis, evidence graph, MCP servers, agents, checks and the interactive report](assets/architecture.svg)
 
+*To change this picture:* edit `scripts/make_architecture_svg.py` (the same file in both atlas repositories), run it, then **render the interactive report again** (`scripts/render.py`): the overview of the report embeds this file, and a test fails when the two differ. Do the same in the other atlas.
+
 The idea is **convergence**. Any single test can mislead, so a gene is ranked highly only when independent kinds of
 evidence point to it. There are four stages.
 
@@ -50,8 +52,9 @@ evidence point to it. There are four stages.
    match one specific field of that record with its sign and unit, the up or down wording must agree with the data,
    and the record must not have changed since the agent read it. Sentences that fail are removed. A reader agent then
    splits every claim and checks it against the record it cites (the quote must be verbatim), and an oncologist agent
-   reviews the decision with PubMed citations. The published run predates the decision, the reading check and the
-   review; they ran for the first time in Block 18 v2, outside the published report (run `2026-12-26_v2decision1`, results in `evals/history.md`)
+   reviews the decision with PubMed citations. The published report is the complete run of Block 18 v2 (`runs/2026-12-28`, a copy of
+   `runs/2026-12-26_v2decision1` under a dated name), so it carries the decision, the reading check and the review; the earlier
+   published run, `runs/2026-11-03`, had none of the three (results in `evals/history.md`)
    ([docs/agentic-layer-parity.md](docs/agentic-layer-parity.md)).
 
 The checker reports "no failures detected by the automatic checks". That is not proof that every interpretation is
@@ -102,7 +105,7 @@ All data are public. Files are listed with checksums in [reproducibility/inputs.
 
 ## 5. Main results
 
-Numbers come from the saved, reviewed analysis (`runs/2026-11-03`). The report gives the detail and the caveats.
+Numbers come from the saved, reviewed analysis (`runs/2026-12-28`, the complete run of Block 18 v2; the deterministic numbers are those of `runs/2026-11-03`). The report gives the detail and the caveats.
 
 **Known biology is recovered.**
 HIF target genes (CA9, NDUFA4L2, ANGPTL4, VEGFA) are strongly up and replicate in the second cohort. (NDUFA4L2's current
@@ -155,8 +158,8 @@ lists candidates and is not a validated ranking.
 | Retrospective test on 6 targets first trialled in 2016 or later | AUROC 0.89 (0.67 without the ligand bucket); 1 of the 6 in the top 100. Three of the six are PARP1/2/3 (one drug class), so this is about four independent targets and the interval is optimistic. Features are not frozen before 2016, so this is retrospective, not prospective |
 | Biomarker profile against ClearCode34 genes | AUROC 0.74 |
 | Known-answer questions answered with the project's tools | 10 of 10 |
-| Agent text against its evidence | 118 statements checked, no failures detected by the automatic checks |
-| Deliberately corrupted copies of those statements | Caught: 100 % of changed numbers, other-gene attributions and swapped evidence; 74 % of flipped directions where the sentence cites expression evidence, 28 % of all flipped directions (literature and treatment sentences are not direction-checked) |
+| Agent text against its evidence | 212 statements checked, no failures detected by the automatic checks; a reader agent found 46 of 942 claims unsupported (1 contradicted, 45 not in the cited record) |
+| Deliberately corrupted copies of the 118 statements of the earlier run | Caught: 100 % of changed numbers, other-gene attributions and swapped evidence; 74 % of flipped directions where the sentence cites expression evidence, 28 % of all flipped directions (literature and treatment sentences are not direction-checked) |
 | Report validator | 853 claims, 2,043 evidence records, 2,219 citation links, all resolvable, no external resources (23 tabs, checked against the v4 graph) |
 | Agents against a model answering from memory | The memory-only model gives the textbook list (60 % clinical targets, nothing citable); the pipeline gives data-backed candidates |
 | Repeat agent runs | Mean overlap (Jaccard) 0.86 between the final target lists of three runs. The overlap mostly reflects the shared deterministic ranking |

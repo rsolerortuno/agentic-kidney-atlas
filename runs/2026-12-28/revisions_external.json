@@ -1,0 +1,249 @@
+{
+ "agent_file": "agent_external.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 0,
+   "statement": "CA9 leads the convergence ranking (rank 1 in the convergence profile) with a tumour-intrinsic, tumour-up signal replicated in TCGA-KIRC. Open Targets lists ETHOXZOLAMIDE (WITHDRAWAL), GIRENTUXIMAB (PHASE_3), IODINE I 124 GIRENTUXIMAB (PHASE_2) and SULTHIAME (PHASE_4). UniProt places it at the cell membrane (microvillus membrane), so antibody and imaging routes are plausible. It is an established antibody/imaging target and biomarker, not a new target. The ccRCC lines do not depend on it selectively, so the case rests on tumour-restricted surface expression, not on dependency.",
+   "claims": [
+    {
+     "claim": "IODINE I 124 GIRENTUXIMAB (PHASE_2) and SULTHIAME (PHASE_4) are listed",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No such drug records cited."
+    },
+    {
+     "claim": "UniProt places it at the cell membrane (microvillus membrane)",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "UniProt record has only accession and url."
+    },
+    {
+     "claim": "The ccRCC lines do not depend on it selectively",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No DepMap record cited."
+    }
+   ]
+  },
+  {
+   "finding": 1,
+   "statement": "CD70 is a top-ranked tumour-up surface gene (convergence rank 4, replicated in TCGA-KIRC). Open Targets lists VORSETUZUMAB (PHASE_1), VORSETUZUMAB MAFODOTIN (PHASE_1), MDX-1411 (PHASE_1) and CUSATUZUMAB (PHASE_2). Tractability labels include antibody and cell-therapy modalities at advanced clinical stage. DepMap shows no selective dependency in ccRCC lines, so this is a surface-antigen (ADC or cell-therapy) case, not a dependency case.",
+   "claims": [
+    {
+     "claim": "VORSETUZUMAB MAFODOTIN (PHASE_1) and MDX-1411 (PHASE_1) are listed",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No such drug records cited."
+    }
+   ]
+  },
+  {
+   "finding": 2,
+   "statement": "NNMT (known-no-drug pool) is strongly tumour-up and tumour-intrinsic, with several verbatim-validated ccRCC literature relations. Open Targets reports small-molecule and PROTAC tractability but no drug. DepMap does not support dependency: ccRCC lines show a positive mean gene effect, so no loss of fitness on knockout [gene=NNMT; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; mean_effect_ccrcc=0.316]. The only PRISM compound annotated to it is niacin, a six-target compound that is not ccRCC-selective, so it says little about NNMT. The dossier also flags a red liver-expression safety light. Biomarker use is stronger than target use.",
+   "claims": [
+    {
+     "claim": "several verbatim-validated ccRCC literature relations",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No literature_relation records cited."
+    },
+    {
+     "claim": "The dossier also flags a red liver-expression safety light",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No safety light stated in cited records."
+    }
+   ]
+  },
+  {
+   "finding": 3,
+   "statement": "CSF1R (repurposing pool) is a macrophage-expressed receptor. Open Targets lists many drugs, including approved agents (for example PEXIDARTINIB HYDROCHLORIDE and AXATILIMAB at APPROVAL). Sunitinib and pazopanib, already used in ccRCC, appear in the list because they hit CSF1R among many kinases. The open_targets_target drug records carry no evidence ids, so the drug names cannot be cited to a drug record; they come from the pool dossier. The ccRCC lines are not dependent (non-selective, not a common essential), so any effect would be through the macrophage compartment, not tumour cells. CSF1R drugs have been tested in RCC combinations (cabiralizumab, phase I) with unclear benefit per the dossier.",
+   "claims": [
+    {
+     "claim": "CSF1R is a macrophage-expressed receptor",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No cell-type record cited."
+    },
+    {
+     "claim": "Open Targets lists approved agents such as PEXIDARTINIB HYDROCHLORIDE and AXATILIMAB at APPROVAL; sunitinib and pazopanib hit CSF1R",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No Open Targets record cited."
+    }
+   ]
+  },
+  {
+   "finding": 4,
+   "statement": "ALOX5 (repurposing pool) has the most drug options: ZILEUTON (PHASE_4) and others, with tractability labelled as an approved small-molecule drug. DepMap shows a modest ccRCC selectivity, a small positive difference [gene=ALOX5; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; selectivity=0.115], but no ccRCC line is dependent. Literature in the dossier is mixed in direction, with both pathogenic and protective functional studies. This is a testable repurposing lead of modest strength, and its main signal is in macrophages.",
+   "claims": [
+    {
+     "claim": "ALOX5 has the most drug options: ZILEUTON (PHASE_4) and others",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": "EV:open_targets_drug:d8e4db76be8e",
+     "reason": "Zileuton PHASE_4 shown but no comparison of drug counts."
+    },
+    {
+     "claim": "its main signal is in macrophages",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No single-cell record cited."
+    }
+   ]
+  },
+  {
+   "finding": 5,
+   "statement": "TBXAS1 (repurposing pool) is a macrophage enzyme with approved small-molecule chemistry (ozagrel, picotamide, terbogrel per Open Targets). The drug records carry no evidence ids. DepMap shows no dependency in ccRCC lines, and the ccRCC literature is a single in silico expression paper. Support for it is thin beyond tractability.",
+   "claims": [
+    {
+     "claim": "TBXAS1 has approved small-molecule chemistry (ozagrel, picotamide, terbogrel per Open Targets)",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No Open Targets record cited."
+    }
+   ]
+  },
+  {
+   "finding": 6,
+   "statement": "TYMP (genetics pool, group A) has plasma pQTL Mendelian randomisation that colocalises with the kidney cancer GWAS: a genetically higher plasma level lowers ccRCC risk, with an odds ratio per SD of [gene=TYMP; type=germline_etiology_mr; source=DATASET:MR_GERMLINE_ETIOLOGY_CCRCC; layer=plasma; odds_ratio_per_sd=0.415]. This is a lead about the cause of the tumour, not target evidence: the direction is protective, so inhibiting TYMP would be the wrong way round for a therapy. The plasma positive control was not met, and the pool notes fragility to heterogeneity. The tumour-up replication flag in the pool does not change this.",
+   "claims": [
+    {
+     "claim": "The plasma positive control was not met, and the pool notes fragility to heterogeneity",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Not in the MR record."
+    }
+   ]
+  },
+  {
+   "finding": 7,
+   "statement": "MYOF (first-in-class pool) is tumour-up with macrophage as the dominant tumour cell source in one cohort but not the other. The discovery dossier cites functional ccRCC studies where knockdown reduced Caki-1 proliferation and ACHN migration/invasion, and IHC prognostic studies. DepMap shows no selective dependency in ccRCC lines, so the tumour-cell knockdown effect is not echoed in CRISPR data. It is an antibody-accessible surface protein, with no chemical matter.",
+   "claims": [
+    {
+     "claim": "MYOF is tumour-up with macrophage as the dominant tumour cell source in one cohort but not the other",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No omics or single-cell record cited."
+    },
+    {
+     "claim": "It is an antibody-accessible surface protein, with no chemical matter",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No tractability record cited."
+    }
+   ]
+  },
+  {
+   "finding": 8,
+   "statement": "JAG2 (first-in-class pool) has an RNAi study in the dossier showing that silencing reduced ccRCC cell numbers across a panel of ccRCC lines but not HEK293. DepMap CRISPR does not reproduce this: no ccRCC line is dependent and selectivity is essentially nil. The two datasets disagree, which weakens the claim of a tumour-cell dependency. The endothelial cell attribution is not confirmed in the second single-cell cohort.",
+   "claims": [
+    {
+     "claim": "The endothelial cell attribution is not confirmed in the second single-cell cohort",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No single-cell record cited."
+    }
+   ]
+  },
+  {
+   "finding": 9,
+   "statement": "COL23A1 (first-in-class pool) is a tumour-cell-derived membrane collagen with antibody tractability, high in RCC single-cell data and purity-robust. The only ccRCC functional study in the dossier is a 2017 knockdown reducing proliferation. DepMap shows no ccRCC dependency. It has no genetic, Open Targets or mouse support, so it is an association-only candidate with a clean safety profile on expression.",
+   "claims": [
+    {
+     "claim": "COL23A1 is a tumour-cell-derived membrane collagen with antibody tractability, high in RCC single-cell data and purity-robust",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No single-cell, purity or tractability record cited."
+    },
+    {
+     "claim": "a clean safety profile on expression",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No safety record cited."
+    }
+   ]
+  },
+  {
+   "finding": 10,
+   "statement": "LOX (known-no-drug pool) is strongly tumour-up and RCC-cell derived with tractable antibody and small-molecule routes. It has no selective dependency in ccRCC lines (selectivity near zero), so 2D CRISPR does not support it as a cell-intrinsic target. Its rationale is the extracellular matrix and invasion biology, which cell-line screens miss.",
+   "claims": [
+    {
+     "claim": "LOX is strongly tumour-up and RCC-cell derived with tractable antibody and small-molecule routes",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No omics or tractability record cited."
+    }
+   ]
+  },
+  {
+   "finding": 11,
+   "statement": "HILPDA (known-no-drug pool) is among the strongest tumour-up genes, RCC-cell derived, with a HIG2 peptide vaccine phase I result and a knockdown study showing impaired lipid droplet formation and tumour growth. DepMap shows no selective dependency. Heart expression is flagged amber. Its profile fits a secreted biomarker or vaccine target better than a small-molecule dependency.",
+   "claims": [
+    {
+     "claim": "HILPDA is among the strongest tumour-up genes, RCC-cell derived",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No omics record cited."
+    },
+    {
+     "claim": "Heart expression is flagged amber",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No safety record cited."
+    }
+   ]
+  },
+  {
+   "finding": 12,
+   "statement": "NPTX2 (known-no-drug pool) is strongly tumour-up, RCC-cell derived and surface-accessible by antibody, with several ccRCC knockdown studies showing reduced proliferation and migration. DepMap shows no selective dependency, so as with the other genes the functional evidence comes from RNAi in individual papers, not from CRISPR screens. Brain expression is the safety point to check.",
+   "claims": [
+    {
+     "claim": "NPTX2 is RCC-cell derived",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No single-cell attribution record is cited."
+    },
+    {
+     "claim": "NPTX2 is surface-accessible by antibody",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No surface or modality field in cited records."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": [
+  {
+   "gene": "ENPP3",
+   "text_start": "ENPP3 (repurposing pool) is a plasma-membrane/secreted hydrolase with antibody tractability. Its drug is the anti-ENPP3 antibody-drug conjugate AGS-16C3F, at PH",
+   "why": {
+    "unmatched_numbers": [
+     "95%"
+    ]
+   }
+  }
+ ]
+}

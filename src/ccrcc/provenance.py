@@ -74,3 +74,30 @@ def convergence_ids(conv: dict) -> list[str]:
             for v in r.get("evidence_ids", {}).values():
                 ids += v
     return ids
+
+
+WORKING_GRAPH_ONLY = {"EV:shortlist_literature:": "literature", "EV:known_literature:": "literature", "EV:repurposing_literature:": "literature", "EV:pubmed_quote:": "quotes"}
+
+
+def run_store(run: Path):
+    """The graph a run is read against (the final check of its findings, its report), or None when the run needs only the pinned graph file. A run writes some records into its working graph only (the classified literature of the lists, the PubMed quotes of the
+    orchestrator and the reviewer), and the launcher restores the pinned graph afterwards. When the evidence basis of the run holds such records they are written again,
+    from the tracked registries, into an in-memory copy of the pinned graph (dated as the run started); the graph file is never opened for writing."""
+    import sqlite3
+
+    from . import pubmed_quotes, shortlist_literature
+    from .graph import GraphStore
+    from .paths import GRAPH_DB
+    basis_p = run / "basis.json"
+    basis = json.loads(basis_p.read_text(encoding="utf-8")) if basis_p.exists() else {}
+    kinds = {WORKING_GRAPH_ONLY[p] for i in basis.get("evidence", {}) for p in WORKING_GRAPH_ONLY if i.startswith(p)}
+    if not kinds:
+        return None            # the run holds nothing of the kind: the caller opens the graph as it always did
+    store = GraphStore(":memory:")
+    with sqlite3.connect(f"file:{GRAPH_DB.as_posix()}?mode=ro", uri=True) as src:
+        src.backup(store.conn)
+    if "literature" in kinds:
+        shortlist_literature.load(store, day=basis.get("started_utc", "")[:10] or None)
+    if "quotes" in kinds:
+        pubmed_quotes.load(store)
+    return store

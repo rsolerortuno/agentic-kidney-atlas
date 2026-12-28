@@ -1,0 +1,204 @@
+{
+ "agent": "agente-aplicado",
+ "findings": [
+  {
+   "gene": "HK2",
+   "role": "target",
+   "layer": "confirmatory",
+   "key": true,
+   "statement": "HK2 ranks ninth in the target profile, but its protein increase seen in the discovery cohort does not replicate in the confirmatory DIA cohort: the confirmatory change is slightly negative and not significant [gene=HK2; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_padj=0.074]. The RNA-level signal alone should not carry it as a target.",
+   "evidence_ids": ["EV:confirmatory_replication:c5d66c7fafe1"],
+   "numeric_claims": [{"evidence_id": "EV:confirmatory_replication:c5d66c7fafe1", "field": ["protein_conf_padj"], "display": "0.074", "unit": "native"}]
+  },
+  {
+   "gene": "PPP1R1A",
+   "role": "biomarker",
+   "layer": "confirmatory",
+   "statement": "PPP1R1A (fifth in the biomarker profile, lower in tumour) loses protein significance in the confirmatory cohort, which measured few matched pairs [gene=PPP1R1A; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_padj=0.17]. The tool flags protein_replicates as false, so its high biomarker rank rests on discovery data and RNA only.",
+   "evidence_ids": ["EV:confirmatory_replication:3e933275c7cd"],
+   "numeric_claims": [{"evidence_id": "EV:confirmatory_replication:3e933275c7cd", "field": ["protein_conf_padj"], "display": "0.17", "unit": "native"}]
+  },
+  {
+   "gene": "NNMT",
+   "role": "target_and_biomarker",
+   "layer": "confirmatory",
+   "statement": "NNMT protein rises in the confirmatory cohort in the same direction as discovery, with a large and significant change over many matched pairs [gene=NNMT; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_log2fc=4.776]. DIA fold changes are not comparable in size to TMT, so only direction and significance count.",
+   "evidence_ids": ["EV:confirmatory_replication:7dbf93860d9f"],
+   "numeric_claims": [{"evidence_id": "EV:confirmatory_replication:7dbf93860d9f", "field": ["protein_conf_log2fc"], "display": "4.776", "unit": "native"}]
+  },
+  {
+   "gene": "SCARB1",
+   "role": "target",
+   "layer": "confirmatory",
+   "statement": "SCARB1, first in the target profile, replicates at protein level in the confirmatory cohort: the protein is higher in tumour with a significant adjusted p-value over matched pairs, in the same direction as discovery. Only direction and significance are judged, since DIA and TMT fold changes differ in size.",
+   "evidence_ids": ["EV:confirmatory_replication:2d66f8e78d0c"],
+   "numeric_claims": []
+  },
+  {
+   "gene": "CD70",
+   "role": "target",
+   "layer": "treatment",
+   "key": true,
+   "statement": "CD70 is associated with longer benefit on atezolizumab plus bevacizumab at higher expression, but this does not survive correction [gene=CD70; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.atezolizumab_bevacizumab.padj=0.166]. The combination-versus-sunitinib difference is also null [gene=CD70; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.difference_between_arms.padj=0.934], so CD70 is associated with, not predictive of, response; this is a lead from one trial arm.",
+   "evidence_ids": ["EV:treatment_response:908e84663f6a"],
+   "numeric_claims": [{"evidence_id": "EV:treatment_response:908e84663f6a", "field": ["arms", "atezolizumab_bevacizumab", "padj"], "display": "0.166", "unit": "native"}, {"evidence_id": "EV:treatment_response:908e84663f6a", "field": ["arms", "difference_between_arms", "padj"], "display": "0.934", "unit": "native"}]
+  },
+  {
+   "gene": "CA9",
+   "role": "target_and_biomarker",
+   "layer": "treatment",
+   "statement": "CA9 shows a direction of longer benefit with higher expression on sunitinib and on the combination, but no arm and no difference between arms reaches significance after correction, and the nivolumab-versus-everolimus difference is also null. CA9 is therefore a diagnostic and targeting marker, not a treatment-selection marker, on these data.",
+   "evidence_ids": ["EV:treatment_response:225a767ebcb5"],
+   "numeric_claims": []
+  },
+  {
+   "gene": "NNMT",
+   "role": "target_and_biomarker",
+   "layer": "treatment",
+   "statement": "NNMT is associated with earlier progression at higher expression in all nivolumab and everolimus groups, but none is significant and the nivolumab-versus-everolimus difference is null. This does not translate into a treatment-choice signal.",
+   "evidence_ids": ["EV:treatment_response:7dbf93860d9f"],
+   "numeric_claims": []
+  },
+  {
+   "gene": "PCK1",
+   "role": "biomarker",
+   "layer": "treatment",
+   "statement": "PCK1 (second in the biomarker profile) is not associated with outcome on any arm: the atezolizumab plus bevacizumab, sunitinib, atezolizumab, nivolumab and everolimus groups all lack significance, and the differences between arms are null.",
+   "evidence_ids": ["EV:treatment_response:fd99b19fe8a6"],
+   "numeric_claims": []
+  },
+  {
+   "gene": "EPAS1",
+   "role": "mechanism",
+   "layer": "treatment",
+   "statement": "EPAS1 has a direction of longer benefit with higher expression in the nivolumab and everolimus groups, none significant, and no difference between nivolumab and everolimus. This tool returned no atezolizumab or sunitinib record for EPAS1.",
+   "evidence_ids": ["EV:treatment_response:6a657326c9fd"],
+   "numeric_claims": []
+  },
+  {
+   "gene": "PSAT1",
+   "role": "biomarker",
+   "layer": "subtype",
+   "statement": "PSAT1 is higher in BAP1-mutant tumours in TCGA-KIRC RNA [gene=PSAT1; type=subtype_profile; source=CPTAC and TCGA-KIRC tumours split by driver mutation and ccA/ccB; BAP1.tcga_rna.mutant_minus_wildtype_log2=1.711], but the CPTAC protein difference is not significant and it is not flagged as a subgroup target candidate. It also differs strongly between ccB and ccA, so subtype confounds it.",
+   "evidence_ids": ["EV:subtype_profile:58119698ea36"],
+   "numeric_claims": [{"evidence_id": "EV:subtype_profile:58119698ea36", "field": ["BAP1", "tcga_rna", "mutant_minus_wildtype_log2"], "display": "1.711", "unit": "native"}]
+  },
+  {
+   "gene": "EPAS1",
+   "role": "mechanism",
+   "layer": "subtype",
+   "statement": "EPAS1 defines the ccA/ccB split (lower in ccB in both RNA cohorts) and is not a subgroup target candidate for VHL, PBRM1, BAP1 or SETD2: effects are small and not consistent across CPTAC RNA, CPTAC protein and TCGA.",
+   "evidence_ids": ["EV:subtype_profile:6a657326c9fd"],
+   "numeric_claims": []
+  },
+  {
+   "gene": "PCK1",
+   "role": "biomarker",
+   "layer": "subtype",
+   "statement": "PCK1 is much lower in ccB than ccA at RNA level in both CPTAC and TCGA but not at protein level, and it is not a subgroup target candidate for any of the four mutations. Its signal follows the molecular subtype, not a single driver gene.",
+   "evidence_ids": ["EV:subtype_profile:fd99b19fe8a6"],
+   "numeric_claims": []
+  },
+  {
+   "gene": "CA9",
+   "role": "target",
+   "layer": "adc",
+   "key": true,
+   "statement": "CA9 is a known ADC and radioligand target with a surface topology, but vital-organ protein enrichment is flagged, with stomach as the tissue and a tissue-specificity score above the enrichment threshold [gene=CA9; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; vital_organ_protein_ts_max=5.19]. The CSPA surface observation is negative, and a good score would not show that a conjugate works.",
+   "evidence_ids": ["EV:adc_profile:225a767ebcb5"],
+   "numeric_claims": [{"evidence_id": "EV:adc_profile:225a767ebcb5", "field": ["vital_organ_protein_ts_max"], "display": "5.19", "unit": "native"}]
+  },
+  {
+   "gene": "SCARB1",
+   "role": "target",
+   "layer": "adc",
+   "statement": "SCARB1, first in the target profile, is a surface protein with a weak tumour-cell reach: in the weakest quarter of donors the share of expressing tumour cells is low [gene=SCARB1; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; tumour_cells_expressing_pct_weakest_quarter_of_donors=7.1]. It is also enriched in adrenal gland protein [gene=SCARB1; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; vital_organ_protein_ts_max=5.08], so an ADC would carry an on-target, off-tumour risk.",
+   "evidence_ids": ["EV:adc_profile:2d66f8e78d0c"],
+   "numeric_claims": [{"evidence_id": "EV:adc_profile:2d66f8e78d0c", "field": ["tumour_cells_expressing_pct_weakest_quarter_of_donors"], "display": "7.1", "unit": "native"}, {"evidence_id": "EV:adc_profile:2d66f8e78d0c", "field": ["vital_organ_protein_ts_max"], "display": "5.08", "unit": "native"}]
+  },
+  {
+   "gene": "ENPP3",
+   "role": "target",
+   "layer": "adc",
+   "statement": "ENPP3 has high-confidence CSPA surface observation and no vital-organ enrichment in the GTEx proteome, but HPA staining is high in duodenum and kidney staining is at the top level [gene=ENPP3; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; kidney_staining_level=3.0]. Normal-kidney staining makes it a poor ADC partner despite tumour increase.",
+   "evidence_ids": ["EV:adc_profile:d5aee88146ed"],
+   "numeric_claims": [{"evidence_id": "EV:adc_profile:d5aee88146ed", "field": ["kidney_staining_level"], "display": "3.0", "unit": "native"}]
+  },
+  {
+   "gene": "COL23A1",
+   "role": "discovery",
+   "layer": "adc",
+   "statement": "COL23A1, a first-in-class pool gene, has a high ADC suitability score [gene=COL23A1; type=adc_profile; source=UniProt topology, Human Protein Atlas staining and scRNA homogeneity; suitability=0.705] and no vital-organ proteome enrichment. However, staining data were not available, SURFY calls it non-surface and CSPA did not observe it at the surface, so the surface assumption is unproven.",
+   "evidence_ids": ["EV:adc_profile:e1532aa1b09c"],
+   "numeric_claims": [{"evidence_id": "EV:adc_profile:e1532aa1b09c", "field": ["suitability"], "display": "0.705", "unit": "native"}]
+  },
+  {
+   "gene": "FCER1G",
+   "role": "microenvironment",
+   "layer": "immune",
+   "key": true,
+   "statement": "FCER1G is almost entirely immune-made in the tumour [gene=FCER1G; type=immune_profile; source=CPTAC CIBERSORT and xCell immune deconvolution; immune_cell_share_of_tumour_transcripts=0.999] and tracks the immune score and M2 macrophages, so its tumour increase reflects infiltration.",
+   "evidence_ids": ["EV:immune_profile:e5780c87a2a7"],
+   "numeric_claims": [{"evidence_id": "EV:immune_profile:e5780c87a2a7", "field": ["immune_cell_share_of_tumour_transcripts"], "display": "0.999", "unit": "native"}]
+  },
+  {
+   "gene": "CSF1R",
+   "role": "microenvironment",
+   "layer": "immune",
+   "statement": "CSF1R is a macrophage gene (almost all tumour transcripts immune-made) that correlates most with M2 macrophages and with the immune score, so a repurposing case would act on the myeloid compartment, not the tumour cell. The immune score here is only a ranking aid.",
+   "evidence_ids": ["EV:immune_profile:9c1171d96d9a"],
+   "numeric_claims": []
+  },
+  {
+   "gene": "MYOF",
+   "role": "discovery",
+   "layer": "immune",
+   "statement": "MYOF has only a part of its tumour transcripts from immune cells [gene=MYOF; type=immune_profile; source=CPTAC CIBERSORT and xCell immune deconvolution; immune_cell_share_of_tumour_transcripts=0.665] and is not correlated with CD8 T cells or the immune score, so it is not a clean immune-target gene despite its macrophage label. It ranks in the middle of the immune-target list, not near the top.",
+   "evidence_ids": ["EV:immune_profile:6bb3dde49bab"],
+   "numeric_claims": [{"evidence_id": "EV:immune_profile:6bb3dde49bab", "field": ["immune_cell_share_of_tumour_transcripts"], "display": "0.665", "unit": "native"}]
+  },
+  {
+   "gene": "SLC16A3",
+   "role": "target",
+   "layer": "replication",
+   "key": true,
+   "statement": "SLC16A3, third in the target profile, does not keep its cell attribution across single-cell datasets: the dominant group is T/NK cells in one and tumour cells in the other, and the tumour-cell share in the first is small [gene=SLC16A3; type=sc_replication; source=Zhang et al. 2021 ccRCC single-cell RNA-seq (CZ CELLxGENE); li2022_tumour_cell_share=0.327]. The tumour-versus-tubule increase is large in both, and the protein replicates in the confirmatory cohort, so the tumour-intrinsic claim is uncertain, not refuted.",
+   "evidence_ids": ["EV:sc_replication:11298113327b", "EV:confirmatory_replication:11298113327b"],
+   "numeric_claims": [{"evidence_id": "EV:sc_replication:11298113327b", "field": ["li2022_tumour_cell_share"], "display": "0.327", "unit": "native"}]
+  },
+  {
+   "gene": "COL23A1",
+   "role": "discovery",
+   "layer": "replication",
+   "statement": "COL23A1 keeps the same dominant cell group (tumour cells) in both single-cell datasets, with a high tumour-cell share in each and a tumour-versus-tubule increase in both. Only four paired donors back the second dataset, so this supports a tumour-cell origin but is small.",
+   "evidence_ids": ["EV:sc_replication:e1532aa1b09c"],
+   "numeric_claims": []
+  },
+  {
+   "gene": "MYOF",
+   "role": "discovery",
+   "layer": "replication",
+   "key": true,
+   "statement": "MYOF does not hold up in a second dataset: myeloid cells dominate in one single-cell set and tumour cells in the other, and the tumour-versus-tubule increase in the second set is small [gene=MYOF; type=sc_replication; source=Zhang et al. 2021 ccRCC single-cell RNA-seq (CZ CELLxGENE); zhang2021_tumour_vs_tubule_log2fc=1.06]. Its macrophage target label is therefore weak, and an antibody experiment in macrophages could miss the actual expressing cell.",
+   "evidence_ids": ["EV:sc_replication:6bb3dde49bab"],
+   "numeric_claims": [{"evidence_id": "EV:sc_replication:6bb3dde49bab", "field": ["zhang2021_tumour_vs_tubule_log2fc"], "display": "1.06", "unit": "native"}]
+  },
+  {
+   "gene": "TYMP",
+   "role": "discovery",
+   "layer": "subtype",
+   "statement": "TYMP is associated with lower ccRCC risk at higher plasma level, with colocalisation in the germline Mendelian randomisation record. This is germline evidence about cause, not about an established tumour, and my subtype tools do not cover it.",
+   "evidence_ids": ["EV:germline_etiology_mr:c70b7d7462b9"],
+   "numeric_claims": []
+  }
+ ],
+ "caveats": [
+  "No gene differs between trial arms after correction in the atezolizumab plus bevacizumab versus sunitinib trial or in the nivolumab versus everolimus trial; all treatment results are leads from small arms and say 'associated with' only.",
+  "CA9, CD70, FABP6 and DUSP9 were not tested in the confirmatory proteome cohort (absent or too few matched pairs); this is missing data, not a failed replication. SCARB1, SLC16A3, ENPP3, CYP2J2, ANGPTL4, PSAT1, PCK1, ALDH6A1, SLC6A19, SLPI, VWF and L1CAM replicated at protein level.",
+  "ADC suitability scores do not show a conjugate would work; staining data were unavailable for CD70 and COL23A1.",
+  "The second single-cell dataset has only four paired donors, so cell-attribution disagreement or agreement is weak evidence.",
+  "Pool genes outside the target and biomarker top 25 (for example LOX, NPTX2, HILPDA, TNFAIP6, PAG1, DOCK4, SIGLEC9, TLR3, LCK) were not queried with my tools within the call budget; I report nothing on them.",
+  "NNMT is an intracellular enzyme; the pool dossier shows a liver safety concern, so an ADC route is unsuitable and hepatic effects need checking before an inhibitor. CSF1R inhibitors have been used in RCC-containing trials, so repurposing there is not untried.",
+  "Immune genes (FCER1G, CSF1R, MYOF) can rise only because of infiltration; the immune scores are ranking aids, not proof of a druggable mechanism."
+ ]
+}

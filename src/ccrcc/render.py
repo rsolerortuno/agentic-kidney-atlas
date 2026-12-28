@@ -21,6 +21,7 @@ from .report_help import HELP
 from .report_block13 import communication_view, germline_view, mouse_view, parity_html, pathways_view, replication_view, v4_view
 from .report_text import PLAIN, QUESTIONS, NAV, NAV_TEXT
 from .graph import GraphStore, load_coverage_declarations
+from .provenance import run_store
 from .paths import PROCESSED, REPORTS, ROOT
 from .report_lists import lists_view, surface_view
 
@@ -285,25 +286,18 @@ def badges(f: dict) -> dict:
     return out
 
 
-def architecture_jpeg() -> str | None:
-    """The architecture picture of the README as a downscaled JPEG, for the overview (None when the file is absent)."""
-    p = ROOT / "assets" / "ccrcc-architecture.png"
-    if not p.exists():
-        return None
+def architecture_svg() -> str | None:
+    """The architecture picture of the README (assets/architecture.svg, generated from the repository) as base64, for the overview (None when the file is absent)."""
     import base64
-    import io
 
-    from PIL import Image
-    im = Image.open(p).convert("RGB")
-    im = im.resize((1374, round(im.height * 1374 / im.width)), Image.LANCZOS)
-    buf = io.BytesIO()
-    im.save(buf, "JPEG", quality=85, optimize=True)
-    return base64.b64encode(buf.getvalue()).decode()
+    p = ROOT / "assets" / "architecture.svg"
+    return base64.b64encode(p.read_bytes()).decode() if p.exists() else None
 
 
 def render(findings_path: Path, out: Path | None = None) -> Path:
     f = json.loads(findings_path.read_text(encoding="utf-8"))
-    store = GraphStore()
+    store = run_store(findings_path.parent) or GraphStore()
+    F.reset_ids()      # a report starts its figure ids afresh: the same run renders to the same bytes however many reports this process made before
     PW, CM, GL, RP, MO, V4 = (pathways_view(), communication_view(), germline_view(), replication_view(),
                               mouse_view([r["gene"] for r in f["convergence"]["ranking"][:25]]), v4_view())
     LS = lists_view()
@@ -442,7 +436,7 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
         ab=build_agents_benchmark(),
         coverage_decls=list(load_coverage_declarations().values()),
         P=PW, CM=CM, G=GL, RP=RP, MO=MO, V4=V4, parity_html=parity_html(),
-        css=(ASSETS / "style.css").read_text(encoding="utf-8"), LS=LS, DEC=LS["decision"], SF=SF, architecture_img=architecture_jpeg(),
+        css=(ASSETS / "style.css").read_text(encoding="utf-8"), LS=LS, DEC=LS["decision"], SF=SF, architecture_svg=architecture_svg(),
         nav=NAV, nav_text=NAV_TEXT,
     )
     out = out or REPORTS / "ccrcc_report.html"
