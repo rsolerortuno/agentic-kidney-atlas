@@ -28,3 +28,11 @@ def test_the_picture_names_every_specialist_agent_and_server_of_the_code():
         assert name and all(w in svg for w in name.replace("&", "&amp;").split()), a                 # a long name is wrapped over two lines
     specialist = {k: v for k, v in inv["servers"].items() if v["tools"] is not None}
     assert f"MCP servers: {len(specialist)} servers, {sum(len(v['tools']) for v in specialist.values())} read-only tools" in svg
+
+
+def test_the_committed_report_embeds_the_current_picture():
+    """Whenever the picture changes, the interactive report of the atlas has to be rendered again: its overview embeds the file."""
+    import base64
+    report = next((ROOT / "reports").glob("*_report.html"))
+    svg = base64.b64encode((ROOT / "assets" / "architecture.svg").read_bytes()).decode()
+    assert f"data:image/svg+xml;base64,{svg}" in report.read_text(encoding="utf-8"), "render the report again (scripts/render.py) and commit it: it embeds an older picture"

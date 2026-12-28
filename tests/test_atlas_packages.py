@@ -150,3 +150,42 @@ def test_the_real_graph_exports_clean_and_the_explorer_orders_ca9_enpp3_and_hk2(
             assert recs and all(r.gene == gene for r in recs) and recs[0].type == "omics_de"
             plot = st.plot_data_for_gene(gene)
             assert plot["found"] and plot["expression_by_cohort"] and plot["expression_by_cohort"][0]["log2fc"] is not None
+
+def _zip_of(folder, zpath, extra=None):
+    import zipfile
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as zf:
+        for f in sorted(folder.iterdir()):
+            zf.write(f, f.name)
+        for name, data in (extra or {}).items():
+            zf.writestr(name, data)
+    return zpath
+
+
+def test_a_downloaded_package_zip_installs_like_a_folder_and_an_unsafe_or_altered_zip_changes_nothing(home, tmp_path):
+    src = tmp_path / "src"
+    P.build_demo_package(src, version="2.0.0")
+    pm = P.PackageManager(home=home)
+    assert pm.install("demo", source=_zip_of(src, tmp_path / "ok.zip"))["version"] == "2.0.0"
+    assert P.PackageManager.verify_package_dir(home / "packages" / "demo" / "2.0.0").version == "2.0.0" and not list(home.glob(".unzip-*")) and not list(home.glob(".staging-*"))
+    with pytest.raises(P.PackageError, match="Unsafe name"):
+        pm.install("demo", source=_zip_of(src, tmp_path / "slip.zip", {"../evil.txt": "x"}))
+    with pytest.raises(P.PackageError, match="Not a zip"):
+        (tmp_path / "plain.zip").write_text("not a zip", encoding="utf-8")
+        pm.install("demo", source=tmp_path / "plain.zip")
+    bad = tmp_path / "bad"
+    shutil.copytree(src, bad)
+    (bad / "chunks.json").write_text("[]", encoding="utf-8")                           # altered after the manifest was written
+    with pytest.raises(P.PackageError):
+        pm.install("demo", source=_zip_of(bad, tmp_path / "bad.zip"))
+    assert not list(home.glob(".unzip-*")) and not list(home.glob(".staging-*")) and pm.list_installed()[0]["active_version"] == "2.0.0"
+
+def test_the_published_package_registry_matches_what_the_readme_and_the_guide_say():
+    """reproducibility/atlas_package_release.json names the release asset; the README and the setup guide must give the same URL and SHA-256."""
+    import re
+    reg = json.loads((ROOT / "reproducibility" / "atlas_package_release.json").read_text(encoding="utf-8"))
+    assert re.fullmatch(r"[0-9a-f]{64}", reg["asset_sha256"]) and reg["redistributable"] is True and {"kg.sqlite", "chunks.json"} <= set(reg["files_sha256"])
+    assert reg["url"] == f"https://github.com/rsolerortuno/agentic-kidney-atlas/releases/download/{reg['release_tag']}/{reg['asset']}"
+    assert not set(reg["excluded_evidence_types"]) & {"omics_de"}
+    for doc in ("README.md", "docs/mcp-setup.md"):
+        text = (ROOT / doc).read_text(encoding="utf-8")
+        assert reg["url"] in text and reg["asset_sha256"] in text.lower(), doc

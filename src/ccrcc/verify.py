@@ -158,7 +158,7 @@ def _relative(path: Path) -> str:
 def verify_final(path: Path) -> dict:
     """Final check on findings.json: count statements without valid, gene-linked evidence."""
     basis = provenance.load_basis(path.parent)
-    v = Verifier(conv_path=path.parent / "convergence.json", basis=basis)
+    v = Verifier(store=provenance.run_store(path.parent), conv_path=path.parent / "convergence.json", basis=basis)
     findings = json.loads(path.read_text(encoding="utf-8"))
     unsupported, total = [], 0
     for loc, stmt in _statements(findings):

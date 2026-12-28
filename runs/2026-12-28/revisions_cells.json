@@ -1,0 +1,243 @@
+{
+ "agent_file": "agent_cells.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 0,
+   "statement": "COL8A1 is a tumour-track candidate with a secreted collagen product, replicated in TCGA and purity-robust, but it is less novel (more ccRCC papers than COL23A1 and RAB42), only about half of its tumour transcripts are in RCC cells, and a pool dossier lists no ccRCC functional study; the cell attribution differs in a second single-cell dataset.",
+   "claims": [
+    {
+     "claim": "it has more ccRCC papers than COL23A1 and RAB42",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No COL23A1 or RAB42 paper counts cited."
+    },
+    {
+     "claim": "a pool dossier lists no ccRCC functional study",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No literature record cited."
+    },
+    {
+     "claim": "the cell attribution differs in a second single-cell dataset",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No second single-cell dataset cited."
+    }
+   ]
+  },
+  {
+   "finding": 2,
+   "statement": "IGSF6 is a surface macrophage protein (pool dossier: top-10 under all scorings) but the purity record marks it infiltration-driven, so its bulk RNA rise is immune infiltration by design, and it has very few ccRCC papers; judged on the cell it is a macrophage-targeting hypothesis, not a tumour-cell target.",
+   "claims": [
+    {
+     "claim": "IGSF6 is in the top-10 under all scorings in the pool dossier",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Only rank 5 in the immune track is given; no all-scorings ranking."
+    }
+   ]
+  },
+  {
+   "finding": 7,
+   "statement": "TLR3 is an RCC-cell gene by single-cell attribution in the pool dossier (about half of tumour transcripts), purity-robust and replicated, but the classified literature finds no paper about the gene in ccRCC and the listed drugs are TLR3 agonists or an siRNA directed at another target, so an inhibition rationale is not established.",
+   "claims": [
+    {
+     "claim": "the listed drugs are TLR3 agonists or an siRNA directed at another target",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Drug names listed but mechanism or target not given."
+    }
+   ]
+  },
+  {
+   "finding": 8,
+   "statement": "NNMT is strongly tumour-cell derived in the pool dossier (nearly all tumour transcripts in RCC cells), replicated in the confirmatory protein cohort, and has several ccRCC functional studies showing a pathogenic role, but safety is red because liver expression is very high, so a systemic inhibitor risks on-target liver toxicity.",
+   "claims": [
+    {
+     "claim": "NNMT is replicated in the confirmatory protein cohort",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No confirmatory replication record cited."
+    }
+   ]
+  },
+  {
+   "finding": 9,
+   "statement": "NPTX2 is tumour-cell derived in the pool dossier (most tumour transcripts in RCC cells), purity-robust, antibody-tractable with a surface product, and several functional ccRCC studies report knockdown reduces proliferation and migration; it is among the better-supported known genes, with brain expression as the safety point to check.",
+   "claims": [
+    {
+     "claim": "several functional ccRCC studies report knockdown reduces proliferation and migration",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Only the discovery record is cited; no literature record."
+    }
+   ]
+  },
+  {
+   "finding": 10,
+   "statement": "LOX is almost entirely RCC-derived in the pool dossier and purity-robust, with preclinical chemical matter, but the classified literature for ccRCC is thin (only one expression paper and a non-ccRCC functional study), so tumour-cell dependency is not shown in ccRCC.",
+   "claims": [
+    {
+     "claim": "the classified ccRCC literature is thin (one expression paper and a non-ccRCC functional study)",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No classified literature record cited."
+    }
+   ]
+  },
+  {
+   "finding": 11,
+   "statement": "TYMP genetic evidence says a higher plasma level lowers ccRCC risk and the tumour increase replicates; this is germline evidence about cause, not a target in an established tumour, and I have no single-cell or spatial record for it, so the cell data neither support nor contradict it.",
+   "claims": [
+    {
+     "claim": "the tumour increase replicates",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No tumour-versus-normal record cited."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": [
+  {
+   "gene": "CA9",
+   "text_start": "CA9 is tumour-cell intrinsic: RCC cells hold a transcript share of 0.976 [gene=CA9; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; ti",
+   "why": {
+    "unmatched_numbers": [
+     "0.976",
+     "54.7",
+     "7.739",
+     "0.999"
+    ]
+   }
+  },
+  {
+   "gene": "CA9",
+   "text_start": "The AlphaFold model of CA9 has a mean pLDDT of 76.56 [gene=CA9; type=alphafold_model; source=DATASET:ALPHAFOLD-DB; mean_plddt=76.56]; its rank-1 cavity has a vo",
+   "why": {
+    "unmatched_numbers": [
+     "76.56",
+     "126.8",
+     "0.5"
+    ]
+   }
+  },
+  {
+   "gene": "KDR",
+   "text_start": "KDR is an endothelial (microenvironment) target, not a tumour-cell target: endothelium holds a transcript share of 0.951 [gene=KDR; type=sc_celltype_expression;",
+   "why": {
+    "unmatched_numbers": [
+     "0.951"
+    ]
+   }
+  },
+  {
+   "gene": "EPAS1",
+   "text_start": "In this atlas the EPAS1 signal is not mainly tumour-cell: RCC cells hold only a transcript share of 0.051 [gene=EPAS1; type=sc_celltype_expression; source=DATAS",
+   "why": {
+    "unmatched_numbers": [
+     "0.051",
+     "0.365"
+    ]
+   }
+  },
+  {
+   "gene": "MET",
+   "text_start": "MET is mostly made by RCC cells (transcript share 0.935 [gene=MET; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; share",
+   "why": {
+    "unmatched_numbers": [
+     "0.935"
+    ]
+   }
+  },
+  {
+   "gene": "CD74",
+   "text_start": "CD74 is an immune-cell gene: macrophages hold a transcript share of 0.436 [gene=CD74; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=Macro",
+   "why": {
+    "unmatched_numbers": [
+     "0.436"
+    ]
+   }
+  },
+  {
+   "gene": "CXCR4",
+   "text_start": "CXCR4 is a lymphocyte gene: CD8 T cells hold a transcript share of 0.563 [gene=CXCR4; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=CD8_T",
+   "why": {
+    "unmatched_numbers": [
+     "0.563"
+    ]
+   }
+  },
+  {
+   "gene": "COL23A1",
+   "text_start": "COL23A1 is the top-ranked tumour-track first-in-class candidate: RCC cells hold a transcript share of 0.881 [gene=COL23A1; type=discovery_profile; source=Europe",
+   "why": {
+    "unmatched_numbers": [
+     "0.881",
+     "0.167",
+     "58.91"
+    ]
+   }
+  },
+  {
+   "gene": "RAB42",
+   "text_start": "RAB42 is a tumour-track first-in-class candidate made by RCC cells (transcript share 0.627 [gene=RAB42; type=discovery_profile; source=Europe PMC + Open Targets",
+   "why": {
+    "unmatched_numbers": [
+     "0.627"
+    ]
+   }
+  },
+  {
+   "gene": "OLFML2A",
+   "text_start": "OLFML2A is a stroma-track candidate made by fibroblasts (transcript share 0.647 [gene=OLFML2A; type=discovery_profile; source=Europe PMC + Open Targets + UniPro",
+   "why": {
+    "unmatched_numbers": [
+     "0.647"
+    ]
+   }
+  },
+  {
+   "gene": "COX4I2",
+   "text_start": "COX4I2 is a stroma-track candidate that is mostly fibroblast RNA (transcript share 0.893 [gene=COX4I2; type=discovery_profile; source=Europe PMC + Open Targets ",
+   "why": {
+    "unmatched_numbers": [
+     "0.893"
+    ]
+   }
+  },
+  {
+   "gene": "JAG2",
+   "text_start": "JAG2 is a stroma-track candidate with endothelium as the leading source but at a modest share (0.487 [gene=JAG2; type=discovery_profile; source=Europe PMC + Ope",
+   "why": {
+    "unmatched_numbers": [
+     "0.487"
+    ]
+   }
+  },
+  {
+   "gene": "MILR1",
+   "text_start": "MILR1 ranks first in the immune track (macrophage transcript share 0.841 [gene=MILR1; type=discovery_profile; source=Europe PMC + Open Targets + UniProt + CPTAC",
+   "why": {
+    "unmatched_numbers": [
+     "0.841"
+    ]
+   }
+  },
+  {
+   "gene": "VWF",
+   "text_start": "VWF is an endothelial gene (nearly all tumour transcripts in endothelium in the pool dossier) and its literature light is red: an in-vitro study reports VWF res",
+   "why": {}
+  }
+ ]
+}

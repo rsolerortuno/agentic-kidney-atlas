@@ -1,0 +1,130 @@
+{
+ "run": "2026-12-26_v2decision1",
+ "kept": [
+  {
+   "id": "C01",
+   "kind": "framing",
+   "claim": "choosing five genes from each of the four lists of targets with no drug tested or approved in ccRCC",
+   "objection": "Two choices break this definition: the anti-ENPP3 conjugate failed a randomised phase II trial in ccRCC, and approved ccRCC drugs (sunitinib, pazopanib) inhibit CSF1R. The front page states the definition without this exception.",
+   "suggestion": "Say here that ENPP3 and CSF1R already have drugs tested or approved in ccRCC, and move the C05 sentence on the failed anti-ENPP3 conjugate next to this definition.",
+   "location": "narrative.summary[0]",
+   "rule": "framing: reword, reorder or remove what the text already says; add no fact"
+  },
+  {
+   "id": "C14",
+   "kind": "factual",
+   "claim": "a kidney phenotype is recorded in single-gene mouse models",
+   "objection": "The Lox-null phenotype is cardiovascular and lethal (aortic aneurysms, perinatal death), not a kidney finding; the safety line for a systemic LOX inhibitor omits it.",
+   "suggestion": "State that the Lox-null mouse dies perinatally with aortic aneurysms, so vascular safety (aorta) is the main safety question for LOX inhibition.",
+   "pmid": 12417550,
+   "quote": "Lox(-/-) mice died at the end of gestation or as neonates, necropsy of the live-born pups revealing large aortic aneurysms.",
+   "genes": [
+    "LOX"
+   ],
+   "location": "targets.LOX",
+   "evidence_ids": [
+    "EV:pubmed_quote:0a945c6eceb2"
+   ]
+  },
+  {
+   "id": "C14",
+   "kind": "factual",
+   "claim": "Drug route: preclinical small-molecule chemical matter and surface antibody tractability, no clinical drug.",
+   "objection": "A pan-lysyl oxidase inhibitor, PXS-5505, has completed a phase I/IIa trial in myelofibrosis, so a clinical compound exists for LOX; 'no clinical drug' is incomplete.",
+   "suggestion": "Add that a pan-LOX inhibitor (PXS-5505) has reached clinical testing in myelofibrosis but not in ccRCC.",
+   "pmid": 40241543,
+   "quote": "PXS-5505 was well tolerated and reached steady-state concentrations by day 28.",
+   "genes": [
+    "LOX"
+   ],
+   "drug": "PXS-5505",
+   "location": "targets.LOX",
+   "evidence_ids": [
+    "EV:pubmed_quote:2964d2932e82"
+   ]
+  },
+  {
+   "id": "C20",
+   "kind": "factual",
+   "claim": "the classified literature finds no paper about the gene in ccRCC, so no direction of benefit is established",
+   "objection": "A 2007 Clin Cancer Res paper reports TLR3 overexpression in 73.5% of ccRCC and growth inhibition by a TLR3 ligand, so the direction (agonism) is established in vitro and the classifier missed it.",
+   "suggestion": "State that TLR3 stimulation by poly I:C inhibited RCC cell growth in a published ccRCC study, so the direction to test is activation.",
+   "pmid": 17908959,
+   "quote": "Polyinosinic-polycytidilic acid, a TLR3 ligand, exerted a growth-inhibitory effect against RCC cells in a TLR3-dependent manner.",
+   "genes": [
+    "TLR3"
+   ],
+   "location": "targets.TLR3",
+   "evidence_ids": [
+    "EV:pubmed_quote:5cc507adac3f"
+   ]
+  },
+  {
+   "id": "C07",
+   "kind": "factual",
+   "claim": "Safety: moderate expression in lung.",
+   "objection": "Myoferlin-null mice have a dystrophic muscle phenotype; a safety line that cites only lung expression omits the most relevant on-target signal.",
+   "suggestion": "Add that myoferlin-null mice show a muscle dystrophic phenotype with reduced regeneration.",
+   "pmid": 16280346,
+   "quote": "Additionally, myoferlin null muscle does not regenerate as well as wild-type muscle does, and instead displays a dystrophic phenotype.",
+   "genes": [
+    "MYOF"
+   ],
+   "location": "targets.MYOF",
+   "evidence_ids": [
+    "EV:pubmed_quote:5148139f897c"
+   ]
+  },
+  {
+   "id": "C09",
+   "kind": "factual",
+   "claim": "Safety: low expression, highest in heart muscle.",
+   "objection": "Antibody blockade of Jagged ligands in adult mice rapidly converts airway club cells to ciliated cells; this on-target class effect is missing from the safety line.",
+   "suggestion": "State that Jagged antibody blockade in adult mice causes loss of airway club cells, and so airway epithelium is the safety question.",
+   "pmid": 26580007,
+   "quote": "We show that acute Jagged blockade induces a rapid and near-complete loss of club cells, with a concomitant gain in ciliated cells, under homeostatic conditions without increased cell death or division.",
+   "genes": [
+    "JAG2"
+   ],
+   "location": "targets.JAG2",
+   "evidence_ids": [
+    "EV:pubmed_quote:be999769e030"
+   ]
+  },
+  {
+   "id": "C16",
+   "kind": "factual",
+   "claim": "Safety: approved drugs have known profiles; lung is the highest normal expression.",
+   "objection": "The best-matched ALOX5 drug, zileuton, is linked to idiosyncratic liver injury; 'known profiles' hides the one safety signal that would constrain dose comparison.",
+   "suggestion": "Name idiosyncratic liver injury as the known zileuton safety signal.",
+   "pmid": 32170957,
+   "quote": "Zileuton is an orally active inhibitor of leukotriene synthesis for maintenance treatment of asthma, for which clinical usage has been associated with idiosyncratic liver injury.",
+   "genes": [
+    "ALOX5"
+   ],
+   "drug": "zileuton",
+   "location": "targets.ALOX5",
+   "evidence_ids": [
+    "EV:pubmed_quote:3379d597dc85"
+   ]
+  },
+  {
+   "id": "C11",
+   "kind": "factual",
+   "claim": "a systemic inhibitor risks on-target liver toxicity",
+   "objection": "Hepatic and adipose Nnmt knockdown in mice protects against diet-induced obesity, so the red liver light signals a counter-screen, not an established toxicity; the text states the risk as certain.",
+   "suggestion": "Say that very high liver expression is a safety question to test with a hepatocyte counter-screen, and that mouse liver knockdown has been metabolically favourable.",
+   "pmid": 24717514,
+   "quote": "Nnmt knockdown in WAT and liver protects against diet-induced obesity by augmenting cellular energy expenditure.",
+   "genes": [
+    "NNMT"
+   ],
+   "location": "targets.NNMT",
+   "evidence_ids": [
+    "EV:pubmed_quote:46b6b9adebae"
+   ]
+  }
+ ],
+ "discarded": [],
+ "instruction": "For each kept objection, correct the text at `location` in narrative.json once: a factual objection is fixed citing its evidence_ids (or by removing the claim it disputes); a framing objection only rewords, reorders or removes. Then continue with the reading check."
+}

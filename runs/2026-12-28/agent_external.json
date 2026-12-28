@@ -1,0 +1,106 @@
+{
+ "agent": "agente-externo",
+ "findings": [
+  {
+   "gene": "CA9", "role": "target_and_biomarker", "key": true,
+   "statement": "CA9 leads the convergence ranking with a tumour-up signal replicated in TCGA-KIRC. Open Targets lists ETHOXZOLAMIDE (WITHDRAWAL), GIRENTUXIMAB (PHASE_3), IODINE I 124 GIRENTUXIMAB (PHASE_2) and SULTHIAME (PHASE_4). Tractability labels include an advanced-clinical antibody modality. DepMap shows no ccRCC line dependent on it and no common-essential flag, so the case rests on tumour-restricted surface expression for antibody or imaging use, not on dependency.",
+   "evidence_ids": ["EV:open_targets_drug:e1e0c664ada3", "EV:open_targets_drug:646a0aec5b64", "EV:open_targets_drug:7ed1f57af7b2", "EV:open_targets_drug:f9761355ae59", "EV:open_targets_tract:225a767ebcb5", "EV:depmap_dependency:225a767ebcb5", "EV:tcga_de:225a767ebcb5"],
+   "numeric_claims": []
+  },
+  {
+   "gene": "CD70", "role": "target_and_biomarker", "key": true,
+   "statement": "CD70 is a top-ranked tumour-up surface gene replicated in TCGA-KIRC. Open Targets lists VORSETUZUMAB (PHASE_1), VORSETUZUMAB MAFODOTIN (PHASE_1), MDX-1411 (PHASE_1) and CUSATUZUMAB (PHASE_2). Tractability labels include antibody and cell-therapy modalities at advanced clinical stage. DepMap shows no selective dependency in ccRCC lines, so this is a surface-antigen (ADC or cell-therapy) case, not a dependency case.",
+   "evidence_ids": ["EV:open_targets_drug:fcadbe214e8c", "EV:open_targets_drug:289429f80a55", "EV:open_targets_drug:48624a88569c", "EV:open_targets_drug:0a02c566ec75", "EV:open_targets_tract:908e84663f6a", "EV:depmap_dependency:908e84663f6a", "EV:tcga_de:908e84663f6a"],
+   "numeric_claims": []
+  },
+  {
+   "gene": "ENPP3", "role": "target_and_biomarker", "key": true,
+   "statement": "ENPP3 (repurposing pool) is a membrane/secreted hydrolase with antibody tractability. Its drug is the anti-ENPP3 antibody-drug conjugate AGS-16C3F, at PHASE_2. The repurposing literature record describes a randomised phase II trial in which AGS-16C3F did not meet its primary endpoint against axitinib, and a phase I report with keratopathy. This lowers the case for ENPP3 as a drug target. Open Targets disease association is weak [gene=ENPP3; type=open_targets_association; source=Open Targets Platform; score=0.0356]. DepMap selectivity is negligible [gene=ENPP3; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; selectivity=0.026], and it is not a recurrent driver. Read it as a surface antigen and biomarker, with a prior clinical failure to explain.",
+   "evidence_ids": ["EV:open_targets_assoc:9b858f1ca9f1", "EV:open_targets_drug:49872cd86a77", "EV:open_targets_tract:d5aee88146ed", "EV:uniprot:61e515f3c5a3", "EV:depmap_dependency:d5aee88146ed", "EV:somatic_recurrence:d5aee88146ed", "EV:repurposing_literature:d5aee88146ed"],
+   "numeric_claims": [
+    {"evidence_id": "EV:open_targets_assoc:9b858f1ca9f1", "field": ["score"], "display": "0.0356", "unit": "native"},
+    {"evidence_id": "EV:depmap_dependency:d5aee88146ed", "field": ["selectivity"], "display": "0.026", "unit": "native"}
+   ]
+  },
+  {
+   "gene": "NNMT", "role": "target_and_biomarker", "key": true,
+   "statement": "NNMT (known-no-drug pool) is a strongly tumour-up candidate. Open Targets reports small-molecule and PROTAC tractability but no drug. DepMap does not support dependency: ccRCC lines show a positive mean gene effect, so no loss of fitness on knockout [gene=NNMT; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; mean_effect_ccrcc=0.316]. The only PRISM compound annotated to it is niacin, a multi-target compound that is not ccRCC-selective, so it says little about NNMT. Biomarker use is stronger than target use.",
+   "evidence_ids": ["EV:open_targets_tract:7dbf93860d9f", "EV:depmap_dependency:7dbf93860d9f", "EV:prism_response:7dbf93860d9f"],
+   "numeric_claims": [
+    {"evidence_id": "EV:depmap_dependency:7dbf93860d9f", "field": ["mean_effect_ccrcc"], "display": "0.316", "unit": "native"}
+   ]
+  },
+  {
+   "gene": "CSF1R", "role": "target", "key": true,
+   "statement": "CSF1R (repurposing pool) has many drugs in the pool dossier, including kinase inhibitors already used in ccRCC that also hit CSF1R, so a repurposing signal is confounded by multi-kinase activity. The ccRCC lines are not dependent on it in DepMap (non-selective, not a common essential), so any effect would not act through tumour-cell fitness. The repurposing literature record includes a phase I of the CSF1R antibody cabiralizumab with a CD40 agonist, with limited response in anti-PD-1-resistant tumours including RCC.",
+   "evidence_ids": ["EV:depmap_dependency:9c1171d96d9a", "EV:repurposing_literature:9c1171d96d9a"],
+   "numeric_claims": []
+  },
+  {
+   "gene": "ALOX5", "role": "target", "key": false,
+   "statement": "ALOX5 (repurposing pool) has ZILEUTON at PHASE_4, with tractability labelled as an approved small-molecule drug. DepMap shows a modest ccRCC selectivity, a small positive difference [gene=ALOX5; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; selectivity=0.115], but no ccRCC line is dependent. The literature in the dossier is mixed in direction, with both pathogenic and protective functional studies. This is a testable repurposing lead of modest strength.",
+   "evidence_ids": ["EV:open_targets_drug:d8e4db76be8e", "EV:open_targets_tract:ce23cbdfbb3d", "EV:depmap_dependency:ce23cbdfbb3d", "EV:repurposing_literature:ce23cbdfbb3d"],
+   "numeric_claims": [
+    {"evidence_id": "EV:depmap_dependency:ce23cbdfbb3d", "field": ["selectivity"], "display": "0.115", "unit": "native"}
+   ]
+  },
+  {
+   "gene": "TBXAS1", "role": "target", "key": false,
+   "statement": "TBXAS1 (repurposing pool): DepMap shows no dependency in ccRCC lines, and the ccRCC literature record is a single in silico expression paper. Support for it is thin.",
+   "evidence_ids": ["EV:depmap_dependency:6cc20ff07702", "EV:repurposing_literature:6cc20ff07702"],
+   "numeric_claims": []
+  },
+  {
+   "gene": "TYMP", "role": "mechanism", "key": true,
+   "statement": "TYMP (genetics pool, group A) has plasma pQTL Mendelian randomisation that colocalises with the kidney cancer GWAS: a genetically higher plasma level lowers ccRCC risk, with an odds ratio per SD of [gene=TYMP; type=germline_etiology_mr; source=DATASET:MR_GERMLINE_ETIOLOGY_CCRCC; layer=plasma; odds_ratio_per_sd=0.415]. This is a lead about the cause of the tumour, not target evidence: the direction is protective, so inhibiting TYMP would be the wrong way round for a therapy.",
+   "evidence_ids": ["EV:germline_etiology_mr:c70b7d7462b9"],
+   "numeric_claims": [
+    {"evidence_id": "EV:germline_etiology_mr:c70b7d7462b9", "field": ["odds_ratio_per_sd"], "display": "0.415", "unit": "native"}
+   ]
+  },
+  {
+   "gene": "MYOF", "role": "target", "key": false,
+   "statement": "MYOF (first-in-class pool): the shortlist literature record cites ccRCC functional studies where knockdown reduced Caki-1 proliferation and ACHN migration and invasion, and IHC prognostic studies. DepMap shows no selective dependency in ccRCC lines, so the tumour-cell knockdown effect is not echoed in CRISPR data.",
+   "evidence_ids": ["EV:depmap_dependency:6bb3dde49bab", "EV:shortlist_literature:6bb3dde49bab"],
+   "numeric_claims": []
+  },
+  {
+   "gene": "JAG2", "role": "target", "key": false,
+   "statement": "JAG2 (first-in-class pool) has an RNAi study in the shortlist literature record showing that silencing reduced ccRCC cell numbers across a panel of ccRCC lines but not HEK293. DepMap CRISPR does not reproduce this: no ccRCC line is dependent and selectivity is essentially nil. The two datasets disagree, which weakens the claim of a tumour-cell dependency.",
+   "evidence_ids": ["EV:depmap_dependency:85b9825a2b63", "EV:shortlist_literature:85b9825a2b63"],
+   "numeric_claims": []
+  },
+  {
+   "gene": "COL23A1", "role": "target_and_biomarker", "key": false,
+   "statement": "COL23A1 (first-in-class pool): the only ccRCC functional study in the shortlist literature record is a knockdown reducing proliferation of ccRCC cell lines. DepMap shows no ccRCC dependency. It is an association-only candidate.",
+   "evidence_ids": ["EV:depmap_dependency:e1532aa1b09c", "EV:shortlist_literature:e1532aa1b09c"],
+   "numeric_claims": []
+  },
+  {
+   "gene": "LOX", "role": "target_and_biomarker", "key": false,
+   "statement": "LOX (known-no-drug pool) has no selective dependency in ccRCC lines (selectivity near zero), so 2D CRISPR does not support it as a cell-intrinsic target. Its rationale would be extracellular matrix and invasion biology, which cell-line screens miss (this is interpretation).",
+   "evidence_ids": ["EV:depmap_dependency:853ccd68cb25", "EV:known_literature:853ccd68cb25"],
+   "numeric_claims": []
+  },
+  {
+   "gene": "HILPDA", "role": "target_and_biomarker", "key": false,
+   "statement": "HILPDA (known-no-drug pool): the known-literature record describes a HIG2 peptide vaccine phase I result and a knockdown study showing impaired lipid droplet formation and tumour growth in VHL-null ccRCC cells. DepMap shows no selective dependency. This suggests a biomarker or vaccine rationale more than a small-molecule dependency (interpretation).",
+   "evidence_ids": ["EV:depmap_dependency:1f1bb0c8a3dd", "EV:known_literature:1f1bb0c8a3dd"],
+   "numeric_claims": []
+  },
+  {
+   "gene": "NPTX2", "role": "target_and_biomarker", "key": false,
+   "statement": "NPTX2 (known-no-drug pool): the known-literature record lists several ccRCC knockdown studies showing reduced proliferation, migration and viability. DepMap shows no selective dependency, so the functional evidence comes from RNAi in individual papers, not from CRISPR screens.",
+   "evidence_ids": ["EV:depmap_dependency:123a499b526b", "EV:known_literature:123a499b526b"],
+   "numeric_claims": []
+  }
+ ],
+ "caveats": [
+  "No ccRCC dependency from DepMap was found for any gene checked: CA9, ENPP3, CSF1R, NNMT, JAG2, MYOF, LOX, HILPDA, PFKP, NPTX2, COL23A1, CD70 and TBXAS1 are not selective, and ALOX5 shows only weak selectivity. DepMap 2D culture also misses HIF-2 and microenvironment biology, so a surface antigen or stromal gene can still be a valid ADC, antibody or immune target without dependency.",
+  "Open Targets drug records for CSF1R and TBXAS1 returned null evidence ids, so their drug names are not cited here.",
+  "Single-cell cell attribution, safety lights and tractability details for pool genes come from the pool dossier and are not restated as findings because no record was cited for them.",
+  "Many pool genes were not individually queried (PAG1, OLFML2A, SIGLEC9, EMILIN2, RECQL, DOCK4, RAB42, COL8A1, BTN3A2, COX4I2, IGSF6, SLC38A1, MPEG1, ADAP2, PILRA, RNF149, TNFAIP6, IGFBP3, FCER1G, AHNAK2, PFKP, VWF, TLR3, TLR7, CD2, CD86, LCK, OSMR, CD3E, CD3G, PMF1, IRF5, FANCD2OS, LIMS2).",
+  "Germline MR results are leads about disease cause, the plasma positive control was not met, and they are not target evidence for an established VHL-null tumour.",
+  "STRING interactors and mouse phenotypes were not queried."
+ ]
+}

@@ -17,7 +17,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_inst = sub.add_parser("install", help="Install a package: demo (synthetic), ccrcc (exported from the local graph) or --source DIR")
     p_inst.add_argument("atlas_id", nargs="?", default="ccrcc", help="demo or ccrcc (default ccrcc)")
-    p_inst.add_argument("--source", type=Path, default=None, help="Directory with manifest.json and the package files")
+    p_inst.add_argument("--source", type=Path, default=None, help="Folder with manifest.json and the package files, or the downloaded package .zip")
     p_inst.add_argument("--version", default=None, help="Expected or generated version")
     p_inst.add_argument("--source-kg", type=Path, default=None, help="kg.sqlite to export (default: this repository's own graph)")
     p_inst.add_argument("--local-full", action="store_true", help="Keep every evidence type, for private local research only (marks the package redistributable=false)")

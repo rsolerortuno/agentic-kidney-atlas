@@ -9,6 +9,7 @@ import shutil
 import sqlite3
 import time
 import uuid
+import zipfile
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -373,6 +374,24 @@ class PackageManager:
                 raise PackageError(f"Interrupted/incomplete source package: missing {entry.filename}")
             shutil.copy2(src_file, staging / entry.filename)
 
+    def _unzip_package(self, zip_path: Path, dest: Path) -> None:
+        """Unpack a downloaded package archive (the three files at its root: manifest.json, chunks.json, kg.sqlite). Only plain file names are accepted, nothing is
+        extracted outside `dest`, and the SHA-256 of every file is checked afterwards against the manifest by the installation itself."""
+        if not zipfile.is_zipfile(zip_path):
+            raise PackageError(f"Not a zip archive: {zip_path}")
+        with zipfile.ZipFile(zip_path) as zf:
+            infos = [i for i in zf.infolist() if not i.is_dir()]
+            for i in infos:
+                if i.filename != Path(i.filename).name or i.filename in ("", ".", ".."):
+                    raise PackageError(f"Unsafe name in the package archive: {i.filename!r} (files must sit at the root)")
+            if "manifest.json" not in {i.filename for i in infos}:
+                raise PackageError(f"The archive has no manifest.json at its root: {zip_path}")
+            self._check_disk_space(sum(i.file_size for i in infos))
+            dest.mkdir(parents=True, exist_ok=True)
+            for i in infos:
+                with zf.open(i) as src, open(dest / i.filename, "wb") as out:
+                    shutil.copyfileobj(src, out, 1 << 20)
+
     def install(
         self,
         atlas_id: str,
@@ -387,7 +406,14 @@ class PackageManager:
         staging = self.home / f".staging-{atlas_id}-{uuid.uuid4().hex}"
         try:
             profile = get_profile(atlas_id)
-            if source is not None:
+            if source is not None and Path(source).is_file():          # a downloaded .zip of the package
+                unzipped = self.home / f".unzip-{atlas_id}-{uuid.uuid4().hex}"
+                try:
+                    self._unzip_package(Path(source), unzipped)
+                    self._stage_from_source(unzipped, staging)
+                finally:
+                    shutil.rmtree(unzipped, ignore_errors=True)
+            elif source is not None:
                 self._stage_from_source(Path(source), staging)
             elif atlas_id == "demo":
                 self._check_disk_space(2 * 1024 * 1024)

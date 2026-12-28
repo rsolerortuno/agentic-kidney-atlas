@@ -1,0 +1,82 @@
+{
+ "agent_file": "agent_applied.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 8,
+   "statement": "PSAT1 (top of the biomarker profile, lower in tumour) is higher in BAP1-mutant tumours in TCGA-KIRC RNA [gene=PSAT1; type=subtype_profile; source=CPTAC and TCGA-KIRC tumours split by driver mutation and ccA/ccB; BAP1.tcga_rna.mutant_minus_wildtype_log2=1.711], but the CPTAC protein difference is not significant and it is not flagged as a subgroup target candidate. It also differs strongly between ccB and ccA, so subtype confounds it.",
+   "claims": [
+    {
+     "claim": "PSAT1 is lower in tumour",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "The subtype_profile record has no tumour-versus-normal field."
+    }
+   ]
+  },
+  {
+   "finding": 16,
+   "statement": "CSF1R is a macrophage gene (almost all tumour transcripts immune-made) that correlates most with M2 macrophages and with the immune score, so a repurposing case would act on the myeloid compartment, not the tumour cell. The pool dossier lists approved and trial CSF1R inhibitors that have not been tried in ccRCC, and the immune score here is only a ranking aid.",
+   "claims": [
+    {
+     "claim": "the CSF1R inhibitors have not been tried in ccRCC",
+     "verdict": "contradicted",
+     "quote": "Phase I trial of CSF1R inhibitor cabiralizumab with CD40 agonist in anti-PD-1-resistant melanoma, NSCLC and RCC",
+     "evidence_id": "EV:repurposing_literature:9c1171d96d9a",
+     "reason": "A cabiralizumab trial included RCC patients; sunitinib and pazopanib are also listed."
+    }
+   ]
+  },
+  {
+   "finding": 21,
+   "statement": "NNMT is a pool gene in the well-known list, an intracellular enzyme with preclinical compounds and protein replication, so it fits a small-molecule route and not an ADC. The pool dossier marks liver expression as a red safety light, so on-target hepatic effects need checking before any inhibitor.",
+   "claims": [
+    {
+     "claim": "The pool dossier marks liver expression as a red safety light",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No red safety light appears; the only light is a green literature light; liver is the top vital tissue."
+    }
+   ]
+  },
+  {
+   "finding": 22,
+   "statement": "TYMP, the only tier A gene of the genetics-first pool, is associated with lower ccRCC risk at higher plasma level, with colocalisation and a tumour increase replicated. The direction conflicts: higher germline level protects, yet the tumour level rises, so inhibition is not supported. This is germline evidence about cause, not about an established tumour, and my subtype tools do not cover it.",
+   "claims": [
+    {
+     "claim": "TYMP is the only tier A gene of the genetics-first pool",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No tier or pool information in the cited record."
+    },
+    {
+     "claim": "a tumour increase replicated",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Only the MR record is cited; no tumour or replication data."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": [
+  {
+   "gene": "CA9",
+   "text_start": "CA9 and CD70 (both control targets) and FABP6 and DUSP9 (top-10 genes) were not tested in the confirmatory cohort because they were absent or had too few matche",
+   "why": {
+    "not_linked_to_gene": [
+     "EV:confirmatory_replication:11298113327b",
+     "EV:confirmatory_replication:2d66f8e78d0c",
+     "EV:confirmatory_replication:54533d65c68e",
+     "EV:confirmatory_replication:58119698ea36",
+     "EV:confirmatory_replication:800c9f294545",
+     "EV:confirmatory_replication:d5aee88146ed",
+     "EV:confirmatory_replication:fd99b19fe8a6"
+    ]
+   }
+  }
+ ]
+}
