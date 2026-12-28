@@ -44,7 +44,7 @@ The analysis agents each write one `agent_*.json` of findings; the support roles
 | Pathway and signalling server | `pathway-mcp` | `pathway-mcp` | same |
 | Knowledge-graph server | `kg-mcp` | `kg-mcp` | same |
 | External knowledge server | `external-mcp` | `external-mcp` | same |
-| General Ask the Atlas server (for outside clients) | `agentic-atlas` | `not_applicable_construct` | ccRCC: The general server lives in the colitis repository (atlas_app), which packages both atlases. |
+| General Ask the Atlas server (for outside clients) | `agentic-atlas` | `kidney-atlas` | The same read-only package server in both repositories: `agentic-atlas` in colitis (which can also package ccRCC) and the independent `kidney-atlas` in ccRCC (`ccrcc-atlas`). |
 
 ## MCP tools
 

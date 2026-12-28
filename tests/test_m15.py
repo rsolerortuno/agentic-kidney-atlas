@@ -229,6 +229,8 @@ def test_mcp_config_passes_the_replicate_folder_to_the_servers():
     import pathlib
     cfg = json.loads((pathlib.Path(__file__).parents[1] / ".mcp.json").read_text())
     for name, srv in cfg["mcpServers"].items():
+        if "ccrcc.atlas_app" in " ".join(srv.get("args", [])):
+            continue                    # the read-only package server reads an installed package, never a run folder
         assert "CCRCC_RUN_DIR" in srv.get("env", {}), name
 
 
