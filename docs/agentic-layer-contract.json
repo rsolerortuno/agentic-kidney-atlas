@@ -222,13 +222,14 @@
         {
           "id": "server.agentic_atlas",
           "title": "General Ask the Atlas server (for outside clients)",
+          "note": "The same read-only package server in both repositories: `agentic-atlas` in colitis (which can also package ccRCC) and the independent `kidney-atlas` in ccRCC (`ccrcc-atlas`).",
           "colitis": {
             "state": "functional_real",
             "server": "agentic-atlas"
           },
           "ccrcc": {
-            "state": "not_applicable_construct",
-            "reason": "The general server lives in the colitis repository (atlas_app), which packages both atlases."
+            "state": "functional_real",
+            "server": "kidney-atlas"
           }
         }
       ]

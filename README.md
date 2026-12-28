@@ -58,6 +58,8 @@ Every layer has one of three roles, defined under the table, so none is left out
 
 For a second route through the data, compare **CD70** and **ENPP3** with the biomarker candidates **PSAT1** and **PCK1**, then inspect the treatment-response evidence from IMmotion150 and CheckMate 025.
 
+To query the atlas from Claude Desktop, Claude Code or Codex, install the read-only package and print the configuration of your client: `uv run ccrcc-atlas install ccrcc`, then `uv run ccrcc-atlas mcp config --client claude-desktop` (also `claude-code`, `codex`, `antigravity`). The server `kidney-atlas` is independent of the colitis repository, needs no Docker or web service and makes no network call; its claim check is this repository's verifier ([setup](docs/mcp-setup.md)).
+
 ## How far to trust it
 
 | Question | What we measured |

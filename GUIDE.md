@@ -283,6 +283,7 @@ tests/               automated tests
 | `scores.py`, `integrate.py` | Convergence score, target and biomarker profiles, weight sensitivity |
 | `verify.py`, `semantic.py`, `provenance.py`, `assemble.py` | Sentence checks and the stale-text guard |
 | `mcp_servers/` | The tools the agents use |
+| `atlas_app/` | The read-only package of the atlas and its MCP server `kidney-atlas` (`ccrcc-atlas`) for Claude Desktop, Claude Code and Codex |
 | `outcomes.py`, `baselines.py`, `evaluate.py`, `sabotage.py` | Tests against clinical targets, a memory-only model and a no-agent list; how often the verifier catches corrupted statements |
 | `render.py`, `report_*.py`, `report_assets/` | The HTML report |
 | `download.py`, `extra_download.py`, `reproducibility.py` | Downloads and the frozen-input check |

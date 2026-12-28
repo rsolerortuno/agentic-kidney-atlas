@@ -119,16 +119,47 @@ the PubMed tools of `kg-mcp` (`pubmed_search`, `pubmed_abstract`) ask NCBI's E-u
 `external-mcp` are cached under `data/cache_agent/`, never in the frozen input tree `data/cache/`. A quote that the reviewer brings from PubMed is checked and registered by
 `src/ccrcc/pubmed_quotes.py` (`docs/expert-review.md`), not by the server.
 
-## Other clients: the read-only atlas package
+## Other clients: the read-only atlas package (`ccrcc-atlas`)
 
-Claude Desktop, Claude Code, Codex CLI, Antigravity and any other MCP client can query the frozen atlas through a different server, `atlas mcp`, which lives in the colitis repository
-and serves any installed atlas package read-only (`list_atlases`, `explore_gene`, `search_evidence`, `get_evidence`, `plot_data_gene`, `numeric_annotation`,
-`verify_claims` and two guided prompts). To add this atlas to it:
+Claude Desktop, Claude Code, Codex CLI, Antigravity and any other MCP client can query the frozen atlas through `kidney-atlas`, a small read-only server of this repository
+(`src/ccrcc/atlas_app`). It is independent: it needs no other repository, no Docker, no FastAPI and no LangGraph, makes no network call and no paid API call, and reads
+only an installed package, never `data/raw` and never the working graph.
+
+**1. Install a package** (it lives outside the repository, in `%LOCALAPPDATA%\agentic-kidney-atlas`, or in `ATLAS_HOME`, or in `--home`):
 
 ```powershell
-atlas install ccrcc --source-kg <path to this repository>\data\graph\kg.sqlite
-atlas mcp config --client claude-code        # prints the block for the client's configuration
+uv run ccrcc-atlas install demo                 # a synthetic package of about 50 KB, redistributable
+uv run ccrcc-atlas install ccrcc                # exported from this repository's data/graph/kg.sqlite, opened read-only
+uv run ccrcc-atlas install ccrcc --local-full   # private local research only: keeps the verbatim PubMed text, marked redistributable=false
+uv run ccrcc-atlas install ccrcc --source <dir> # a package directory made elsewhere (manifest.json and its files)
+uv run ccrcc-atlas doctor                       # SHA-256 of every file, read-only opening, schema
+uv run ccrcc-atlas update ccrcc                 # atomic: the active version stays if the new one fails its checks
+uv run ccrcc-atlas rollback ccrcc
+uv run ccrcc-atlas remove ccrcc
+uv run ccrcc-atlas explore --atlas ccrcc --gene CA9     # offline, no model
 ```
 
-Its instructions are in `docs/mcp-setup.md` of the colitis repository. It exposes the graph and the verifier, not the analysis tools of the five servers above, and
-it does not read `data/raw`.
+The clean export leaves out the evidence types that hold verbatim PubMed text (`literature_relation`, `literature_review`, `pubmed_quote`, `chunk`: mixed publisher
+licences); the graph file is never written and its SHA-256 is the same after an export.
+
+**2. Print the configuration of your client** (the absolute path of the Python that prints it is in the block, so run it from this repository's `.venv`):
+
+```powershell
+uv run ccrcc-atlas mcp config --client claude-desktop   # JSON
+uv run ccrcc-atlas mcp config --client claude-code      # JSON for .mcp.json
+uv run ccrcc-atlas mcp config --client claude-code-command   # the one-line `claude mcp add`
+uv run ccrcc-atlas mcp config --client codex            # TOML for ~/.codex/config.toml, with startup_timeout_sec = 30
+uv run ccrcc-atlas mcp config --client antigravity      # JSON
+```
+
+Claude Desktop reads `%APPDATA%\Claude\claude_desktop_config.json`; the Microsoft Store (MSIX) installation reads the copy under
+`%LOCALAPPDATA%\Packages\Claude_<package id>\LocalCache\Roaming\Claude\claude_desktop_config.json` (the folder name ends with the id of your installation). Paste the block, restart the client.
+Nothing in this repository edits a client's own configuration.
+
+**3. The eight tools and two prompts.** `list_atlases`, `list_cohorts`, `explore_gene` (the evidence of a gene in the order the atlas reads it: tumour against normal in RNA
+and protein, replication, purity, dependency, mutation and copy number, cells, surface and safety, genetics, drugs), `search_evidence`, `get_evidence`, `plot_data_gene`
+(series of verified values for a chart), `numeric_annotation` and `verify_claims` (the native verifier of this repository, `ccrcc.verify`: cited ids exist and belong to the
+gene, numbers and direction agree with the record, the cohort named in the sentence is the cohort of the record); prompts `verified_atlas_answer` and `atlas_with_literature`.
+A client decides when to call `verify_claims`; it does not replace independent scientific review.
+
+It exposes the graph and the verifier, not the analysis tools of the five servers above.
