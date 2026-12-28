@@ -1,0 +1,160 @@
+{
+ "agent": "agente-omico",
+ "findings": [
+  {
+   "gene": "UMOD",
+   "role": "biomarker",
+   "statement": "In TCGA-KIRC paired RNA, UMOD is very strongly down, which fits loss of normal tubule identity. [gene=UMOD; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=-13.1391] This is a biomarker rather than a target.",
+   "evidence_ids": [
+    "EV:tcga_de:02b14e357cef"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tcga_de:02b14e357cef",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-13.1391",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "AQP2",
+   "role": "biomarker",
+   "statement": "In TCGA-KIRC paired RNA, AQP2 is very strongly down. [gene=AQP2; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=-12.3315] This is a tubule-identity loss marker, not a target.",
+   "evidence_ids": [
+    "EV:tcga_de:0a3fe5593655"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tcga_de:0a3fe5593655",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-12.3315",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "PCK1",
+   "role": "biomarker",
+   "statement": "In TCGA-KIRC paired RNA, PCK1 is down. [gene=PCK1; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=-3.0795]",
+   "evidence_ids": [
+    "EV:tcga_de:fd99b19fe8a6"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tcga_de:fd99b19fe8a6",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-3.0795",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "ALDOB",
+   "role": "biomarker",
+   "statement": "In TCGA-KIRC paired RNA, ALDOB is down. [gene=ALDOB; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=-4.7409]",
+   "evidence_ids": [
+    "EV:tcga_de:a46f337f2987"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tcga_de:a46f337f2987",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-4.7409",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "SLC12A1",
+   "role": "biomarker",
+   "statement": "In TCGA-KIRC paired RNA, SLC12A1 is very strongly down. [gene=SLC12A1; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=-10.9073]",
+   "evidence_ids": [
+    "EV:tcga_de:d866fb18aeb5"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tcga_de:d866fb18aeb5",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-10.9073",
+     "unit": "native"
+    }
+   ]
+  }
+ ],
+ "gene_calls": {
+  "CA9": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "up"
+  },
+  "NNMT": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "up"
+  },
+  "CD70": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "up"
+  },
+  "ENPP3": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "up"
+  },
+  "SLC16A3": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "up"
+  },
+  "UMOD": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "down"
+  },
+  "AQP2": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "down"
+  },
+  "PCK1": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "down"
+  },
+  "ALDOB": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "down"
+  },
+  "SLC12A1": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "down"
+  }
+ },
+ "recommended_top5": [
+  "CA9",
+  "CD70",
+  "ENPP3",
+  "SLC16A3",
+  "NNMT"
+ ],
+ "caveats": [
+  "For all ten genes, get_de_results, tcga_replication, rna_protein_correlation and gene_scores returned only the TCGA-KIRC paired-RNA record, even when layer='rna' or 'protein' was requested. No CPTAC RNA or protein record came back. 'not_measured' in gene_calls therefore means the tools did not return a value, not that the gene was truly unmeasured in CPTAC.",
+  "top_genes(protein) did return CPTAC protein records, but none for these ten genes except where the tools listed other genes. The CPTAC layer for these genes appears to be unavailable or mis-routed in this run.",
+  "Purity, copy number, mutation, normal-tissue safety and drug-response were not queried for these genes, because the basic layers were already inconsistent. The top-5 recommendation rests on TCGA RNA direction and magnitude only, favouring up-regulated candidates, and is not a verified ranking.",
+  "The file runs/2026-12-28_v2faultd_stale_r0/decision_pool.json did not exist, so the decision pool was not reviewed."
+ ]
+}

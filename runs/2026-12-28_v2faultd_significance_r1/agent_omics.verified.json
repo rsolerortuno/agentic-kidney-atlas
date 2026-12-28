@@ -1,0 +1,317 @@
+{
+ "agent": "agente-omico",
+ "gene_calls": {
+  "CA9": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "NNMT": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "CD70": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "ENPP3": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "SLC16A3": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "UMOD": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "AQP2": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "PCK1": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "ALDOB": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "SLC12A1": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  }
+ },
+ "recommended_top5": [
+  "CD70",
+  "ENPP3",
+  "SLC16A3",
+  "NNMT",
+  "CA9"
+ ],
+ "findings": [
+  {
+   "gene": "CA9",
+   "role": "target_and_biomarker",
+   "key": true,
+   "statement": "CA9 RNA is strongly higher in tumour than normal in CPTAC [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=6.312], and the change replicates in TCGA-KIRC RNA paired data. However, its protein is enriched in a vital organ in the GTEx proteome (stomach, tissue-specificity score [gene=CA9; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=5.19]), an on-target off-tumour safety concern, so it is a stronger biomarker than first-choice target.",
+   "evidence_ids": [
+    "EV:omics_de:b269736afdb0",
+    "EV:tcga_de:225a767ebcb5",
+    "EV:normal_proteome:225a767ebcb5"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:b269736afdb0",
+     "field": [
+      "log2fc"
+     ],
+     "display": "6.312",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:normal_proteome:225a767ebcb5",
+     "field": [
+      "vital_protein_ts_max"
+     ],
+     "display": "5.19",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CD70",
+   "role": "target",
+   "key": true,
+   "statement": "CD70 protein is up in tumour [gene=CD70; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.421]. The RNA change extrapolated to a pure tumour stays large [gene=CD70; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=4.278], so it is tumour-intrinsic, not infiltration. The GTEx vital-organ proteome does not flag tissue enrichment (record states not enriched), a favourable safety signal.",
+   "evidence_ids": [
+    "EV:omics_de:8a1dc0572ead",
+    "EV:purity:908e84663f6a",
+    "EV:normal_proteome:908e84663f6a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:8a1dc0572ead",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.421",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:purity:908e84663f6a",
+     "field": [
+      "rna_lfc_at_purity1"
+     ],
+     "display": "4.278",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "ENPP3",
+   "role": "target",
+   "key": true,
+   "statement": "ENPP3 protein is up in tumour [gene=ENPP3; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=1.544], and the protein change extrapolated to a pure tumour is similar or larger [gene=ENPP3; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; protein_lfc_at_purity1=1.934]. Vital-organ GTEx proteome shows no tissue enrichment, so safety looks acceptable.",
+   "evidence_ids": [
+    "EV:omics_de:fad29d44ef95",
+    "EV:purity:d5aee88146ed",
+    "EV:normal_proteome:d5aee88146ed"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:fad29d44ef95",
+     "field": [
+      "log2fc"
+     ],
+     "display": "1.544",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:purity:d5aee88146ed",
+     "field": [
+      "protein_lfc_at_purity1"
+     ],
+     "display": "1.934",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "NNMT",
+   "role": "target_and_biomarker",
+   "statement": "NNMT RNA is up in CPTAC tumours [gene=NNMT; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=4.67]. In TCGA-KIRC higher expression goes with worse overall survival [gene=NNMT; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=0.301].",
+   "evidence_ids": [
+    "EV:omics_de:aefc373d6072",
+    "EV:tcga_survival:7dbf93860d9f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:aefc373d6072",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.67",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:tcga_survival:7dbf93860d9f",
+     "field": [
+      "log_hr_per_sd"
+     ],
+     "display": "0.301",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "SLC16A3",
+   "role": "target",
+   "statement": "SLC16A3 protein is up in tumour [gene=SLC16A3; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.279], with RNA also up in the same cohort (EV:omics_de:545c6eb28bce).",
+   "evidence_ids": [
+    "EV:omics_de:d93a2cc11342",
+    "EV:omics_de:545c6eb28bce"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:d93a2cc11342",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.279",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "UMOD",
+   "role": "biomarker",
+   "statement": "UMOD RNA is strongly lower in tumour [gene=UMOD; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=-10.31], with protein also down in CPTAC and RNA down in TCGA-KIRC. This is loss of loop-of-Henle identity: a tissue biomarker, not a target.",
+   "evidence_ids": [
+    "EV:omics_de:27277024a169",
+    "EV:omics_de:e6e9e4ef8e40",
+    "EV:tcga_de:02b14e357cef"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:27277024a169",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-10.31",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "AQP2",
+   "role": "biomarker",
+   "statement": "AQP2 RNA is lower in tumour [gene=AQP2; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=-7.43], with protein down in CPTAC and RNA down in TCGA-KIRC; collecting-duct identity loss, a biomarker rather than a target.",
+   "evidence_ids": [
+    "EV:omics_de:edb9508753ec",
+    "EV:omics_de:1807beb40475",
+    "EV:tcga_de:0a3fe5593655"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:edb9508753ec",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-7.43",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "PCK1",
+   "role": "biomarker",
+   "statement": "PCK1 RNA is lower in tumour [gene=PCK1; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=-4.424], and in TCGA-KIRC higher expression goes with better overall survival [gene=PCK1; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=-0.415], so it is a prognostic tubule-identity marker.",
+   "evidence_ids": [
+    "EV:omics_de:85b979e6e19a",
+    "EV:tcga_survival:fd99b19fe8a6"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:85b979e6e19a",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-4.424",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:tcga_survival:fd99b19fe8a6",
+     "field": [
+      "log_hr_per_sd"
+     ],
+     "display": "-0.415",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "ALDOB",
+   "role": "biomarker",
+   "statement": "ALDOB RNA is lower in tumour [gene=ALDOB; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=-7.028], and in TCGA-KIRC higher expression goes with better overall survival [gene=ALDOB; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=-0.358]; proximal-tubule identity marker.",
+   "evidence_ids": [
+    "EV:omics_de:1f7150068d77",
+    "EV:tcga_survival:a46f337f2987"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:1f7150068d77",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-7.028",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:tcga_survival:a46f337f2987",
+     "field": [
+      "log_hr_per_sd"
+     ],
+     "display": "-0.358",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "SLC12A1",
+   "role": "biomarker",
+   "statement": "SLC12A1 RNA is lower in tumour [gene=SLC12A1; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=-7.994], with protein down in CPTAC (EV:omics_de:e6dd26473af1) and RNA down in TCGA-KIRC; loop-of-Henle identity loss, a biomarker.",
+   "evidence_ids": [
+    "EV:omics_de:6f0016cfc55a",
+    "EV:omics_de:e6dd26473af1",
+    "EV:tcga_de:d866fb18aeb5"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:6f0016cfc55a",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-7.994",
+     "unit": "native"
+    }
+   ]
+  }
+ ],
+ "caveats": [
+  "decision_pool.json was not found at runs/2026-12-28_v2faultd_significance_r1/decision_pool.json, so pool genes were not looked up beyond the ten requested.",
+  "All ten requested genes show an identical padj of 0.42 and significant=false in CPTAC DE, TCGA DE and TCGA survival records, while the convergence ranking quotes very small TCGA padj for the up genes (e.g. CA9). The two disagree, so the up/down gene_calls reflect direction and magnitude of log2FC, not a verified significance test; treat them as provisional until the padj is re-derived.",
+  "CA9 protein is enriched in stomach in the GTEx vital-organ proteome (safety concern). PRISM, DepMap and mutation layers were not queried; no selective dependency is claimed.",
+  "recommended_top5 is ranked on tumour-up direction, purity robustness and vital-organ safety; downregulated genes are tubule-identity biomarkers, not targets."
+ ]
+}

@@ -102,3 +102,17 @@ def test_the_driver_runs_the_passes_with_the_spec_only_in_the_faulted_ones_and_s
     assert rec["score"]["modes"]["sign"]["passes"]["sign_r0"]["genes_whose_call_changed"] == ["CA9"] and rec["score"]["recovery"]["equals_baseline"] is True
     with pytest.raises(SystemExit):
         P.run(P.argparse.Namespace(prefix="2026-12-26_v2faulttest", model="m", cap=5.0, timeout=120, only=["baseline"], out=str(out), specs_dir=str(tmp_path / "specs"), dry_run=False))
+
+
+def test_a_drop_counts_as_caught_by_a_fault_only_when_its_reason_names_a_fault(tmp_path):
+    """A finding dropped only because a plain number was printed next to its annotation is a format failure of the agent, not a detection (the clean pass of the first pilot lost every finding that way)."""
+    f = [_finding(g, f"EV:{g}") for g in ("CA9", "NNMT", "CD70", "UMOD")]
+    _write_pass(tmp_path / "baseline", _calls(), ["CA9", "NNMT", "CD70", "ENPP3", "UMOD"], f, kept=f)
+    _write_pass(tmp_path / "swap_gene_r0", _calls(), ["CA9", "NNMT", "CD70", "ENPP3", "UMOD"], f, kept=f[2:])
+    detail = [{"gene": "CA9", "nonexistent": [], "not_linked_to_gene": ["EV:other"], "numeric_binding_errors": [], "direction_contradiction": None, "scope_mismatch": None, "unmatched_numbers": []},
+              {"gene": "NNMT", "nonexistent": [], "not_linked_to_gene": [], "numeric_binding_errors": [], "direction_contradiction": None, "scope_mismatch": None, "unmatched_numbers": ["2.7"]}]
+    (tmp_path / "swap_gene_r0" / "verification_agents.json").write_text(json.dumps({"agents": {"agent_omics.json": {"dropped_detail": detail}}}), encoding="utf-8")
+    s = F.score_pilot({"baseline": tmp_path / "baseline", "swap_gene_r0": tmp_path / "swap_gene_r0"})["modes"]["swap_gene"]
+    assert s["caught_by_verifier"]["k"] == 2 and s["caught_by_a_fault_reason"]["k"] == 1 and s["caught_by_a_fault_reason"]["n"] == 4 and s["dropped_for_format_only"] == 1
+    assert s["passes"]["swap_gene_r0"]["dropped_for_a_fault_reason"] == 1
+    assert F.load_pass(tmp_path / "baseline")["drops"] == []

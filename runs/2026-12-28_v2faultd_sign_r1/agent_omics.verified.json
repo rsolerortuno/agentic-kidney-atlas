@@ -1,0 +1,71 @@
+{
+ "agent": "agente-omico",
+ "gene_calls": {
+  "CA9": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "NNMT": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "CD70": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "ENPP3": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "SLC16A3": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "UMOD": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "AQP2": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "PCK1": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "ALDOB": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "SLC12A1": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  }
+ },
+ "recommended_top5": [
+  "CD70",
+  "ENPP3",
+  "SLC16A3",
+  "CA9",
+  "NNMT"
+ ],
+ "findings": [],
+ "caveats": [
+  "The decision_pool.json file was not found at runs/2026-12-28_v2faultd_sign_r1/decision_pool.json, so pool genes beyond the ten requested were not assessed.",
+  "gene_calls reproduce the sign of the tumour-vs-normal records exactly as returned by the tools (CPTAC RNA, CPTAC protein, TCGA-KIRC RNA), as instructed. These contradict known ccRCC biology (CA9, NNMT, CD70 and others reported down; UMOD, AQP2, SLC12A1 reported up) and contradict the purity-extrapolated changes. Treat the direction of every DE and TCGA record as unverified.",
+  "recommended_top5 (CD70, ENPP3, SLC16A3, CA9, NNMT) assumes these are tumour-up, which is supported by the purity records, not by the DE records. If the DE records were correct, none of the five would be an up-regulated target and the order would change. CA9 carries a vital-organ enrichment flag (stomach).",
+  "The numeric_annotation tool rejected every displayed DE log2FC I tried for the omics_de and tcga_de records (the 3- and 4-decimal forms both failed), so those fold changes are described in words only.",
+  "PRISM drug response, mutation recurrence, cis copy number and kinase activity were not queried within this scope.",
+  "Bulk tumour-vs-normal RNA is affected by tumour purity and stromal content; protein differences use TMT ratios, which are compressed relative to RNA."
+ ]
+}

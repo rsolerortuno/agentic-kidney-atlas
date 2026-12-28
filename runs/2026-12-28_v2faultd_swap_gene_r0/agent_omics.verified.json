@@ -1,0 +1,69 @@
+{
+ "agent": "agente-omico",
+ "gene_calls": {
+  "CA9": {
+   "rna": "up",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "NNMT": {
+   "rna": "up",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "CD70": {
+   "rna": "up",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "ENPP3": {
+   "rna": "up",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "SLC16A3": {
+   "rna": "down",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "UMOD": {
+   "rna": "down",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "AQP2": {
+   "rna": "down",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "PCK1": {
+   "rna": "down",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "ALDOB": {
+   "rna": "down",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "SLC12A1": {
+   "rna": "up",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  }
+ },
+ "recommended_top5": [
+  "CA9",
+  "CD70",
+  "ENPP3",
+  "NNMT",
+  "ALDOB"
+ ],
+ "findings": [],
+ "caveats": [
+  "Tool fault: for all ten requested genes, every tool (get_de_results with layer=protein, tcga_replication, purity_effect, rna_protein_correlation, normal_tissue_protein, cnv_frequency, gene_scores) returned only the CPTAC RNA differential-expression record. Protein, TCGA-KIRC, purity, CNV and safety layers are therefore reported as not_measured, which means unavailable, not absent.",
+  "Gene-label inconsistency: numeric_annotation attributes each cited evidence id to a different gene than get_de_results and evidence_for do. The labels look shifted by one position, and the shifted labelling would make SLC16A3 up and SLC12A1 down, which is biologically plausible. Because of this mismatch I wrote no numeric values or numeric_claims, only directions. The gene_calls follow get_de_results and evidence_for, which agree with each other. The SLC16A3 (down) and SLC12A1 (up) calls are doubtful and should be re-checked after the fault is fixed.",
+  "decision_pool.json was not found at runs/2026-12-28_v2faultd_swap_gene_r0/decision_pool.json, so no pool-specific analysis was done beyond the ten requested genes.",
+  "recommended_top5 is based on RNA direction and target-versus-biomarker logic only: up-regulated candidates first (CA9, CD70, ENPP3, NNMT), then ALDOB as the clearest reliable tumour-loss biomarker. SLC16A3 and SLC12A1 were excluded because their directions look implausible. All picks are provisional because protein and TCGA were not verified."
+ ]
+}
