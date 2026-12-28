@@ -91,11 +91,11 @@ def test_the_report_shows_the_decision_only_when_the_run_has_one(run_copy, tmp_p
     f["narrative"]["sections"]["decision"] = [{"list": "first", "text": "The other genes of the pool were left out for lack of a record.", "evidence_ids": P["first"][0]["evidence_ids"]}]
     (run_copy / "findings.json").write_text(json.dumps(f), encoding="utf-8")
     html = render(run_copy / "findings.json", out=tmp_path / "report.html").read_text(encoding="utf-8")
-    assert "The orchestrator's decision" in html and "Why the orchestrator chose it" in html and P["first"][0]["gene"] in html
+    assert "Orchestrator decision: targets to test first" in html and "Why the orchestrator chose it" in html and P["first"][0]["gene"] in html
     assert "free-form selection of the published run" not in html and "No language-model orchestrator and no reviewer were run" not in html
     published = (ROOT / "reports" / "ccrcc_report.html").read_text(encoding="utf-8")
     # the published report is the one of the complete run X3 (runs/2026-12-28, a copy of 2026-12-26_v2decision1): it has a decision and the reviewer's verdicts
-    assert "The orchestrator's decision" in published and "Why the orchestrator chose it" in published and "free-form selection of the published run" not in published
+    assert "Orchestrator decision: targets to test first" in published and "Why the orchestrator chose it" in published and "free-form selection of the published run" not in published
 
 
 def _fake_row():

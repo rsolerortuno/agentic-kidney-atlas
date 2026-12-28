@@ -3806,7 +3806,7 @@ var is=function(){function e(e){return-e.tension*e.x-e.friction*e.v}function t(t
       <div class="navsub"><span>Target lists</span>
         <button class="tab" type="button" data-tab="shortlist" data-cat="Findings">First-in-class shortlist<span class="n">55</span><small>New targets with few papers and no drug: a traffic light per criterion, a proposed first experiment and the screen that found them.</small></button><button class="tab" type="button" data-tab="known" data-cat="Findings">Well known in ccRCC, no drug yet<small>Genes with established ccRCC biology that no drug reaches yet: the same lights as the shortlist.</small></button><button class="tab" type="button" data-tab="repurposing" data-cat="Findings">Repurposing<small>Genes with a drug already in the clinic for another disease, never tried in ccRCC: the same lights.</small></button><button class="tab" type="button" data-tab="genetic" data-cat="Findings">Genetics first<small>Targets that start from inherited ccRCC risk and recurrent tumour mutations: gene, layer, direction and tier.</small></button><button class="tab" type="button" data-tab="clinical" data-cat="Findings">In clinical validation<small>Genes with a drug tried or approved in ccRCC, and how strongly the omics back them: approved targets marked.</small></button>
       </div><div class="navsub"><span>Decision</span>
-        <button class="tab" type="button" data-tab="decision" data-cat="Findings">Decision pool<small>Five targets from each list, chosen by rule, with the values of each list and the ten candidates of the orchestrator of the published run.</small></button>
+        <button class="tab" type="button" data-tab="decision" data-cat="Findings">Orchestrator decision<small>Five targets to test first from each list of targets with no therapy in ccRCC, with the reasons and a cited LLM-assisted review.</small></button>
       </div>
     </div><div class="navcat"><h4>Evidence</h4>
       <div class="navsub"><span>Molecular data</span>
@@ -3885,7 +3885,7 @@ var is=function(){function e(e){return-e.tension*e.x-e.friction*e.v}function t(t
 <div class="card"><h3><a href="#tab-known">Well known in ccRCC, no drug yet</a></h3><p class="question">Which genes with established ccRCC biology does no drug reach?</p><p class="small">Established ccRCC biology (more than 15 papers) that no drug reaches. 12 genes.</p></div>
 <div class="card"><h3><a href="#tab-repurposing">A drug exists for another disease</a></h3><p class="question">Which genes have a drug for another disease and are not yet in ccRCC trials?</p><p class="small">Genes that rise in ccRCC and have a drug in the clinic outside ccRCC, never tried in this tumour. 63 genes.</p></div>
 <div class="card"><h3><a href="#tab-genetic">Start from inherited risk</a></h3><p class="question">Which genes does inherited ccRCC risk act on, and which are recurrently mutated in tumours?</p><p class="small">Genetics first: germline Mendelian randomisation in five layers and the recurrently mutated driver genes. 57 genes with an inherited signal and 7 somatic drivers.</p></div>
-<div class="card"><h3><a href="#tab-decision">Decision pool: what to test first</a></h3><p class="question">From the four lists of candidates, which should be tested first?</p><p class="small">Five genes from each of the first four lists, chosen by the orchestrator from the stable group A of each list, with its reasons, the values each list measured and the reviewer's verdicts. 20 genes.</p></div>
+<div class="card"><h3><a href="#tab-decision">Orchestrator decision: what to test first</a></h3><p class="question">From the four lists of targets with no drug tested or approved in ccRCC, which should be tested first?</p><p class="small">Five genes from each of the first four lists, chosen by the orchestrator from the stable group A of each list, with its reasons, the values each list measured and the reviewer's verdicts. 20 genes.</p></div>
 <div class="card"><h3><a href="#tab-clinical">Already in the clinic</a></h3><p class="question">How strongly do the data back the targets already tried or approved in ccRCC?</p><p class="small">A drug tried or approved in ccRCC, with how strongly the omics back each gene; approved targets marked for comparison. 75 genes, 15 approved.</p></div>
 </div>
 <p class="small">How the evidence is combined into one score per gene, the genes it ranks first and how the weights change the order are in the <a href="#tab-candidates">Convergence score</a> tab (Trust and methods).</p>
@@ -7466,249 +7466,13 @@ DepMap tests dependency in cell lines grown in normoxia; no candidate here is a 
 
 <!-- ================================================================ B14 DECISION POOL -->
 <section class="panel" id="tab-decision" data-name="decision">
-<div class="plainbox"><b>In plain words.</b> This is where the atlas answers its question: which new targets should be tested first? Four lists hold candidates (first-in-class, well known with no drug, repurposing, and genetics first). From the most robust genes of each list a fixed rule takes five, twenty in all. Unlike the colitis atlas, no AI orchestrator or reviewer has written reasons for ccRCC yet, so this tab shows the data side of the decision, and keeps the ten candidates that the orchestrator of the published run chose freely.</div>
-<h2>Decision pool: targets to test first <button class="q" type="button" aria-expanded="false" aria-label="What is this?" data-what="Twenty genes, five from each of the four lists, taken by a fixed rule from the stable group A of each list." data-read="Each card shows the values the list measured and the proposed first experiment. The ten candidates of the orchestrator of the published run are below." data-watch="No AI orchestrator or reviewer wrote reasons for these twenty genes: the selection is the rule. Running them is a language-model step with a cost.">?</button></h2>
-<p class="question"><span>The question</span> From the four lists of candidates, which should be tested first?</p>
-<p class="lede">Five genes from each of the four lists, twenty in all, chosen by a fixed rule from the stable group A of each list (filled from group B when it has fewer than five; one gene per genomic window in the genetics list). 20 genes from a pool of 187. This is the data side of the decision: the orchestrator's choice from these pools, with its reasons and the reviewer's verdicts, follows the pools.</p>
+<div class="plainbox"><b>In plain words.</b> This is where the atlas answers its question: which new targets should be tested first? Four lists hold targets that no drug treats in ccRCC (first-in-class, well known with no drug, repurposing, and genetics first). From the most robust genes of each list, the orchestrating agent chose five and wrote why, answering the same five questions for each: should the gene be blocked or restored, which cell makes it, how a drug could reach it, what blocking it could harm, and what the first experiment would be. A language model prompted to critique the text then gave its verdict on each choice, citing papers for every fact it added.</div>
+<h2>Orchestrator decision: targets to test first <button class="q" type="button" aria-expanded="false" aria-label="What is this?" data-what="Twenty genes, five from each of the four lists, taken by a fixed rule from the stable group A of each list." data-read="Each card shows the values the list measured and the proposed first experiment. The ten candidates of the orchestrator of the published run are below." data-watch="No AI orchestrator or reviewer wrote reasons for these twenty genes: the selection is the rule. Running them is a language-model step with a cost.">?</button></h2>
+<p class="question"><span>The question</span> From the four lists of targets with no drug tested or approved in ccRCC, which should be tested first?</p>
+<p class="lede">The orchestrator chooses up to 5 genes from group A of each list of targets with no therapy in ccRCC (first-in-class, well known with no drug, repurposing, genetics first): group A holds the genes that stay among the list's first 10 under every way of scoring (genetics: tier A, filled from tier B, one gene per genomic window). When evidence is insufficient to fill a slot, the orchestrator may record an explicit 'insufficient_evidence' abstention with a documented reason. Each choice is explained by its direction, cell, drug route, safety and first experiment, and an LLM-assisted reviewer gives a verdict on each, with PubMed citations for every fact it adds. The cards below show, for each chosen gene, the values its list measured, the orchestrator's reasons and the reviewer's verdict with its citations. 20 genes chosen from a pool of 46. Every sentence cites evidence records and passed the automatic checks; the reviewer's verdicts are a language model's, with PubMed citations for every fact it adds.</p>
 <div class="sl-legend"><span><i class="lt green"></i> meets</span><span><i class="lt amber"></i> partly</span><span><i class="lt red"></i> fails</span><span><i class="lt grey"></i> not measured</span></div>
 
-<h3 class="group" id="decision-first">First-in-class shortlist</h3>
-<div class="grid">
 
-<div class="card cand sl-card claim" data-evidence="EV:discovery:e1532aa1b09c">
-  <h3>1. COL23A1</h3>
-  <div class="meta"><span class="tag">group A</span>
-  <span class="tag">RCC</span><span class="tag">tumor</span></div>
-  <p class="small"><span class="nowrap"><i class="lt green" title="Reproducible: significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it" aria-label="Reproducible: green"></i> Reproducible</span> · <span class="nowrap"><i class="lt amber" title="Protein: protein increase in discovery (log2FC 2.51); not measured in the confirmatory cohort" aria-label="Protein: amber"></i> Protein</span> · <span class="nowrap"><i class="lt green" title="Tissue change: purity-robust: log2FC 4.88 at 100 % tumour purity" aria-label="Tissue change: green"></i> Tissue change</span> · <span class="nowrap"><i class="lt green" title="Cell source: 88% of the gene&#39;s tumour single-cell RNA is in RCC (Li 2022); the same group dominates in Zhang 2021" aria-label="Cell source: green"></i> Cell source</span> · <span class="nowrap"><i class="lt grey" title="Causal genetics: no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation" aria-label="Causal genetics: grey"></i> Causal genetics</span> · <span class="nowrap"><i class="lt green" title="Druggable: tractable by AB; PR; product surface; chemical matter: none" aria-label="Druggable: green"></i> Druggable</span> · <span class="nowrap"><i class="lt green" title="Safety: 3 nTPM in heart muscle" aria-label="Safety: green"></i> Safety</span> · <span class="nowrap"><i class="lt amber" title="ccRCC literature: 7 ccRCC papers, no validated relation" aria-label="ccRCC literature: amber"></i> ccRCC literature</span> · <span class="nowrap"><i class="lt grey" title="Mouse kidney: no kidney phenotype in single-gene mouse models" aria-label="Mouse kidney: grey"></i> Mouse kidney</span></p>
-  <p class="small">RNA log2FC 4.07; 7 ccRCC papers; in the top 10 in 6 of 6 scorings.</p>
-  <p class="small"><strong>Proposed first experiment:</strong> Block the gene with an antibody in the cell system that makes it [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 88% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Confirm in patient-derived tumour slices.</p>
-  
-  <p><sup>[<a class="cite" href="#ev-EV-discovery-e1532aa1b09c" title="EV:discovery:e1532aa1b09c">1</a>]</sup></p>
-</div>
-
-<div class="card cand sl-card claim" data-evidence="EV:discovery:cd3748409b5c">
-  <h3>2. PAG1</h3>
-  <div class="meta"><span class="tag">group A</span>
-  <span class="tag">CD8_T</span><span class="tag">immune</span></div>
-  <p class="small"><span class="nowrap"><i class="lt green" title="Reproducible: significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it" aria-label="Reproducible: green"></i> Reproducible</span> · <span class="nowrap"><i class="lt green" title="Protein: protein increase in discovery (log2FC 0.92) and in the confirmatory cohort" aria-label="Protein: green"></i> Protein</span> · <span class="nowrap"><i class="lt green" title="Tissue change: immune-track gene that also rises at 100 % tumour purity (log2FC 1.32)" aria-label="Tissue change: green"></i> Tissue change</span> · <span class="nowrap"><i class="lt amber" title="Cell source: 66% of the gene&#39;s tumour single-cell RNA is in CD8_T (Li 2022); a different group dominates in Zhang 2021" aria-label="Cell source: amber"></i> Cell source</span> · <span class="nowrap"><i class="lt amber" title="Causal genetics: germline MR tested without effect in immune_cell, plasma (scores 0)" aria-label="Causal genetics: amber"></i> Causal genetics</span> · <span class="nowrap"><i class="lt green" title="Druggable: tractable by AB; PR; product surface; chemical matter: none" aria-label="Druggable: green"></i> Druggable</span> · <span class="nowrap"><i class="lt green" title="Safety: 14 nTPM in lung" aria-label="Safety: green"></i> Safety</span> · <span class="nowrap"><i class="lt amber" title="ccRCC literature: 8 ccRCC papers, no validated relation" aria-label="ccRCC literature: amber"></i> ccRCC literature</span> · <span class="nowrap"><i class="lt grey" title="Mouse kidney: no kidney phenotype in single-gene mouse models" aria-label="Mouse kidney: grey"></i> Mouse kidney</span></p>
-  <p class="small">RNA log2FC 1.63; 8 ccRCC papers; in the top 10 in 6 of 6 scorings.</p>
-  <p class="small"><strong>Proposed first experiment:</strong> Block the gene with an antibody in the cell system that makes it [CD8 T cells from tumour-infiltrating lymphocytes or blood, co-cultured with ccRCC cells, 66% of its RNA are in CD8_T]; read-outs: exhaustion markers, cytokine release and tumour-cell killing. Confirm in patient-derived tumour slices.</p>
-  
-  <p><sup>[<a class="cite" href="#ev-EV-discovery-cd3748409b5c" title="EV:discovery:cd3748409b5c">205</a>]</sup></p>
-</div>
-
-<div class="card cand sl-card claim" data-evidence="EV:discovery:eb3ffaa04212">
-  <h3>3. OLFML2A</h3>
-  <div class="meta"><span class="tag">group A</span>
-  <span class="tag">Fibroblast</span><span class="tag">stroma</span></div>
-  <p class="small"><span class="nowrap"><i class="lt green" title="Reproducible: significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it" aria-label="Reproducible: green"></i> Reproducible</span> · <span class="nowrap"><i class="lt amber" title="Protein: protein increase in discovery (log2FC 1.07); not measured in the confirmatory cohort" aria-label="Protein: amber"></i> Protein</span> · <span class="nowrap"><i class="lt green" title="Tissue change: purity-robust: log2FC 1.53 at 100 % tumour purity" aria-label="Tissue change: green"></i> Tissue change</span> · <span class="nowrap"><i class="lt green" title="Cell source: 65% of the gene&#39;s tumour single-cell RNA is in Fibroblast (Li 2022); the same group dominates in Zhang 2021" aria-label="Cell source: green"></i> Cell source</span> · <span class="nowrap"><i class="lt grey" title="Causal genetics: no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation" aria-label="Causal genetics: grey"></i> Causal genetics</span> · <span class="nowrap"><i class="lt green" title="Druggable: tractable by AB; product surface; chemical matter: none" aria-label="Druggable: green"></i> Druggable</span> · <span class="nowrap"><i class="lt green" title="Safety: 28 nTPM in colon" aria-label="Safety: green"></i> Safety</span> · <span class="nowrap"><i class="lt amber" title="ccRCC literature: 2 ccRCC papers, no validated relation" aria-label="ccRCC literature: amber"></i> ccRCC literature</span> · <span class="nowrap"><i class="lt grey" title="Mouse kidney: no kidney phenotype in single-gene mouse models" aria-label="Mouse kidney: grey"></i> Mouse kidney</span></p>
-  <p class="small">RNA log2FC 1.62; 2 ccRCC papers; in the top 10 in 6 of 6 scorings.</p>
-  <p class="small"><strong>Proposed first experiment:</strong> Block the gene with an antibody in the cell system that makes it [cancer-associated fibroblasts co-cultured with ccRCC cells, 65% of its RNA are in Fibroblast]; read-outs: matrix remodelling, cytokine release and tumour-cell growth in the co-culture. Confirm in patient-derived tumour slices.</p>
-  
-  <p><sup>[<a class="cite" href="#ev-EV-discovery-eb3ffaa04212" title="EV:discovery:eb3ffaa04212">33</a>]</sup></p>
-</div>
-
-<div class="card cand sl-card claim" data-evidence="EV:discovery:6bb3dde49bab">
-  <h3>4. MYOF</h3>
-  <div class="meta"><span class="tag">group A</span>
-  <span class="tag">Macrophage</span><span class="tag">immune</span></div>
-  <p class="small"><span class="nowrap"><i class="lt green" title="Reproducible: significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it" aria-label="Reproducible: green"></i> Reproducible</span> · <span class="nowrap"><i class="lt green" title="Protein: protein increase in discovery (log2FC 0.96) and in the confirmatory cohort" aria-label="Protein: green"></i> Protein</span> · <span class="nowrap"><i class="lt green" title="Tissue change: immune-track gene that also rises at 100 % tumour purity (log2FC 1.75)" aria-label="Tissue change: green"></i> Tissue change</span> · <span class="nowrap"><i class="lt amber" title="Cell source: 54% of the gene&#39;s tumour single-cell RNA is in Macrophage (Li 2022); a different group dominates in Zhang 2021" aria-label="Cell source: amber"></i> Cell source</span> · <span class="nowrap"><i class="lt grey" title="Causal genetics: no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation" aria-label="Causal genetics: grey"></i> Causal genetics</span> · <span class="nowrap"><i class="lt green" title="Druggable: tractable by AB; PR; product surface; chemical matter: none" aria-label="Druggable: green"></i> Druggable</span> · <span class="nowrap"><i class="lt green" title="Safety: 30 nTPM in lung" aria-label="Safety: green"></i> Safety</span> · <span class="nowrap"><i class="lt amber" title="ccRCC literature: 10 ccRCC papers, no validated relation" aria-label="ccRCC literature: amber"></i> ccRCC literature</span> · <span class="nowrap"><i class="lt grey" title="Mouse kidney: no kidney phenotype in single-gene mouse models" aria-label="Mouse kidney: grey"></i> Mouse kidney</span></p>
-  <p class="small">RNA log2FC 1.61; 10 ccRCC papers; in the top 10 in 6 of 6 scorings.</p>
-  <p class="small"><strong>Proposed first experiment:</strong> Block the gene with an antibody in the cell system that makes it [monocyte-derived macrophages polarised in tumour-conditioned medium, 54% of its RNA are in Macrophage]; read-outs: polarisation markers, phagocytosis, cytokine release and T-cell suppression. Confirm in patient-derived tumour slices.</p>
-  
-  <p><sup>[<a class="cite" href="#ev-EV-discovery-6bb3dde49bab" title="EV:discovery:6bb3dde49bab">231</a>]</sup></p>
-</div>
-
-<div class="card cand sl-card claim" data-evidence="EV:discovery:14660214d544">
-  <h3>5. SIGLEC9</h3>
-  <div class="meta"><span class="tag">group A</span>
-  <span class="tag">Macrophage</span><span class="tag">immune</span></div>
-  <p class="small"><span class="nowrap"><i class="lt green" title="Reproducible: significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it" aria-label="Reproducible: green"></i> Reproducible</span> · <span class="nowrap"><i class="lt green" title="Protein: protein increase in discovery (log2FC 0.54) and in the confirmatory cohort" aria-label="Protein: green"></i> Protein</span> · <span class="nowrap"><i class="lt amber" title="Tissue change: immune-cell gene: its rise is immune infiltration by design; judge it on the cell light" aria-label="Tissue change: amber"></i> Tissue change</span> · <span class="nowrap"><i class="lt green" title="Cell source: 74% of the gene&#39;s tumour single-cell RNA is in Macrophage (Li 2022); the same group dominates in Zhang 2021" aria-label="Cell source: green"></i> Cell source</span> · <span class="nowrap"><i class="lt amber" title="Causal genetics: germline MR tested without effect in plasma (scores 0)" aria-label="Causal genetics: amber"></i> Causal genetics</span> · <span class="nowrap"><i class="lt green" title="Druggable: tractable by AB; PR; product surface; chemical matter: none" aria-label="Druggable: green"></i> Druggable</span> · <span class="nowrap"><i class="lt green" title="Safety: 8 nTPM in bone marrow" aria-label="Safety: green"></i> Safety</span> · <span class="nowrap"><i class="lt amber" title="ccRCC literature: 2 ccRCC papers, no validated relation" aria-label="ccRCC literature: amber"></i> ccRCC literature</span> · <span class="nowrap"><i class="lt grey" title="Mouse kidney: no kidney phenotype in single-gene mouse models" aria-label="Mouse kidney: grey"></i> Mouse kidney</span></p>
-  <p class="small">RNA log2FC 1.59; 2 ccRCC papers; in the top 10 in 6 of 6 scorings.</p>
-  <p class="small"><strong>Proposed first experiment:</strong> Block the gene with an antibody in the cell system that makes it [monocyte-derived macrophages polarised in tumour-conditioned medium, 74% of its RNA are in Macrophage]; read-outs: polarisation markers, phagocytosis, cytokine release and T-cell suppression. Confirm in patient-derived tumour slices.</p>
-  
-  <p><sup>[<a class="cite" href="#ev-EV-discovery-14660214d544" title="EV:discovery:14660214d544">207</a>]</sup></p>
-</div>
-
-</div>
-<p class="small"><strong>Also in group A, not chosen:</strong> EMILIN2, RECQL, DOCK4, RAB42, COL8A1, BTN3A2, COX4I2, IGSF6.</p>
-
-<h3 class="group" id="decision-known">Well known in ccRCC, no drug yet</h3>
-<div class="grid">
-
-<div class="card cand sl-card claim" data-evidence="EV:discovery:853ccd68cb25">
-  <h3>1. LOX</h3>
-  <div class="meta"><span class="tag">group A</span>
-  <span class="tag">RCC</span><span class="tag">tumor</span></div>
-  <p class="small"><span class="nowrap"><i class="lt green" title="Reproducible: significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it" aria-label="Reproducible: green"></i> Reproducible</span> · <span class="nowrap"><i class="lt amber" title="Protein: protein increase in discovery (log2FC 1.48); not measured in the confirmatory cohort" aria-label="Protein: amber"></i> Protein</span> · <span class="nowrap"><i class="lt green" title="Tissue change: purity-robust: log2FC 3.79 at 100 % tumour purity" aria-label="Tissue change: green"></i> Tissue change</span> · <span class="nowrap"><i class="lt green" title="Cell source: 96% of the gene&#39;s tumour single-cell RNA is in RCC (Li 2022); the same group dominates in Zhang 2021" aria-label="Cell source: green"></i> Cell source</span> · <span class="nowrap"><i class="lt grey" title="Causal genetics: no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation" aria-label="Causal genetics: grey"></i> Causal genetics</span> · <span class="nowrap"><i class="lt green" title="Druggable: tractable by AB; PR; SM; product surface; chemical matter: preclinical compounds" aria-label="Druggable: green"></i> Druggable</span> · <span class="nowrap"><i class="lt green" title="Safety: 24 nTPM in heart muscle" aria-label="Safety: green"></i> Safety</span> · <span class="nowrap"><i class="lt green" title="ccRCC literature: 1 verbatim-validated ccRCC relations; 151 ccRCC papers" aria-label="ccRCC literature: green"></i> ccRCC literature</span> · <span class="nowrap"><i class="lt green" title="Mouse kidney: 1 kidney-phenotype genotype(s), no neoplasia" aria-label="Mouse kidney: green"></i> Mouse kidney</span></p>
-  <p class="small">RNA log2FC 3.0; 151 ccRCC papers; in the top 10 in 6 of 6 scorings.</p>
-  <p class="small"><strong>Proposed first experiment:</strong> Block the gene with an antibody in the cell system that makes it [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 96% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Confirm in patient-derived tumour slices.</p>
-  
-  <p><sup>[<a class="cite" href="#ev-EV-discovery-853ccd68cb25" title="EV:discovery:853ccd68cb25">129</a>]</sup></p>
-</div>
-
-<div class="card cand sl-card claim" data-evidence="EV:discovery:123a499b526b">
-  <h3>2. NPTX2</h3>
-  <div class="meta"><span class="tag">group A</span>
-  <span class="tag">RCC</span><span class="tag">tumor</span></div>
-  <p class="small"><span class="nowrap"><i class="lt green" title="Reproducible: significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it" aria-label="Reproducible: green"></i> Reproducible</span> · <span class="nowrap"><i class="lt amber" title="Protein: protein increase in discovery (log2FC 1.78); not measured in the confirmatory cohort" aria-label="Protein: amber"></i> Protein</span> · <span class="nowrap"><i class="lt green" title="Tissue change: purity-robust: log2FC 5.27 at 100 % tumour purity" aria-label="Tissue change: green"></i> Tissue change</span> · <span class="nowrap"><i class="lt green" title="Cell source: 86% of the gene&#39;s tumour single-cell RNA is in RCC (Li 2022); the same group dominates in Zhang 2021" aria-label="Cell source: green"></i> Cell source</span> · <span class="nowrap"><i class="lt grey" title="Causal genetics: no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation" aria-label="Causal genetics: grey"></i> Causal genetics</span> · <span class="nowrap"><i class="lt green" title="Druggable: tractable by AB; product surface; chemical matter: none" aria-label="Druggable: green"></i> Druggable</span> · <span class="nowrap"><i class="lt green" title="Safety: 45 nTPM in cerebral cortex" aria-label="Safety: green"></i> Safety</span> · <span class="nowrap"><i class="lt green" title="ccRCC literature: 1 verbatim-validated ccRCC relations; 22 ccRCC papers" aria-label="ccRCC literature: green"></i> ccRCC literature</span> · <span class="nowrap"><i class="lt grey" title="Mouse kidney: no kidney phenotype in single-gene mouse models" aria-label="Mouse kidney: grey"></i> Mouse kidney</span></p>
-  <p class="small">RNA log2FC 4.25; 22 ccRCC papers; in the top 10 in 6 of 6 scorings.</p>
-  <p class="small"><strong>Proposed first experiment:</strong> Block the gene with an antibody in the cell system that makes it [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 86% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Confirm in patient-derived tumour slices.</p>
-  
-  <p><sup>[<a class="cite" href="#ev-EV-discovery-123a499b526b" title="EV:discovery:123a499b526b">128</a>]</sup></p>
-</div>
-
-<div class="card cand sl-card claim" data-evidence="EV:discovery:1f1bb0c8a3dd">
-  <h3>3. HILPDA</h3>
-  <div class="meta"><span class="tag">group A</span>
-  <span class="tag">RCC</span><span class="tag">tumor</span></div>
-  <p class="small"><span class="nowrap"><i class="lt green" title="Reproducible: significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it" aria-label="Reproducible: green"></i> Reproducible</span> · <span class="nowrap"><i class="lt amber" title="Protein: protein increase in discovery (log2FC 2.74); not measured in the confirmatory cohort" aria-label="Protein: amber"></i> Protein</span> · <span class="nowrap"><i class="lt green" title="Tissue change: purity-robust: log2FC 5.94 at 100 % tumour purity" aria-label="Tissue change: green"></i> Tissue change</span> · <span class="nowrap"><i class="lt green" title="Cell source: 94% of the gene&#39;s tumour single-cell RNA is in RCC (Li 2022); the same group dominates in Zhang 2021" aria-label="Cell source: green"></i> Cell source</span> · <span class="nowrap"><i class="lt grey" title="Causal genetics: no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation" aria-label="Causal genetics: grey"></i> Causal genetics</span> · <span class="nowrap"><i class="lt green" title="Druggable: tractable by AB; PR; product secreted; chemical matter: none" aria-label="Druggable: green"></i> Druggable</span> · <span class="nowrap"><i class="lt amber" title="Safety: 55 nTPM in heart muscle" aria-label="Safety: amber"></i> Safety</span> · <span class="nowrap"><i class="lt green" title="ccRCC literature: 3 verbatim-validated ccRCC relations; 39 ccRCC papers" aria-label="ccRCC literature: green"></i> ccRCC literature</span> · <span class="nowrap"><i class="lt grey" title="Mouse kidney: no kidney phenotype in single-gene mouse models" aria-label="Mouse kidney: grey"></i> Mouse kidney</span></p>
-  <p class="small">RNA log2FC 5.12; 39 ccRCC papers; in the top 10 in 6 of 6 scorings.</p>
-  <p class="small"><strong>Proposed first experiment:</strong> Block the gene with an antibody in the cell system that makes it [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 94% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Confirm in patient-derived tumour slices.</p>
-  
-  <p><sup>[<a class="cite" href="#ev-EV-discovery-1f1bb0c8a3dd" title="EV:discovery:1f1bb0c8a3dd">239</a>]</sup></p>
-</div>
-
-<div class="card cand sl-card claim" data-evidence="EV:discovery:701af9311213">
-  <h3>4. TNFAIP6</h3>
-  <div class="meta"><span class="tag">group A</span>
-  <span class="tag">RCC</span><span class="tag">tumor</span></div>
-  <p class="small"><span class="nowrap"><i class="lt green" title="Reproducible: significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it" aria-label="Reproducible: green"></i> Reproducible</span> · <span class="nowrap"><i class="lt amber" title="Protein: protein increase in discovery (log2FC 1.65); not measured in the confirmatory cohort" aria-label="Protein: amber"></i> Protein</span> · <span class="nowrap"><i class="lt green" title="Tissue change: purity-robust: log2FC 4.99 at 100 % tumour purity" aria-label="Tissue change: green"></i> Tissue change</span> · <span class="nowrap"><i class="lt green" title="Cell source: 86% of the gene&#39;s tumour single-cell RNA is in RCC (Li 2022); the same group dominates in Zhang 2021" aria-label="Cell source: green"></i> Cell source</span> · <span class="nowrap"><i class="lt grey" title="Causal genetics: no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation" aria-label="Causal genetics: grey"></i> Causal genetics</span> · <span class="nowrap"><i class="lt green" title="Druggable: tractable by AB; product secreted; chemical matter: none" aria-label="Druggable: green"></i> Druggable</span> · <span class="nowrap"><i class="lt green" title="Safety: 15 nTPM in heart muscle" aria-label="Safety: green"></i> Safety</span> · <span class="nowrap"><i class="lt amber" title="ccRCC literature: 16 ccRCC papers, no validated relation" aria-label="ccRCC literature: amber"></i> ccRCC literature</span> · <span class="nowrap"><i class="lt grey" title="Mouse kidney: no kidney phenotype in single-gene mouse models" aria-label="Mouse kidney: grey"></i> Mouse kidney</span></p>
-  <p class="small">RNA log2FC 4.46; 16 ccRCC papers; in the top 10 in 6 of 6 scorings.</p>
-  <p class="small"><strong>Proposed first experiment:</strong> Block the gene with an antibody in the cell system that makes it [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 86% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Confirm in patient-derived tumour slices.</p>
-  
-  <p><sup>[<a class="cite" href="#ev-EV-discovery-701af9311213" title="EV:discovery:701af9311213">189</a>]</sup></p>
-</div>
-
-<div class="card cand sl-card claim" data-evidence="EV:discovery:7dbf93860d9f">
-  <h3>5. NNMT</h3>
-  <div class="meta"><span class="tag">group A</span>
-  <span class="tag">RCC</span><span class="tag">tumor</span></div>
-  <p class="small"><span class="nowrap"><i class="lt green" title="Reproducible: significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it" aria-label="Reproducible: green"></i> Reproducible</span> · <span class="nowrap"><i class="lt green" title="Protein: protein increase in discovery (log2FC 2.71) and in the confirmatory cohort" aria-label="Protein: green"></i> Protein</span> · <span class="nowrap"><i class="lt green" title="Tissue change: purity-robust: log2FC 5.26 at 100 % tumour purity" aria-label="Tissue change: green"></i> Tissue change</span> · <span class="nowrap"><i class="lt green" title="Cell source: 97% of the gene&#39;s tumour single-cell RNA is in RCC (Li 2022); the same group dominates in Zhang 2021" aria-label="Cell source: green"></i> Cell source</span> · <span class="nowrap"><i class="lt grey" title="Causal genetics: no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation" aria-label="Causal genetics: grey"></i> Causal genetics</span> · <span class="nowrap"><i class="lt green" title="Druggable: tractable by PR; SM; product internal; chemical matter: preclinical compounds" aria-label="Druggable: green"></i> Druggable</span> · <span class="nowrap"><i class="lt red" title="Safety: 297 nTPM in liver" aria-label="Safety: red"></i> Safety</span> · <span class="nowrap"><i class="lt green" title="ccRCC literature: 4 verbatim-validated ccRCC relations; 85 ccRCC papers" aria-label="ccRCC literature: green"></i> ccRCC literature</span> · <span class="nowrap"><i class="lt grey" title="Mouse kidney: no kidney phenotype in single-gene mouse models" aria-label="Mouse kidney: grey"></i> Mouse kidney</span></p>
-  <p class="small">RNA log2FC 4.67; 85 ccRCC papers; in the top 10 in 6 of 6 scorings.</p>
-  <p class="small"><strong>Proposed first experiment:</strong> Block the gene with a small-molecule probe or knock-down in the cell system that makes it [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 97% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Confirm in patient-derived tumour slices.</p>
-  
-  <p><sup>[<a class="cite" href="#ev-EV-discovery-7dbf93860d9f" title="EV:discovery:7dbf93860d9f">2</a>]</sup></p>
-</div>
-
-</div>
-<p class="small"><strong>Also in group A, not chosen:</strong> IGFBP3, FCER1G, AHNAK2, PFKP.</p>
-
-<h3 class="group" id="decision-repurposing">Repurposing</h3>
-<div class="grid">
-
-<div class="card cand sl-card claim" data-evidence="EV:discovery:ce23cbdfbb3d">
-  <h3>1. ALOX5</h3>
-  <div class="meta"><span class="tag">group A</span>
-  <span class="tag">Macrophage</span><span class="tag">immune</span></div>
-  <p class="small"><span class="nowrap"><i class="lt green" title="Reproducible: significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it" aria-label="Reproducible: green"></i> Reproducible</span> · <span class="nowrap"><i class="lt green" title="Protein: protein increase in discovery (log2FC 1.64) and in the confirmatory cohort" aria-label="Protein: green"></i> Protein</span> · <span class="nowrap"><i class="lt green" title="Tissue change: immune-track gene that also rises at 100 % tumour purity (log2FC 1.18)" aria-label="Tissue change: green"></i> Tissue change</span> · <span class="nowrap"><i class="lt green" title="Cell source: 67% of the gene&#39;s tumour single-cell RNA is in Macrophage (Li 2022); the same group dominates in Zhang 2021" aria-label="Cell source: green"></i> Cell source</span> · <span class="nowrap"><i class="lt grey" title="Causal genetics: no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation" aria-label="Causal genetics: grey"></i> Causal genetics</span> · <span class="nowrap"><i class="lt green" title="Druggable: drug stage APPROVAL (MECLOFENAMIC ACID; ZILEUTON; SULFASALAZINE; MECLOFENAMATE SODIUM; BALSALAZIDE; OLSALAZINE; MESALAMINE; ATRELEUTON; BALSALAZIDE DISODIUM; OLSALAZINE SODIUM; PF-4191834); not tried in ccRCC" aria-label="Druggable: green"></i> Druggable</span> · <span class="nowrap"><i class="lt amber" title="Safety: 69 nTPM in lung" aria-label="Safety: amber"></i> Safety</span> · <span class="nowrap"><i class="lt amber" title="ccRCC literature: 36 ccRCC papers, no validated relation" aria-label="ccRCC literature: amber"></i> ccRCC literature</span> · <span class="nowrap"><i class="lt green" title="Mouse kidney: 1 kidney-phenotype genotype(s), no neoplasia" aria-label="Mouse kidney: green"></i> Mouse kidney</span></p>
-  <p class="small">RNA log2FC 2.29; 36 ccRCC papers; in the top 10 in 6 of 6 scorings. Drug: MECLOFENAMIC ACID; ZILEUTON; SULFASALAZINE; MECLOFENAMATE SODIUM; BALSALAZIDE; OLSALAZINE;.</p>
-  <p class="small"><strong>Proposed first experiment:</strong> Test Meclofenamic Acid, Zileuton, Sulfasalazine and 8 more in the cell system that makes the gene [monocyte-derived macrophages polarised in tumour-conditioned medium, 67% of its RNA are in Macrophage]; read-outs: polarisation markers, phagocytosis, cytokine release and T-cell suppression. Then in patient-derived tumour slices, and compare its dose with the one used in its approved or trial indication.</p>
-  
-  <p><sup>[<a class="cite" href="#ev-EV-discovery-ce23cbdfbb3d" title="EV:discovery:ce23cbdfbb3d">3</a>]</sup></p>
-</div>
-
-<div class="card cand sl-card claim" data-evidence="EV:discovery:d5aee88146ed">
-  <h3>2. ENPP3</h3>
-  <div class="meta"><span class="tag">group A</span>
-  <span class="tag">RCC</span><span class="tag">tumor</span></div>
-  <p class="small"><span class="nowrap"><i class="lt green" title="Reproducible: significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it" aria-label="Reproducible: green"></i> Reproducible</span> · <span class="nowrap"><i class="lt green" title="Protein: protein increase in discovery (log2FC 1.54) and in the confirmatory cohort" aria-label="Protein: green"></i> Protein</span> · <span class="nowrap"><i class="lt green" title="Tissue change: purity-robust: log2FC 5.28 at 100 % tumour purity" aria-label="Tissue change: green"></i> Tissue change</span> · <span class="nowrap"><i class="lt green" title="Cell source: 95% of the gene&#39;s tumour single-cell RNA is in RCC (Li 2022); the same group dominates in Zhang 2021" aria-label="Cell source: green"></i> Cell source</span> · <span class="nowrap"><i class="lt grey" title="Causal genetics: no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation" aria-label="Causal genetics: grey"></i> Causal genetics</span> · <span class="nowrap"><i class="lt amber" title="Druggable: drug stage PHASE_2 (AGS-16C3F); not tried in ccRCC" aria-label="Druggable: amber"></i> Druggable</span> · <span class="nowrap"><i class="lt green" title="Safety: 42 nTPM in small intestine" aria-label="Safety: green"></i> Safety</span> · <span class="nowrap"><i class="lt amber" title="ccRCC literature: 43 ccRCC papers, no validated relation" aria-label="ccRCC literature: amber"></i> ccRCC literature</span> · <span class="nowrap"><i class="lt grey" title="Mouse kidney: no kidney phenotype in single-gene mouse models" aria-label="Mouse kidney: grey"></i> Mouse kidney</span></p>
-  <p class="small">RNA log2FC 3.9; 43 ccRCC papers; in the top 10 in 6 of 6 scorings. Drug: AGS-16C3F.</p>
-  <p class="small"><strong>Proposed first experiment:</strong> Test Ags-16C3F in the cell system that makes the gene [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 95% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Then in patient-derived tumour slices, and compare its dose with the one used in its approved or trial indication.</p>
-  
-  <p><sup>[<a class="cite" href="#ev-EV-discovery-d5aee88146ed" title="EV:discovery:d5aee88146ed">127</a>]</sup></p>
-</div>
-
-<div class="card cand sl-card claim" data-evidence="EV:discovery:542bd3ecd7ad">
-  <h3>3. VWF</h3>
-  <div class="meta"><span class="tag">group A</span>
-  <span class="tag">Endothelial</span><span class="tag">stroma</span></div>
-  <p class="small"><span class="nowrap"><i class="lt green" title="Reproducible: significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it" aria-label="Reproducible: green"></i> Reproducible</span> · <span class="nowrap"><i class="lt green" title="Protein: protein increase in discovery (log2FC 1.28) and in the confirmatory cohort" aria-label="Protein: green"></i> Protein</span> · <span class="nowrap"><i class="lt green" title="Tissue change: purity-robust: log2FC 3.52 at 100 % tumour purity" aria-label="Tissue change: green"></i> Tissue change</span> · <span class="nowrap"><i class="lt green" title="Cell source: 98% of the gene&#39;s tumour single-cell RNA is in Endothelial (Li 2022); the same group dominates in Zhang 2021" aria-label="Cell source: green"></i> Cell source</span> · <span class="nowrap"><i class="lt amber" title="Causal genetics: germline MR tested without effect in plasma (scores 0)" aria-label="Causal genetics: amber"></i> Causal genetics</span> · <span class="nowrap"><i class="lt green" title="Druggable: drug stage APPROVAL (EGAPTIVON PEGOL; CAPLACIZUMAB; VON WILLEBRAND FACTOR HUMAN; VONICOG ALFA); not tried in ccRCC" aria-label="Druggable: green"></i> Druggable</span> · <span class="nowrap"><i class="lt amber" title="Safety: 132 nTPM in heart muscle" aria-label="Safety: amber"></i> Safety</span> · <span class="nowrap"><i class="lt amber" title="ccRCC literature: 62 ccRCC papers, no validated relation" aria-label="ccRCC literature: amber"></i> ccRCC literature</span> · <span class="nowrap"><i class="lt grey" title="Mouse kidney: no kidney phenotype in single-gene mouse models" aria-label="Mouse kidney: grey"></i> Mouse kidney</span></p>
-  <p class="small">RNA log2FC 3.61; 62 ccRCC papers; in the top 10 in 6 of 6 scorings. Drug: EGAPTIVON PEGOL; CAPLACIZUMAB; VON WILLEBRAND FACTOR HUMAN; VONICOG ALFA.</p>
-  <p class="small"><strong>Proposed first experiment:</strong> Test Egaptivon Pegol, Caplacizumab, Von Willebrand Factor Human and 1 more in the cell system that makes the gene [primary endothelial cells (HUVEC and tumour-derived endothelium), 98% of its RNA are in Endothelial]; read-outs: tube formation, migration and sprouting with and without VEGF. Then in patient-derived tumour slices, and compare its dose with the one used in its approved or trial indication.</p>
-  
-  <p><sup>[<a class="cite" href="#ev-EV-discovery-542bd3ecd7ad" title="EV:discovery:542bd3ecd7ad">191</a>]</sup></p>
-</div>
-
-<div class="card cand sl-card claim" data-evidence="EV:discovery:06048910e4cd">
-  <h3>4. TLR3</h3>
-  <div class="meta"><span class="tag">group A</span>
-  <span class="tag">RCC</span><span class="tag">tumor</span></div>
-  <p class="small"><span class="nowrap"><i class="lt green" title="Reproducible: significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it" aria-label="Reproducible: green"></i> Reproducible</span> · <span class="nowrap"><i class="lt green" title="Protein: protein increase in discovery (log2FC 1.21) and in the confirmatory cohort" aria-label="Protein: green"></i> Protein</span> · <span class="nowrap"><i class="lt green" title="Tissue change: purity-robust: log2FC 2.40 at 100 % tumour purity" aria-label="Tissue change: green"></i> Tissue change</span> · <span class="nowrap"><i class="lt green" title="Cell source: 51% of the gene&#39;s tumour single-cell RNA is in RCC (Li 2022); the same group dominates in Zhang 2021" aria-label="Cell source: green"></i> Cell source</span> · <span class="nowrap"><i class="lt amber" title="Causal genetics: germline MR tested without effect in plasma (scores 0)" aria-label="Causal genetics: amber"></i> Causal genetics</span> · <span class="nowrap"><i class="lt amber" title="Druggable: drug stage PHASE_3 (RINTATOLIMOD; BEVASIRANIB; BEVASIRANIB SODIUM); not tried in ccRCC" aria-label="Druggable: amber"></i> Druggable</span> · <span class="nowrap"><i class="lt green" title="Safety: 11 nTPM in small intestine" aria-label="Safety: green"></i> Safety</span> · <span class="nowrap"><i class="lt amber" title="ccRCC literature: 190 ccRCC papers, no validated relation" aria-label="ccRCC literature: amber"></i> ccRCC literature</span> · <span class="nowrap"><i class="lt grey" title="Mouse kidney: no kidney phenotype in single-gene mouse models" aria-label="Mouse kidney: grey"></i> Mouse kidney</span></p>
-  <p class="small">RNA log2FC 2.06; 190 ccRCC papers; in the top 10 in 6 of 6 scorings. Drug: RINTATOLIMOD; BEVASIRANIB; BEVASIRANIB SODIUM.</p>
-  <p class="small"><strong>Proposed first experiment:</strong> Test Rintatolimod, Bevasiranib, Bevasiranib Sodium in the cell system that makes the gene [ccRCC tumour cells (VHL-null 786-O and A498, VHL-wild-type Caki-1), 51% of its RNA are in RCC]; read-outs: proliferation in 3D spheroids, HIF-target expression, survival under hypoxia. Then in patient-derived tumour slices, and compare its dose with the one used in its approved or trial indication.</p>
-  
-  <p><sup>[<a class="cite" href="#ev-EV-discovery-06048910e4cd" title="EV:discovery:06048910e4cd">130</a>]</sup></p>
-</div>
-
-<div class="card cand sl-card claim" data-evidence="EV:discovery:6cc20ff07702">
-  <h3>5. TBXAS1</h3>
-  <div class="meta"><span class="tag">group A</span>
-  <span class="tag">Macrophage</span><span class="tag">immune</span></div>
-  <p class="small"><span class="nowrap"><i class="lt green" title="Reproducible: significant in the direction of the discovery cohort in 4 of the 5 cohorts that measure it" aria-label="Reproducible: green"></i> Reproducible</span> · <span class="nowrap"><i class="lt green" title="Protein: protein increase in discovery (log2FC 1.15) and in the confirmatory cohort" aria-label="Protein: green"></i> Protein</span> · <span class="nowrap"><i class="lt amber" title="Tissue change: immune-cell gene: its rise is immune infiltration by design; judge it on the cell light" aria-label="Tissue change: amber"></i> Tissue change</span> · <span class="nowrap"><i class="lt green" title="Cell source: 67% of the gene&#39;s tumour single-cell RNA is in Macrophage (Li 2022); the same group dominates in Zhang 2021" aria-label="Cell source: green"></i> Cell source</span> · <span class="nowrap"><i class="lt grey" title="Causal genetics: no genetic instrument (plasma, kidney tissue, immune cells), no Open Targets association and no recurrent mutation" aria-label="Causal genetics: grey"></i> Causal genetics</span> · <span class="nowrap"><i class="lt green" title="Druggable: drug stage APPROVAL (OZAGREL; PICOTAMIDE; TERBOGREL); not tried in ccRCC" aria-label="Druggable: green"></i> Druggable</span> · <span class="nowrap"><i class="lt green" title="Safety: 23 nTPM in bone marrow" aria-label="Safety: green"></i> Safety</span> · <span class="nowrap"><i class="lt amber" title="ccRCC literature: 11 ccRCC papers, no validated relation" aria-label="ccRCC literature: amber"></i> ccRCC literature</span> · <span class="nowrap"><i class="lt grey" title="Mouse kidney: no kidney phenotype in single-gene mouse models" aria-label="Mouse kidney: grey"></i> Mouse kidney</span></p>
-  <p class="small">RNA log2FC 1.71; 11 ccRCC papers; in the top 10 in 6 of 6 scorings. Drug: OZAGREL; PICOTAMIDE; TERBOGREL.</p>
-  <p class="small"><strong>Proposed first experiment:</strong> Test Ozagrel, Picotamide, Terbogrel in the cell system that makes the gene [monocyte-derived macrophages polarised in tumour-conditioned medium, 67% of its RNA are in Macrophage]; read-outs: polarisation markers, phagocytosis, cytokine release and T-cell suppression. Then in patient-derived tumour slices, and compare its dose with the one used in its approved or trial indication.</p>
-  
-  <p><sup>[<a class="cite" href="#ev-EV-discovery-6cc20ff07702" title="EV:discovery:6cc20ff07702">221</a>]</sup></p>
-</div>
-
-</div>
-<p class="small"><strong>Also in group A, not chosen:</strong> CSF1R, TLR7, CD2, CD86, LCK, OSMR, CD3E, CD3G.</p>
-
-<h3 class="group" id="decision-genetic">Genetics first</h3>
-<div class="grid">
-
-<div class="card cand sl-card claim" data-evidence="EV:germline_etiology_mr:c70b7d7462b9">
-  <h3>1. TYMP</h3>
-  <div class="meta"><span class="tag">group A</span>
-  </div>
-  <p class="small">a higher level lowers ccRCC risk (plasma): OR 0.415 per SD, q 4.7e-05, colocalises; fragile to heterogeneity between its instruments (q 0.16 with random effects). Window chr22:50.53-50.53 Mb. <sup>[<a class="cite" href="#ev-EV-germline-etiology-mr-c70b7d7462b9" title="EV:germline_etiology_mr:c70b7d7462b9">4</a>]</sup></p>
-  <p class="small">Germline evidence about the cause of the tumour, not about the target in an established tumour: no experiment is proposed.</p>
-  
-</div>
-
-<div class="card cand sl-card claim" data-evidence="EV:germline_etiology_mr:ba3458c2b135">
-  <h3>2. PMF1</h3>
-  <div class="meta"><span class="tag">group B</span>
-  </div>
-  <p class="small">splicing estimate: direction not interpretable (kidney tissue tuqtl): OR 1.121 per SD, q 4.3e-16, colocalises. Window chr1:156.24-156.24 Mb. <sup>[<a class="cite" href="#ev-EV-germline-etiology-mr-ba3458c2b135" title="EV:germline_etiology_mr:ba3458c2b135">226</a>]</sup></p>
-  <p class="small">Germline evidence about the cause of the tumour, not about the target in an established tumour: no experiment is proposed.</p>
-  
-</div>
-
-<div class="card cand sl-card claim" data-evidence="EV:germline_etiology_mr:7d530f9a224c">
-  <h3>3. IRF5</h3>
-  <div class="meta"><span class="tag">group B</span>
-  </div>
-  <p class="small">splicing estimate: direction not interpretable (kidney tissue sqtl): OR 0.89 per SD, q 4.0e-09, colocalises. Window chr7:128.94-128.94 Mb. <sup>[<a class="cite" href="#ev-EV-germline-etiology-mr-7d530f9a224c" title="EV:germline_etiology_mr:7d530f9a224c">227</a>]</sup></p>
-  <p class="small">Germline evidence about the cause of the tumour, not about the target in an established tumour: no experiment is proposed.</p>
-  
-</div>
-
-<div class="card cand sl-card claim" data-evidence="EV:germline_etiology_mr:754cac1a72d4">
-  <h3>4. FANCD2OS</h3>
-  <div class="meta"><span class="tag">group B</span>
-  </div>
-  <p class="small">a higher level lowers ccRCC risk (immune cell): OR 0.811 per SD, q 9.0e-08, colocalises. Window chr3:9.96-10.12 Mb. <sup>[<a class="cite" href="#ev-EV-germline-etiology-mr-754cac1a72d4" title="EV:germline_etiology_mr:754cac1a72d4">228</a>]</sup></p>
-  <p class="small">Germline evidence about the cause of the tumour, not about the target in an established tumour: no experiment is proposed.</p>
-  
-</div>
-
-<div class="card cand sl-card claim" data-evidence="EV:germline_etiology_mr:aa4a1965504c">
-  <h3>5. LIMS2</h3>
-  <div class="meta"><span class="tag">group B</span>
-  </div>
-  <p class="small">a higher level raises ccRCC risk (immune cell): OR 1.341 per SD, q 2.7e-07, colocalises. Window chr2:127.62-127.65 Mb. <sup>[<a class="cite" href="#ev-EV-germline-etiology-mr-aa4a1965504c" title="EV:germline_etiology_mr:aa4a1965504c">229</a>]</sup></p>
-  <p class="small">Germline evidence about the cause of the tumour, not about the target in an established tumour: no experiment is proposed.</p>
-  
-</div>
-
-</div>
-
-
-
-<h3>The orchestrator's decision</h3>
-<p class="small">The orchestrator chooses up to 5 genes from group A of each list of targets with no therapy in ccRCC (first-in-class, well known with no drug, repurposing, genetics first): group A holds the genes that stay among the list's first 10 under every way of scoring (genetics: tier A, filled from tier B, one gene per genomic window). When evidence is insufficient to fill a slot, the orchestrator may record an explicit 'insufficient_evidence' abstention with a documented reason. Each choice is explained by its direction, cell, drug route, safety and first experiment, and an LLM-assisted reviewer gives a verdict on each, with PubMed citations for every fact it adds. 20 genes chosen from a pool of 46. Every sentence cites evidence records and passed the automatic checks; the reviewer's verdicts are a language model's, with PubMed citations for every fact it adds.</p>
 <div class="sl-legend"><span><span class="tag ok">reviewer: support</span></span><span><span class="tag warn">reviewer: concerns</span></span><span><span class="tag bad">reviewer: against</span></span></div>
 
 <h3 class="group" id="decision-chosen-first">First-in-class shortlist</h3>
