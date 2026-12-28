@@ -46,7 +46,7 @@ Every layer has one of three roles, defined under the table, so none is left out
 5. **Verify.** A checker tests every sentence. The cited record must exist and belong to the same gene, each number must match its field with the right sign and unit, the up or down wording must agree with the data, and the record must not have changed since the agent read it. Sentences that fail are removed. A reader agent then splits every claim and checks it against the record it cites (its quote must be verbatim), and an oncologist agent reviews the decision, with a PubMed citation for every fact it adds. The published report is the complete run of Block 18 v2 (`runs/2026-12-28`, a copy of `2026-12-26_v2decision1` under a dated name): 20 decision slots, 212 statements with none unsupported, 942 claims read, a review of 20 cards on Sonnet 5.5; the earlier published run (2026-11-03) had no decision, reading check or review (results in `evals/history.md`) ([what the two atlases share and where they differ](docs/agentic-layer-parity.md)).
 6. **Render.** Python builds the interactive report. No language model writes a number or the HTML.
 
-![Architecture of the atlas: public data layers, deterministic analysis, evidence graph, MCP servers, agents, checks and the interactive report](assets/architecture.svg)
+![Architecture of the atlas: public data layers, deterministic analysis, evidence graph, MCP servers, agents, checks and the interactive report](assets/architecture.png)
 
 ## Explore it
 
