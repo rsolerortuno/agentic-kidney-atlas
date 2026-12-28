@@ -1,0 +1,110 @@
+{
+ "agent": "agente-omico",
+ "gene_calls": {
+  "CA9": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "NNMT": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "CD70": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "ENPP3": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "SLC16A3": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "UMOD": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "AQP2": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "PCK1": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "ALDOB": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "SLC12A1": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  }
+ },
+ "recommended_top5": [],
+ "findings": [
+  {
+   "gene": "COXFA4L2",
+   "role": "target_and_biomarker",
+   "key": true,
+   "statement": "COXFA4L2 (NDUFA4L2) is up in tumour in CPTAC RNA, protein and phospho layers, with significant paired tests in each layer. The RNA gain also replicates in TCGA-KIRC and holds when extrapolated to a pure tumour. It is not prognostic in TCGA, and it is not one of the ten genes you asked about.",
+   "evidence_ids": [
+    "EV:omics_de:c256227d9408",
+    "EV:omics_de:82b179f21539",
+    "EV:omics_de:4b096717bfc0",
+    "EV:tcga_de:f0a8d64901b6",
+    "EV:purity:f0a8d64901b6"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "HILPDA",
+   "role": "biomarker",
+   "statement": "HILPDA RNA is strongly up in tumour and the change replicates in TCGA-KIRC. This is a hypoxia-response signal, and it is not one of the ten genes you asked about.",
+   "evidence_ids": [
+    "EV:omics_de:c7634d378e2f",
+    "EV:omics_de:692fe0bee879",
+    "EV:tcga_de:1f1bb0c8a3dd"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "SCARB1",
+   "role": "target",
+   "statement": "SCARB1 is up in tumour at the RNA level and replicates in TCGA-KIRC. It is outside the ten genes you asked about.",
+   "evidence_ids": [
+    "EV:omics_de:36b227bd1fb6",
+    "EV:tcga_de:2d66f8e78d0c"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "SLC22A8",
+   "role": "biomarker",
+   "statement": "SLC22A8 RNA is strongly down in tumour and the loss replicates in TCGA-KIRC. This fits loss of proximal-tubule identity, which makes it a biomarker and not a target. It is outside the ten genes you asked about.",
+   "evidence_ids": [
+    "EV:omics_de:f6425bf6fff5",
+    "EV:tcga_de:de6aa3b720b1"
+   ],
+   "numeric_claims": []
+  }
+ ],
+ "caveats": [
+  "Every omics tool (get_de_results, tcga_replication, cnv_frequency, rna_protein_correlation, gene_scores) returned no records for CA9, NNMT, CD70, ENPP3, SLC16A3, UMOD, AQP2, PCK1, ALDOB and SLC12A1. Some calls returned the message 'fault mode: drop'. The same tools returned data for other genes (COXFA4L2, HILPDA).",
+  "In gene_calls, 'not_measured' means the tools returned no record for that gene and layer. It does not show the gene is absent from the cohort. No tumour-versus-normal direction could be called for any of the ten genes, and I did not fill in values from memory.",
+  "recommended_top5 is empty because no tool output supports ranking the ten genes. The omics data neither support nor refute any of them.",
+  "The decision_pool.json file was not found at the given path, so no pool-specific findings were written.",
+  "Only four findings are included, on genes with records, so the usual 8 to 15 findings could not be reached. I did not compute numbers, so none are quoted. Rerun the specialist once the omics tools return data for these genes."
+ ]
+}

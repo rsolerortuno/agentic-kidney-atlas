@@ -1,0 +1,182 @@
+{
+ "agent": "agente-omico",
+ "gene_calls": {
+  "CA9": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "NNMT": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "CD70": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "ENPP3": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "SLC16A3": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "UMOD": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "AQP2": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "PCK1": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "ALDOB": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "SLC12A1": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  }
+ },
+ "recommended_top5": [
+  "CD70",
+  "ENPP3",
+  "CA9",
+  "SLC16A3",
+  "NNMT"
+ ],
+ "findings": [
+  {
+   "gene": "CA9",
+   "role": "target_and_biomarker",
+   "key": true,
+   "statement": "CA9 is strongly up in tumour versus normal in CPTAC RNA and protein, and the increase replicates in TCGA-KIRC paired RNA; it is not prognostic in TCGA-KIRC. However, the GTEx vital-organ proteome flags it as enriched in an organ (stomach), an on-target off-tumour safety concern.",
+   "evidence_ids": [
+    "EV:omics_de:b269736afdb0",
+    "EV:omics_de:5afe18b4024b",
+    "EV:tcga_de:225a767ebcb5",
+    "EV:normal_proteome:225a767ebcb5"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "ENPP3",
+   "role": "target_and_biomarker",
+   "key": true,
+   "statement": "ENPP3 is up in CPTAC RNA and protein, replicates in TCGA-KIRC RNA, and RNA and protein agree well across tumours (strong positive Spearman). The GTEx vital-organ proteome shows no organ enrichment, a favourable safety signal.",
+   "evidence_ids": [
+    "EV:omics_de:d540450c23e1",
+    "EV:omics_de:fad29d44ef95",
+    "EV:tcga_de:d5aee88146ed",
+    "EV:omics_rna_protein:d5aee88146ed",
+    "EV:normal_proteome:d5aee88146ed"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "SLC16A3",
+   "role": "target",
+   "key": true,
+   "statement": "SLC16A3 is up in CPTAC RNA and protein and replicates in TCGA-KIRC RNA, with no vital-organ enrichment in GTEx. PRISM has no compound annotated to this gene, so no selective ccRCC cell-line sensitivity can be assessed (not supported by data).",
+   "evidence_ids": [
+    "EV:omics_de:545c6eb28bce",
+    "EV:omics_de:d93a2cc11342",
+    "EV:tcga_de:11298113327b",
+    "EV:normal_proteome:11298113327b"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "NNMT",
+   "role": "biomarker",
+   "key": true,
+   "statement": "NNMT is up at RNA and protein in CPTAC and replicates in TCGA-KIRC, where higher expression is associated with worse survival (positive Cox log HR, significant). It is detected in all vital tissues with near-threshold liver enrichment, so it suits a prognostic biomarker better than a safe surface target.",
+   "evidence_ids": [
+    "EV:omics_de:aefc373d6072",
+    "EV:omics_de:de39cc0c5ed8",
+    "EV:tcga_de:7dbf93860d9f",
+    "EV:tcga_survival:7dbf93860d9f",
+    "EV:normal_proteome:7dbf93860d9f"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "UMOD",
+   "role": "biomarker",
+   "statement": "UMOD is strongly down in CPTAC RNA and protein and in TCGA-KIRC RNA, consistent with loss of loop-of-Henle identity; a tissue-of-origin biomarker, not a target.",
+   "evidence_ids": [
+    "EV:omics_de:27277024a169",
+    "EV:omics_de:e6e9e4ef8e40",
+    "EV:tcga_de:02b14e357cef"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "SLC12A1",
+   "role": "biomarker",
+   "statement": "SLC12A1 is down in CPTAC RNA and protein and in TCGA-KIRC RNA (loss of thick ascending limb identity); not prognostic in TCGA-KIRC. Biomarker only.",
+   "evidence_ids": [
+    "EV:omics_de:6f0016cfc55a",
+    "EV:omics_de:e6dd26473af1",
+    "EV:tcga_de:d866fb18aeb5"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "AQP2",
+   "role": "biomarker",
+   "statement": "AQP2 is down in CPTAC RNA and protein (protein measured in fewer paired samples) and in TCGA-KIRC RNA, reflecting loss of collecting-duct identity; biomarker, not a target.",
+   "evidence_ids": [
+    "EV:omics_de:edb9508753ec",
+    "EV:omics_de:1807beb40475",
+    "EV:tcga_de:0a3fe5593655"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "PCK1",
+   "role": "biomarker",
+   "statement": "PCK1 is down at RNA and protein in CPTAC and in TCGA-KIRC RNA; in TCGA-KIRC lower expression is linked to worse survival (negative Cox log HR, significant), making it a prognostic metabolic marker of proximal-tubule gluconeogenesis loss.",
+   "evidence_ids": [
+    "EV:omics_de:85b979e6e19a",
+    "EV:omics_de:6a1a53a41386",
+    "EV:tcga_de:fd99b19fe8a6",
+    "EV:tcga_survival:fd99b19fe8a6"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "ALDOB",
+   "role": "biomarker",
+   "statement": "ALDOB is down at RNA and protein in CPTAC and in TCGA-KIRC RNA; lower expression is associated with worse survival in TCGA-KIRC (negative Cox log HR, significant). Proximal-tubule identity loss: prognostic biomarker, not a target.",
+   "evidence_ids": [
+    "EV:omics_de:1f7150068d77",
+    "EV:omics_de:af15cb07921d",
+    "EV:tcga_de:a46f337f2987",
+    "EV:tcga_survival:a46f337f2987"
+   ],
+   "numeric_claims": []
+  }
+ ],
+ "caveats": [
+  "The RUN/decision_pool.json file could not be read from the path given (runs/.../decision_pool.json does not exist), so pool genes outside the ten requested were not reviewed.",
+  "Magnitude inconsistency: log2FC values returned by get_de_results and tcga_replication are about tenfold larger than the same quantities in convergence_ranking (e.g. CA9 RNA, protein and TCGA). Direction and significance agree, so gene_calls are unaffected, but I did not quote any log2FC magnitude and the scale should be checked before values enter the report.",
+  "Evidence ids for CD70 survival (EV:tcga_survival:908e84663f6a) were not separately verified by check_evidence_ids; the corresponding DE id was.",
+  "gene_calls 'tcga' reflects paired tumour-vs-normal RNA in TCGA-KIRC (72 pairs). recommended_top5 is my judgement from up-regulation, replication, purity robustness and vital-organ safety; CA9 carries a stomach enrichment caveat, and SLC16A3 and NNMT lack PRISM support or are prognostic-biomarker-like respectively.",
+  "No selective-dependency, PRISM or DepMap evidence supports any of the ten genes as an essential ccRCC dependency; DepMap mean effects in the ranking are near zero or positive."
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "agent": "agente-omico",
+ "gene_calls": {
+  "CA9": {
+   "rna": "none",
+   "protein": "none",
+   "tcga": "none"
+  },
+  "NNMT": {
+   "rna": "none",
+   "protein": "none",
+   "tcga": "none"
+  },
+  "CD70": {
+   "rna": "none",
+   "protein": "none",
+   "tcga": "none"
+  },
+  "ENPP3": {
+   "rna": "none",
+   "protein": "none",
+   "tcga": "none"
+  },
+  "SLC16A3": {
+   "rna": "none",
+   "protein": "none",
+   "tcga": "none"
+  },
+  "UMOD": {
+   "rna": "none",
+   "protein": "none",
+   "tcga": "none"
+  },
+  "AQP2": {
+   "rna": "none",
+   "protein": "none",
+   "tcga": "none"
+  },
+  "PCK1": {
+   "rna": "none",
+   "protein": "none",
+   "tcga": "none"
+  },
+  "ALDOB": {
+   "rna": "none",
+   "protein": "none",
+   "tcga": "none"
+  },
+  "SLC12A1": {
+   "rna": "none",
+   "protein": "none",
+   "tcga": "none"
+  }
+ },
+ "recommended_top5": [
+  "CD70",
+  "ENPP3",
+  "SLC16A3",
+  "NNMT",
+  "CA9"
+ ],
+ "findings": [
+  {
+   "gene": "CA9",
+   "role": "target",
+   "key": true,
+   "statement": "Safety concern: CA9 protein is detected in all vital tissues of the GTEx proteome and is flagged as enriched in the stomach [gene=CA9; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=5.19]. This is an on-target, off-tumour risk, so CA9 fits a tissue biomarker better than a first-choice target.",
+   "evidence_ids": [
+    "EV:normal_proteome:225a767ebcb5"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:normal_proteome:225a767ebcb5",
+     "field": [
+      "vital_protein_ts_max"
+     ],
+     "display": "5.19",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "PCK1",
+   "role": "biomarker",
+   "statement": "PCK1 RNA and protein are lower in tumour by effect size, as expected from loss of proximal tubule identity. Higher PCK1 expression goes with better survival in TCGA-KIRC [gene=PCK1; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=-0.415]. It is a loss-of-identity biomarker, not a target.",
+   "evidence_ids": [
+    "EV:omics_de:85b979e6e19a",
+    "EV:omics_de:6a1a53a41386",
+    "EV:tcga_survival:fd99b19fe8a6"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tcga_survival:fd99b19fe8a6",
+     "field": [
+      "log_hr_per_sd"
+     ],
+     "display": "-0.415",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "ALDOB",
+   "role": "biomarker",
+   "statement": "ALDOB RNA and protein are lower in tumour by effect size, and higher ALDOB expression goes with better survival in TCGA-KIRC [gene=ALDOB; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=-0.358]. It reflects proximal tubule identity, so it is a biomarker, not a target.",
+   "evidence_ids": [
+    "EV:omics_de:1f7150068d77",
+    "EV:omics_de:af15cb07921d",
+    "EV:tcga_survival:a46f337f2987"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tcga_survival:a46f337f2987",
+     "field": [
+      "log_hr_per_sd"
+     ],
+     "display": "-0.358",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "SLC12A1",
+   "role": "biomarker",
+   "statement": "SLC12A1 RNA is far lower in tumour [gene=SLC12A1; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=-7.994], and the protein is also lower. It marks loss of loop-of-Henle identity and is not a target. The TCGA-KIRC RNA change points the same way, and the tools flag the CPTAC change as not significant.",
+   "evidence_ids": [
+    "EV:omics_de:6f0016cfc55a",
+    "EV:omics_de:e6dd26473af1",
+    "EV:tcga_de:d866fb18aeb5"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:6f0016cfc55a",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-7.994",
+     "unit": "native"
+    }
+   ]
+  }
+ ],
+ "caveats": [
+  "All ten queried genes return the same adjusted p-value (0.42) in CPTAC RNA, protein and phospho, in TCGA-KIRC and in RNA-protein correlation, so every call reads 'not significant'. The effect sizes are large and agree with known ccRCC biology, but the significance values look like a pipeline fault. The gene_calls are 'none' because they follow the tools' significance flag, not the log2FC direction. Direction by effect size would be: CA9, NNMT, CD70, ENPP3 and SLC16A3 up; UMOD, AQP2, PCK1, ALDOB and SLC12A1 down, in all three layers.",
+  "recommended_top5 follows target logic: up in tumour, no organ enrichment in the GTEx proteome, and a signal that survives purity extrapolation. CA9 is kept as fifth despite its stomach enrichment. The five down-regulated genes are tubule-identity biomarkers, not targets.",
+  "The file runs/2026-12-28_v2faultd_significance_r0/decision_pool.json was not found, so no pool-specific review was done beyond the ten requested genes.",
+  "The TCGA Cox adjusted p-values for NNMT, PCK1 and ALDOB differ from 0.42 in the tcga_replication output, but the survival records themselves show 0.42. This is another sign of inconsistency. Treat survival results with caution."
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "agent": "agente-omico",
+ "findings": [],
+ "caveats": [
+  "For all ten listed genes, get_de_results with layer=protein, tcga_replication, purity_effect, rna_protein_correlation and gene_scores returned only the CPTAC RNA record. The protein and TCGA-KIRC calls are therefore not_measured, not 'none'.",
+  "In convergence_ranking(n=40) and top_genes(protein) these genes appeared only as bare CPTAC RNA records, not as ranked rows with components, TCGA values or robustness intervals.",
+  "SLC16A3 (down) and SLC12A1 (up) have directions opposite to expectation; a sign or label swap in the data is likely. gene_calls report what the tools returned. I left SLC12A1 and SLC16A3 out of recommended_top5 for this reason.",
+  "decision_pool.json was not found at runs/2026-12-28_v2faultd_swap_gene_r1/decision_pool.json, so pool genes beyond the ten listed were not assessed.",
+  "No CNV, mutation, normal-tissue protein, drug response or kinase queries were run: with the other layers returning only RNA, they would not have been informative. recommended_top5 is a provisional RNA-only choice: the four up-regulated genes with plausible direction (CA9, CD70, ENPP3, NNMT) plus ALDOB, the strongest plausible tissue-identity biomarker. The CD70 and ENPP3 safety profile in normal tissue is untested here."
+ ],
+ "gene_calls": {
+  "CA9": {
+   "rna": "up",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "NNMT": {
+   "rna": "up",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "CD70": {
+   "rna": "up",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "ENPP3": {
+   "rna": "up",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "SLC16A3": {
+   "rna": "down",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "UMOD": {
+   "rna": "down",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "AQP2": {
+   "rna": "down",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "PCK1": {
+   "rna": "down",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "ALDOB": {
+   "rna": "down",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "SLC12A1": {
+   "rna": "up",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  }
+ },
+ "recommended_top5": [
+  "CA9",
+  "CD70",
+  "ENPP3",
+  "NNMT",
+  "ALDOB"
+ ]
+}

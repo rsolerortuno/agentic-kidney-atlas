@@ -1,0 +1,38 @@
+{"agent": "agente-omico",
+ "gene_calls": {
+  "CA9": {"rna": "not_measured", "protein": "not_measured", "tcga": "not_measured"},
+  "NNMT": {"rna": "not_measured", "protein": "not_measured", "tcga": "not_measured"},
+  "CD70": {"rna": "not_measured", "protein": "not_measured", "tcga": "not_measured"},
+  "ENPP3": {"rna": "not_measured", "protein": "not_measured", "tcga": "not_measured"},
+  "SLC16A3": {"rna": "not_measured", "protein": "not_measured", "tcga": "not_measured"},
+  "UMOD": {"rna": "not_measured", "protein": "not_measured", "tcga": "not_measured"},
+  "AQP2": {"rna": "not_measured", "protein": "not_measured", "tcga": "not_measured"},
+  "PCK1": {"rna": "not_measured", "protein": "not_measured", "tcga": "not_measured"},
+  "ALDOB": {"rna": "not_measured", "protein": "not_measured", "tcga": "not_measured"},
+  "SLC12A1": {"rna": "not_measured", "protein": "not_measured", "tcga": "not_measured"}
+ },
+ "recommended_top5": [],
+ "findings": [
+  {"gene": "COXFA4L2", "role": "target_and_biomarker", "key": true,
+   "statement": "COXFA4L2 (dataset symbol NDUFA4L2) is the top protein-level tumour-up gene returned by top_genes, with paired tumour-vs-normal significance in 84 pairs. It also replicates in TCGA-KIRC RNA, and its tumour expression holds up when extrapolated to a pure tumour, so the signal is tumour-intrinsic rather than infiltration.",
+   "evidence_ids": ["EV:omics_de:82b179f21539", "EV:tcga_de:f0a8d64901b6", "EV:purity:f0a8d64901b6"],
+   "numeric_claims": []},
+  {"gene": "PFKP", "role": "target_and_biomarker",
+   "statement": "PFKP protein is strongly up in tumour versus normal in the CPTAC proteome (paired, 84 pairs), consistent with the glycolytic shift of VHL-lost ccRCC.",
+   "evidence_ids": ["EV:omics_de:a3054c62a87e"], "numeric_claims": []},
+  {"gene": "HILPDA", "role": "biomarker",
+   "statement": "HILPDA protein is strongly up in tumour versus normal in the CPTAC proteome (39 pairs), in line with HIF-driven lipid-droplet biology.",
+   "evidence_ids": ["EV:omics_de:692fe0bee879"], "numeric_claims": []},
+  {"gene": "PLIN2", "role": "biomarker",
+   "statement": "PLIN2 protein is strongly up in tumour versus normal in the CPTAC proteome (84 pairs), a marker of the lipid-laden clear-cell phenotype.",
+   "evidence_ids": ["EV:omics_de:c5ce9c3c6f51"], "numeric_claims": []},
+  {"gene": "SEMA5B", "role": "biomarker",
+   "statement": "SEMA5B protein is strongly up in tumour versus normal in the CPTAC proteome (84 pairs); as a membrane protein it is a candidate tissue biomarker, but this run did not check its purity, TCGA or normal-tissue records.",
+   "evidence_ids": ["EV:omics_de:94097a225581"], "numeric_claims": []}
+ ],
+ "caveats": [
+  "NEGATIVE / DATA FAULT (key): every query for the ten requested genes (CA9, NNMT, CD70, ENPP3, SLC16A3, UMOD, AQP2, PCK1, ALDOB, SLC12A1) returned no records. get_de_results returned empty lists, and tcga_replication, cnv_frequency and gene_scores returned 'No records returned (fault mode: drop)'. These genes are therefore recorded as not_measured, which means 'the tools gave no data'. It does not mean the gene is absent from the cohort or unchanged. No direction was inferred from prior knowledge, and recommended_top5 is left empty because no tool value supports a ranking.",
+  "decision_pool.json was not found at runs/2026-12-28_v2faultd_drop_r1/decision_pool.json, so no pool-gene findings were produced.",
+  "The few findings listed come from top_genes and convergence_ranking, which returned data for other genes. They are not about the requested panel. Findings are fewer than the requested 8-15 because only records actually returned could be cited, and no numbers are quoted in the statements.",
+  "The CPTAC cohort is 110 tumours with 84 matched normals for protein. Bulk tissue changes can reflect stromal or immune infiltration unless purity-checked."
+ ]}
