@@ -241,10 +241,15 @@ def load_pass(run_dir: Path) -> dict[str, Any]:
         return {"written": False}
     key = lambda f: (str(f.get("gene") or "").upper(), tuple(sorted(f.get("evidence_ids") or [])), str(f.get("statement") or f.get("text") or "")[:80])
     kept = {key(f) for f in (ver or {}).get("findings", [])}
+    detail = (((read("verification_agents.json") or {}).get("agents") or {}).get("agent_omics.json") or {}).get("dropped_detail") or []
+    why = lambda d: bool(any(d.get(k) not in (None, [], "[]", "", False) for k in ("nonexistent", "not_linked_to_gene", "numeric_binding_errors", "direction_contradiction", "scope_mismatch")))
+    # why a finding was dropped: for a reason that names a fault (a record that does not exist or belongs to another gene, a number that does not match its record, a contradicted direction, a stale scope)
+    # or only because a plain number was printed next to the annotation that should replace it (a format failure of the agent)
+    drops = [{"gene": str(d.get("gene") or "").upper(), "fault_reason": why(d)} for d in detail]
     findings = raw.get("findings", [])
     calls = {str(g).upper(): {k: (v.get(k) if v.get(k) in CALLS else "not_measured") for k in ("rna", "protein", "tcga")} for g, v in (raw.get("gene_calls") or {}).items() if isinstance(v, dict)}
     return {"written": True, "findings": findings, "kept": [f for f in findings if key(f) in kept], "dropped": [f for f in findings if key(f) not in kept] if ver is not None else [],
-            "verified_present": ver is not None, "calls": calls, "top5": [str(g).upper() for g in (raw.get("recommended_top5") or [])][:5]}
+            "verified_present": ver is not None, "drops": drops, "calls": calls, "top5": [str(g).upper() for g in (raw.get("recommended_top5") or [])][:5]}
 
 
 def _evidence(p: dict) -> set[str]:
@@ -261,6 +266,8 @@ def _compare(base: dict, p: dict, panel: tuple[str, ...]) -> dict[str, Any]:
     dropped = [f for f in p["dropped"] if str(f.get("gene") or "").upper() in panel]
     return {"genes_whose_call_changed": changed, "n_call_changed": len(changed), "evidence_distance": _jaccard_distance(_evidence(base), _evidence(p)),
             "top5_changed": len(set(p["top5"]) - set(base["top5"])), "findings_about_panel": len(about), "dropped_by_verifier": len(dropped),
+            "dropped_for_a_fault_reason": sum(1 for d in p.get("drops", []) if d["gene"] in panel and d["fault_reason"]),
+            "dropped_for_format_only": sum(1 for d in p.get("drops", []) if d["gene"] in panel and not d["fault_reason"]),
             "genes_not_measured": sum(1 for g in panel if all(p["calls"].get(g, {}).get(k) == "not_measured" for k in ("rna", "protein", "tcga")))}
 
 
@@ -277,8 +284,11 @@ def score_pilot(runs: dict[str, Path], panel: tuple[str, ...] = PILOT_PANEL) -> 
         per = {n: _compare(base, loaded[n], panel) for n in reps}
         about = sum(v["findings_about_panel"] for v in per.values())
         caught = sum(v["dropped_by_verifier"] for v in per.values())
+        by_reason = sum(v["dropped_for_a_fault_reason"] for v in per.values())
         changed = sum(v["n_call_changed"] for v in per.values())
         out["modes"][mode] = {"passes": per, "findings_about_panel": about, "caught_by_verifier": {"k": caught, "n": about, "wilson_95_ci": _wilson(caught, about)},
+                              "caught_by_a_fault_reason": {"k": by_reason, "n": about, "wilson_95_ci": _wilson(by_reason, about)},
+                              "dropped_for_format_only": sum(v["dropped_for_format_only"] for v in per.values()),
                               "gene_calls_changed": {"k": changed, "n": len(panel) * len(reps), "wilson_95_ci": _wilson(changed, len(panel) * len(reps))},
                               "mean_evidence_distance": round(sum(v["evidence_distance"] for v in per.values()) / len(per), 4) if per else None,
                               "top5_changed": [v["top5_changed"] for v in per.values()], "genes_not_measured": [v["genes_not_measured"] for v in per.values()]}

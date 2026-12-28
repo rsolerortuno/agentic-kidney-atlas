@@ -48,7 +48,7 @@ def run(args) -> dict:
     from ccrcc.fault_injection import PILOT_PANEL, PILOT_REPLICAS, build_fault_specs, score_pilot
     drv = _driver()
     claude = drv.find_claude()
-    specs = build_fault_specs(replicas=PILOT_REPLICAS, base_seed=100, panel=PILOT_PANEL, out_dir=Path(args.specs_dir))
+    specs = build_fault_specs(replicas=PILOT_REPLICAS, base_seed=getattr(args, "base_seed", 100), panel=PILOT_PANEL, out_dir=Path(args.specs_dir))
     allowed = drv.allowed_tools()
     record, folders = {"prefix": args.prefix, "model": args.model, "passes": []}, {}
     for name in passes(args.only):
@@ -112,6 +112,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--timeout", type=int, default=1800)
     ap.add_argument("--only", nargs="*", default=None)
     ap.add_argument("--specs-dir", default=str(ROOT / "data" / "fault_injection" / "specs"))
+    ap.add_argument("--base-seed", type=int, default=100, help="seed of the fault specifications (the second pilot of 2026-12-28 uses 200 and its own folder)")
     ap.add_argument("--out", default=str(ROOT / "evals" / "block13" / "b18v2_fault_pilot_ccrcc.json"))
     ap.add_argument("--dry-run", action="store_true")
     run(ap.parse_args(argv))
