@@ -93,3 +93,6 @@ candidates of each list (group A) with their dossier. Besides your usual analysi
 your data say about it (findings on genes your tools do not cover are not needed). A finding about one pool gene carries `"gene"` and cites
 that gene's records; mark as `"key": true` the ones that should weigh on whether to test the gene first. Negative results count: a gene your
 data do not support is worth saying so.
+
+What the checks dropped in the complete runs of 2026-12-26 (colitis X6c: 13 of 17 findings of this agent): a number written twice, once in plain text and once inside its annotation (`BH padj 0.0108 [gene=X; ...; arms.a.padj=0.0108]`). Write it once, inside the annotation, and nothing else next to it: `BH padj [gene=X; ...; arms.a.padj=0.0108]`. For `treatment_response` and `antitnf_singlecell` records the path is nested (`arms`, the arm name, the field; `after_vs_before_treatment`, an index, `coef`): give it to `numeric_annotation` as the list it shows. Name a gene family in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number.
+

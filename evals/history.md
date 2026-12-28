@@ -742,3 +742,16 @@ Not a measurement: no model call, no number changed. `reports/ccrcc_report.html`
 ### Names changed to English (2026-12-28)
 
 Not a measurement. The entries above keep the names that existed when they were written. Mapping: agente-omico → omics-agent; agente-celular → cell-agent; agente-vias → pathway-agent; agente-externo → external-agent; agente-literatura → literature-agent; agente-aplicado → applied-agent; extractor-relaciones → relation-extractor; lector-afirmaciones → claim-reader; revisor-experto → expert-reviewer; clasificador-literatura → literature-classifier; /informe* → /report*; scripts/run_informe* → scripts/run_report*.
+
+### Block 18 v2, amendment 11: repair of what the checks drop and of what the reading check flags (ccRCC, 2026-12-28)
+
+Written before any run of it. Not a change of a result: X3 and X6c stay as they are. In X3 the final reading check flagged 46 of 942 claims (1 contradicted, 45 not in the cited record): 29 in the narrative sections, 6 in the decision statements, 11 in the specialists' findings; the first loops had flagged 113, so one loop of each removed about 60 %. The verifier dropped no finding at the end of the run (`evals/block13/b18v2_flagged_claims_ccrcc.json`).
+
+What changes in the complete `/report` run (the same in both atlases, `docs/agentic-layer-contract.json` slot `step.agents_repair`):
+1. `verify.py agents` removes, and records in `duplicates_removed`, the plain copy of a number that stands right before its own canonical annotation (`semantic.strip_adjacent_duplicates`); the annotation is still bound and checked, and nothing else is removed.
+2. `claim_check revisions` keeps the first pass of the verifier once (`runs/<run>/dropped_first_pass.json`) and adds `how_to_fix` to each dropped finding; a step 3c resumes each specialist that still has dropped findings, once.
+3. The reading-check loop of the specialists (3b) and of the narrative (4d) runs twice instead of once; the second time the readers run again on the rewritten text.
+4. The instructions of the applied, pathway and literature agents carry the lessons of X6c; the command says that every sentence the orchestrator adds needs a record cited in the same sentence.
+
+Planned run: one complete run in ccRCC, `runs/2026-12-28_v2decision2`, `scripts/run_report_k20.ps1 -Mode full` with the models of the agent definitions (Sonnet 5.5), cap 60 USD, the same launcher, graph restore and held-out check as X3 and X6c, one at a time. A run that dies before writing any output is repeated once under `v2decision2b` (amendment 6); a usage-limit cut is declared as such.
+Measures, all from files: the findings dropped at the first pass (`dropped_first_pass.json`) and at the end (`verification_agents.json`), the numbers removed as duplicates, the claims flagged at each loop and by the final reading check (`scripts/analyse_flagged_claims.py`), the statements and claims of the run, the cost and the minutes. No direction is predicted. They are reported beside 2026-12-28 (X3); one run per atlas does not measure a rate, so a difference is described, not called detectable. If the run is better the published report may be replaced by it, with the same note of what changed; if it is not, nothing changes.

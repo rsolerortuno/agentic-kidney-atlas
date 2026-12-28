@@ -183,6 +183,28 @@ def _texts(base: Path) -> dict[str, str]:
     return out
 
 
+def how_to_fix(d: dict) -> list[str]:
+    """What to do about a finding the verifier dropped, from the reasons it recorded (deterministic; it only tells the specialist what the check saw)."""
+    out = []
+    if d.get("unmatched_numbers"):
+        out.append("These numbers are written in plain text and are not bound to a cited record: " + ", ".join(map(str, d["unmatched_numbers"])) + ". Write each number once, only inside "
+                   "its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. "
+                   "Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number.")
+    for e in d.get("numeric_binding_errors") or []:
+        out.append(f"{e}. Bind a number only to a record whose gene is the gene of the finding; if the record you have belongs to a pair or to another gene, describe it without the number and cite it.")
+    if d.get("direction_contradiction"):
+        out.append(f"Direction: {d['direction_contradiction']}. Word the direction as the cited record states it, or cite a record that says what you write.")
+    if d.get("not_linked_to_gene"):
+        out.append("These cited records are not linked to the gene of the finding: " + ", ".join(map(str, d["not_linked_to_gene"])) + ". Cite records of that gene (evidence_for) or remove the claim.")
+    if d.get("nonexistent"):
+        out.append("These evidence ids do not exist: " + ", ".join(map(str, d["nonexistent"])) + ". Cite only ids a tool returned.")
+    if d.get("stale_evidence"):
+        out.append("These records changed after you read them: " + ", ".join(map(str, d["stale_evidence"])) + ". Read them again and rewrite the finding from the current values.")
+    if d.get("uncited_drugs"):
+        out.append("A drug is named without a record that names it: " + ", ".join(map(str, d["uncited_drugs"])) + ". Cite the record that names it or leave it out.")
+    return out
+
+
 def revisions(run: str) -> dict:
     """RUN/revisions_<agent>.json: per finding, the claims the reader found contradicted or not in the cited records."""
     base = BASE / run / "agents"
@@ -200,7 +222,12 @@ def revisions(run: str) -> dict:
         for name, r in json.loads(vp.read_text(encoding="utf-8"))["agents"].items():
             for d in r.get("dropped_detail", []):
                 dropped.setdefault(name, []).append({"gene": d.get("gene"), "text_start": d.get("text"),
-                                                     "why": {k: d[k] for k in keys if d.get(k)}})
+                                                     "why": {k: d[k] for k in keys if d.get(k)}, "how_to_fix": how_to_fix(d)})
+        # the first pass of the verifier is kept once, so that repairing a finding does not erase that it was dropped (never overwritten by a later call)
+        first = ROOT / "runs" / run / "dropped_first_pass.json"
+        if not first.exists():
+            first.write_text(json.dumps({"about": "The findings the verifier dropped at the first pass (verify.py agents), before any repair.",
+                                         "dropped": {n: len(v) for n, v in dropped.items()}, "detail": dropped}, indent=1, ensure_ascii=False), encoding="utf-8")
     out = {}
     for name in sorted(set(by_agent) | set(dropped)):
         items = by_agent.get(name, [])

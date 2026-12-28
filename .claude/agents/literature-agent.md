@@ -73,3 +73,6 @@ candidates of each list (group A) with their dossier. Besides your usual analysi
 your data say about it (findings on genes your tools do not cover are not needed). A finding about one pool gene carries `"gene"` and cites
 that gene's records; mark as `"key": true` the ones that should weigh on whether to test the gene first. Negative results count: a gene your
 data do not support is worth saying so.
+
+What the checks dropped in the complete runs of 2026-12-26 (colitis X6c: 2 findings): a number written outside its annotation, and a direction ("up") that the cited literature sentence reverses ("down"). Write the direction as the sentence states it.
+

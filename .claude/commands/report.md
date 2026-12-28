@@ -29,6 +29,7 @@ Follow these steps exactly. All numbers come from tools/scripts; you never compu
 
 3. Run `uv run python scripts/verify.py agents`. It removes evidence ids that do not exist or are not linked to
    the gene and drops unsupported findings, writing `*.verified.json`.
+   It also removes, and records in `duplicates_removed`, the plain copy of a number that stands right before its own annotation (a format slip: the annotation is still checked).
 
 3b. Reading check of the agents (revision loop). Run `uv run python -m ccrcc.claim_check prepare-agents <RUN date>`.
    It writes batches of the verified findings with their cited records to `data/claim_check/<RUN date>/agents/batches/`
@@ -39,7 +40,13 @@ Follow these steps exactly. All numbers come from tools/scripts; you never compu
    specialist (SendMessage to it, or a new Agent call of the same type if it cannot be resumed) with: "The reading
    check found claims of your findings that the cited records do not support: RUN/revisions_<agent>.json. For each,
    cite the record that supports it (see 'Every claim needs its own record' in your instructions), correct it, or
-   remove it. Rewrite RUN/agent_<name>.json." Then re-run step 3. Do this loop once.
+   remove it. Rewrite RUN/agent_<name>.json." Then re-run step 3. Do this loop twice: the second time run `prepare-agents` and the readers again on the rewritten findings, and resume only the agents that still have claims to fix.
+
+3c. Repair of the dropped findings. `RUN/dropped_first_pass.json` keeps what step 3 dropped at its first pass (written once, by the first `revisions`). If, after 3b,
+   `RUN/verification_agents.json` still lists dropped findings, run `uv run python -m ccrcc.claim_check revisions <RUN date>` again (it needs no reader): each
+   `RUN/revisions_<agent>.json` lists them under `dropped_by_verifier`, with `how_to_fix`. Resume each such specialist (SendMessage to it, or a new Agent call of the same type)
+   with: "The checks dropped these findings of yours: RUN/revisions_<agent>.json, `dropped_by_verifier`. Each has `how_to_fix`: rewrite the finding as it says, or remove it.
+   Rewrite RUN/agent_<name>.json keeping every other finding unchanged." Then re-run step 3. Once. What is still dropped stays counted as unsupported in `verify.py final`, as before.
 
 4. Read `RUN/convergence.json` (top 25) and the six `RUN/agent_*.verified.json` files. Integrate them: where do
    omics, literature and external knowledge converge, where do they disagree, which candidates are targets vs.
@@ -165,7 +172,7 @@ Follow these steps exactly. All numbers come from tools/scripts; you never compu
    `claim-reader` agents on its batches as in 3b (outputs in `data/claim_check/<RUN date>/narrative/read/`),
    then `uv run python -m ccrcc.claim_check revisions-narrative <RUN date>`, which writes
    `RUN/revisions_narrative.json`. Fix each listed claim in `narrative.json` (cite the supporting record, correct, or
-   remove). Once.
+   remove). Twice: then run `prepare-narrative` and the readers again, and fix what is still listed. Every sentence you add (after the reviewer's objections too) needs a record cited in the same sentence: no background knowledge (what a protein is, a rank, a count, a drug list) without one.
 
 5. Run `uv run python scripts/assemble.py <RUN date>` then `uv run python scripts/verify.py final <RUN date>` (the date is
    RUN's folder name; without it the scripts use `runs/.current`).

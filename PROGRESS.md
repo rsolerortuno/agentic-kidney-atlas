@@ -136,3 +136,6 @@ The published ccRCC report now shows the reviewer's verdict on each of the 20 ca
 
 ## Inputs for Codex and Gemini: Block 18 v2 on other model families (2026-12-28)
 Three documents, the same in both atlas repositories: `docs/objective-b18-v2.md` (the common objective: what to replicate of Block 18 v2 with the tier rule, the order, the constraints, what to add to the repository and how to deliver), `docs/objective-b18-v2-codex.md` and `docs/objective-b18-v2-gemini.md` (what is specific to each tool). They ask for branches `b18v2/<tool>` pushed to origin, never `main`. Nothing has been run on these families yet.
+
+## Repair of what the checks drop and flag, ready to run (ccRCC, 2026-12-28)
+The deterministic part is built and tested (no model call): `semantic.strip_adjacent_duplicates` in `verify.py agents`, the fix hints and the kept first pass in `claim_check revisions`, `scripts/replay_dropped.py` and `scripts/analyse_flagged_claims.py`, the steps 3b (twice), 3c and 4d (twice) of `/report`, the lessons in the agents, the contract slot `step.agents_repair`. The pre-registration is amendment 11 of `evals/history.md`. The complete run `2026-12-28_v2decision2` has not been launched.

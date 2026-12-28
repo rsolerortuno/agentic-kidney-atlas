@@ -127,6 +127,31 @@ def numeric_claim_text(claim: dict, evidence: dict) -> str:
     return f"[{context}; {'.'.join(map(str, path))}={display}{'%' if unit in ('percent', 'native_percent') else ''}]"
 
 
+def strip_adjacent_duplicates(text: str, gene: str | None, evidence: list[dict], numeric_claims: list[dict] | None) -> tuple[str, list[str]]:
+    """Remove the plain copy of a number that stands right before its own canonical annotation ("BH padj 0.0108 [gene=X; ...; arms.a.padj=0.0108]").
+    The annotation carries the number and is the part that is checked against the record; the plain copy is a format slip that the checks read as a second,
+    unbound number (block 18 v2, X6c: 14 of the 21 findings the checks dropped). Only an exact copy of the annotation's own `display`, with nothing between the two but
+    spaces, is removed; every annotation is still bound and checked by `check`. Returns the text and the numbers removed."""
+    indexed = {e.get("evidence_id"): e for e in evidence if e.get("evidence_id")}
+    removed: list[str] = []
+    for claim in numeric_claims or []:
+        try:
+            ev = indexed.get(claim.get("evidence_id"))
+            if ev is None or (gene and (ev.get("gene") or "").upper() != gene.upper()):
+                continue
+            annotation = numeric_claim_text(claim, ev)
+        except (ValueError, TypeError, AttributeError):
+            continue
+        if text.count(annotation) != 1:
+            continue
+        display = claim.get("display", "")
+        pattern = re.compile(r"(?<![\w.+\-])" + re.escape(display) + r"(?:\s*%)?[ \t]*" + re.escape(annotation))
+        if pattern.search(text):
+            text = pattern.sub(lambda m: annotation, text, count=1)
+            removed.append(display)
+    return text, removed
+
+
 def check(text: str, gene: str | None, evidence: list[dict], extra_values: set[float] | None = None,
           numeric_claims: list[dict] | None = None) -> dict:
     """Return unmatched numbers and direction contradictions for one statement."""
