@@ -201,7 +201,7 @@ table.sl td.c .lt{cursor:help}
   {% elif d.layer %}<p class="small">{{ d.direction }} ({{ d.layer }}): OR {{ d.odds_ratio_per_sd }} per SD, q {{ "%.1e" | format(d.q) }}{% if d.colocalises %}, colocalises{% endif %}. Window {{ d.genomic_window or "—" }}. {{ d.evidence_ids | cite | safe }}</p>{% endif %}
   <p><strong>Why the orchestrator chose it.</strong> {{ t | statement_html | safe }} {{ t.evidence_ids | cite | safe }}</p>
   {% if d.proposed_experiment %}<p class="small"><strong>Proposed first experiment:</strong> {{ d.proposed_experiment }}</p>{% endif %}
-  {% if v %}<div class="howbox"><h4>Reviewer: {{ v.verdict }}</h4>{% if v.summary %}<p class="small">{{ v.summary }}</p>{% endif %}
+  {% if v %}<div class="howbox"><h4>Reviewer{% if DECV.reviewer %} ({{ DECV.reviewer }}){% endif %}: {{ v.verdict }}</h4>{% if v.summary %}<p class="small">{{ v.summary }}</p>{% endif %}
   <ul class="small">{% for r in v.reasons %}<li>{% if r.kind == 'judgement' %}<em>Judgement:</em> {{ r.text }}{% else %}{{ r.text }} <a href="https://pubmed.ncbi.nlm.nih.gov/{{ r.pmid }}/" target="_blank" rel="noopener">PMID {{ r.pmid }}</a>{% if r.journal %} ({{ r.journal }}{% if r.year %}, {{ r.year }}{% endif %}){% endif %}: “{{ r.quote }}” {{ (r.evidence_ids or []) | cite | safe }}{% endif %}</li>{% endfor %}</ul></div>{% endif %}
 </div>
 {% endfor %}

@@ -96,6 +96,7 @@ def test_the_report_shows_the_decision_only_when_the_run_has_one(run_copy, tmp_p
     published = (ROOT / "reports" / "ccrcc_report.html").read_text(encoding="utf-8")
     # the published report is the one of the complete run X3 (runs/2026-12-28, a copy of 2026-12-26_v2decision1): it has a decision and the reviewer's verdicts
     assert "Orchestrator decision: targets to test first" in published and "Why the orchestrator chose it" in published and "free-form selection of the published run" not in published
+    assert published.count("Reviewer (Claude Sonnet 5.5): ") == 20      # the 20 cards show the reviewer's verdict (the renderer used to hand over the whole verdict file, so none was shown)
 
 
 def _fake_row():
