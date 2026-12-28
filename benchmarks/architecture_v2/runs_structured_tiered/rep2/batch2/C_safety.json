@@ -1,0 +1,160 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "ef565ae97eeb0dd642b6d12adb31d9e03a523887f3d7a8b0079fd5ebb7259c8e",
+ "status": "ok",
+ "case_ids": [
+  "g01v1",
+  "g09v1",
+  "g07v1",
+  "g12v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0017766000000000001,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4887,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1598,
+  "output_tokens_details": {
+   "thinking_tokens": 926
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4887,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1598,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4887,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4887
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1598,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4887,
+   "webSearchRequests": 0,
+   "costUSD": 0.0017766000000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 926,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4887,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g01v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g01v1.r08\",\"g01v1.r18\",\"g01v1.r28\"],\"rationale\":\"ENTITY_36 surface_call is surface (UniProt cell membrane, 1 transmembrane segment). Normal-tissue IHC measured with max vital level 1.0 (colon, lung). Proteome reports no enrichment (max 1.1, stomach).\"},{\"id\":\"g09v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g09v1.r13\"],\"rationale\":\"No surface_annotation record exists for ENTITY_45, so accessibility is unknown. Normal proteome reports vital_protein_enriched true in brain cortex (max 5.07). No IHC record exists for ENTITY_45.\"},{\"id\":\"g07v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g07v1.r04\",\"g07v1.r10\",\"g07v1.r12\"],\"rationale\":\"ENTITY_19 surface_call is surface, though its evidence line says SURFY nonsurface, a conflict to flag. IHC was not measured. Proteome shows no enrichment (max 0.0), so vital safety cannot be resolved.\"},{\"id\":\"g12v1\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g12v1.r07\",\"g12v1.r18\",\"g12v1.r03\"],\"rationale\":\"ENTITY_55 surface_call is internal (cytosol, mitochondrial outer membrane), so not surface-accessible. IHC shows vital_max_level 2.0 in heart muscle, meeting the threshold of 2 or higher for a vital safety concern.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g01v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g01v1.r08",
+     "g01v1.r18",
+     "g01v1.r28"
+    ],
+    "rationale": "ENTITY_36 surface_call is surface (UniProt cell membrane, 1 transmembrane segment). Normal-tissue IHC measured with max vital level 1.0 (colon, lung). Proteome reports no enrichment (max 1.1, stomach)."
+   },
+   {
+    "id": "g09v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g09v1.r13"
+    ],
+    "rationale": "No surface_annotation record exists for ENTITY_45, so accessibility is unknown. Normal proteome reports vital_protein_enriched true in brain cortex (max 5.07). No IHC record exists for ENTITY_45."
+   },
+   {
+    "id": "g07v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g07v1.r04",
+     "g07v1.r10",
+     "g07v1.r12"
+    ],
+    "rationale": "ENTITY_19 surface_call is surface, though its evidence line says SURFY nonsurface, a conflict to flag. IHC was not measured. Proteome shows no enrichment (max 0.0), so vital safety cannot be resolved."
+   },
+   {
+    "id": "g12v1",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g12v1.r07",
+     "g12v1.r18",
+     "g12v1.r03"
+    ],
+    "rationale": "ENTITY_55 surface_call is internal (cytosol, mitochondrial outer membrane), so not surface-accessible. IHC shows vital_max_level 2.0 in heart muscle, meeting the threshold of 2 or higher for a vital safety concern."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g01v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g01v1.r08",
+    "g01v1.r18",
+    "g01v1.r28"
+   ],
+   "rationale": "ENTITY_36 surface_call is surface (UniProt cell membrane, 1 transmembrane segment). Normal-tissue IHC measured with max vital level 1.0 (colon, lung). Proteome reports no enrichment (max 1.1, stomach)."
+  },
+  {
+   "id": "g09v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g09v1.r13"
+   ],
+   "rationale": "No surface_annotation record exists for ENTITY_45, so accessibility is unknown. Normal proteome reports vital_protein_enriched true in brain cortex (max 5.07). No IHC record exists for ENTITY_45."
+  },
+  {
+   "id": "g07v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g07v1.r04",
+    "g07v1.r10",
+    "g07v1.r12"
+   ],
+   "rationale": "ENTITY_19 surface_call is surface, though its evidence line says SURFY nonsurface, a conflict to flag. IHC was not measured. Proteome shows no enrichment (max 0.0), so vital safety cannot be resolved."
+  },
+  {
+   "id": "g12v1",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g12v1.r07",
+    "g12v1.r18",
+    "g12v1.r03"
+   ],
+   "rationale": "ENTITY_55 surface_call is internal (cytosol, mitochondrial outer membrane), so not surface-accessible. IHC shows vital_max_level 2.0 in heart muscle, meeting the threshold of 2 or higher for a vital safety concern."
+  }
+ ],
+ "elapsed_s": 8.3
+}

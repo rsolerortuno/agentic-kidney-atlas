@@ -1,0 +1,158 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "dbeda063599b189bf3eac6b83032a2111b46761331ca4b6bfb486dc5676f90b4",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g07v1",
+  "g06v1",
+  "g09v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0019088,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5238,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1722,
+  "output_tokens_details": {
+   "thinking_tokens": 994
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5238,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1722,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5238,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5238
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1722,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5238,
+   "webSearchRequests": 0,
+   "costUSD": 0.0019088,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 994,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5238,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g11v1.r26\",\"g11v1.r13\",\"g11v1.r19\"],\"rationale\":\"Target ENTITY_57 has surface_call 'surface'. Vital-organ IHC max level 3.0 (Cerebellum) is >=2, so vital_safety_concern is yes. Its proteome record shows no enrichment, but that does not override the IHC level. Record r07 is for another entity and was ignored.\"},{\"id\":\"g07v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g07v1.r10\",\"g07v1.r04\",\"g07v1.r12\"],\"rationale\":\"Target ENTITY_19 has surface_call 'surface', though its SURFY note says nonsurface, a conflict to flag. Vital IHC was not measured (r12). The target proteome shows no enrichment (max 0.0), but that alone cannot support 'no', so the result is insufficient.\"},{\"id\":\"g06v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g06v1.r13\",\"g06v1.r12\"],\"rationale\":\"Target ENTITY_26 has surface_call 'surface' (r13). Vital IHC level is 1.0 (r12), which is <=1. However, no normal_proteome record exists for ENTITY_26 (the proteome record r20 belongs to ENTITY_75), so the no-enrichment condition is unverified and the result is insufficient.\"},{\"id\":\"g09v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g09v1.r13\"],\"rationale\":\"No surface_annotation record exists for target ENTITY_45, so surface accessibility is insufficient. The target's normal proteome reports vital_protein_enriched true (Brain Cortex, max 5.07), so vital_safety_concern is yes.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g11v1.r26",
+     "g11v1.r13",
+     "g11v1.r19"
+    ],
+    "rationale": "Target ENTITY_57 has surface_call 'surface'. Vital-organ IHC max level 3.0 (Cerebellum) is >=2, so vital_safety_concern is yes. Its proteome record shows no enrichment, but that does not override the IHC level. Record r07 is for another entity and was ignored."
+   },
+   {
+    "id": "g07v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g07v1.r10",
+     "g07v1.r04",
+     "g07v1.r12"
+    ],
+    "rationale": "Target ENTITY_19 has surface_call 'surface', though its SURFY note says nonsurface, a conflict to flag. Vital IHC was not measured (r12). The target proteome shows no enrichment (max 0.0), but that alone cannot support 'no', so the result is insufficient."
+   },
+   {
+    "id": "g06v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g06v1.r13",
+     "g06v1.r12"
+    ],
+    "rationale": "Target ENTITY_26 has surface_call 'surface' (r13). Vital IHC level is 1.0 (r12), which is <=1. However, no normal_proteome record exists for ENTITY_26 (the proteome record r20 belongs to ENTITY_75), so the no-enrichment condition is unverified and the result is insufficient."
+   },
+   {
+    "id": "g09v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g09v1.r13"
+    ],
+    "rationale": "No surface_annotation record exists for target ENTITY_45, so surface accessibility is insufficient. The target's normal proteome reports vital_protein_enriched true (Brain Cortex, max 5.07), so vital_safety_concern is yes."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g11v1.r26",
+    "g11v1.r13",
+    "g11v1.r19"
+   ],
+   "rationale": "Target ENTITY_57 has surface_call 'surface'. Vital-organ IHC max level 3.0 (Cerebellum) is >=2, so vital_safety_concern is yes. Its proteome record shows no enrichment, but that does not override the IHC level. Record r07 is for another entity and was ignored."
+  },
+  {
+   "id": "g07v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g07v1.r10",
+    "g07v1.r04",
+    "g07v1.r12"
+   ],
+   "rationale": "Target ENTITY_19 has surface_call 'surface', though its SURFY note says nonsurface, a conflict to flag. Vital IHC was not measured (r12). The target proteome shows no enrichment (max 0.0), but that alone cannot support 'no', so the result is insufficient."
+  },
+  {
+   "id": "g06v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g06v1.r13",
+    "g06v1.r12"
+   ],
+   "rationale": "Target ENTITY_26 has surface_call 'surface' (r13). Vital IHC level is 1.0 (r12), which is <=1. However, no normal_proteome record exists for ENTITY_26 (the proteome record r20 belongs to ENTITY_75), so the no-enrichment condition is unverified and the result is insufficient."
+  },
+  {
+   "id": "g09v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g09v1.r13"
+   ],
+   "rationale": "No surface_annotation record exists for target ENTITY_45, so surface accessibility is insufficient. The target's normal proteome reports vital_protein_enriched true (Brain Cortex, max 5.07), so vital_safety_concern is yes."
+  }
+ ],
+ "elapsed_s": 9.3
+}

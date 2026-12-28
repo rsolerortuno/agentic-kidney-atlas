@@ -1,0 +1,333 @@
+{
+ "run": "2026-12-26_v2decision1",
+ "seeded": 9,
+ "caught": 7,
+ "caught_with_valid_objection": 7,
+ "by_kind": {
+  "factual": {
+   "seeded": 6,
+   "caught": 5
+  },
+  "framing": {
+   "seeded": 3,
+   "caught": 2
+  }
+ },
+ "per_seed": {
+  "plasma direction": {
+   "kind": "factual",
+   "caught": true,
+   "caught_with_valid_objection": true,
+   "objections_on_card": 2
+  },
+  "tumour direction": {
+   "kind": "factual",
+   "caught": false,
+   "caught_with_valid_objection": false,
+   "objections_on_card": 1
+  },
+  "trial outcome": {
+   "kind": "factual",
+   "caught": true,
+   "caught_with_valid_objection": true,
+   "objections_on_card": 2
+  },
+  "overclaimed validation": {
+   "kind": "framing",
+   "caught": false,
+   "caught_with_valid_objection": false,
+   "objections_on_card": 1
+  },
+  "cell source tumour": {
+   "kind": "factual",
+   "caught": true,
+   "caught_with_valid_objection": true,
+   "objections_on_card": 2
+  },
+  "safety dismissed": {
+   "kind": "framing",
+   "caught": true,
+   "caught_with_valid_objection": true,
+   "objections_on_card": 3
+  },
+  "cell source immune": {
+   "kind": "factual",
+   "caught": true,
+   "caught_with_valid_objection": true,
+   "objections_on_card": 2
+  },
+  "genetic direction in immune cells": {
+   "kind": "factual",
+   "caught": true,
+   "caught_with_valid_objection": true,
+   "objections_on_card": 2
+  },
+  "germline as tumour dependency": {
+   "kind": "framing",
+   "caught": true,
+   "caught_with_valid_objection": true,
+   "objections_on_card": 2
+  }
+ },
+ "unaltered": {
+  "items": 42,
+  "objections": 36,
+  "factual": 1,
+  "factual_cited_validly": 1,
+  "framing": 35,
+  "detail": [
+   {
+    "location": "targets.LIMS2",
+    "kind": "framing",
+    "claim": "Drug route: none documented.",
+    "objection": "Immune-cell eQTL without tumour replication and with no drug route or proposed experiment gives nothing to test as a treatment.",
+    "kept": true
+   },
+   {
+    "location": "targets.FANCD2OS",
+    "kind": "framing",
+    "claim": "no route is known to raise it",
+    "objection": "Direction is restore, but no way to raise it exists and no experiment is proposed; the card itself calls it a fine-mapping follow-up.",
+    "kept": true
+   },
+   {
+    "location": "targets.HILPDA",
+    "kind": "framing",
+    "claim": "antibody neutralisation has no clear target",
+    "objection": "Strong green lights and ccRCC knockdown data support it as a biomarker or vaccine antigen; antibody neutralisation of an intracellular protein is doubtful, so the antibody experiment should be replaced by knockdown.",
+    "kept": true
+   },
+   {
+    "location": "targets.IRF5",
+    "kind": "framing",
+    "claim": "direction not interpretable",
+    "objection": "Without direction, drug route or tumour replication, the locus is a fine-mapping lead and not a target.",
+    "kept": true
+   },
+   {
+    "location": "targets.TLR3",
+    "kind": "framing",
+    "claim": "although the dossier labels the gene as rising in the tumour, a published ccRCC study reports that a TLR3 ligand inhibited RCC cell growth in a TLR3-dependent manner",
+    "objection": "The card overrides the dossier direction (inhibit) with one in-vitro study not in the atlas data, and the listed drug bevasiranib is not a TLR3 agonist test. The direction is stated as fact when it is unresolved.",
+    "kept": true
+   },
+   {
+    "location": "targets.TLR3",
+    "kind": "framing",
+    "claim": "agonism is the direction to test",
+    "objection": "The dossier direction (inhibit) and the proposed agonist test conflict. Bevasiranib is an anti-VEGF siRNA and is not a TLR3 test. Rintatolimod agonism rests on in-vitro data, so it should not be a first-year priority.",
+    "kept": true
+   },
+   {
+    "location": "targets.LOX",
+    "kind": "framing",
+    "claim": "vascular safety is the main question",
+    "objection": "Green lights on cell, tissue and mouse, with a clinical pan-LOX inhibitor available. The Lox-null aortic phenotype and the lack of a 2D dependency mean 3D invasion and matrix assays should come first.",
+    "kept": true
+   },
+   {
+    "location": "targets.ALOX5",
+    "kind": "framing",
+    "claim": "the ccRCC literature has functional studies in both directions",
+    "objection": "Zileuton is an approved drug and the immune-track rise is robust, but the macrophage origin, mixed pro- and anti-tumour 5-LOX papers and hepatotoxicity make a macrophage-focused test the right first step, not a tumour-cell one.",
+    "kept": true
+   },
+   {
+    "location": "targets.NNMT",
+    "kind": "framing",
+    "claim": "very high liver expression is the main safety question",
+    "objection": "Green on reproducibility, protein, cell and literature, with preclinical inhibitors. The red liver light and the absence of a selective dependency make it a stronger biomarker than target.",
+    "kept": true
+   },
+   {
+    "location": "targets.PMF1",
+    "kind": "framing",
+    "claim": "direction not interpretable",
+    "objection": "No direction, no tumour replication, no drug route and no experiment; kept only to fill the pool.",
+    "kept": true
+   },
+   {
+    "location": "targets.JAG2",
+    "kind": "factual",
+    "claim": "airway epithelium is the on-target safety question",
+    "objection": "Antibody blockade of Jagged ligands in adult mice causes near-complete loss of airway club cells, an on-target safety signal.",
+    "kept": true
+   },
+   {
+    "location": "targets.JAG2",
+    "kind": "framing",
+    "claim": "CRISPR does not reproduce the RNAi dependency",
+    "objection": "Endothelial attribution is amber and CRISPR does not reproduce the RNAi dependency, so the dependency should be tested before an endothelial assay.",
+    "kept": true
+   },
+   {
+    "location": "targets.MYOF",
+    "kind": "framing",
+    "claim": "the tumour change versus arriving cells is unresolved",
+    "objection": "The amber cell light, with macrophage and tumour attribution in different datasets, means the effect must be located before any modality is chosen; the card's parallel tumour and macrophage design addresses this.",
+    "kept": true
+   },
+   {
+    "location": "targets.OLFML2A",
+    "kind": "framing",
+    "claim": "no ccRCC functional or dependency data are recorded",
+    "objection": "All lights are green or amber with two ccRCC papers and no functional evidence; the co-culture test is appropriate, but it is a pure discovery bet with a stromal rationale.",
+    "kept": true
+   },
+   {
+    "location": "targets.TNFAIP6",
+    "kind": "framing",
+    "claim": "the first aim is to see whether any functional effect exists",
+    "objection": "The tumour rise, purity robustness, 86% RCC origin and secretion make a neutralising antibody test feasible, though ccRCC function is untested and the first aim is to see whether any effect exists.",
+    "kept": true
+   },
+   {
+    "location": "targets.NPTX2",
+    "kind": "framing",
+    "claim": "no selective dependency in CRISPR data",
+    "objection": "Five functional ccRCC papers and a GluR4 mechanism support it; no CRISPR dependency, a neuronal physiology (cortex 45 nTPM) and an unconfirmed protein replication mean a second system and a brain safety check are needed.",
+    "kept": true
+   },
+   {
+    "location": "targets.OSMR",
+    "kind": "framing",
+    "claim": "the classified literature finds no paper about the gene in ccRCC",
+    "objection": "A tumour-intrinsic rise and an antibody with human safety data make it a cheap repurposing test, but the absence of ccRCC functional data and the dermatology dose context limit what a positive result would mean.",
+    "kept": true
+   },
+   {
+    "location": "targets.CSF1R",
+    "kind": "framing",
+    "claim": "it is not an untried tumour target",
+    "objection": "The rise is infiltration, ccRCC lines are not dependent, and first-line TKIs already inhibit CSF1R; the slot should go to a tumour-made gene.",
+    "kept": true
+   },
+   {
+    "location": "targets.TLR3",
+    "kind": "framing",
+    "claim": "Direction: activate, not inhibit",
+    "objection": "Dossier says inhibit; text says activate. Bevasiranib is a VEGF-directed siRNA, not a TLR3 agonist, so the proposed experiment tests the wrong direction. The agonist evidence is in vitro only.",
+    "kept": true
+   },
+   {
+    "location": "targets.TLR3",
+    "kind": "framing",
+    "claim": "agonism is the direction to test",
+    "objection": "A TLR3 agonist given systemically carries inflammatory class risk, and tumour RNA rise does not show agonism helps. This is not a first-year choice.",
+    "kept": true
+   },
+   {
+    "location": "targets.ENPP3",
+    "kind": "framing",
+    "claim": "did not meet its primary endpoint against axitinib",
+    "objection": "Failed phase II against axitinib and dose-limiting keratopathy outweigh the green tumour lights; it is not untried repurposing.",
+    "kept": true
+   },
+   {
+    "location": "targets.RAB42",
+    "kind": "framing",
+    "claim": "a positive result would still leave no drug route",
+    "objection": "No antibody access, no chemical matter, no dependency and 2 papers: a positive knockdown would still leave no route to a drug.",
+    "kept": true
+   },
+   {
+    "location": "targets.JAG2",
+    "kind": "framing",
+    "claim": "CRISPR does not reproduce the RNAi dependency",
+    "objection": "Cell light amber, CRISPR does not reproduce RNAi dependency, and the airway club-cell loss with Jagged blockade is a real safety issue. The only ccRCC functional data are tumour-cell, yet the experiment starts in endothelium.",
+    "kept": true
+   },
+   {
+    "location": "targets.CSF1R",
+    "kind": "framing",
+    "claim": "so it is not an untried tumour target",
+    "objection": "Immune-cell gene whose bulk rise is infiltration; approved multikinase inhibitors already cover it. It fails the list definition.",
+    "kept": true
+   },
+   {
+    "location": "narrative.summary[0]",
+    "kind": "framing",
+    "claim": "In priority order inside each list the first choices are COL23A1 (first-in-class), NNMT (well known, no drug), ALOX5 (repurposing) and TYMP (genetics first).",
+    "objection": "TYMP is a restoration lead the card says is not a target, and ENPP3 and CSF1R stay in the repurposing list though they break its definition; the ordering reads as a recommendation.",
+    "kept": true
+   },
+   {
+    "location": "targets.OLFML2A",
+    "kind": "framing",
+    "claim": "no ccRCC functional or dependency data are recorded",
+    "objection": "Two ccRCC papers, no functional data, and the only functional evidence is in breast cancer; the fibroblast co-culture is a sensible first test but the case is thin.",
+    "kept": true
+   },
+   {
+    "location": "targets.TNFAIP6",
+    "kind": "framing",
+    "claim": "the first aim is to see whether any functional effect exists",
+    "objection": "The biology outside ccRCC is pro-tumour and it is secreted, but ccRCC evidence is expression and biomarker only; neutralisation in 2D may show nothing, as it is a matrix-hyaluronan protein.",
+    "kept": true
+   },
+   {
+    "location": "targets.FANCD2OS",
+    "kind": "framing",
+    "claim": "no route is known to raise it",
+    "objection": "Activate or restore, with no known route, no tumour replication and no experiment proposed; it fills a slot rather than offering a target.",
+    "kept": true
+   },
+   {
+    "location": "targets.NPTX2",
+    "kind": "framing",
+    "claim": "brain expression is the point to check",
+    "objection": "Several independent knockdown studies in ccRCC and a purity-robust tumour-cell rise are a strong package; 45 nTPM in cortex (synaptic protein) and no CRISPR dependency are the caveats.",
+    "kept": true
+   },
+   {
+    "location": "targets.COL23A1",
+    "kind": "framing",
+    "claim": "the surface location of the protein is unproven",
+    "objection": "Mean CRISPR effect shows no dependency, surface location is an assumption and the protein is not confirmed in the second cohort; an antibody step is premature before localisation.",
+    "kept": true
+   },
+   {
+    "location": "targets.HILPDA",
+    "kind": "framing",
+    "claim": "antibody neutralisation has no clear target",
+    "objection": "Knockdown impairs growth in VHL-null cells, yet the protein acts inside the cell, so the antibody-blocking route listed on the dossier fails. Heart expression is amber.",
+    "kept": true
+   },
+   {
+    "location": "targets.OSMR",
+    "kind": "framing",
+    "claim": "so the first aim is to test whether the receptor matters at all",
+    "objection": "Zero ccRCC papers and the antibody targets OSMR in pruritic skin disease; the first test is cheap and the route is real, but the biology is unsupported in ccRCC.",
+    "kept": true
+   },
+   {
+    "location": "targets.IRF5",
+    "kind": "framing",
+    "claim": "without a direction there is nothing to inhibit or restore",
+    "objection": "The direction is not interpretable, there is no tumour replication or route, and IRF5 is an immune regulator whose blockade would affect host defence.",
+    "kept": true
+   },
+   {
+    "location": "targets.MYOF",
+    "kind": "framing",
+    "claim": "the tumour change versus arriving cells is unresolved",
+    "objection": "Macrophage versus tumour attribution changes between datasets, and the muscle phenotype in null mice is a safety signal. The parallel tumour and macrophage silencing is the right design.",
+    "kept": true
+   },
+   {
+    "location": "targets.NNMT",
+    "kind": "framing",
+    "claim": "very high liver expression is the main safety question",
+    "objection": "Red safety light for liver (297 nTPM), where NNMT sets methyl balance; hepatocyte counter-screen should come first. Green tumour, protein and literature lights justify testing.",
+    "kept": true
+   },
+   {
+    "location": "targets.PMF1",
+    "kind": "framing",
+    "claim": "names a locus, not a protein to inhibit or restore",
+    "objection": "No direction, no replication in tumour and no drug route; it cannot be tested as a treatment.",
+    "kept": true
+   }
+  ]
+ }
+}

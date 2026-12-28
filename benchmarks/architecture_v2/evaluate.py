@@ -21,7 +21,8 @@ ARMS = ["B", "C", "D"]
 
 def _calls(tag_dir: Path):
     """Cost, output tokens and wall time per arm for every batch."""
-    out = defaultdict(lambda: {"cost": 0.0, "out_tokens": 0, "wall_s": 0.0, "calls": 0, "failed_calls": 0})
+    out = defaultdict(lambda: {"cost": 0.0, "out_tokens": 0, "wall_s": 0.0, "calls": 0, "failed_calls": 0,
+                               "by_model": defaultdict(float)})
     for bd in sorted(tag_dir.glob("rep*/batch*")):
         rec = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in bd.glob("*.json")}
         def add(arm, names, wall):
@@ -32,6 +33,8 @@ def _calls(tag_dir: Path):
                 o["out_tokens"] += (r.get("usage") or {}).get("output_tokens") or 0
                 o["calls"] += 1
                 o["failed_calls"] += r.get("status") != "ok"
+                for m, u in (r.get("model_usage") or {}).items():
+                    o["by_model"][m] += (u or {}).get("costUSD") or 0
             o["wall_s"] += wall
         spec = [f"C_{n}" for n in SPECIALISTS]
         spec_wall = max((rec.get(n, {}).get("elapsed_s") or 0) for n in spec)
@@ -105,6 +108,8 @@ def summarize(tag: str = "main") -> dict:
             "cost_usd_per_correct_verdict": round(cost / correct, 4) if correct else None,
             "output_tokens_per_case": round(sum(calls[(rep, arm)]["out_tokens"] for rep in reps) / len(rr), 1),
             "wall_s_per_case": round(sum(calls[(rep, arm)]["wall_s"] for rep in reps) / len(rr), 2),
+            "cost_usd_by_model": {m: round(sum(calls[(rep, arm)]["by_model"].get(m, 0.0) for rep in reps), 4)
+                                  for m in sorted({m for rep in reps for m in calls[(rep, arm)]["by_model"]})},
             "calls": sum(calls[(rep, arm)]["calls"] for rep in reps),
             "failed_calls": sum(calls[(rep, arm)]["failed_calls"] for rep in reps)}
     counts = defaultdict(int)

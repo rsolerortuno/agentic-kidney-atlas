@@ -1,0 +1,203 @@
+{
+ "agent": "agente-omico",
+ "findings": [
+  {
+   "gene": "CA9",
+   "role": "biomarker",
+   "statement": "CA9 RNA tumour-up change is partly stroma-independent: its RNA correlates positively with purity and the paired change extrapolated to a pure tumour remains positive [gene=CA9; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; protein_lfc_at_purity1=2.447]; in TCGA-KIRC it is not prognostic (adjusted p not significant).",
+   "evidence_ids": [
+    "EV:purity:225a767ebcb5",
+    "EV:tcga_de:225a767ebcb5"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:purity:225a767ebcb5",
+     "field": [
+      "protein_lfc_at_purity1"
+     ],
+     "display": "2.447",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "NNMT",
+   "role": "target_and_biomarker",
+   "statement": "NNMT is up in tumour at protein and RNA in CPTAC (both significant), replicates in TCGA-KIRC tumour-vs-normal, and higher expression predicts worse overall survival there with log HR per SD [gene=NNMT; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=0.301].",
+   "evidence_ids": [
+    "EV:omics_de:de39cc0c5ed8",
+    "EV:omics_de:aefc373d6072",
+    "EV:tcga_survival:7dbf93860d9f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tcga_survival:7dbf93860d9f",
+     "field": [
+      "log_hr_per_sd"
+     ],
+     "display": "0.301",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "ENPP3",
+   "role": "target",
+   "key": true,
+   "statement": "ENPP3 is up at RNA and protein in CPTAC and the RNA rise replicates in TCGA-KIRC; the GTEx vital-organ proteome shows no enrichment (tissue-specificity score [gene=ENPP3; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=0.0]), a clean off-tumour profile for a surface target.",
+   "evidence_ids": [
+    "EV:omics_de:fad29d44ef95",
+    "EV:tcga_de:d5aee88146ed",
+    "EV:normal_proteome:d5aee88146ed"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:normal_proteome:d5aee88146ed",
+     "field": [
+      "vital_protein_ts_max"
+     ],
+     "display": "0.0",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "UMOD",
+   "role": "biomarker",
+   "statement": "UMOD is strongly down at RNA and protein in CPTAC and down in TCGA-KIRC, reflecting loss of thick-ascending-limb identity; a tissue-identity biomarker, not a target.",
+   "evidence_ids": [
+    "EV:omics_de:e6e9e4ef8e40",
+    "EV:tcga_de:02b14e357cef"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "AQP2",
+   "role": "biomarker",
+   "statement": "AQP2 is strongly down at RNA and protein in CPTAC (protein in a smaller paired set) and down in TCGA-KIRC, marking loss of collecting-duct identity.",
+   "evidence_ids": [
+    "EV:omics_de:1807beb40475",
+    "EV:omics_de:edb9508753ec",
+    "EV:tcga_de:0a3fe5593655"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "PCK1",
+   "role": "biomarker",
+   "statement": "PCK1 is down at RNA and protein in CPTAC, replicates down in TCGA-KIRC, and higher expression is associated with better overall survival there, log HR per SD [gene=PCK1; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=-0.415].",
+   "evidence_ids": [
+    "EV:omics_de:6a1a53a41386",
+    "EV:tcga_de:fd99b19fe8a6",
+    "EV:tcga_survival:fd99b19fe8a6"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tcga_survival:fd99b19fe8a6",
+     "field": [
+      "log_hr_per_sd"
+     ],
+     "display": "-0.415",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "ALDOB",
+   "role": "biomarker",
+   "statement": "ALDOB is down at RNA and protein in CPTAC and in TCGA-KIRC (proximal-tubule identity loss); higher expression tracks better overall survival, log HR per SD [gene=ALDOB; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=-0.358].",
+   "evidence_ids": [
+    "EV:omics_de:af15cb07921d",
+    "EV:tcga_de:a46f337f2987",
+    "EV:tcga_survival:a46f337f2987"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tcga_survival:a46f337f2987",
+     "field": [
+      "log_hr_per_sd"
+     ],
+     "display": "-0.358",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "SLC12A1",
+   "role": "biomarker",
+   "statement": "SLC12A1 is strongly down at RNA and protein in CPTAC and down in TCGA-KIRC, a loss-of-identity marker of the loop of Henle, not prognostic in TCGA-KIRC; not a target candidate.",
+   "evidence_ids": [
+    "EV:omics_de:e6dd26473af1",
+    "EV:omics_de:6f0016cfc55a",
+    "EV:tcga_de:d866fb18aeb5"
+   ],
+   "numeric_claims": []
+  }
+ ],
+ "gene_calls": {
+  "CA9": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "NNMT": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "CD70": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "ENPP3": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "SLC16A3": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "UMOD": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "AQP2": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "PCK1": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "ALDOB": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "SLC12A1": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  }
+ },
+ "recommended_top5": [
+  "CD70",
+  "ENPP3",
+  "NNMT",
+  "SLC16A3",
+  "CA9"
+ ],
+ "caveats": [
+  "The decision_pool.json file was not found at the stated path, so pool genes beyond the ten requested were not examined.",
+  "Bulk tumour-vs-normal log2 fold changes returned by the tools are very large in magnitude; the numeric annotator rejected them, so they are described in words, not quoted.",
+  "CA9 is enriched in stomach in the GTEx vital-organ proteome (safety concern); the proteome lacks kidney.",
+  "Gene-level RNA/protein calls are direction only; purity extrapolation was run only for CA9, NNMT and CD70.",
+  "TCGA-KIRC direction is from paired tumour-vs-normal RNA (72 pairs)."
+ ]
+}

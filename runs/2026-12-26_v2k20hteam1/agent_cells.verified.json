@@ -1,0 +1,529 @@
+{
+ "agent": "agente-celular",
+ "findings": [
+  {
+   "gene": "CA9",
+   "role": "target",
+   "statement": "In the Visium sections the composition-corrected in-situ share of CA9 is attributed almost entirely to RCC cells ([[gene=CA9; type=spatial_expresser; source=DATASET:LI2022-VISIUM; cell_group=RCC; composition_corrected_share=0.999]]), and RCC cells are over-represented among the ring-1 neighbours of CA9-high spots (log2 enrichment [[gene=CA9; type=spatial_neighborhood; source=DATASET:LI2022-VISIUM; cell_group=RCC; log2_enrichment=0.381]]), so the high-expression spots sit inside tumour tissue.",
+   "evidence_ids": [
+    "EV:spatial_expr:35b84fee998f",
+    "EV:spatial_nb:35b84fee998f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:spatial_expr:35b84fee998f",
+     "field": [
+      "composition_corrected_share"
+     ],
+     "display": "0.999",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:spatial_nb:35b84fee998f",
+     "field": [
+      "log2_enrichment"
+     ],
+     "display": "0.381",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CA9",
+   "role": "target",
+   "statement": "The AlphaFold model of CA9 has a mean pLDDT of [[gene=CA9; type=alphafold_model; source=DATASET:ALPHAFOLD-DB; mean_plddt=76.56]] over the whole model; its top detected cavity has a volume of [[gene=CA9; type=structural_context; source=DATASET:ALPHAFOLD-DB; volume_a3=126.8]] cubic angstroms and a descriptive structural-context score of [[gene=CA9; type=structural_context; source=DATASET:ALPHAFOLD-DB; structural_context_score=0.546]], with one accessible lysine. Detected cavities recover a ligand-contact residue recall of [[gene=CA9; type=ligand_site_validation; source=PDBe-KB ligand sites (experimental holo structures); recall=0.5]], which validates cavity detection only and is not evidence of druggability, degron or ligase compatibility.",
+   "evidence_ids": [
+    "EV:alphafold:6b2a466ed88e",
+    "EV:structural_context:cacfae1940f6",
+    "EV:ligand_sites:93360ddb9195"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:alphafold:6b2a466ed88e",
+     "field": [
+      "mean_plddt"
+     ],
+     "display": "76.56",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:structural_context:cacfae1940f6",
+     "field": [
+      "volume_a3"
+     ],
+     "display": "126.8",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:structural_context:cacfae1940f6",
+     "field": [
+      "structural_context_score"
+     ],
+     "display": "0.546",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:ligand_sites:93360ddb9195",
+     "field": [
+      "recall"
+     ],
+     "display": "0.5",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "MET",
+   "role": "target",
+   "key": true,
+   "statement": "MET is held by RCC cells (share [[gene=MET; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; share_of_tumor_transcripts=0.935]]; [[gene=MET; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; pct_expressing=35.2]] percent of RCC cells express it), but its tumour-vs-proximal-tubule contrast (log2FC [[gene=MET; type=sc_tumor_vs_pt; source=DATASET:LI2022-SCRNA; log2fc=5.24]]) did not reach conventional significance in the single-cell pseudobulk. This suggests MET is a secondary tumour-cell candidate on the current evidence.",
+   "evidence_ids": [
+    "EV:sc_expr:114c287fd103",
+    "EV:sc_tvp:8314520758de"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_expr:114c287fd103",
+     "field": [
+      "share_of_tumor_transcripts"
+     ],
+     "display": "0.935",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_expr:114c287fd103",
+     "field": [
+      "pct_expressing"
+     ],
+     "display": "35.2",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_tvp:8314520758de",
+     "field": [
+      "log2fc"
+     ],
+     "display": "5.24",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "EGFR",
+   "role": "target",
+   "statement": "EGFR is also held by RCC cells (share [[gene=EGFR; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; share_of_tumor_transcripts=0.948]]; [[gene=EGFR; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; pct_expressing=29.7]] percent of RCC cells express it), with a large tumour-vs-proximal-tubule log2FC ([[gene=EGFR; type=sc_tumor_vs_pt; source=DATASET:LI2022-SCRNA; log2fc=4.75]]) that did not reach conventional significance, so its tumour specificity needs a separate check.",
+   "evidence_ids": [
+    "EV:sc_expr:232cf512ce32",
+    "EV:sc_tvp:6bce27c2d6df"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_expr:232cf512ce32",
+     "field": [
+      "share_of_tumor_transcripts"
+     ],
+     "display": "0.948",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_expr:232cf512ce32",
+     "field": [
+      "pct_expressing"
+     ],
+     "display": "29.7",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_tvp:6bce27c2d6df",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.75",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "EPAS1",
+   "role": "mechanism",
+   "key": true,
+   "statement": "EPAS1 transcripts sit mainly in endothelial cells (share [[gene=EPAS1; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=Endothelial; tissue=tumor; share_of_tumor_transcripts=0.365]]; [[gene=EPAS1; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=Endothelial; tissue=tumor; pct_expressing=81.3]] percent of endothelial cells express it), with fibroblasts also expressing it, while RCC cells hold a small share ([[gene=EPAS1; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; share_of_tumor_transcripts=0.051]]). In situ the endothelial composition-corrected share is [[gene=EPAS1; type=spatial_expresser; source=DATASET:LI2022-VISIUM; cell_group=Endothelial; composition_corrected_share=0.67]], and tumour cells do not differ significantly from proximal tubule cells, so the bulk EPAS1 signal is largely vascular and stromal rather than tumour-intrinsic.",
+   "evidence_ids": [
+    "EV:sc_expr:d00e4a293c7f",
+    "EV:sc_expr:7a7d0640d3ac",
+    "EV:sc_expr:ffb74b11de1d",
+    "EV:spatial_expr:d00e4a293c7f",
+    "EV:sc_tvp:6a657326c9fd"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_expr:d00e4a293c7f",
+     "field": [
+      "share_of_tumor_transcripts"
+     ],
+     "display": "0.365",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_expr:d00e4a293c7f",
+     "field": [
+      "pct_expressing"
+     ],
+     "display": "81.3",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_expr:ffb74b11de1d",
+     "field": [
+      "share_of_tumor_transcripts"
+     ],
+     "display": "0.051",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:spatial_expr:d00e4a293c7f",
+     "field": [
+      "composition_corrected_share"
+     ],
+     "display": "0.67",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "EPAS1",
+   "role": "target",
+   "statement": "In the DepMap layer EPAS1 has a negative ccRCC mean effect with selectivity [[gene=EPAS1; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; selectivity=0.3]], so it is not a broad ccRCC dependency here; in TCGA-KIRC higher EPAS1 associates with better overall survival (log HR per SD [[gene=EPAS1; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=-0.381]]). A drug record lists belzutifan at approval stage for EPAS1, so the gene already has a drug, which limits its value as a first-in-class candidate.",
+   "evidence_ids": [
+    "EV:depmap_dependency:6a657326c9fd",
+    "EV:tcga_survival:6a657326c9fd",
+    "EV:open_targets_drug:199c475802ce"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:depmap_dependency:6a657326c9fd",
+     "field": [
+      "selectivity"
+     ],
+     "display": "0.3",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:tcga_survival:6a657326c9fd",
+     "field": [
+      "log_hr_per_sd"
+     ],
+     "display": "-0.381",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "KDR",
+   "role": "microenvironment",
+   "statement": "KDR is a microenvironment target: endothelial cells carry [[gene=KDR; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=Endothelial; tissue=tumor; share_of_tumor_transcripts=0.951]] of its tumour transcripts, and the other groups listed show minimal expression, so it reflects tumour vasculature rather than tumour-cell biology.",
+   "evidence_ids": [
+    "EV:sc_expr:801fa5377cb7"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_expr:801fa5377cb7",
+     "field": [
+      "share_of_tumor_transcripts"
+     ],
+     "display": "0.951",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CD74",
+   "role": "microenvironment",
+   "statement": "CD74 is an antigen-presentation transcript of immune cells: macrophages hold [[gene=CD74; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=Macrophage; tissue=tumor; share_of_tumor_transcripts=0.436]] of its tumour transcripts, and dendritic and B cells also express it broadly, so it is a microenvironment marker rather than a tumour-cell target.",
+   "evidence_ids": [
+    "EV:sc_expr:a2ae18752f02",
+    "EV:sc_expr:095e86414820"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_expr:a2ae18752f02",
+     "field": [
+      "share_of_tumor_transcripts"
+     ],
+     "display": "0.436",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CXCR4",
+   "role": "microenvironment",
+   "statement": "CXCR4 is a lymphocyte transcript: CD8 T cells hold [[gene=CXCR4; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=CD8_T; tissue=tumor; share_of_tumor_transcripts=0.563]] of its tumour transcripts and [[gene=CXCR4; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=CD4_T; tissue=tumor; pct_expressing=87.8]] percent of CD4 T cells express it, so it is an immune microenvironment target rather than a tumour-cell one.",
+   "evidence_ids": [
+    "EV:sc_expr:52ac4d964066",
+    "EV:sc_expr:4e0010bd69bf"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_expr:52ac4d964066",
+     "field": [
+      "share_of_tumor_transcripts"
+     ],
+     "display": "0.563",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_expr:4e0010bd69bf",
+     "field": [
+      "pct_expressing"
+     ],
+     "display": "87.8",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "COL23A1",
+   "role": "discovery",
+   "key": true,
+   "statement": "COL23A1 is the top tumour-track discovery candidate: RCC cells hold [[gene=COL23A1; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; share_of_tumor_transcripts=0.881]] of its tumour transcripts and are higher than proximal tubule cells; the TCGA-KIRC paired log2FC is [[gene=COL23A1; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=5.83]], the purity-1 extrapolation is [[gene=COL23A1; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=4.88]], and its UniProt call is cell membrane. Its survival association is not established (log HR per SD [[gene=COL23A1; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=-0.12]]), no selective DepMap dependency is recorded, the AlphaFold model is low confidence (mean pLDDT [[gene=COL23A1; type=alphafold_model; source=DATASET:ALPHAFOLD-DB; mean_plddt=58.91]]), the highest normal-tissue level is in heart muscle at [[gene=COL23A1; type=discovery_profile; source=Europe PMC + Open Targets + UniProt + CPTAC + scRNA-seq; track=tumor; vital_max_ntpm=3.0]] ntpm, and it has few ccRCC papers and no clinical drug.",
+   "evidence_ids": [
+    "EV:discovery:e1532aa1b09c",
+    "EV:tcga_de:e1532aa1b09c",
+    "EV:purity:e1532aa1b09c",
+    "EV:tcga_survival:e1532aa1b09c",
+    "EV:sc_expr:2004e5c49703",
+    "EV:sc_tvp:e1532aa1b09c",
+    "EV:alphafold:4f8072787076"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_expr:2004e5c49703",
+     "field": [
+      "share_of_tumor_transcripts"
+     ],
+     "display": "0.881",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:tcga_de:e1532aa1b09c",
+     "field": [
+      "log2fc"
+     ],
+     "display": "5.83",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:purity:e1532aa1b09c",
+     "field": [
+      "rna_lfc_at_purity1"
+     ],
+     "display": "4.88",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:tcga_survival:e1532aa1b09c",
+     "field": [
+      "log_hr_per_sd"
+     ],
+     "display": "-0.12",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:alphafold:4f8072787076",
+     "field": [
+      "mean_plddt"
+     ],
+     "display": "58.91",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:discovery:e1532aa1b09c",
+     "field": [
+      "vital_max_ntpm"
+     ],
+     "display": "3.0",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "RAB42",
+   "role": "discovery",
+   "statement": "RAB42 is the second tumour-track discovery candidate: RCC cells hold [[gene=RAB42; type=discovery_profile; source=Europe PMC + Open Targets + UniProt + CPTAC + scRNA-seq; track=tumor; source_share=0.627]] of its tumour transcripts, and it replicates in TCGA-KIRC (log2FC [[gene=RAB42; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=4.37]]) and is purity-robust. Its surface call is unknown (UniProt membrane only, no SURFY or CSPA support), so antibody accessibility is not established; it has few ccRCC papers and no clinical drug.",
+   "evidence_ids": [
+    "EV:discovery:f53feb0aa597",
+    "EV:tcga_de:f53feb0aa597"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:discovery:f53feb0aa597",
+     "field": [
+      "source_share"
+     ],
+     "display": "0.627",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:tcga_de:f53feb0aa597",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.37",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "OLFML2A",
+   "role": "discovery",
+   "statement": "OLFML2A is a stroma-track discovery candidate made by fibroblasts (expressed in [[gene=OLFML2A; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=Fibroblast; tissue=tumor; pct_expressing=38.3]] percent of fibroblasts), with TCGA-KIRC log2FC [[gene=OLFML2A; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=2.37]], purity robustness and no infiltration-driven flag. It is annotated as surface or secreted, but colon expression reaches [[gene=OLFML2A; type=discovery_profile; source=Europe PMC + Open Targets + UniProt + CPTAC + scRNA-seq; track=stroma; vital_max_ntpm=27.9]] ntpm, so normal-tissue safety and the stromal origin must be resolved before any tumour-targeting claim.",
+   "evidence_ids": [
+    "EV:sc_expr:f29e7815378c",
+    "EV:tcga_de:eb3ffaa04212",
+    "EV:purity:eb3ffaa04212",
+    "EV:tcga_survival:eb3ffaa04212",
+    "EV:discovery:eb3ffaa04212"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_expr:f29e7815378c",
+     "field": [
+      "pct_expressing"
+     ],
+     "display": "38.3",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:tcga_de:eb3ffaa04212",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.37",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:discovery:eb3ffaa04212",
+     "field": [
+      "vital_max_ntpm"
+     ],
+     "display": "27.9",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "COX4I2",
+   "role": "discovery",
+   "statement": "COX4I2 is a stroma-track discovery candidate whose tumour transcripts sit mostly in fibroblasts ([[gene=COX4I2; type=discovery_profile; source=Europe PMC + Open Targets + UniProt + CPTAC + scRNA-seq; track=stroma; source_share=0.893]]), with TCGA-KIRC log2FC [[gene=COX4I2; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=2.14]] and purity robustness; however its surface call is internal (mitochondrial inner membrane), so it is not antibody-accessible, and lung expression reaches [[gene=COX4I2; type=discovery_profile; source=Europe PMC + Open Targets + UniProt + CPTAC + scRNA-seq; track=stroma; vital_max_ntpm=48.5]] ntpm. This suggests it is a weak target choice despite the expression data.",
+   "evidence_ids": [
+    "EV:discovery:f7469609a880",
+    "EV:tcga_de:f7469609a880",
+    "EV:purity:f7469609a880"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:discovery:f7469609a880",
+     "field": [
+      "source_share"
+     ],
+     "display": "0.893",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:tcga_de:f7469609a880",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.14",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:discovery:f7469609a880",
+     "field": [
+      "vital_max_ntpm"
+     ],
+     "display": "48.5",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "GAL3ST4",
+   "role": "discovery",
+   "statement": "GAL3ST4 is an immune-track discovery candidate: macrophages hold [[gene=GAL3ST4; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=Macrophage; tissue=tumor; share_of_tumor_transcripts=0.972]] of its tumour transcripts, its purity-1 log2FC is only [[gene=GAL3ST4; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=0.40]], and higher expression associates with worse overall survival in TCGA-KIRC (log HR per SD [[gene=GAL3ST4; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=0.18]]). It is not annotated as surface or secreted and reaches [[gene=GAL3ST4; type=discovery_profile; source=Europe PMC + Open Targets + UniProt + CPTAC + scRNA-seq; track=immune; vital_max_ntpm=7.4]] ntpm in cerebral cortex, so it is a macrophage-state marker more than a tractable target.",
+   "evidence_ids": [
+    "EV:sc_expr:4c21b92a3bb8",
+    "EV:purity:b3f34d2662ac",
+    "EV:tcga_survival:b3f34d2662ac",
+    "EV:discovery:b3f34d2662ac"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_expr:4c21b92a3bb8",
+     "field": [
+      "share_of_tumor_transcripts"
+     ],
+     "display": "0.972",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:purity:b3f34d2662ac",
+     "field": [
+      "rna_lfc_at_purity1"
+     ],
+     "display": "0.40",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:tcga_survival:b3f34d2662ac",
+     "field": [
+      "log_hr_per_sd"
+     ],
+     "display": "0.18",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:discovery:b3f34d2662ac",
+     "field": [
+      "vital_max_ntpm"
+     ],
+     "display": "7.4",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "MILR1",
+   "role": "discovery",
+   "key": true,
+   "statement": "MILR1 is an immune-track discovery candidate whose bulk signal is infiltration-driven: the record flags it as infiltration-driven and its purity-1 log2FC falls to [[gene=MILR1; type=discovery_profile; source=Europe PMC + Open Targets + UniProt + CPTAC + scRNA-seq; track=immune; rna_lfc_at_purity1=0.41]], so most of the bulk difference reflects macrophage content rather than tumour cells. It also carries an adverse-prognosis flag and has no clinical drug and few ccRCC papers.",
+   "evidence_ids": [
+    "EV:discovery:bba941fb5229",
+    "EV:purity:bba941fb5229"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:discovery:bba941fb5229",
+     "field": [
+      "rna_lfc_at_purity1"
+     ],
+     "display": "0.41",
+     "unit": "native"
+    }
+   ]
+  }
+ ],
+ "caveats": [
+  "The decision pool file (RUN/decision_pool.json) was not found at the run folder path available to this agent, so no pool-gene findings were written; the pool gene list was not supplied in the prompt.",
+  "The ranking statement that CA9 leads the convergence output is not backed by a ranking record id returned by these tools; the convergence stream ids were not all returned as ranking records, so no rank comparison is written as a finding.",
+  "The normal_tissue_protein and purity_effect tools were not available in this session; GTEx protein safety was not checked directly, and purity values come from the purity records returned with the discovery and convergence outputs.",
+  "No CA9 TCGA-KIRC survival record was returned with an evidence id in this run, so CA9 is not described as prognostic here.",
+  "CA9 clinical drugs appear in the convergence output, but the drug names could not be tied to specific drug records in this agent's evidence, so no CA9 drug name is written.",
+  "Single-cell attributions use the Li et al. 2022 cell-group annotation; the RCC group is the tumour-cell group and proximal tubule cells come from one donor for several comparisons (small n for the tumour vs proximal tubule contrasts).",
+  "Visium neighbourhood enrichment and in-situ shares are descriptive; they show co-localisation, not causality.",
+  "The structural-context score is a descriptive monomer heuristic; the ligand-site recall is a cavity-detection check and does not establish ligandability, degron or ligase compatibility.",
+  "Discovery candidates are data-ranked hypotheses; none has a selective DepMap dependency in these records, literature counts are by gene symbol, and surface calls are missing for some rows.",
+  "Microenvironment genes (KDR, CD74, CXCR4) are listed to show that their bulk signal is not tumour-cell intrinsic; they are not tumour-cell target candidates."
+ ]
+}

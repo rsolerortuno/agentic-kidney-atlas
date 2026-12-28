@@ -102,3 +102,17 @@ Merged into `main` and pushed on 2026-12-26 with the author's approval; develope
 | Decision pool and rule | `9b3cbb9` | ⚠️ not measured | Five genes per list; the published run is unchanged byte for byte. |
 | Expert reviewer and PubMed quote registry | `759c0fc` | ⚠️ not measured | Built and tested with no network and no model; the seeds of the measurement wait for the first decision. |
 | README, guide, architecture picture, history | `b691c40`, `592ba17`, `1d4adb1` | ✅ passed | `assets/architecture.svg` is generated from the code and a test keeps it current. |
+
+## Block 18 v2: the Claude arm on structure v2 (2026-12-26 to 2026-12-28)
+Developed on the branch `b18v2/work` and merged into `main` and pushed on 2026-12-28 with the author's approval. Everything was pre-registered in `evals/history.md` before the runs it covers, with nine amendments (the model tiers of the author's rule of 2026-12-27, a launcher context sentence, the usage limit, a fault of my queue scripts that let two calls overlap for half an hour, the reviewer's model). The single agent and the orchestrator are `claude-sonnet-5-5`, the subagents of the team arms `claude-haiku-5-5` (`docs/model-tiers.md`; Codex and Gemini have to repeat their arms with the same rule).
+
+| Step | Status | Notes |
+|---|---|---|
+| X1, the agent arms at k = 20 (real pipeline) | ✅ measured | Team with Haiku subagents 3, 3, 2 clinical hits of 20 (mean 2.7), single agent 1, deterministic lists 1; none detectable. Team 2.29 to 2.66 USD a run, single agent 1.17 USD. |
+| X3, the first complete run with decision, reading checks and review | ✅ run | 17.95 USD, 37 minutes, no manual repair: 20 slots, 212 statements none unsupported, 942 claims read (1 contradicted, 45 not in the evidence), sabotage: the reader caught 89 of 94 direction flips (the checks 7), the reviewer (Sonnet 5.5, high effort) gave 2 support, 10 concerns, 8 against. |
+| Seeded measurement of the reviewer | ✅ measured | 7 of 9 seeded errors caught; 35 framing objections on 42 unaltered items. |
+| L1, the literature classifier of the three lists | ✅ run | 3,396 lines kept, 3 rejected by the verbatim check, 21.47 USD; test-retest 90, 85 and 98 of 100. Not adopted into the lists. |
+| X4, the live tool-fault pilot | ⚠️ the measure did not hold | A clean pass had every finding dropped for a format failure; counted by the reason that names the fault, the verifier saw a reply for another gene (11 of 20) and a stale scope (10 of 20) and not sign, magnitude or significance faults. |
+| X5, the paired blinding experiment | ✅ measured | None of 466 replies of the atlas tools carried a real symbol; blinded against normal Jaccard 0.54 (colitis 0.51); the zero-tool reader 10 of 40 (colitis 16 of 60). |
+| X2, the four-option benchmark with the model tiers | ✅ measured | Weak specialists with the rule 97 to 99 %, with an orchestrator 100 %, the single agent 100 %; the team costs 1.1 times the single agent (strong specialists: 2.5 times). |
+| Model tiers, the reviewer fallback, the exposure audit and the fault harness | ✅ tested | Offline tests for each; the suite passes at every commit. |

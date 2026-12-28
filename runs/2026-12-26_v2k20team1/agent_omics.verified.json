@@ -1,0 +1,306 @@
+{
+ "agent": "agente-omico",
+ "findings": [
+  {
+   "gene": "CA9",
+   "role": "target_and_biomarker",
+   "statement": "CA9 is the top gene of the convergence ranking and is up in tumour at every layer: RNA log2FC [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=6.312] and protein log2FC [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.269]; the RNA rise replicates in TCGA-KIRC paired tumour-normal.",
+   "evidence_ids": [
+    "EV:omics_de:b269736afdb0",
+    "EV:omics_de:5afe18b4024b",
+    "EV:tcga_de:225a767ebcb5"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:b269736afdb0",
+     "field": [
+      "log2fc"
+     ],
+     "display": "6.312",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:5afe18b4024b",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.269",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CA9",
+   "role": "target",
+   "statement": "Safety flag: CA9 protein is detected in all vital normal tissues of the GTEx proteome and is flagged as enriched in stomach, with a tissue-specificity score of [gene=CA9; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=5.19], above the on-target off-tumour safety threshold.",
+   "evidence_ids": [
+    "EV:normal_proteome:225a767ebcb5"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:normal_proteome:225a767ebcb5",
+     "field": [
+      "vital_protein_ts_max"
+     ],
+     "display": "5.19",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CD70",
+   "role": "target",
+   "statement": "CD70 is up in tumour protein (log2FC [gene=CD70; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.421]) and RNA, and the RNA rise replicates in TCGA-KIRC; Open Targets lists antibody-based drug candidates against it.",
+   "evidence_ids": [
+    "EV:omics_de:8a1dc0572ead",
+    "EV:omics_de:97c97f6d7d62",
+    "EV:tcga_de:908e84663f6a",
+    "EV:open_targets_drug:fcadbe214e8c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:8a1dc0572ead",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.421",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CD70",
+   "role": "target",
+   "statement": "CD70 is not tissue-enriched in vital organs: maximum tissue-specificity score [gene=CD70; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=0.34], not flagged as enriched, a favourable safety profile compared with CA9.",
+   "evidence_ids": [
+    "EV:normal_proteome:908e84663f6a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:normal_proteome:908e84663f6a",
+     "field": [
+      "vital_protein_ts_max"
+     ],
+     "display": "0.34",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "ENPP3",
+   "role": "target",
+   "statement": "ENPP3 protein is up in tumour (log2FC [gene=ENPP3; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=1.544]), the RNA change replicates in TCGA-KIRC, and Open Targets records an antibody-drug conjugate (AGS-16C3F) in clinical development; vital-organ protein is not tissue-enriched.",
+   "evidence_ids": [
+    "EV:omics_de:fad29d44ef95",
+    "EV:tcga_de:d5aee88146ed",
+    "EV:open_targets_drug:49872cd86a77",
+    "EV:normal_proteome:d5aee88146ed"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:fad29d44ef95",
+     "field": [
+      "log2fc"
+     ],
+     "display": "1.544",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "SCARB1",
+   "role": "target",
+   "statement": "SCARB1 tops the target-profile ranking (up in tumour, replicated in TCGA-KIRC RNA log2FC [gene=SCARB1; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=3.989]), but its protein is enriched in adrenal gland with a tissue-specificity score of [gene=SCARB1; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=5.08], a safety concern that weakens it as a target.",
+   "evidence_ids": [
+    "EV:tcga_de:2d66f8e78d0c",
+    "EV:normal_proteome:2d66f8e78d0c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tcga_de:2d66f8e78d0c",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.989",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:normal_proteome:2d66f8e78d0c",
+     "field": [
+      "vital_protein_ts_max"
+     ],
+     "display": "5.08",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "NNMT",
+   "role": "target_and_biomarker",
+   "statement": "NNMT is up in tumour protein (log2FC [gene=NNMT; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.709]) and RNA, replicates in TCGA-KIRC, and higher expression is associated with worse overall survival there (log HR per SD [gene=NNMT; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=0.301]), supporting a prognostic tissue-biomarker role.",
+   "evidence_ids": [
+    "EV:omics_de:de39cc0c5ed8",
+    "EV:omics_de:aefc373d6072",
+    "EV:tcga_de:7dbf93860d9f",
+    "EV:tcga_survival:7dbf93860d9f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:de39cc0c5ed8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.709",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:tcga_survival:7dbf93860d9f",
+     "field": [
+      "log_hr_per_sd"
+     ],
+     "display": "0.301",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "FCER1G",
+   "role": "mechanism",
+   "statement": "FCER1G looks up in bulk tumour but is largely infiltration: RNA correlates negatively with tumour purity (rho [gene=FCER1G; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_purity_rho=-0.692]) and the RNA log2FC extrapolated to a pure tumour shrinks to [gene=FCER1G; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=1.061], so it is an immune-cell signal rather than a tumour-cell target.",
+   "evidence_ids": [
+    "EV:purity:e5780c87a2a7",
+    "EV:omics_de:28e69771bc7b"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:purity:e5780c87a2a7",
+     "field": [
+      "rna_purity_rho"
+     ],
+     "display": "-0.692",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:purity:e5780c87a2a7",
+     "field": [
+      "rna_lfc_at_purity1"
+     ],
+     "display": "1.061",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "PSAT1",
+   "role": "biomarker",
+   "statement": "PSAT1 leads the biomarker-profile ranking as a down-regulated gene: protein log2FC [gene=PSAT1; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=-1.963] with RNA and phospho concordant, replicated in TCGA-KIRC, and the TCGA survival record links expression to prognosis; as a loss-of-expression marker it is a biomarker, not a target.",
+   "evidence_ids": [
+    "EV:omics_de:8fa49cbb1760",
+    "EV:omics_de:fe09b800ea76",
+    "EV:tcga_de:58119698ea36",
+    "EV:tcga_survival:58119698ea36"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:8fa49cbb1760",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-1.963",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "ALDOB",
+   "role": "biomarker",
+   "statement": "ALDOB, a proximal-tubule identity gene, is strongly lost in tumour (TCGA-KIRC RNA log2FC [gene=ALDOB; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=-4.741]) with a positive copy-number cis effect and prognostic association; a biomarker of lost tubule identity, not a drug target.",
+   "evidence_ids": [
+    "EV:tcga_de:a46f337f2987",
+    "EV:omics_de:1f7150068d77",
+    "EV:cis_dosage:a46f337f2987",
+    "EV:tcga_survival:a46f337f2987"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tcga_de:a46f337f2987",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-4.741",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "SLC16A3",
+   "role": "target",
+   "statement": "SLC16A3 (a membrane lactate transporter) is up in tumour, replicated in TCGA-KIRC RNA (log2FC [gene=SLC16A3; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=3.291]), and ranks among the top of the target profile.",
+   "evidence_ids": [
+    "EV:tcga_de:11298113327b",
+    "EV:omics_de:545c6eb28bce",
+    "EV:purity:11298113327b"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tcga_de:11298113327b",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.291",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "SLC12A1",
+   "role": "biomarker",
+   "statement": "SLC12A1 (loop of Henle transporter) is among the most strongly lost genes, TCGA-KIRC RNA log2FC [gene=SLC12A1; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=-10.907]; this reflects loss of normal tubule identity (biomarker), and its approved diuretic drugs inhibit the normal function, so it is not a therapeutic target in tumour.",
+   "evidence_ids": [
+    "EV:tcga_de:d866fb18aeb5",
+    "EV:omics_de:6f0016cfc55a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tcga_de:d866fb18aeb5",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-10.907",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "VHL",
+   "role": "mechanism",
+   "statement": "VHL shows copy-number loss in most CPTAC tumours (loss frequency [gene=VHL; type=omics_cnv; source=DATASET:CPTAC-CCRCC-CNV; arm=3p; loss_freq=0.791]) with a positive cis dosage effect, and recurrent somatic mutation, consistent with VHL loss as the founding event rather than a direct drug target.",
+   "evidence_ids": [
+    "EV:omics_cnv:52e5aeb6c197",
+    "EV:somatic_recurrence:52e5aeb6c197",
+    "EV:cis_dosage:52e5aeb6c197"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_cnv:52e5aeb6c197",
+     "field": [
+      "loss_freq"
+     ],
+     "display": "0.791",
+     "unit": "native"
+    }
+   ]
+  }
+ ],
+ "caveats": [
+  "The decision pool file was not found at the given path, so no pool-gene-specific findings were produced; the candidates reported come from the convergence, target and biomarker rankings.",
+  "The CPTAC cohort is small and bulk measurements are confounded by stromal and immune content (see FCER1G).",
+  "No ranked gene shows a selective DepMap dependency in ccRCC lines, so target ranking rests on expression, replication, purity and tractability, not functional essentiality.",
+  "The GTEx proteome has no kidney and a detection limit; absence of a safety flag (CD70, ENPP3) is not proof of absence.",
+  "Several evidence ids (cis_dosage, purity for SLC16A3, tcga_survival for ALDOB and PSAT1, some omics_de layer assignments) were taken from the ranking output and were not individually re-queried."
+ ]
+}

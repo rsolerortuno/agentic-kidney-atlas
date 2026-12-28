@@ -1,0 +1,144 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "8d987732f0aec68e44b7c1d3e8a832a8093a1f5b7204d9168d52e13ef5ba9759",
+ "status": "ok",
+ "case_ids": [
+  "g01v1",
+  "g09v1",
+  "g07v1",
+  "g12v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0016588000000000002,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4738,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1422,
+  "output_tokens_details": {
+   "thinking_tokens": 827
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4738,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1422,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4738,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4738
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1422,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4738,
+   "webSearchRequests": 0,
+   "costUSD": 0.0016588000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 827,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4738,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g01v1\",\"tumour_intrinsic\":\"yes\",\"evidence_ids\":[\"g01v1.r02\",\"g01v1.r19\"],\"rationale\":\"ENTITY_36 RCC has the largest transcript share (0.976) with no non-RCC group larger. Purity-1 lfc 7.787, SE 0.579: lower bound 6.65 > 0. Record r29 belongs to ENTITY_99 and was excluded.\"},{\"id\":\"g09v1\",\"tumour_intrinsic\":\"no\",\"evidence_ids\":[\"g09v1.r25\"],\"rationale\":\"ENTITY_45 CD8_T has transcript share 0.737, far above RCC at 0.072, so a non-RCC group exceeds RCC. This rule gives no regardless of the purity record.\"},{\"id\":\"g07v1\",\"tumour_intrinsic\":\"yes\",\"evidence_ids\":[\"g07v1.r01\",\"g07v1.r09\"],\"rationale\":\"ENTITY_19 RCC has the largest transcript share (0.881) and all non-RCC groups are smaller. Purity-1 lfc 4.88, SE 0.598: lower bound 3.71 > 0. Record r02 belongs to ENTITY_37 and was excluded.\"},{\"id\":\"g12v1\",\"tumour_intrinsic\":\"no\",\"evidence_ids\":[\"g12v1.r22\"],\"rationale\":\"ENTITY_55 Macrophage has transcript share 0.574, above RCC at 0.233, so a non-RCC group exceeds RCC. Record r04 belongs to ENTITY_59 and was excluded. This gives no regardless of purity.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g01v1",
+    "tumour_intrinsic": "yes",
+    "evidence_ids": [
+     "g01v1.r02",
+     "g01v1.r19"
+    ],
+    "rationale": "ENTITY_36 RCC has the largest transcript share (0.976) with no non-RCC group larger. Purity-1 lfc 7.787, SE 0.579: lower bound 6.65 > 0. Record r29 belongs to ENTITY_99 and was excluded."
+   },
+   {
+    "id": "g09v1",
+    "tumour_intrinsic": "no",
+    "evidence_ids": [
+     "g09v1.r25"
+    ],
+    "rationale": "ENTITY_45 CD8_T has transcript share 0.737, far above RCC at 0.072, so a non-RCC group exceeds RCC. This rule gives no regardless of the purity record."
+   },
+   {
+    "id": "g07v1",
+    "tumour_intrinsic": "yes",
+    "evidence_ids": [
+     "g07v1.r01",
+     "g07v1.r09"
+    ],
+    "rationale": "ENTITY_19 RCC has the largest transcript share (0.881) and all non-RCC groups are smaller. Purity-1 lfc 4.88, SE 0.598: lower bound 3.71 > 0. Record r02 belongs to ENTITY_37 and was excluded."
+   },
+   {
+    "id": "g12v1",
+    "tumour_intrinsic": "no",
+    "evidence_ids": [
+     "g12v1.r22"
+    ],
+    "rationale": "ENTITY_55 Macrophage has transcript share 0.574, above RCC at 0.233, so a non-RCC group exceeds RCC. Record r04 belongs to ENTITY_59 and was excluded. This gives no regardless of purity."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g01v1",
+   "tumour_intrinsic": "yes",
+   "evidence_ids": [
+    "g01v1.r02",
+    "g01v1.r19"
+   ],
+   "rationale": "ENTITY_36 RCC has the largest transcript share (0.976) with no non-RCC group larger. Purity-1 lfc 7.787, SE 0.579: lower bound 6.65 > 0. Record r29 belongs to ENTITY_99 and was excluded."
+  },
+  {
+   "id": "g09v1",
+   "tumour_intrinsic": "no",
+   "evidence_ids": [
+    "g09v1.r25"
+   ],
+   "rationale": "ENTITY_45 CD8_T has transcript share 0.737, far above RCC at 0.072, so a non-RCC group exceeds RCC. This rule gives no regardless of the purity record."
+  },
+  {
+   "id": "g07v1",
+   "tumour_intrinsic": "yes",
+   "evidence_ids": [
+    "g07v1.r01",
+    "g07v1.r09"
+   ],
+   "rationale": "ENTITY_19 RCC has the largest transcript share (0.881) and all non-RCC groups are smaller. Purity-1 lfc 4.88, SE 0.598: lower bound 3.71 > 0. Record r02 belongs to ENTITY_37 and was excluded."
+  },
+  {
+   "id": "g12v1",
+   "tumour_intrinsic": "no",
+   "evidence_ids": [
+    "g12v1.r22"
+   ],
+   "rationale": "ENTITY_55 Macrophage has transcript share 0.574, above RCC at 0.233, so a non-RCC group exceeds RCC. Record r04 belongs to ENTITY_59 and was excluded. This gives no regardless of purity."
+  }
+ ],
+ "elapsed_s": 7.5
+}

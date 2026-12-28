@@ -1,0 +1,148 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "e865a7a1ef1f6f3ba8612dc190b0b7cbefade95b3ebfd7f674065e0d54c6caf1",
+ "status": "ok",
+ "case_ids": [
+  "g05v1",
+  "g08v1",
+  "g03v1",
+  "g02v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0018007000000000001,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5340,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1465,
+  "output_tokens_details": {
+   "thinking_tokens": 833
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5340,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1465,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5340,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5340
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1465,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5340,
+   "webSearchRequests": 0,
+   "costUSD": 0.0018007000000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 833,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5340,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v1\",\"tumour_intrinsic\":\"yes\",\"evidence_ids\":[\"g05v1.r25\",\"g05v1.r20\"],\"rationale\":\"Target ENTITY_07: RCC has the largest transcript share (0.949; next-largest non-RCC 0.019). Purity rna_lfc_at_purity1 is 5.278 with SE 0.665, so the lower bound 3.97 is above 0. Meets the yes rule.\"},{\"id\":\"g08v1\",\"tumour_intrinsic\":\"no\",\"evidence_ids\":[\"g08v1.r26\",\"g08v1.r21\"],\"rationale\":\"Target ENTITY_46: Macrophage has transcript share 0.6, larger than RCC at 0.2. A non-RCC group exceeds RCC, so the no rule applies. The purity lower bound (1.94) is above 0 but does not change this.\"},{\"id\":\"g03v1\",\"tumour_intrinsic\":\"yes\",\"evidence_ids\":[\"g03v1.r18\",\"g03v1.r16\"],\"rationale\":\"Target ENTITY_69: RCC has the largest transcript share (0.97; next-largest non-RCC 0.009). Purity rna_lfc_at_purity1 is 5.256 with SE 0.617, so the lower bound 4.05 is above 0. Meets the yes rule.\"},{\"id\":\"g02v1\",\"tumour_intrinsic\":\"no\",\"evidence_ids\":[\"g02v1.r20\",\"g02v1.r01\"],\"rationale\":\"Target ENTITY_67: CD8_T has transcript share 0.533, larger than RCC at 0.345. A non-RCC group exceeds RCC, so the no rule applies. The purity lower bound (2.86) is above 0 but does not change this.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v1",
+    "tumour_intrinsic": "yes",
+    "evidence_ids": [
+     "g05v1.r25",
+     "g05v1.r20"
+    ],
+    "rationale": "Target ENTITY_07: RCC has the largest transcript share (0.949; next-largest non-RCC 0.019). Purity rna_lfc_at_purity1 is 5.278 with SE 0.665, so the lower bound 3.97 is above 0. Meets the yes rule."
+   },
+   {
+    "id": "g08v1",
+    "tumour_intrinsic": "no",
+    "evidence_ids": [
+     "g08v1.r26",
+     "g08v1.r21"
+    ],
+    "rationale": "Target ENTITY_46: Macrophage has transcript share 0.6, larger than RCC at 0.2. A non-RCC group exceeds RCC, so the no rule applies. The purity lower bound (1.94) is above 0 but does not change this."
+   },
+   {
+    "id": "g03v1",
+    "tumour_intrinsic": "yes",
+    "evidence_ids": [
+     "g03v1.r18",
+     "g03v1.r16"
+    ],
+    "rationale": "Target ENTITY_69: RCC has the largest transcript share (0.97; next-largest non-RCC 0.009). Purity rna_lfc_at_purity1 is 5.256 with SE 0.617, so the lower bound 4.05 is above 0. Meets the yes rule."
+   },
+   {
+    "id": "g02v1",
+    "tumour_intrinsic": "no",
+    "evidence_ids": [
+     "g02v1.r20",
+     "g02v1.r01"
+    ],
+    "rationale": "Target ENTITY_67: CD8_T has transcript share 0.533, larger than RCC at 0.345. A non-RCC group exceeds RCC, so the no rule applies. The purity lower bound (2.86) is above 0 but does not change this."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v1",
+   "tumour_intrinsic": "yes",
+   "evidence_ids": [
+    "g05v1.r25",
+    "g05v1.r20"
+   ],
+   "rationale": "Target ENTITY_07: RCC has the largest transcript share (0.949; next-largest non-RCC 0.019). Purity rna_lfc_at_purity1 is 5.278 with SE 0.665, so the lower bound 3.97 is above 0. Meets the yes rule."
+  },
+  {
+   "id": "g08v1",
+   "tumour_intrinsic": "no",
+   "evidence_ids": [
+    "g08v1.r26",
+    "g08v1.r21"
+   ],
+   "rationale": "Target ENTITY_46: Macrophage has transcript share 0.6, larger than RCC at 0.2. A non-RCC group exceeds RCC, so the no rule applies. The purity lower bound (1.94) is above 0 but does not change this."
+  },
+  {
+   "id": "g03v1",
+   "tumour_intrinsic": "yes",
+   "evidence_ids": [
+    "g03v1.r18",
+    "g03v1.r16"
+   ],
+   "rationale": "Target ENTITY_69: RCC has the largest transcript share (0.97; next-largest non-RCC 0.009). Purity rna_lfc_at_purity1 is 5.256 with SE 0.617, so the lower bound 4.05 is above 0. Meets the yes rule."
+  },
+  {
+   "id": "g02v1",
+   "tumour_intrinsic": "no",
+   "evidence_ids": [
+    "g02v1.r20",
+    "g02v1.r01"
+   ],
+   "rationale": "Target ENTITY_67: CD8_T has transcript share 0.533, larger than RCC at 0.345. A non-RCC group exceeds RCC, so the no rule applies. The purity lower bound (2.86) is above 0 but does not change this."
+  }
+ ],
+ "elapsed_s": 7.4
+}

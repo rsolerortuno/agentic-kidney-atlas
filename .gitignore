@@ -28,3 +28,10 @@ runs/.current
 # Temporary report previews and local implementation notes
 reports/preview_*.html
 IMPLEMENTATION_STATUS.md
+
+# the literature classifier of the target lists (B18 v2 L1): the retrieved records, the batches and the request cache are rebuilt by retrieve() from Europe PMC; the classifier output (classified/) stays tracked
+data/literature/lists/cache/
+data/literature/lists/*/records.parquet
+data/literature/lists/*/batches/
+# the stream-json transcripts of the paired blinding runs (B18 v2, X5) hold every tool reply: kept on disk for the exposure audit, not in git
+runs/*/transcripts/

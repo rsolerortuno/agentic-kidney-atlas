@@ -1,0 +1,92 @@
+{"agent": "agente-vias",
+ "findings": [
+   {"role": "pathway",
+    "statement": "Hypoxia is higher in tumour than normal in CPTAC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=34.23] and in TCGA-KIRC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=36.81], and the VEGF pathway is higher in both cohorts (CPTAC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=18.61]; TCGA-KIRC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=26.02]); this is the known HIF/VEGF axis and serves as the anchor of this analysis.",
+    "evidence_ids": ["EV:pathway_activity:2dff0fb8bf66", "EV:pathway_activity:5aed088f1c1e"],
+    "numeric_claims": [
+      {"evidence_id": "EV:pathway_activity:2dff0fb8bf66", "field": ["per_cohort", "CPTAC", "t"], "display": "34.23", "unit": "native"},
+      {"evidence_id": "EV:pathway_activity:2dff0fb8bf66", "field": ["per_cohort", "TCGA-KIRC", "t"], "display": "36.81", "unit": "native"},
+      {"evidence_id": "EV:pathway_activity:5aed088f1c1e", "field": ["per_cohort", "CPTAC", "t"], "display": "18.61", "unit": "native"},
+      {"evidence_id": "EV:pathway_activity:5aed088f1c1e", "field": ["per_cohort", "TCGA-KIRC", "t"], "display": "26.02", "unit": "native"}
+    ],
+    "key": true},
+   {"role": "pathway",
+    "statement": "Androgen activity is lower in tumour than normal in both cohorts (CPTAC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=-12.95]; TCGA-KIRC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=-22.08]), and p53 activity is lower in both (CPTAC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=-9.85]; TCGA-KIRC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=-13.41]); these are losses of signal in the tumour, not gains.",
+    "evidence_ids": ["EV:pathway_activity:26c4b49f5c57", "EV:pathway_activity:f22c2605df7f"],
+    "numeric_claims": [
+      {"evidence_id": "EV:pathway_activity:26c4b49f5c57", "field": ["per_cohort", "CPTAC", "t"], "display": "-12.95", "unit": "native"},
+      {"evidence_id": "EV:pathway_activity:26c4b49f5c57", "field": ["per_cohort", "TCGA-KIRC", "t"], "display": "-22.08", "unit": "native"},
+      {"evidence_id": "EV:pathway_activity:f22c2605df7f", "field": ["per_cohort", "CPTAC", "t"], "display": "-9.85", "unit": "native"},
+      {"evidence_id": "EV:pathway_activity:f22c2605df7f", "field": ["per_cohort", "TCGA-KIRC", "t"], "display": "-13.41", "unit": "native"}
+    ],
+    "key": true},
+   {"role": "pathway",
+    "statement": "WNT activity is higher in tumour in both cohorts, but unevenly: CPTAC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=14.58] against TCGA-KIRC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=4.6], so the TCGA-KIRC signal is much weaker and should not be read as a strong replication.",
+    "evidence_ids": ["EV:pathway_activity:6a53d23117b3"],
+    "numeric_claims": [
+      {"evidence_id": "EV:pathway_activity:6a53d23117b3", "field": ["per_cohort", "CPTAC", "t"], "display": "14.58", "unit": "native"},
+      {"evidence_id": "EV:pathway_activity:6a53d23117b3", "field": ["per_cohort", "TCGA-KIRC", "t"], "display": "4.6", "unit": "native"}
+    ],
+    "key": false},
+   {"role": "pathway",
+    "statement": "The HIF-2 alpha transcription factor EPAS1 is more active in tumour in CPTAC [type=tf_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=21.74] and in TCGA-KIRC [type=tf_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=24.13], and HIF1A activity is higher in CPTAC [type=tf_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=13.77] and TCGA-KIRC [type=tf_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=12.71]; these are inferred from target genes, not measured, and the HIF-2 alpha axis is the one named in the brief as drug-targeted.",
+    "evidence_ids": ["EV:tf_activity:6a657326c9fd", "EV:tf_activity:ccac2e79153d"],
+    "numeric_claims": [
+      {"evidence_id": "EV:tf_activity:6a657326c9fd", "field": ["per_cohort", "CPTAC", "t"], "display": "21.74", "unit": "native"},
+      {"evidence_id": "EV:tf_activity:6a657326c9fd", "field": ["per_cohort", "TCGA-KIRC", "t"], "display": "24.13", "unit": "native"},
+      {"evidence_id": "EV:tf_activity:ccac2e79153d", "field": ["per_cohort", "CPTAC", "t"], "display": "13.77", "unit": "native"},
+      {"evidence_id": "EV:tf_activity:ccac2e79153d", "field": ["per_cohort", "TCGA-KIRC", "t"], "display": "12.71", "unit": "native"}
+    ],
+    "key": true},
+   {"role": "pathway",
+    "statement": "The transcription factor HDGF is more active in tumour in both cohorts, CPTAC [type=tf_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=39.88] and TCGA-KIRC [type=tf_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=50]; it is a candidate tumour-intrinsic driver to be checked against the gene-level evidence, not a validated target.",
+    "evidence_ids": ["EV:tf_activity:25ed04e48065"],
+    "numeric_claims": [
+      {"evidence_id": "EV:tf_activity:25ed04e48065", "field": ["per_cohort", "CPTAC", "t"], "display": "39.88", "unit": "native"},
+      {"evidence_id": "EV:tf_activity:25ed04e48065", "field": ["per_cohort", "TCGA-KIRC", "t"], "display": "50", "unit": "native"}
+    ],
+    "key": false},
+   {"role": "pathway",
+    "statement": "HIF3A activity is lower in tumour in both cohorts (CPTAC [type=tf_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=-24.13]; TCGA-KIRC [type=tf_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=-24.73]), running opposite to the hypoxia and HIF-2 alpha signal above.",
+    "evidence_ids": ["EV:tf_activity:de5ec4f35370"],
+    "numeric_claims": [
+      {"evidence_id": "EV:tf_activity:de5ec4f35370", "field": ["per_cohort", "CPTAC", "t"], "display": "-24.13", "unit": "native"},
+      {"evidence_id": "EV:tf_activity:de5ec4f35370", "field": ["per_cohort", "TCGA-KIRC", "t"], "display": "-24.73", "unit": "native"}
+    ],
+    "key": false},
+   {"gene": "CA9", "role": "target",
+    "statement": "CA9 RNA is higher in tumour than adjacent normal in CPTAC [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=6.3123] and in TCGA-KIRC [gene=CA9; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=9.7117]; in the single-cell atlas the tumour (RCC) cell group carries most of the CA9 per-cell signal [gene=CA9; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; cpm_share=0.958], so the signal is tumour-intrinsic rather than from infiltrating cells. Open Targets lists girentuximab against CA9 at phase 3 (EV:open_targets_drug:646a0aec5b64), so this axis is already the subject of a clinical antibody.",
+    "evidence_ids": ["EV:omics_de:b269736afdb0", "EV:tcga_de:225a767ebcb5", "EV:sc_expr:35b84fee998f", "EV:open_targets_drug:646a0aec5b64", "EV:open_targets_drug:e1e0c664ada3"],
+    "numeric_claims": [
+      {"evidence_id": "EV:omics_de:b269736afdb0", "field": ["log2fc"], "display": "6.3123", "unit": "native"},
+      {"evidence_id": "EV:tcga_de:225a767ebcb5", "field": ["log2fc"], "display": "9.7117", "unit": "native"},
+      {"evidence_id": "EV:sc_expr:35b84fee998f", "field": ["cpm_share"], "display": "0.958", "unit": "native"}
+    ],
+    "key": true},
+   {"gene": "CD70", "role": "target",
+    "statement": "CD70 RNA is higher in tumour in CPTAC [gene=CD70; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=4.4637] and in TCGA-KIRC [gene=CD70; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=7.0902], and its protein is higher in CPTAC [gene=CD70; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.4207]. The communication layer proposes tumour (RCC) cells as the sender of CD70 to CD27 on CD8 T cells, a co-expression hypothesis only (EV:communication:3869127e1057). Open Targets lists cusatuzumab at phase 2 and vorsetuzumab at phase 1 against CD70 (EV:open_targets_drug:0a02c566ec75; EV:open_targets_drug:fcadbe214e8c), so this is a drugged-in-trial but not approved axis.",
+    "evidence_ids": ["EV:omics_de:97c97f6d7d62", "EV:tcga_de:908e84663f6a", "EV:omics_de:8a1dc0572ead", "EV:communication:3869127e1057", "EV:open_targets_drug:0a02c566ec75", "EV:open_targets_drug:fcadbe214e8c"],
+    "numeric_claims": [
+      {"evidence_id": "EV:omics_de:97c97f6d7d62", "field": ["log2fc"], "display": "4.4637", "unit": "native"},
+      {"evidence_id": "EV:tcga_de:908e84663f6a", "field": ["log2fc"], "display": "7.0902", "unit": "native"},
+      {"evidence_id": "EV:omics_de:8a1dc0572ead", "field": ["log2fc"], "display": "2.4207", "unit": "native"}
+    ],
+    "key": true},
+   {"role": "mechanism",
+    "statement": "In the single-cell communication layer the pair CD70 to CD27 is scored from tumour (RCC) cells to CD8 T cells [type=cell_communication; source=ANALYSIS:communication; score_tumor=20.31] and is absent in adjacent normal [type=cell_communication; source=ANALYSIS:communication; score_normal=0]; this is co-expression of pseudobulk values, not proof of signalling, and the layer failed its pre-registered control, so the circuit is unvalidated.",
+    "evidence_ids": ["EV:communication:3869127e1057"],
+    "numeric_claims": [
+      {"evidence_id": "EV:communication:3869127e1057", "field": ["score_tumor"], "display": "20.31", "unit": "native"},
+      {"evidence_id": "EV:communication:3869127e1057", "field": ["score_normal"], "display": "0", "unit": "native"}
+    ],
+    "key": false}
+ ],
+ "caveats": [
+   "The ligand-receptor (communication) layer failed its pre-registered control; every circuit here is a hypothesis, and co-expression of pseudobulk values is not proof of signalling. The control's own numbers are not quoted.",
+   "Pathway and transcription-factor activities are inferred from expression (decoupler on PROGENy and CollecTRI), not measured; TF activity is inferred from target genes, not from the factor's own mRNA.",
+   "The drug status of the VEGF, mTOR and HIF-2 alpha axes comes from the task brief; no drug record for those axes was retrieved in this run. mTOR is not a separate pathway in this PROGENy output.",
+   "Only CA9 has a single-cell record with an evidence id in this run; the CD70 cell-type shares were not cited, so the sender assignment rests on the communication record.",
+   "Bulk signals (for example the immune-associated genes in the convergence ranking) can come from infiltrating immune or stromal cells; the tumour-intrinsic claim is made only for CA9 with its single-cell record.",
+   "The decision pool was not looked up in this run because no pool path was given, so no pool-gene finding is reported.",
+   "Convergence rankings were read from the convergence_ranking output without quoting its scores; CA9 and CD70 are among its leading entries."
+ ]}

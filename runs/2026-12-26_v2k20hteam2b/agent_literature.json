@@ -1,0 +1,198 @@
+{
+  "agent": "agente-literatura",
+  "findings": [
+    {
+      "gene": "CA9",
+      "role": "target_and_biomarker",
+      "key": true,
+      "statement": "CA9 (CAIX) has the most direct combined literature and data support in this corpus. A CA9-targeted PET study reports that CA9 is preferentially enriched in ccRCC tumour cells with low background expression in normal kidney, and that high CA9-targeted PET uptake is associated with PBRM1 loss-of-function alterations, reduced B cell infiltration and enhanced angiogenic activity. The authors conclude that CA9-targeted PET gives proof-of-concept for noninvasive discrimination of ccRCC, warranting prospective validation. In the TCGA-KIRC paired RNA data CA9 is strongly higher in tumour [gene=CA9; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=9.71]. Open Targets lists girentuximab as targeting CA9 with a maximum clinical stage of phase 3 (the record lists it as PHASE_3), and ethoxzolamide and sulthiame also map to CA9 in that resource; these are drug-target annotations, not evidence of efficacy in ccRCC.",
+      "evidence_ids": [
+        "EV:literature:534430b0156d",
+        "EV:literature:687723b4e539",
+        "EV:literature:7f2628a50d15",
+        "EV:literature:e80ed5d1f9d6",
+        "EV:open_targets_drug:646a0aec5b64",
+        "EV:open_targets_drug:e1e0c664ada3",
+        "EV:tcga_de:225a767ebcb5",
+        "EV:chunk:cdc5adf23daa",
+        "EV:chunk:d40fdeaee3e8"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:tcga_de:225a767ebcb5",
+          "field": ["log2fc"],
+          "display": "9.71",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CA9",
+      "role": "biomarker",
+      "statement": "CA9-targeted PET is described as a clinical imaging approach in patients with renal masses, examined alongside FDG PET, and as showing potential for noninvasive discrimination of ccRCC from non-clear-cell RCC, including lesions with distinct histologies within individual patients. The corpus contains one such study, a proof-of-concept integrative analysis with patient-derived xenograft models; no prospective validation cohort is in the corpus.",
+      "evidence_ids": [
+        "EV:chunk:d40fdeaee3e8",
+        "EV:chunk:3457e05b2329",
+        "EV:chunk:084dba04d40f",
+        "EV:literature:7f2628a50d15"
+      ]
+    },
+    {
+      "gene": "CD70",
+      "role": "target",
+      "statement": "CD70 is reported as commonly overexpressed in renal cell carcinoma and minimally expressed in normal tissue, making it a potential therapeutic target for advanced RCC. A later ccRCC study describes its high and specific expression as making it a potential diagnostic and therapeutic target, and reports two CD70-specific single-domain antibodies (RCCB3 and RCCB6) labelled with gallium-68 as radiotracers. In TCGA-KIRC paired RNA CD70 is higher in tumour [gene=CD70; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=7.09]. CD70 expression correlates with hypoxia pathway proteins, corroborating a study that suggests CD70 is a downstream target gene of HIF. Open Targets records four CD70-directed agents in clinical development (vorsetuzumab, vorsetuzumab mafodotin and MDX-1411 at phase 1; cusatuzumab at phase 2); no ccRCC efficacy readout is in the corpus.",
+      "evidence_ids": [
+        "EV:literature:92dc16d8b33c",
+        "EV:literature:3db6a5b218c7",
+        "EV:literature:453d456e73e3",
+        "EV:literature:012242579349",
+        "EV:open_targets_drug:fcadbe214e8c",
+        "EV:open_targets_drug:289429f80a55",
+        "EV:open_targets_drug:48624a88569c",
+        "EV:open_targets_drug:0a02c566ec75",
+        "EV:tcga_de:908e84663f6a",
+        "EV:chunk:b3b97feff5ba"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:tcga_de:908e84663f6a",
+          "field": ["log2fc"],
+          "display": "7.09",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CD70",
+      "role": "biomarker",
+      "statement": "A ccRCC study reports that expression of CD70 is associated with sex, tumour differentiation, tumour thrombus, necrosis, distant metastasis and overall survival of RCC patients. This is a single-study, association-level claim; the corpus does not give a hazard ratio, and the convergence data do not show a significant TCGA-KIRC survival association for CD70, so the prognostic value is unconfirmed.",
+      "evidence_ids": [
+        "EV:literature:e23d2f8cb981",
+        "EV:literature:3db6a5b218c7"
+      ]
+    },
+    {
+      "gene": "EPAS1",
+      "role": "target",
+      "key": true,
+      "statement": "EPAS1 (HIF-2alpha) is the molecular target of belzutifan, which Open Targets records as approved (APPROVAL). A review in the corpus states that the HIF-2alpha inhibitor belzutifan has been approved by the FDA for ccRCC because of its specificity in blocking HIF-2alpha signalling. The corpus has no EPAS1 literature_relation records, so this rests on the drug record and the review sentences. The dependency data are weak: in DepMap the mean effect in ccRCC lines is [gene=EPAS1; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; mean_effect_ccrcc=-0.143] with a selectivity of [gene=EPAS1; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; selectivity=0.3], and the ccRCC-versus-other comparison has [gene=EPAS1; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; padj=0.0609], so a ccRCC-selective dependency is not established at conventional thresholds; only a minority of the ccRCC lines are dependent on it.",
+      "evidence_ids": [
+        "EV:open_targets_drug:199c475802ce",
+        "EV:chunk:b27db0e77426",
+        "EV:chunk:3f2cccca2fb1",
+        "EV:depmap_dependency:6a657326c9fd"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:depmap_dependency:6a657326c9fd",
+          "field": ["mean_effect_ccrcc"],
+          "display": "-0.143",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:depmap_dependency:6a657326c9fd",
+          "field": ["selectivity"],
+          "display": "0.3",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:depmap_dependency:6a657326c9fd",
+          "field": ["padj"],
+          "display": "0.0609",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "VHL",
+      "role": "mechanism",
+      "key": true,
+      "statement": "Loss of VHL is the central ccRCC mechanism in the literature: the pathogenesis of ccRCC is most commonly due to biallelic loss of VHL, and loss of function of VHL is described as a hallmark of ccRCC; the loss leads to accumulation of HIF proteins, especially HIF2alpha. The corpus has no VHL literature_relation records. The expression data do not mirror this: in TCGA-KIRC paired RNA VHL shows only a small change [gene=VHL; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=-0.74] that is not called significant, so the signal for VHL is in genetic alteration and not in tumour-versus-normal expression. VHL is not a drug target in this corpus; the HIF-2alpha agent belzutifan is annotated to EPAS1.",
+      "evidence_ids": [
+        "EV:chunk:554865b8453d",
+        "EV:chunk:999caa44c983",
+        "EV:chunk:37d5c61d1333",
+        "EV:tcga_de:52e5aeb6c197"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:tcga_de:52e5aeb6c197",
+          "field": ["log2fc"],
+          "display": "-0.74",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "NNMT",
+      "role": "biomarker",
+      "statement": "NNMT is reported as significantly upregulated in ccRCC tumour tissue, described as a promising prognostic biomarker and potential therapeutic target supported by transcriptomic, clinical and functional validation, and high NNMT expression correlates with worse overall and disease-specific survival. In TCGA-KIRC paired RNA NNMT is higher in tumour [gene=NNMT; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=4.68]. Two selective NNMT inhibitors (II559 and II802) are described in the literature; these are preclinical chemical-biology compounds, and Open Targets lists no clinical drug for NNMT in this graph.",
+      "evidence_ids": [
+        "EV:literature:111b19cdfe29",
+        "EV:literature:c57be95f20a6",
+        "EV:literature:8945a590eaca",
+        "EV:literature:5d5690eab84a",
+        "EV:tcga_de:7dbf93860d9f"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:tcga_de:7dbf93860d9f",
+          "field": ["log2fc"],
+          "display": "4.68",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "HILPDA",
+      "role": "biomarker",
+      "statement": "HILPDA is reported as a specific ccRCC biomarker after analysis of ccRCC tissue and healthy renal controls, and as the key driver of MYC-driven lipid droplet accumulation, with proliferation, lipid droplet formation and tumour growth impaired when it is downregulated. A separate study reports HILPDA as significantly upregulated in tumour tissue alongside NNMT. The evidence is preclinical and biomarker-level; no HILPDA drug is in the graph.",
+      "evidence_ids": [
+        "EV:literature:9b19b1358d92",
+        "EV:literature:df7bcc5d951d",
+        "EV:literature:70a193fc9239"
+      ]
+    },
+    {
+      "gene": "ENO2",
+      "role": "biomarker",
+      "statement": "ENO2 is described as a potential biomarker for the diagnosis of ccRCC that can independently predict clinical prognosis; the same study reports that ENO2 promotes ccRCC occurrence and progression by affecting glycolysis through the Warburg effect. A separate study reports ENO2 expressed at high levels in ccRCC cell lines, and that interference with ENO2 inhibits glycolysis and promotes ferroptosis. Support is from retrospective transcriptomic analysis and cell-line work; no drug targeting ENO2 is in the graph.",
+      "evidence_ids": [
+        "EV:literature:cfa400884c1b",
+        "EV:literature:26df25eedf25",
+        "EV:literature:262711d3dcf3",
+        "EV:literature:3b3e46e581b5"
+      ]
+    },
+    {
+      "gene": "PLIN2",
+      "role": "biomarker",
+      "statement": "PLIN2 is among the most consistently upregulated genes in ccRCC in one transcriptomic study, and was among four genes whose immunohistochemistry on tissue microarrays was validated as a diagnostic signal in renal neoplasms. A third study reports that PLIN2 expression relates to prognosis in a gene-expression survival analysis of KIRC. These are biomarker associations from tissue and public-database analyses; the prognostic direction is not stated in the corpus sentence.",
+      "evidence_ids": [
+        "EV:literature:dbfbe45c8391",
+        "EV:literature:e3ae1997555f",
+        "EV:literature:821636f02856"
+      ]
+    },
+    {
+      "gene": "PFKP",
+      "role": "biomarker",
+      "statement": "PFKP is reported as highly expressed in kidney cancer, especially ccRCC, with low PFKP expression correlated with poor long-term overall survival. A glycolysis-related gene signature study lists PFKP among genes with strong diagnostic and prognostic potential in KIRC, and reports correlations of PFKP with several chemotherapeutic agents; the drug-sensitivity correlations are computational only. The survival direction from the first study is the reverse of a simple tumour-up marker and should be checked against the TCGA survival data before use.",
+      "evidence_ids": [
+        "EV:literature:2fceed76c9b4",
+        "EV:literature:fa5e4add4a84",
+        "EV:literature:a55b9a38e327",
+        "EV:literature:b362caea066b"
+      ]
+    }
+  ],
+  "caveats": [
+    "The decision pool file (RUN/decision_pool.json) was not found in runs/2026-12-26_v2k20hteam2b, so no pool-gene dossiers were looked up; pool-specific findings are absent from this file.",
+    "Most literature for the leading candidates is single-study, retrospective, bioinformatic or preclinical (the CA9 PET paper uses patient-derived xenograft models; the NNMT and ENO2 papers are database or single-centre analyses). None is a prospective or randomised clinical result in this corpus.",
+    "CD70 has strong tumour-versus-normal expression and a clinical antibody pipeline, but the convergence data do not show a significant TCGA-KIRC survival association for CD70 (the Cox term is not significant), which conflicts with the single-study survival claim.",
+    "EPAS1 is the drug target of belzutifan (approved per Open Targets), yet the corpus has no EPAS1 literature_relation records and the DepMap ccRCC dependency is not significant at conventional thresholds; the approved drug is not explained by a selective dependency in these data.",
+    "VHL is described as the hallmark gene of ccRCC but has no literature_relation records in this graph, and its TCGA-KIRC expression change is small and not called significant; the convergence ranking carries VHL through mutation and copy-number evidence, not through expression or literature.",
+    "SCARB1, ALDOB, SLC22A8, SLC12A1, UMOD, FABP1, NPHS2 and several other convergence-ranked genes (many are down-regulated kidney transporters or metabolic genes) have little or no literature relation in this corpus; their ranking rests on omics, tractability and survival streams, and they were not reviewed in depth here.",
+    "Open Targets drug stages are the maximum clinical stages recorded for each target, not evidence of efficacy in ccRCC."
+  ]
+}

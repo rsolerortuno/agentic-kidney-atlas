@@ -51,7 +51,7 @@ evidence point to it. There are four stages.
    and the record must not have changed since the agent read it. Sentences that fail are removed. A reader agent then
    splits every claim and checks it against the record it cites (the quote must be verbatim), and an oncologist agent
    reviews the decision with PubMed citations. The published run predates the decision, the reading check and the
-   review: they are steps of the command, built and tested, and not yet run on this atlas
+   review; they ran for the first time in Block 18 v2, outside the published report (run `2026-12-26_v2decision1`, results in `evals/history.md`)
    ([docs/agentic-layer-parity.md](docs/agentic-layer-parity.md)).
 
 The checker reports "no failures detected by the automatic checks". That is not proof that every interpretation is

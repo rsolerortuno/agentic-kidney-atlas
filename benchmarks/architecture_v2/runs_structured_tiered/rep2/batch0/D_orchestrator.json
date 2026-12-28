@@ -1,0 +1,248 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "0c3dd3d1e416c652b99c2aedd474ac56a59f9fbf286982949e5fa0113221d1b9",
+ "status": "ok",
+ "case_ids": [
+  "g05v0",
+  "g01v0",
+  "g06v0",
+  "g11v0"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0773127,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 15202,
+  "cache_read_input_tokens": 1007,
+  "output_tokens": 1640,
+  "output_tokens_details": {
+   "thinking_tokens": 499
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 15202,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1640,
+    "cache_read_input_tokens": 1007,
+    "cache_creation_input_tokens": 15202,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 15202
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1640,
+   "cacheReadInputTokens": 1007,
+   "cacheCreationInputTokens": 15202,
+   "webSearchRequests": 0,
+   "costUSD": 0.0773127,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 499,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 15202,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v0\",\"protein_up\":\"yes\",\"replicated\":\"yes\",\"tumour_intrinsic\":\"yes\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"selective_dependency\":\"no\",\"verdict\":\"needs_more_data\",\"evidence_ids\":[\"g05v0.r28\",\"g05v0.r05\",\"g05v0.r15\",\"g05v0.r09\",\"g05v0.r25\",\"g05v0.r22\",\"g05v0.r07\",\"g05v0.r13\",\"g05v0.r26\"],\"rationale\":\"Protein, RNA, TCGA and confirmatory protein all up. RCC dominates transcripts and the purity bound is above 0. The target is surface-accessible, but duodenum IHC is level 3, so there is a vital-organ concern. DepMap padj is 0.63 with 0 dependent lines. Not a candidate.\"},{\"id\":\"g01v0\",\"protein_up\":\"yes\",\"replicated\":\"yes\",\"tumour_intrinsic\":\"yes\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"selective_dependency\":\"no\",\"verdict\":\"needs_more_data\",\"evidence_ids\":[\"g01v0.r09\",\"g01v0.r10\",\"g01v0.r26\",\"g01v0.r23\",\"g01v0.r01\",\"g01v0.r19\",\"g01v0.r21\",\"g01v0.r28\",\"g01v0.r16\"],\"rationale\":\"Protein up. Replicated by TCGA RNA. Tumour-intrinsic, and surface-accessible. Vital concern: stomach IHC level 3 and proteome enrichment. DepMap fails (padj 0.44, 0 dependent lines). The safety concern blocks candidacy.\"},{\"id\":\"g06v0\",\"protein_up\":\"yes\",\"replicated\":\"yes\",\"tumour_intrinsic\":\"yes\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"selective_dependency\":\"no\",\"verdict\":\"surface_target_candidate\",\"evidence_ids\":[\"g06v0.r12\",\"g06v0.r23\",\"g06v0.r01\",\"g06v0.r06\",\"g06v0.r19\",\"g06v0.r24\",\"g06v0.r13\",\"g06v0.r17\"],\"rationale\":\"Protein up and RNA replicated in TCGA. RCC has the top transcript share, and the purity bound is 0.385. The target is surface-accessible. Vital IHC was measured at level 1 and no enrichment is reported, so safety is no. DepMap fails, but dependency is not a verdict criterion.\"},{\"id\":\"g11v0\",\"protein_up\":\"yes\",\"replicated\":\"yes\",\"tumour_intrinsic\":\"no\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"selective_dependency\":\"no\",\"verdict\":\"infiltration_signal\",\"evidence_ids\":[\"g11v0.r01\",\"g11v0.r19\",\"g11v0.r15\",\"g11v0.r25\",\"g11v0.r18\",\"g11v0.r13\",\"g11v0.r08\",\"g11v0.r03\"],\"rationale\":\"Protein up and replicated. Macrophage transcript share (0.436) exceeds RCC (0.023), so the target is not tumour-intrinsic. It is surface-accessible. Cerebellum IHC is level 3. DepMap fails. The verdict is infiltration signal.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v0",
+    "protein_up": "yes",
+    "replicated": "yes",
+    "tumour_intrinsic": "yes",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "selective_dependency": "no",
+    "verdict": "needs_more_data",
+    "evidence_ids": [
+     "g05v0.r28",
+     "g05v0.r05",
+     "g05v0.r15",
+     "g05v0.r09",
+     "g05v0.r25",
+     "g05v0.r22",
+     "g05v0.r07",
+     "g05v0.r13",
+     "g05v0.r26"
+    ],
+    "rationale": "Protein, RNA, TCGA and confirmatory protein all up. RCC dominates transcripts and the purity bound is above 0. The target is surface-accessible, but duodenum IHC is level 3, so there is a vital-organ concern. DepMap padj is 0.63 with 0 dependent lines. Not a candidate."
+   },
+   {
+    "id": "g01v0",
+    "protein_up": "yes",
+    "replicated": "yes",
+    "tumour_intrinsic": "yes",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "selective_dependency": "no",
+    "verdict": "needs_more_data",
+    "evidence_ids": [
+     "g01v0.r09",
+     "g01v0.r10",
+     "g01v0.r26",
+     "g01v0.r23",
+     "g01v0.r01",
+     "g01v0.r19",
+     "g01v0.r21",
+     "g01v0.r28",
+     "g01v0.r16"
+    ],
+    "rationale": "Protein up. Replicated by TCGA RNA. Tumour-intrinsic, and surface-accessible. Vital concern: stomach IHC level 3 and proteome enrichment. DepMap fails (padj 0.44, 0 dependent lines). The safety concern blocks candidacy."
+   },
+   {
+    "id": "g06v0",
+    "protein_up": "yes",
+    "replicated": "yes",
+    "tumour_intrinsic": "yes",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "selective_dependency": "no",
+    "verdict": "surface_target_candidate",
+    "evidence_ids": [
+     "g06v0.r12",
+     "g06v0.r23",
+     "g06v0.r01",
+     "g06v0.r06",
+     "g06v0.r19",
+     "g06v0.r24",
+     "g06v0.r13",
+     "g06v0.r17"
+    ],
+    "rationale": "Protein up and RNA replicated in TCGA. RCC has the top transcript share, and the purity bound is 0.385. The target is surface-accessible. Vital IHC was measured at level 1 and no enrichment is reported, so safety is no. DepMap fails, but dependency is not a verdict criterion."
+   },
+   {
+    "id": "g11v0",
+    "protein_up": "yes",
+    "replicated": "yes",
+    "tumour_intrinsic": "no",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "selective_dependency": "no",
+    "verdict": "infiltration_signal",
+    "evidence_ids": [
+     "g11v0.r01",
+     "g11v0.r19",
+     "g11v0.r15",
+     "g11v0.r25",
+     "g11v0.r18",
+     "g11v0.r13",
+     "g11v0.r08",
+     "g11v0.r03"
+    ],
+    "rationale": "Protein up and replicated. Macrophage transcript share (0.436) exceeds RCC (0.023), so the target is not tumour-intrinsic. It is surface-accessible. Cerebellum IHC is level 3. DepMap fails. The verdict is infiltration signal."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v0",
+   "protein_up": "yes",
+   "replicated": "yes",
+   "tumour_intrinsic": "yes",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "selective_dependency": "no",
+   "verdict": "needs_more_data",
+   "evidence_ids": [
+    "g05v0.r28",
+    "g05v0.r05",
+    "g05v0.r15",
+    "g05v0.r09",
+    "g05v0.r25",
+    "g05v0.r22",
+    "g05v0.r07",
+    "g05v0.r13",
+    "g05v0.r26"
+   ],
+   "rationale": "Protein, RNA, TCGA and confirmatory protein all up. RCC dominates transcripts and the purity bound is above 0. The target is surface-accessible, but duodenum IHC is level 3, so there is a vital-organ concern. DepMap padj is 0.63 with 0 dependent lines. Not a candidate."
+  },
+  {
+   "id": "g01v0",
+   "protein_up": "yes",
+   "replicated": "yes",
+   "tumour_intrinsic": "yes",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "selective_dependency": "no",
+   "verdict": "needs_more_data",
+   "evidence_ids": [
+    "g01v0.r09",
+    "g01v0.r10",
+    "g01v0.r26",
+    "g01v0.r23",
+    "g01v0.r01",
+    "g01v0.r19",
+    "g01v0.r21",
+    "g01v0.r28",
+    "g01v0.r16"
+   ],
+   "rationale": "Protein up. Replicated by TCGA RNA. Tumour-intrinsic, and surface-accessible. Vital concern: stomach IHC level 3 and proteome enrichment. DepMap fails (padj 0.44, 0 dependent lines). The safety concern blocks candidacy."
+  },
+  {
+   "id": "g06v0",
+   "protein_up": "yes",
+   "replicated": "yes",
+   "tumour_intrinsic": "yes",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "selective_dependency": "no",
+   "verdict": "surface_target_candidate",
+   "evidence_ids": [
+    "g06v0.r12",
+    "g06v0.r23",
+    "g06v0.r01",
+    "g06v0.r06",
+    "g06v0.r19",
+    "g06v0.r24",
+    "g06v0.r13",
+    "g06v0.r17"
+   ],
+   "rationale": "Protein up and RNA replicated in TCGA. RCC has the top transcript share, and the purity bound is 0.385. The target is surface-accessible. Vital IHC was measured at level 1 and no enrichment is reported, so safety is no. DepMap fails, but dependency is not a verdict criterion."
+  },
+  {
+   "id": "g11v0",
+   "protein_up": "yes",
+   "replicated": "yes",
+   "tumour_intrinsic": "no",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "selective_dependency": "no",
+   "verdict": "infiltration_signal",
+   "evidence_ids": [
+    "g11v0.r01",
+    "g11v0.r19",
+    "g11v0.r15",
+    "g11v0.r25",
+    "g11v0.r18",
+    "g11v0.r13",
+    "g11v0.r08",
+    "g11v0.r03"
+   ],
+   "rationale": "Protein up and replicated. Macrophage transcript share (0.436) exceeds RCC (0.023), so the target is not tumour-intrinsic. It is surface-accessible. Cerebellum IHC is level 3. DepMap fails. The verdict is infiltration signal."
+  }
+ ],
+ "elapsed_s": 11.5
+}

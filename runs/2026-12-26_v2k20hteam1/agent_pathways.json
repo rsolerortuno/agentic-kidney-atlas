@@ -1,0 +1,142 @@
+{
+  "agent": "agente-vias",
+  "findings": [
+    {
+      "role": "pathway",
+      "statement": "Hypoxia is higher in tumour than normal in both cohorts: CPTAC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=34.23] and TCGA-KIRC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=36.81]. This is the anchor axis of the analysis.",
+      "evidence_ids": ["EV:pathway_activity:2dff0fb8bf66"],
+      "numeric_claims": [
+        {"evidence_id": "EV:pathway_activity:2dff0fb8bf66", "field": ["per_cohort", "CPTAC", "t"], "display": "34.23", "unit": "native"},
+        {"evidence_id": "EV:pathway_activity:2dff0fb8bf66", "field": ["per_cohort", "TCGA-KIRC", "t"], "display": "36.81", "unit": "native"}
+      ],
+      "key": true
+    },
+    {
+      "role": "pathway",
+      "statement": "The VEGF pathway is higher in tumour in both cohorts: CPTAC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=18.61] and TCGA-KIRC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=26.02]. This is the already drug-targeted axis: the open-target records include VEGFA-targeting antibodies, vanucizumab in phase 2 and faricimab at phase 4.",
+      "evidence_ids": ["EV:pathway_activity:5aed088f1c1e", "EV:open_targets_drug:a7d6f6525aac", "EV:open_targets_drug:1b58c609acf8"],
+      "numeric_claims": [
+        {"evidence_id": "EV:pathway_activity:5aed088f1c1e", "field": ["per_cohort", "CPTAC", "t"], "display": "18.61", "unit": "native"},
+        {"evidence_id": "EV:pathway_activity:5aed088f1c1e", "field": ["per_cohort", "TCGA-KIRC", "t"], "display": "26.02", "unit": "native"}
+      ],
+      "key": true
+    },
+    {
+      "role": "pathway",
+      "statement": "Transcription-factor activity of the hypoxia-inducible factors points the same way: EPAS1 (HIF-2 alpha) is more active in both cohorts [type=tf_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=21.74] [type=tf_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=24.13] and HIF1A is more active in both cohorts [type=tf_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=13.77] [type=tf_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=12.71]. HIF3A goes the other way, lower in both cohorts [type=tf_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=-24.13] [type=tf_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=-24.73].",
+      "evidence_ids": ["EV:tf_activity:6a657326c9fd", "EV:tf_activity:ccac2e79153d", "EV:tf_activity:de5ec4f35370"],
+      "numeric_claims": [
+        {"evidence_id": "EV:tf_activity:6a657326c9fd", "field": ["per_cohort", "CPTAC", "t"], "display": "21.74", "unit": "native"},
+        {"evidence_id": "EV:tf_activity:6a657326c9fd", "field": ["per_cohort", "TCGA-KIRC", "t"], "display": "24.13", "unit": "native"},
+        {"evidence_id": "EV:tf_activity:ccac2e79153d", "field": ["per_cohort", "CPTAC", "t"], "display": "13.77", "unit": "native"},
+        {"evidence_id": "EV:tf_activity:ccac2e79153d", "field": ["per_cohort", "TCGA-KIRC", "t"], "display": "12.71", "unit": "native"},
+        {"evidence_id": "EV:tf_activity:de5ec4f35370", "field": ["per_cohort", "CPTAC", "t"], "display": "-24.13", "unit": "native"},
+        {"evidence_id": "EV:tf_activity:de5ec4f35370", "field": ["per_cohort", "TCGA-KIRC", "t"], "display": "-24.73", "unit": "native"}
+      ],
+      "key": false
+    },
+    {
+      "role": "pathway",
+      "statement": "Androgen signalling and p53 are lower in tumour in both cohorts: Androgen [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=-12.95] and [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=-22.08]; p53 [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=-9.85] and [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=-13.41]. These are down-moving pathways, not up-moving ones, and they do not sit on the hypoxia axis.",
+      "evidence_ids": ["EV:pathway_activity:26c4b49f5c57", "EV:pathway_activity:f22c2605df7f"],
+      "numeric_claims": [
+        {"evidence_id": "EV:pathway_activity:26c4b49f5c57", "field": ["per_cohort", "CPTAC", "t"], "display": "-12.95", "unit": "native"},
+        {"evidence_id": "EV:pathway_activity:26c4b49f5c57", "field": ["per_cohort", "TCGA-KIRC", "t"], "display": "-22.08", "unit": "native"},
+        {"evidence_id": "EV:pathway_activity:f22c2605df7f", "field": ["per_cohort", "CPTAC", "t"], "display": "-9.85", "unit": "native"},
+        {"evidence_id": "EV:pathway_activity:f22c2605df7f", "field": ["per_cohort", "TCGA-KIRC", "t"], "display": "-13.41", "unit": "native"}
+      ],
+      "key": true
+    },
+    {
+      "role": "pathway",
+      "statement": "Inflammatory and growth-signalling pathways are higher in tumour in both cohorts: JAK-STAT [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=26.09] and [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=23.28]; TNFa [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=15.02] and [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=13.38]. EGFR is also higher in both cohorts [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=6.42] and [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=11.04], and MAPK is higher in both as well.",
+      "evidence_ids": ["EV:pathway_activity:857e4a238866", "EV:pathway_activity:354d06d55f30", "EV:pathway_activity:6bce27c2d6df", "EV:pathway_activity:760b4b053494"],
+      "numeric_claims": [
+        {"evidence_id": "EV:pathway_activity:857e4a238866", "field": ["per_cohort", "CPTAC", "t"], "display": "26.09", "unit": "native"},
+        {"evidence_id": "EV:pathway_activity:857e4a238866", "field": ["per_cohort", "TCGA-KIRC", "t"], "display": "23.28", "unit": "native"},
+        {"evidence_id": "EV:pathway_activity:354d06d55f30", "field": ["per_cohort", "CPTAC", "t"], "display": "15.02", "unit": "native"},
+        {"evidence_id": "EV:pathway_activity:354d06d55f30", "field": ["per_cohort", "TCGA-KIRC", "t"], "display": "13.38", "unit": "native"},
+        {"evidence_id": "EV:pathway_activity:6bce27c2d6df", "field": ["per_cohort", "CPTAC", "t"], "display": "6.42", "unit": "native"},
+        {"evidence_id": "EV:pathway_activity:6bce27c2d6df", "field": ["per_cohort", "TCGA-KIRC", "t"], "display": "11.04", "unit": "native"}
+      ],
+      "key": false
+    },
+    {
+      "role": "target",
+      "gene": "CA9",
+      "statement": "CA9, a hypoxia-induced gene, is higher in tumour than adjacent normal in CPTAC RNA [type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=6.3123] and in TCGA-KIRC [type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=9.7117]. The single-cell record places most of its transcripts in tumour (RCC) cells, so the signal is tumour-intrinsic and not from infiltrating cells. Girentuximab, an antibody against CA9, has reached phase 3 in the open-target records.",
+      "evidence_ids": ["EV:omics_de:b269736afdb0", "EV:tcga_de:225a767ebcb5", "EV:sc_expr:35b84fee998f", "EV:open_targets_drug:646a0aec5b64"],
+      "numeric_claims": [
+        {"evidence_id": "EV:omics_de:b269736afdb0", "field": ["log2fc"], "display": "6.3123", "unit": "native"},
+        {"evidence_id": "EV:tcga_de:225a767ebcb5", "field": ["log2fc"], "display": "9.7117", "unit": "native"}
+      ],
+      "key": true
+    },
+    {
+      "role": "target",
+      "gene": "CD70",
+      "statement": "CD70 is higher in tumour in TCGA-KIRC [type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=7.0902], in CPTAC RNA [type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=4.4637] and in CPTAC protein [type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.4207]. A paper reports CD70 expression correlating with hypoxia pathway proteins in ccRCC, which would link this antigen to the hypoxia axis (literature, not measured here). CD70 antibodies in the open-target records reach phase 1 (vorsetuzumab) and phase 2 (cusatuzumab), not approval.",
+      "evidence_ids": ["EV:tcga_de:908e84663f6a", "EV:omics_de:97c97f6d7d62", "EV:omics_de:8a1dc0572ead", "EV:literature:012242579349", "EV:open_targets_drug:fcadbe214e8c", "EV:open_targets_drug:0a02c566ec75"],
+      "numeric_claims": [
+        {"evidence_id": "EV:tcga_de:908e84663f6a", "field": ["log2fc"], "display": "7.0902", "unit": "native"},
+        {"evidence_id": "EV:omics_de:97c97f6d7d62", "field": ["log2fc"], "display": "4.4637", "unit": "native"},
+        {"evidence_id": "EV:omics_de:8a1dc0572ead", "field": ["log2fc"], "display": "2.4207", "unit": "native"}
+      ],
+      "key": true
+    },
+    {
+      "role": "target",
+      "gene": "VEGFA",
+      "statement": "VEGFA RNA is higher in tumour in CPTAC [type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=2.9174]. VEGFA is already a drug target in the open-target records (vanucizumab, phase 2; faricimab, phase 4), so it is a drugged axis rather than a new target.",
+      "evidence_ids": ["EV:omics_de:898adf634358", "EV:open_targets_drug:a7d6f6525aac", "EV:open_targets_drug:1b58c609acf8"],
+      "numeric_claims": [
+        {"evidence_id": "EV:omics_de:898adf634358", "field": ["log2fc"], "display": "2.9174", "unit": "native"}
+      ],
+      "key": false
+    },
+    {
+      "role": "biomarker",
+      "gene": "SLC16A3",
+      "statement": "SLC16A3, a lactate exporter, is higher in tumour in both cohorts: CPTAC RNA [type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=3.4346] and TCGA-KIRC [type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=3.2905]. This suggests a metabolic (glycolytic) programme in the tumour; it is an interpretation, not a tested link to hypoxia.",
+      "evidence_ids": ["EV:omics_de:545c6eb28bce", "EV:tcga_de:11298113327b"],
+      "numeric_claims": [
+        {"evidence_id": "EV:omics_de:545c6eb28bce", "field": ["log2fc"], "display": "3.4346", "unit": "native"},
+        {"evidence_id": "EV:tcga_de:11298113327b", "field": ["log2fc"], "display": "3.2905", "unit": "native"}
+      ],
+      "key": false
+    },
+    {
+      "role": "biomarker",
+      "gene": "NNMT",
+      "statement": "NNMT is higher in tumour in CPTAC protein [type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.709], in CPTAC RNA [type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=4.6697] and in TCGA-KIRC [type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=4.6846], so the increase is seen at protein level as well as RNA level.",
+      "evidence_ids": ["EV:omics_de:de39cc0c5ed8", "EV:omics_de:aefc373d6072", "EV:tcga_de:7dbf93860d9f"],
+      "numeric_claims": [
+        {"evidence_id": "EV:omics_de:de39cc0c5ed8", "field": ["log2fc"], "display": "2.709", "unit": "native"},
+        {"evidence_id": "EV:omics_de:aefc373d6072", "field": ["log2fc"], "display": "4.6697", "unit": "native"},
+        {"evidence_id": "EV:tcga_de:7dbf93860d9f", "field": ["log2fc"], "display": "4.6846", "unit": "native"}
+      ],
+      "key": false
+    },
+    {
+      "role": "target",
+      "gene": "ENPP3",
+      "statement": "ENPP3 is higher in tumour in CPTAC RNA [type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=3.8951] and in TCGA-KIRC [type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=5.5569]. An ENPP3-directed antibody-drug conjugate (AGS-16C3F) is listed at phase 2 in the open-target records, so this gene has a drug already in trials.",
+      "evidence_ids": ["EV:omics_de:d540450c23e1", "EV:tcga_de:d5aee88146ed", "EV:open_targets_drug:49872cd86a77"],
+      "numeric_claims": [
+        {"evidence_id": "EV:omics_de:d540450c23e1", "field": ["log2fc"], "display": "3.8951", "unit": "native"},
+        {"evidence_id": "EV:tcga_de:d5aee88146ed", "field": ["log2fc"], "display": "5.5569", "unit": "native"}
+      ],
+      "key": false
+    }
+  ],
+  "caveats": [
+    "Pathway and transcription-factor activities are inferred from expression (decoupler, CollecTRI, PROGENy), not measured; the statistics are the tool outputs as returned.",
+    "The communication (ligand-receptor) layer failed its pre-registered control, so I did not build any sender-receiver circuit from it; no circuit in this file is supported by that layer. Cell-source statements rest on the single-cell expression records only.",
+    "The single-cell records show that most CA9 transcripts sit in tumour (RCC) cells, and the same tool showed that VEGFA is expressed mainly in RCC tumour cells; for CD70 the RCC cluster carries most of its transcript share with a smaller share in regulatory T cells. The VEGFA and CD70 cell-source rows were returned without evidence ids, so they are stated here as unlinked context and not as findings.",
+    "The convergence ranking was used to pick candidates; I did not quote any rank as a comparison because no ranking record with an evidence id was retrieved.",
+    "The decision pool file named in the run (runs/2026-12-26_v2k20hteam1/decision_pool.json) was not present in this worktree, so the pool genes were not assessed. Nothing here is a verdict on the pool.",
+    "Absence of a drug record (for SLC16A3 and NNMT) means only that the open-target queries returned none; it does not show that no compound exists.",
+    "Drug stages are as stated in the open-target records and are not checked against current trial registries; the indications are not given by these records.",
+    "The hypoxia-linked genes (CA9, CD70, SLC16A3) are co-regulated with the hypoxia programme, so their tumour-up signal is partly shared with the HIF axis and not an independent circuit."
+  ]
+}

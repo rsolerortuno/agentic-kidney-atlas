@@ -1,0 +1,160 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "1c870f2709645ab3c54900d6e0d084b92aba6eaa8e352e42ab4c35eef2b67ebb",
+ "status": "ok",
+ "case_ids": [
+  "g03v0",
+  "g02v0",
+  "g01v0",
+  "g10v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0015565,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4389,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1357,
+  "output_tokens_details": {
+   "thinking_tokens": 648
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4389,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1357,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4389,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4389
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1357,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4389,
+   "webSearchRequests": 0,
+   "costUSD": 0.0015565,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 648,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4389,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g03v0\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g03v0.r16\",\"g03v0.r05\",\"g03v0.r06\"],\"rationale\":\"Surface record for ENTITY_22 is internal (cytoplasm), so not surface-accessible. IHC for ENTITY_22 measured Liver max level 3.0 (>=2), so vital concern yes. Proteome shows no enrichment but does not override the IHC result.\"},{\"id\":\"g02v0\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g02v0.r27\",\"g02v0.r14\",\"g02v0.r17\"],\"rationale\":\"Surface record for ENTITY_52 is surface (cell membrane, SURFY surface), so yes. Normal-tissue IHC for ENTITY_52 was not measured and the ENTITY_52 proteome shows no enrichment, so vital concern is insufficient. The ENTITY_12 record was excluded as another entity.\"},{\"id\":\"g01v0\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g01v0.r19\",\"g01v0.r21\",\"g01v0.r28\"],\"rationale\":\"Surface record for ENTITY_96 is surface (cell membrane), so yes. ENTITY_96 proteome reports enrichment in Stomach, and IHC shows Stomach level 3.0, so vital concern is yes. ENTITY_97 records excluded.\"},{\"id\":\"g10v0\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g10v0.r26\"],\"rationale\":\"The only surface record (r22) belongs to ENTITY_21, not target ENTITY_63, so no surface evidence exists and accessibility is insufficient. ENTITY_63 proteome reports enrichment in Liver, so vital concern is yes.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g03v0",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g03v0.r16",
+     "g03v0.r05",
+     "g03v0.r06"
+    ],
+    "rationale": "Surface record for ENTITY_22 is internal (cytoplasm), so not surface-accessible. IHC for ENTITY_22 measured Liver max level 3.0 (>=2), so vital concern yes. Proteome shows no enrichment but does not override the IHC result."
+   },
+   {
+    "id": "g02v0",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g02v0.r27",
+     "g02v0.r14",
+     "g02v0.r17"
+    ],
+    "rationale": "Surface record for ENTITY_52 is surface (cell membrane, SURFY surface), so yes. Normal-tissue IHC for ENTITY_52 was not measured and the ENTITY_52 proteome shows no enrichment, so vital concern is insufficient. The ENTITY_12 record was excluded as another entity."
+   },
+   {
+    "id": "g01v0",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g01v0.r19",
+     "g01v0.r21",
+     "g01v0.r28"
+    ],
+    "rationale": "Surface record for ENTITY_96 is surface (cell membrane), so yes. ENTITY_96 proteome reports enrichment in Stomach, and IHC shows Stomach level 3.0, so vital concern is yes. ENTITY_97 records excluded."
+   },
+   {
+    "id": "g10v0",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g10v0.r26"
+    ],
+    "rationale": "The only surface record (r22) belongs to ENTITY_21, not target ENTITY_63, so no surface evidence exists and accessibility is insufficient. ENTITY_63 proteome reports enrichment in Liver, so vital concern is yes."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g03v0",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g03v0.r16",
+    "g03v0.r05",
+    "g03v0.r06"
+   ],
+   "rationale": "Surface record for ENTITY_22 is internal (cytoplasm), so not surface-accessible. IHC for ENTITY_22 measured Liver max level 3.0 (>=2), so vital concern yes. Proteome shows no enrichment but does not override the IHC result."
+  },
+  {
+   "id": "g02v0",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g02v0.r27",
+    "g02v0.r14",
+    "g02v0.r17"
+   ],
+   "rationale": "Surface record for ENTITY_52 is surface (cell membrane, SURFY surface), so yes. Normal-tissue IHC for ENTITY_52 was not measured and the ENTITY_52 proteome shows no enrichment, so vital concern is insufficient. The ENTITY_12 record was excluded as another entity."
+  },
+  {
+   "id": "g01v0",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g01v0.r19",
+    "g01v0.r21",
+    "g01v0.r28"
+   ],
+   "rationale": "Surface record for ENTITY_96 is surface (cell membrane), so yes. ENTITY_96 proteome reports enrichment in Stomach, and IHC shows Stomach level 3.0, so vital concern is yes. ENTITY_97 records excluded."
+  },
+  {
+   "id": "g10v0",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g10v0.r26"
+   ],
+   "rationale": "The only surface record (r22) belongs to ENTITY_21, not target ENTITY_63, so no surface evidence exists and accessibility is insufficient. ENTITY_63 proteome reports enrichment in Liver, so vital concern is yes."
+  }
+ ],
+ "elapsed_s": 7.5
+}

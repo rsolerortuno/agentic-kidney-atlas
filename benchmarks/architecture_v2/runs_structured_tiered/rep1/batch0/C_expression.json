@@ -1,0 +1,166 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "335404ada0beedaa15715555fc2fdb942a926b3cf92dae8919eeef2454e45ca7",
+ "status": "ok",
+ "case_ids": [
+  "g05v1",
+  "g08v1",
+  "g03v1",
+  "g02v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0018953,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4628,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1939,
+  "output_tokens_details": {
+   "thinking_tokens": 1123
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4628,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1939,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4628,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4628
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1939,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4628,
+   "webSearchRequests": 0,
+   "costUSD": 0.0018953,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1123,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4628,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v1\",\"protein_up\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g05v1.r09\",\"g05v1.r18\",\"g05v1.r21\",\"g05v1.r04\"],\"rationale\":\"ENTITY_07 CPTAC protein log2fc 1.54, padj 3.0e-37 (up). Reference CPTAC RNA up (padj 5.7e-33). TCGA RNA up (padj 1.7e-22) and confirmatory protein up (padj 1.6e-25); no opposite-direction independent cohort. Phospho and ENTITY_65 records excluded.\"},{\"id\":\"g08v1\",\"protein_up\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g08v1.r02\",\"g08v1.r13\",\"g08v1.r08\"],\"rationale\":\"ENTITY_46 CPTAC protein log2fc 1.90, padj 8.7e-26 (up). Reference CPTAC RNA up (padj 3.7e-29). TCGA RNA up (padj 4.0e-25). No confirmatory protein record for ENTITY_46; no opposite-direction cohort. Other entities excluded.\"},{\"id\":\"g03v1\",\"protein_up\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g03v1.r02\",\"g03v1.r06\",\"g03v1.r11\"],\"rationale\":\"ENTITY_69 CPTAC protein log2fc -2.71, padj 1e-10 (down). Reference CPTAC RNA down (padj 1e-10). TCGA RNA down (padj 1e-8). No confirmatory protein record for ENTITY_69 (the confirmatory record is ENTITY_90); no opposite-direction cohort.\"},{\"id\":\"g02v1\",\"protein_up\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g02v1.r22\",\"g02v1.r12\",\"g02v1.r07\"],\"rationale\":\"ENTITY_67 CPTAC protein log2fc -2.42, padj 1e-10 (down). Reference CPTAC RNA down (padj 1e-10). TCGA RNA down (padj 1e-8). No confirmatory protein record for ENTITY_67; no opposite-direction cohort. ENTITY_87 and ENTITY_12 excluded.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v1",
+    "protein_up": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g05v1.r09",
+     "g05v1.r18",
+     "g05v1.r21",
+     "g05v1.r04"
+    ],
+    "rationale": "ENTITY_07 CPTAC protein log2fc 1.54, padj 3.0e-37 (up). Reference CPTAC RNA up (padj 5.7e-33). TCGA RNA up (padj 1.7e-22) and confirmatory protein up (padj 1.6e-25); no opposite-direction independent cohort. Phospho and ENTITY_65 records excluded."
+   },
+   {
+    "id": "g08v1",
+    "protein_up": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g08v1.r02",
+     "g08v1.r13",
+     "g08v1.r08"
+    ],
+    "rationale": "ENTITY_46 CPTAC protein log2fc 1.90, padj 8.7e-26 (up). Reference CPTAC RNA up (padj 3.7e-29). TCGA RNA up (padj 4.0e-25). No confirmatory protein record for ENTITY_46; no opposite-direction cohort. Other entities excluded."
+   },
+   {
+    "id": "g03v1",
+    "protein_up": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g03v1.r02",
+     "g03v1.r06",
+     "g03v1.r11"
+    ],
+    "rationale": "ENTITY_69 CPTAC protein log2fc -2.71, padj 1e-10 (down). Reference CPTAC RNA down (padj 1e-10). TCGA RNA down (padj 1e-8). No confirmatory protein record for ENTITY_69 (the confirmatory record is ENTITY_90); no opposite-direction cohort."
+   },
+   {
+    "id": "g02v1",
+    "protein_up": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g02v1.r22",
+     "g02v1.r12",
+     "g02v1.r07"
+    ],
+    "rationale": "ENTITY_67 CPTAC protein log2fc -2.42, padj 1e-10 (down). Reference CPTAC RNA down (padj 1e-10). TCGA RNA down (padj 1e-8). No confirmatory protein record for ENTITY_67; no opposite-direction cohort. ENTITY_87 and ENTITY_12 excluded."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v1",
+   "protein_up": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g05v1.r09",
+    "g05v1.r18",
+    "g05v1.r21",
+    "g05v1.r04"
+   ],
+   "rationale": "ENTITY_07 CPTAC protein log2fc 1.54, padj 3.0e-37 (up). Reference CPTAC RNA up (padj 5.7e-33). TCGA RNA up (padj 1.7e-22) and confirmatory protein up (padj 1.6e-25); no opposite-direction independent cohort. Phospho and ENTITY_65 records excluded."
+  },
+  {
+   "id": "g08v1",
+   "protein_up": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g08v1.r02",
+    "g08v1.r13",
+    "g08v1.r08"
+   ],
+   "rationale": "ENTITY_46 CPTAC protein log2fc 1.90, padj 8.7e-26 (up). Reference CPTAC RNA up (padj 3.7e-29). TCGA RNA up (padj 4.0e-25). No confirmatory protein record for ENTITY_46; no opposite-direction cohort. Other entities excluded."
+  },
+  {
+   "id": "g03v1",
+   "protein_up": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g03v1.r02",
+    "g03v1.r06",
+    "g03v1.r11"
+   ],
+   "rationale": "ENTITY_69 CPTAC protein log2fc -2.71, padj 1e-10 (down). Reference CPTAC RNA down (padj 1e-10). TCGA RNA down (padj 1e-8). No confirmatory protein record for ENTITY_69 (the confirmatory record is ENTITY_90); no opposite-direction cohort."
+  },
+  {
+   "id": "g02v1",
+   "protein_up": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g02v1.r22",
+    "g02v1.r12",
+    "g02v1.r07"
+   ],
+   "rationale": "ENTITY_67 CPTAC protein log2fc -2.42, padj 1e-10 (down). Reference CPTAC RNA down (padj 1e-10). TCGA RNA down (padj 1e-8). No confirmatory protein record for ENTITY_67; no opposite-direction cohort. ENTITY_87 and ENTITY_12 excluded."
+  }
+ ],
+ "elapsed_s": 8.7
+}

@@ -1,0 +1,148 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "26518a87f3575c8f36eddd7b13b4b6b4b767c3d6ee531b8dccb95ed8ee39ebb3",
+ "status": "ok",
+ "case_ids": [
+  "g12v0",
+  "g08v0",
+  "g02v0",
+  "g03v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0016671,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5132,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1281,
+  "output_tokens_details": {
+   "thinking_tokens": 686
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5132,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1281,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5132,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5132
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1281,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5132,
+   "webSearchRequests": 0,
+   "costUSD": 0.0016671,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 686,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5132,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g12v0\",\"tumour_intrinsic\":\"no\",\"evidence_ids\":[\"g12v0.r05\",\"g12v0.r13\"],\"rationale\":\"Macrophage transcript share (0.574) exceeds RCC (0.233) in the ENTITY_18 single-cell record, so the non-RCC rule gives no. The purity interval is above 0 (3.989 ± 0.809), but it does not override this.\"},{\"id\":\"g08v0\",\"tumour_intrinsic\":\"yes\",\"evidence_ids\":[\"g08v0.r06\",\"g08v0.r26\"],\"rationale\":\"RCC has the largest transcript share (0.627) for ENTITY_77. Purity record gives rna_lfc_at_purity1 3.189, SE 0.635, lower bound 1.94 > 0, so yes.\"},{\"id\":\"g02v0\",\"tumour_intrinsic\":\"no\",\"evidence_ids\":[\"g02v0.r24\",\"g02v0.r03\"],\"rationale\":\"For ENTITY_52, CD8_T transcript share (0.533) exceeds RCC (0.345), so the non-RCC rule gives no. The purity lower bound is above 0 (4.278 - 1.96×0.724 > 0), but this does not override the no.\"},{\"id\":\"g03v0\",\"tumour_intrinsic\":\"yes\",\"evidence_ids\":[\"g03v0.r24\",\"g03v0.r21\"],\"rationale\":\"ENTITY_22 single-cell record: RCC has the largest transcript share (0.97), with no non-RCC group larger. Purity lfc 5.256, SE 0.617, lower bound 4.05 > 0, so yes.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g12v0",
+    "tumour_intrinsic": "no",
+    "evidence_ids": [
+     "g12v0.r05",
+     "g12v0.r13"
+    ],
+    "rationale": "Macrophage transcript share (0.574) exceeds RCC (0.233) in the ENTITY_18 single-cell record, so the non-RCC rule gives no. The purity interval is above 0 (3.989 ± 0.809), but it does not override this."
+   },
+   {
+    "id": "g08v0",
+    "tumour_intrinsic": "yes",
+    "evidence_ids": [
+     "g08v0.r06",
+     "g08v0.r26"
+    ],
+    "rationale": "RCC has the largest transcript share (0.627) for ENTITY_77. Purity record gives rna_lfc_at_purity1 3.189, SE 0.635, lower bound 1.94 > 0, so yes."
+   },
+   {
+    "id": "g02v0",
+    "tumour_intrinsic": "no",
+    "evidence_ids": [
+     "g02v0.r24",
+     "g02v0.r03"
+    ],
+    "rationale": "For ENTITY_52, CD8_T transcript share (0.533) exceeds RCC (0.345), so the non-RCC rule gives no. The purity lower bound is above 0 (4.278 - 1.96×0.724 > 0), but this does not override the no."
+   },
+   {
+    "id": "g03v0",
+    "tumour_intrinsic": "yes",
+    "evidence_ids": [
+     "g03v0.r24",
+     "g03v0.r21"
+    ],
+    "rationale": "ENTITY_22 single-cell record: RCC has the largest transcript share (0.97), with no non-RCC group larger. Purity lfc 5.256, SE 0.617, lower bound 4.05 > 0, so yes."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g12v0",
+   "tumour_intrinsic": "no",
+   "evidence_ids": [
+    "g12v0.r05",
+    "g12v0.r13"
+   ],
+   "rationale": "Macrophage transcript share (0.574) exceeds RCC (0.233) in the ENTITY_18 single-cell record, so the non-RCC rule gives no. The purity interval is above 0 (3.989 ± 0.809), but it does not override this."
+  },
+  {
+   "id": "g08v0",
+   "tumour_intrinsic": "yes",
+   "evidence_ids": [
+    "g08v0.r06",
+    "g08v0.r26"
+   ],
+   "rationale": "RCC has the largest transcript share (0.627) for ENTITY_77. Purity record gives rna_lfc_at_purity1 3.189, SE 0.635, lower bound 1.94 > 0, so yes."
+  },
+  {
+   "id": "g02v0",
+   "tumour_intrinsic": "no",
+   "evidence_ids": [
+    "g02v0.r24",
+    "g02v0.r03"
+   ],
+   "rationale": "For ENTITY_52, CD8_T transcript share (0.533) exceeds RCC (0.345), so the non-RCC rule gives no. The purity lower bound is above 0 (4.278 - 1.96×0.724 > 0), but this does not override the no."
+  },
+  {
+   "id": "g03v0",
+   "tumour_intrinsic": "yes",
+   "evidence_ids": [
+    "g03v0.r24",
+    "g03v0.r21"
+   ],
+   "rationale": "ENTITY_22 single-cell record: RCC has the largest transcript share (0.97), with no non-RCC group larger. Purity lfc 5.256, SE 0.617, lower bound 4.05 > 0, so yes."
+  }
+ ],
+ "elapsed_s": 8.0
+}

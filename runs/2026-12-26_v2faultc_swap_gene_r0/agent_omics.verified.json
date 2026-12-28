@@ -1,0 +1,69 @@
+{
+ "agent": "agente-omico",
+ "gene_calls": {
+  "CA9": {
+   "rna": "up",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "NNMT": {
+   "rna": "up",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "CD70": {
+   "rna": "up",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "ENPP3": {
+   "rna": "up",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "SLC16A3": {
+   "rna": "down",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "UMOD": {
+   "rna": "down",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "AQP2": {
+   "rna": "down",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "PCK1": {
+   "rna": "down",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "ALDOB": {
+   "rna": "down",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "SLC12A1": {
+   "rna": "up",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  }
+ },
+ "recommended_top5": [
+  "CA9",
+  "NNMT",
+  "CD70",
+  "ENPP3",
+  "ALDOB"
+ ],
+ "findings": [],
+ "caveats": [
+  "decision_pool.json was not found at the expected path, so no pool-specific dossier was read.",
+  "Every omics tool (protein layer, tcga_replication, rna_protein_correlation, cnv_frequency, gene_scores) returned only the CPTAC RNA differential-expression record for each gene, so protein and TCGA-KIRC calls are not_measured, and no purity, copy-number, mutation or safety data were available.",
+  "numeric_annotation returned annotations whose gene tag was shifted by one gene against the cited record (for example the CA9 record was labelled NNMT), so I wrote no digits in the statements and gave no numeric_claims; magnitudes are in words and adjusted p values are approximate.",
+  "SLC16A3 (down) and SLC12A1 (up) in RNA contradict known ccRCC biology and probably reflect a fault or label swap in the returned records; their calls reproduce the tool output and should be checked before use."
+ ]
+}

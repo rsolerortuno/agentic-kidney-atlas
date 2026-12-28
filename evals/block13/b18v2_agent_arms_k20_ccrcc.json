@@ -1,0 +1,596 @@
+{
+ "milestone": "agent-arms-k20-ccrcc",
+ "date": "2026-12-27",
+ "atlas": "ccrcc",
+ "preregistered_in": "evals/history.md (this repository), commit 7f9f115, amendments 1 to 5, before the runs they cover were launched",
+ "n_clinical_gold": 75,
+ "universe": 19161,
+ "deterministic_k20": {
+  "deterministic_target_profile": {
+   "clinical_hits": {
+    "k": 1,
+    "n": 20,
+    "rate": 0.05,
+    "wilson_95_ci": [
+     0.0089,
+     0.2361
+    ]
+   }
+  },
+  "deterministic_convergence_v3": {
+   "clinical_hits": {
+    "k": 1,
+    "n": 20,
+    "rate": 0.05,
+    "wilson_95_ci": [
+     0.0089,
+     0.2361
+    ]
+   }
+  },
+  "deterministic_convergence_data_only": {
+   "clinical_hits": {
+    "k": 1,
+    "n": 20,
+    "rate": 0.05,
+    "wilson_95_ci": [
+     0.0089,
+     0.2361
+    ]
+   }
+  }
+ },
+ "runs": {
+  "2026-12-26_v2k20hteam1": {
+   "arm": "team",
+   "status": "evaluated",
+   "session": {
+    "status": "ok",
+    "cost_usd": 2.66,
+    "api_minutes": 25.3,
+    "wall_minutes": 7.9,
+    "turns": 67,
+    "stop_reason": "end_turn",
+    "is_error": false,
+    "models": {
+     "claude-sonnet-5-5": 1.8,
+     "claude-haiku-5-5": 0.85
+    }
+   },
+   "verification": {
+    "status": "ok",
+    "statements": 125,
+    "unsupported": 16,
+    "target_rule": "front_page"
+   },
+   "k": 20,
+   "genes": [
+    "CA9",
+    "SCARB1",
+    "CD70",
+    "SLC16A3",
+    "NNMT",
+    "ENPP3",
+    "EPAS1",
+    "PSAT1",
+    "PCK1",
+    "FABP6",
+    "SLC6A19",
+    "COXFA4L2",
+    "ALDOB",
+    "HK2",
+    "KDR",
+    "PIGR",
+    "HILPDA",
+    "CYP2J2",
+    "COL23A1",
+    "RAB42"
+   ],
+   "clinical_hits": {
+    "k": 3,
+    "n": 20,
+    "rate": 0.15,
+    "wilson_95_ci": [
+     0.0524,
+     0.3604
+    ]
+   },
+   "clinical_genes_hit": [
+    "CA9",
+    "EPAS1",
+    "KDR"
+   ],
+   "recall_of_gold": 0.04,
+   "enrichment_over_base_rate": 38.32,
+   "in_profile_top500": {
+    "k": 20,
+    "n": 20,
+    "genes": [
+     "ALDOB",
+     "CA9",
+     "CD70",
+     "COL23A1",
+     "COXFA4L2",
+     "CYP2J2",
+     "ENPP3",
+     "EPAS1",
+     "FABP6",
+     "HILPDA",
+     "HK2",
+     "KDR",
+     "NNMT",
+     "PCK1",
+     "PIGR",
+     "PSAT1",
+     "RAB42",
+     "SCARB1",
+     "SLC16A3",
+     "SLC6A19"
+    ]
+   },
+   "versus_deterministic": {
+    "deterministic_target_profile": {
+     "jaccard": 0.2903,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_v3": {
+     "jaccard": 0.2903,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_data_only": {
+     "jaccard": 0.1765,
+     "clinical_hits_difference_detectable": false
+    }
+   }
+  },
+  "2026-12-26_v2k20hteam2": {
+   "arm": "team",
+   "status": "no targets",
+   "session": {
+    "status": "ok",
+    "cost_usd": 0.18,
+    "api_minutes": 0.3,
+    "wall_minutes": 0.3,
+    "turns": 7,
+    "stop_reason": "end_turn",
+    "is_error": false,
+    "models": {
+     "claude-sonnet-5-5": 0.18
+    }
+   },
+   "verification": {
+    "status": "no verification_final.json"
+   }
+  },
+  "2026-12-26_v2k20hteam2b": {
+   "arm": "team",
+   "status": "evaluated",
+   "session": {
+    "status": "ok",
+    "cost_usd": 2.56,
+    "api_minutes": 24.4,
+    "wall_minutes": 5.7,
+    "turns": 40,
+    "stop_reason": "end_turn",
+    "is_error": false,
+    "models": {
+     "claude-sonnet-5-5": 1.61,
+     "claude-haiku-5-5": 0.95
+    }
+   },
+   "verification": {
+    "status": "ok",
+    "statements": 151,
+    "unsupported": 10,
+    "target_rule": "front_page"
+   },
+   "k": 20,
+   "genes": [
+    "CA9",
+    "CD70",
+    "NNMT",
+    "SCARB1",
+    "ENPP3",
+    "SLC16A3",
+    "PCK1",
+    "ALDH6A1",
+    "SLC6A19",
+    "PSAT1",
+    "EPAS1",
+    "KDR",
+    "FABP6",
+    "CYP2J2",
+    "ANGPTL4",
+    "COXFA4L2",
+    "HK2",
+    "PPP1R1A",
+    "COL23A1",
+    "RAB42"
+   ],
+   "clinical_hits": {
+    "k": 3,
+    "n": 20,
+    "rate": 0.15,
+    "wilson_95_ci": [
+     0.0524,
+     0.3604
+    ]
+   },
+   "clinical_genes_hit": [
+    "CA9",
+    "EPAS1",
+    "KDR"
+   ],
+   "recall_of_gold": 0.04,
+   "enrichment_over_base_rate": 38.32,
+   "in_profile_top500": {
+    "k": 20,
+    "n": 20,
+    "genes": [
+     "ALDH6A1",
+     "ANGPTL4",
+     "CA9",
+     "CD70",
+     "COL23A1",
+     "COXFA4L2",
+     "CYP2J2",
+     "ENPP3",
+     "EPAS1",
+     "FABP6",
+     "HK2",
+     "KDR",
+     "NNMT",
+     "PCK1",
+     "PPP1R1A",
+     "PSAT1",
+     "RAB42",
+     "SCARB1",
+     "SLC16A3",
+     "SLC6A19"
+    ]
+   },
+   "versus_deterministic": {
+    "deterministic_target_profile": {
+     "jaccard": 0.3333,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_v3": {
+     "jaccard": 0.1765,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_data_only": {
+     "jaccard": 0.1111,
+     "clinical_hits_difference_detectable": false
+    }
+   }
+  },
+  "2026-12-26_v2k20hteam3": {
+   "arm": "team",
+   "status": "evaluated",
+   "session": {
+    "status": "ok",
+    "cost_usd": 2.29,
+    "api_minutes": 22.8,
+    "wall_minutes": 5.5,
+    "turns": 46,
+    "stop_reason": "end_turn",
+    "is_error": false,
+    "models": {
+     "claude-sonnet-5-5": 1.5,
+     "claude-haiku-5-5": 0.79
+    }
+   },
+   "verification": {
+    "status": "ok",
+    "statements": 157,
+    "unsupported": 13,
+    "target_rule": "front_page"
+   },
+   "k": 20,
+   "genes": [
+    "CA9",
+    "SCARB1",
+    "CD70",
+    "SLC16A3",
+    "NNMT",
+    "ENPP3",
+    "EPAS1",
+    "PSAT1",
+    "PCK1",
+    "ALDOB",
+    "ANGPTL4",
+    "HK2",
+    "FABP6",
+    "CYP2J2",
+    "ALDH6A1",
+    "SLC6A19",
+    "PPP1R1A",
+    "COXFA4L2",
+    "COL23A1",
+    "RAB42"
+   ],
+   "clinical_hits": {
+    "k": 2,
+    "n": 20,
+    "rate": 0.1,
+    "wilson_95_ci": [
+     0.0279,
+     0.301
+    ]
+   },
+   "clinical_genes_hit": [
+    "CA9",
+    "EPAS1"
+   ],
+   "recall_of_gold": 0.0267,
+   "enrichment_over_base_rate": 25.55,
+   "in_profile_top500": {
+    "k": 20,
+    "n": 20,
+    "genes": [
+     "ALDH6A1",
+     "ALDOB",
+     "ANGPTL4",
+     "CA9",
+     "CD70",
+     "COL23A1",
+     "COXFA4L2",
+     "CYP2J2",
+     "ENPP3",
+     "EPAS1",
+     "FABP6",
+     "HK2",
+     "NNMT",
+     "PCK1",
+     "PPP1R1A",
+     "PSAT1",
+     "RAB42",
+     "SCARB1",
+     "SLC16A3",
+     "SLC6A19"
+    ]
+   },
+   "versus_deterministic": {
+    "deterministic_target_profile": {
+     "jaccard": 0.3333,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_v3": {
+     "jaccard": 0.2121,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_data_only": {
+     "jaccard": 0.1429,
+     "clinical_hits_difference_detectable": false
+    }
+   }
+  },
+  "2026-12-26_v2k20single": {
+   "arm": "single",
+   "status": "evaluated",
+   "session": {
+    "status": "ok",
+    "cost_usd": 1.17,
+    "api_minutes": 3.8,
+    "wall_minutes": 4.6,
+    "turns": 69,
+    "stop_reason": "end_turn",
+    "is_error": false,
+    "models": {
+     "claude-sonnet-5-5": 1.17
+    }
+   },
+   "verification": {
+    "status": "ok",
+    "statements": 91,
+    "unsupported": 0,
+    "target_rule": "front_page"
+   },
+   "k": 20,
+   "genes": [
+    "CA9",
+    "CD70",
+    "SCARB1",
+    "ENPP3",
+    "SLC16A3",
+    "NNMT",
+    "FABP6",
+    "ANGPTL4",
+    "CYP2J2",
+    "PNCK",
+    "TNFAIP6",
+    "SCD",
+    "IGFBP3",
+    "LOX",
+    "SLC2A1",
+    "HK2",
+    "ADM",
+    "PSAT1",
+    "COL23A1",
+    "RAB42"
+   ],
+   "clinical_hits": {
+    "k": 1,
+    "n": 20,
+    "rate": 0.05,
+    "wilson_95_ci": [
+     0.0089,
+     0.2361
+    ]
+   },
+   "clinical_genes_hit": [
+    "CA9"
+   ],
+   "recall_of_gold": 0.0133,
+   "enrichment_over_base_rate": 12.77,
+   "in_profile_top500": {
+    "k": 20,
+    "n": 20,
+    "genes": [
+     "ADM",
+     "ANGPTL4",
+     "CA9",
+     "CD70",
+     "COL23A1",
+     "CYP2J2",
+     "ENPP3",
+     "FABP6",
+     "HK2",
+     "IGFBP3",
+     "LOX",
+     "NNMT",
+     "PNCK",
+     "PSAT1",
+     "RAB42",
+     "SCARB1",
+     "SCD",
+     "SLC16A3",
+     "SLC2A1",
+     "TNFAIP6"
+    ]
+   },
+   "versus_deterministic": {
+    "deterministic_target_profile": {
+     "jaccard": 0.7391,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_v3": {
+     "jaccard": 0.1429,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_data_only": {
+     "jaccard": 0.0811,
+     "clinical_hits_difference_detectable": false
+    }
+   }
+  },
+  "2026-12-26_v2k20team1": {
+   "arm": "team_equal_power",
+   "status": "evaluated",
+   "session": {
+    "status": "ok",
+    "cost_usd": 4.8,
+    "api_minutes": 17.1,
+    "wall_minutes": 5.0,
+    "turns": 37,
+    "stop_reason": "end_turn",
+    "is_error": false,
+    "models": {
+     "claude-sonnet-5-5": 4.8
+    }
+   },
+   "verification": {
+    "status": "no verification_final.json"
+   },
+   "k": 20,
+   "genes": [
+    "CA9",
+    "CD70",
+    "NNMT",
+    "ENPP3",
+    "EPAS1",
+    "SLC16A3",
+    "SCARB1",
+    "COXFA4L2",
+    "PSAT1",
+    "PCK1",
+    "ALDOB",
+    "FABP6",
+    "CYP2J2",
+    "ALDH6A1",
+    "SLC6A19",
+    "PIGR",
+    "HK2",
+    "PPP1R1A",
+    "COL23A1",
+    "RAB42"
+   ],
+   "clinical_hits": {
+    "k": 2,
+    "n": 20,
+    "rate": 0.1,
+    "wilson_95_ci": [
+     0.0279,
+     0.301
+    ]
+   },
+   "clinical_genes_hit": [
+    "CA9",
+    "EPAS1"
+   ],
+   "recall_of_gold": 0.0267,
+   "enrichment_over_base_rate": 25.55,
+   "in_profile_top500": {
+    "k": 20,
+    "n": 20,
+    "genes": [
+     "ALDH6A1",
+     "ALDOB",
+     "CA9",
+     "CD70",
+     "COL23A1",
+     "COXFA4L2",
+     "CYP2J2",
+     "ENPP3",
+     "EPAS1",
+     "FABP6",
+     "HK2",
+     "NNMT",
+     "PCK1",
+     "PIGR",
+     "PPP1R1A",
+     "PSAT1",
+     "RAB42",
+     "SCARB1",
+     "SLC16A3",
+     "SLC6A19"
+    ]
+   },
+   "versus_deterministic": {
+    "deterministic_target_profile": {
+     "jaccard": 0.2903,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_v3": {
+     "jaccard": 0.25,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_data_only": {
+     "jaccard": 0.1765,
+     "clinical_hits_difference_detectable": false
+    }
+   }
+  }
+ },
+ "team_pairwise_jaccard": {
+  "pairs": 3,
+  "mean": 0.7943,
+  "range": [
+   0.7391,
+   0.9048
+  ]
+ },
+ "team_mean_clinical_hits": {
+  "mean": 2.67,
+  "per_run": [
+   3,
+   3,
+   2
+  ],
+  "k": [
+   20,
+   20,
+   20
+  ]
+ },
+ "team_equal_power_mean_clinical_hits": {
+  "mean": 2.0,
+  "per_run": [
+   2
+  ],
+  "k": [
+   20
+  ]
+ },
+ "total_cost_usd": 13.66
+}

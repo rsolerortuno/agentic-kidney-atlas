@@ -39,10 +39,16 @@ working folder and is not tracked.
   substitution was caught 0 of 19 times, because ccRCC had no cohort-scope rule. Block 13 (M58) ported the rule (`semantic.py`,
   `tests/test_cohort_scope.py`): stale substitutions caught 19 of 19, the other modes unchanged
   (`docs/block-12/artifacts/m52_ccrcc_fault_audit.json`, `m58_ccrcc_stale_port.json` in the colitis repository).
+- **The same audit, from inside this repository (2026-12-26).** `uv run python -m ccrcc.verifier_fault_audit` (`src/ccrcc/verifier_fault_audit.py`,
+  `tests/test_verifier_fault_audit.py`) builds the statement an agent would write after each fault, on the graph opened read-only, and asks the
+  Verifier. Result (`evals/verifier_fault_audit.json`, 20 genes, because COXFA4L2 resolves where NDUFA4L2 did not): sign, magnitude, significance
+  and swap caught 20 of 20, `drop` 20 of 20 abstentions, the stale substitution under a CPTAC attribution 20 of 20, a faithful TCGA-KIRC
+  citation 0 of 20 (it is not an error and is not flagged), and 50 of the 130 statements of the archived run 2026-11-01 flagged as semantic
+  failures, as in M58. The audit no longer needs the colitis repository.
 - **Live agents, not yet.** No run of a specialist against a faulty tool has been made on this atlas. What the colitis atlas found (a
   specialist that is handed a wrong record prints it, and the Verifier catches it only when the record contradicts the cited ones; a
   substituted real record escapes) is the hypothesis, not the ccRCC result. The runs belong to the Block 18 repetition on the structure of this
   branch, with their own pre-registration.
 
-The port is the engine and the specs. The harness of the colitis atlas, which runs a panel against the specialists and scores the reader,
-depends on its `lector-afirmaciones` and its panels, and is ported with them.
+The port is the engine, the specs and the offline audit. The harness of the colitis atlas, which runs a panel against the specialists and scores
+the live runs, is `score_pilot` of `src/ccrcc/fault_injection.py` with the driver `scripts/run_fault_pilot.py`: fourteen passes of the omics specialist on ten genes (a clean baseline, the six modes with two replicas each, a clean recovery), scored by the findings the verifier drops, the gene calls that change, the distance of the evidence sets, the recommended five and the abstentions under `drop`. It was written for the pilot of Block 18 v2 (pre-registered in `evals/history.md`); its result is added when the pilot has been run.

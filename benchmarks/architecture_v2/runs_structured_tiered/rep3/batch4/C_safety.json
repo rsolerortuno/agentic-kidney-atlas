@@ -1,0 +1,164 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "88bd77a73bc222ce35aafde05fc545cdd78dca0e189cc152c816fa3cc2240303",
+ "status": "ok",
+ "case_ids": [
+  "g05v1",
+  "g07v1",
+  "g03v1",
+  "g12v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0017309,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4891,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1505,
+  "output_tokens_details": {
+   "thinking_tokens": 824
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4891,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1505,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4891,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4891
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1505,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4891,
+   "webSearchRequests": 0,
+   "costUSD": 0.0017309,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 824,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4891,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g05v1.r15\",\"g05v1.r10\",\"g05v1.r11\"],\"rationale\":\"ENTITY_07 surface record has surface_call=surface. Normal-tissue IHC measured with vital_max_level 1.0 (lung), and the proteome shows vital_protein_enriched=false. Other entities' records (r06, r17) were excluded.\"},{\"id\":\"g07v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g07v1.r10\",\"g07v1.r04\",\"g07v1.r12\"],\"rationale\":\"ENTITY_19 surface_call=surface, though its SURFY field says nonsurface, which is noted. IHC was not measured (r12), so vital staining is unknown. The proteome reports no enrichment (r04), which is not enough to reach no.\"},{\"id\":\"g03v1\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g03v1.r05\",\"g03v1.r25\",\"g03v1.r24\"],\"rationale\":\"ENTITY_69 surface_call=internal, so not surface-accessible. IHC measured vital_max_level 3.0 (liver), which meets the >=2 threshold for a vital-organ safety concern. Proteome shows no enrichment.\"},{\"id\":\"g12v1\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g12v1.r07\",\"g12v1.r18\",\"g12v1.r03\"],\"rationale\":\"ENTITY_55 surface_call=internal, so not surface-accessible. IHC measured vital_max_level 2.0 (heart muscle), which meets the >=2 threshold for a vital-organ safety concern. Proteome shows no enrichment.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g05v1.r15",
+     "g05v1.r10",
+     "g05v1.r11"
+    ],
+    "rationale": "ENTITY_07 surface record has surface_call=surface. Normal-tissue IHC measured with vital_max_level 1.0 (lung), and the proteome shows vital_protein_enriched=false. Other entities' records (r06, r17) were excluded."
+   },
+   {
+    "id": "g07v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g07v1.r10",
+     "g07v1.r04",
+     "g07v1.r12"
+    ],
+    "rationale": "ENTITY_19 surface_call=surface, though its SURFY field says nonsurface, which is noted. IHC was not measured (r12), so vital staining is unknown. The proteome reports no enrichment (r04), which is not enough to reach no."
+   },
+   {
+    "id": "g03v1",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g03v1.r05",
+     "g03v1.r25",
+     "g03v1.r24"
+    ],
+    "rationale": "ENTITY_69 surface_call=internal, so not surface-accessible. IHC measured vital_max_level 3.0 (liver), which meets the >=2 threshold for a vital-organ safety concern. Proteome shows no enrichment."
+   },
+   {
+    "id": "g12v1",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g12v1.r07",
+     "g12v1.r18",
+     "g12v1.r03"
+    ],
+    "rationale": "ENTITY_55 surface_call=internal, so not surface-accessible. IHC measured vital_max_level 2.0 (heart muscle), which meets the >=2 threshold for a vital-organ safety concern. Proteome shows no enrichment."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g05v1.r15",
+    "g05v1.r10",
+    "g05v1.r11"
+   ],
+   "rationale": "ENTITY_07 surface record has surface_call=surface. Normal-tissue IHC measured with vital_max_level 1.0 (lung), and the proteome shows vital_protein_enriched=false. Other entities' records (r06, r17) were excluded."
+  },
+  {
+   "id": "g07v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g07v1.r10",
+    "g07v1.r04",
+    "g07v1.r12"
+   ],
+   "rationale": "ENTITY_19 surface_call=surface, though its SURFY field says nonsurface, which is noted. IHC was not measured (r12), so vital staining is unknown. The proteome reports no enrichment (r04), which is not enough to reach no."
+  },
+  {
+   "id": "g03v1",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g03v1.r05",
+    "g03v1.r25",
+    "g03v1.r24"
+   ],
+   "rationale": "ENTITY_69 surface_call=internal, so not surface-accessible. IHC measured vital_max_level 3.0 (liver), which meets the >=2 threshold for a vital-organ safety concern. Proteome shows no enrichment."
+  },
+  {
+   "id": "g12v1",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g12v1.r07",
+    "g12v1.r18",
+    "g12v1.r03"
+   ],
+   "rationale": "ENTITY_55 surface_call=internal, so not surface-accessible. IHC measured vital_max_level 2.0 (heart muscle), which meets the >=2 threshold for a vital-organ safety concern. Proteome shows no enrichment."
+  }
+ ],
+ "elapsed_s": 8.5
+}

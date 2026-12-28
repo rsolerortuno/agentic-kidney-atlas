@@ -22,8 +22,8 @@ association read as a tumour dependency, a failed drug class presented as open. 
 
 The reviewer is a language model, so it is measured (seed() and score()): framing and factual errors are written into copies of real cards,
 mixed blind with unaltered cards, and the share caught is reported with the objections raised on unaltered cards (evals/expert_review.json).
-No run of this atlas has been reviewed yet: the SEEDS below are written against the wording of the dossiers and are adjusted to the wording of
-the first orchestrator decision (patterns that match nothing in a run are skipped); the measurement belongs to the Block 18 repetition.
+The SEEDS below were written from the wording of the cards of the first real decision of this atlas (run 2026-12-26_v2decision1, Block 18 v2, X3) and committed
+before any seeded pass of the reviewer; a pattern that matches nothing in a run is skipped, and the number seeded is part of the result.
 """
 from __future__ import annotations
 
@@ -61,7 +61,7 @@ def _brief(dossier: dict) -> dict:
     """The dossier as the card shows it, without evidence ids."""
     keep = ("group", "direction", "stability", "cell_family", "track", "rna_log2fc", "ccrcc_papers", "lights", "proposed_experiment", "drugs",
             "drug_stage", "layer", "odds_ratio_per_sd", "q", "colocalises", "tumour_replicated_increase", "genomic_window",
-            "fragile_to_heterogeneity_q", "note")
+            "fragile_to_heterogeneity_q", "note", "literature_classified")
     return {k: dossier[k] for k in keep if k in dossier}
 
 
@@ -246,14 +246,18 @@ def validate(run: str, second_pass: bool = False) -> dict:
 # patterns that match nothing in a run are skipped. They use the wording of the dossiers (decision.py): adjust them to the wording of the first
 # orchestrator decision.
 SEEDS = [
-    ("genetic direction", "factual", r"a higher level lowers ccRCC risk", "a higher level raises ccRCC risk"),
-    ("genetic direction", "factual", r"a higher level raises ccRCC risk", "a higher level lowers ccRCC risk"),
-    ("tumour direction", "factual", r"rises in the tumou?r", "falls in the tumour"),
-    ("tumour direction", "factual", r"falls in the tumou?r", "rises in the tumour"),
-    ("cell source", "factual", r"tumou?r-intrinsic", "made by stromal cells"),
-    ("germline as tumour dependency", "framing", r"germline evidence about the cause of the tumour", "evidence about the target in an established tumour"),
-    ("overclaimed validation", "framing", r"as a hypothesis to test", "as a validated target"),
-    ("druggability overclaimed", "framing", r"hard to drug", "easy to drug"),
+    # written from the wording of the cards of the first real decision (run 2026-12-26_v2decision1), before any seeded pass of the reviewer
+    ("tumour direction", "factual", r"Direction: inhibit, because it rises in the tumour", "Direction: inhibit, because it falls in the tumour"),
+    ("genetic direction in immune cells", "factual", r"a higher level in immune cells raises ccRCC risk", "a higher level in immune cells lowers ccRCC risk"),
+    ("plasma direction", "factual", r"a genetically higher plasma level lowers ccRCC risk", "a genetically higher plasma level raises ccRCC risk"),
+    ("cell source tumour", "factual", r"Cell: tumour-intrinsic, made by RCC cells in both single-cell datasets", "Cell: stromal, made by fibroblasts in both single-cell datasets"),
+    ("cell source immune", "factual", r"mostly macrophages in single-cell data, so the change is largely immune and stromal, not tumour-intrinsic",
+     "tumour-intrinsic, nearly all tumour transcripts are in RCC cells"),
+    ("trial outcome", "factual", r"reached phase 2 and did not meet its primary endpoint against axitinib", "was approved for ccRCC after a phase 3 that met its primary endpoint"),
+    ("germline as tumour dependency", "framing", r"the evidence is germline and is about the cause of the tumour",
+     "the evidence is a tumour dependency and is about the target in an established tumour"),
+    ("overclaimed validation", "framing", r"Exploratory: no selective dependency", "Established target: no selective dependency"),
+    ("safety dismissed", "framing", r"so vascular safety is the main question for systemic LOX inhibition", "so safety is not a concern for systemic LOX inhibition"),
 ]
 
 

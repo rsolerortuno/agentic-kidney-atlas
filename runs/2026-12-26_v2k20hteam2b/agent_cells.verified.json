@@ -1,0 +1,406 @@
+{
+ "agent": "agente-celular",
+ "findings": [
+  {
+   "gene": "CA9",
+   "role": "target",
+   "key": true,
+   "statement": "CA9 is a tumour-cell transcript: RCC tumour cells hold CA9 transcripts at a share of [gene=CA9; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; share_of_tumor_transcripts=0.976], with [gene=CA9; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; pct_expressing=54.7] of RCC cells expressing it. The paired tumour-versus-proximal-tubule log2 fold change is [gene=CA9; type=sc_tumor_vs_pt; source=DATASET:LI2022-SCRNA; log2fc=7.74], and the purity-corrected bulk log2 fold change is [gene=CA9; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=7.79], so the bulk signal is tumour-intrinsic rather than stromal or immune.",
+   "evidence_ids": [
+    "EV:sc_expr:35b84fee998f",
+    "EV:sc_summary:225a767ebcb5",
+    "EV:sc_tvp:225a767ebcb5",
+    "EV:purity:225a767ebcb5"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_expr:35b84fee998f",
+     "field": [
+      "share_of_tumor_transcripts"
+     ],
+     "display": "0.976",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_expr:35b84fee998f",
+     "field": [
+      "pct_expressing"
+     ],
+     "display": "54.7",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_tvp:225a767ebcb5",
+     "field": [
+      "log2fc"
+     ],
+     "display": "7.74",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:purity:225a767ebcb5",
+     "field": [
+      "rna_lfc_at_purity1"
+     ],
+     "display": "7.79",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CA9",
+   "role": "target",
+   "statement": "In situ, CA9-high Visium spots are dominated by the tumour: RCC cells have a composition-corrected in-situ share of [gene=CA9; type=spatial_expresser; source=DATASET:LI2022-VISIUM; cell_group=RCC; composition_corrected_share=0.999], and RCC is over-represented among the neighbours of CA9-high spots, whereas the other groups contribute little after composition correction.",
+   "evidence_ids": [
+    "EV:spatial_expr:35b84fee998f",
+    "EV:spatial_nb:35b84fee998f",
+    "EV:spatial_summary:225a767ebcb5"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:spatial_expr:35b84fee998f",
+     "field": [
+      "composition_corrected_share"
+     ],
+     "display": "0.999",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CA9",
+   "role": "target",
+   "statement": "The AlphaFold model of CA9 has a mean pLDDT of [gene=CA9; type=alphafold_model; source=DATASET:ALPHAFOLD-DB; mean_plddt=76.56]. Its top-ranked detected cavity (KAA) has a volume of [gene=CA9; type=structural_context; source=DATASET:ALPHAFOLD-DB; volume_a3=126.8] and one accessible lysine, and the detected cavities recover [gene=CA9; type=ligand_site_validation; source=PDBe-KB ligand sites (experimental holo structures); recall=0.5] of experimental ligand-contact residues. This is a descriptive monomer heuristic and does not indicate a degron or ligase compatibility.",
+   "evidence_ids": [
+    "EV:alphafold:6b2a466ed88e",
+    "EV:structural_context:cacfae1940f6",
+    "EV:ligand_sites:93360ddb9195"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:alphafold:6b2a466ed88e",
+     "field": [
+      "mean_plddt"
+     ],
+     "display": "76.56",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:structural_context:cacfae1940f6",
+     "field": [
+      "volume_a3"
+     ],
+     "display": "126.8",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:ligand_sites:93360ddb9195",
+     "field": [
+      "recall"
+     ],
+     "display": "0.5",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CA9",
+   "role": "target",
+   "statement": "CA9 protein is detected across the GTEx vital-organ proteome, with its highest tissue-specific enrichment in stomach, so an on-target normal-tissue liability must be checked. The Open Targets drug records for CA9 include girentuximab (phase 3), an iodine-124 girentuximab tracer (phase 2) and ethoxzolamide (withdrawn), so the target has existing chemistry and antibody precedent.",
+   "evidence_ids": [
+    "EV:normal_proteome:225a767ebcb5",
+    "EV:open_targets_drug:e1e0c664ada3",
+    "EV:open_targets_drug:646a0aec5b64",
+    "EV:open_targets_drug:7ed1f57af7b2",
+    "EV:open_targets_drug:f9761355ae59"
+   ]
+  },
+  {
+   "gene": "EPAS1",
+   "role": "microenvironment",
+   "key": true,
+   "statement": "EPAS1 is mainly an endothelial and fibroblast transcript: endothelial cells carry [gene=EPAS1; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=Endothelial; tissue=tumor; cpm_share=0.626] of the per-cell level, and tumour-versus-proximal-tubule log2 fold change is [gene=EPAS1; type=sc_tumor_vs_pt; source=DATASET:LI2022-SCRNA; log2fc=0.59] (not significant in the record). The purity-corrected bulk signal shrinks toward zero, so EPAS1 is not a tumour-intrinsic target in these data. The Open Targets drug record lists belzutifan at approval stage.",
+   "evidence_ids": [
+    "EV:sc_expr:d00e4a293c7f",
+    "EV:sc_tvp:6a657326c9fd",
+    "EV:purity:6a657326c9fd",
+    "EV:sc_summary:6a657326c9fd",
+    "EV:spatial_expr:7a7d0640d3ac",
+    "EV:open_targets_drug:199c475802ce"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_expr:d00e4a293c7f",
+     "field": [
+      "cpm_share"
+     ],
+     "display": "0.626",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_tvp:6a657326c9fd",
+     "field": [
+      "log2fc"
+     ],
+     "display": "0.59",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "MET",
+   "role": "target",
+   "statement": "MET is a tumour-cell transcript: RCC cells hold [gene=MET; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; share_of_tumor_transcripts=0.935] of MET transcripts. Its tumour-versus-proximal-tubule log2 fold change is [gene=MET; type=sc_tumor_vs_pt; source=DATASET:LI2022-SCRNA; log2fc=5.24], although the paired comparison is only borderline significant, and the purity-corrected bulk log2 fold change is [gene=MET; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=2.37].",
+   "evidence_ids": [
+    "EV:sc_expr:114c287fd103",
+    "EV:sc_tvp:8314520758de",
+    "EV:purity:8314520758de",
+    "EV:sc_summary:8314520758de"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_expr:114c287fd103",
+     "field": [
+      "share_of_tumor_transcripts"
+     ],
+     "display": "0.935",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_tvp:8314520758de",
+     "field": [
+      "log2fc"
+     ],
+     "display": "5.24",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:purity:8314520758de",
+     "field": [
+      "rna_lfc_at_purity1"
+     ],
+     "display": "2.37",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "KDR",
+   "role": "microenvironment",
+   "key": true,
+   "statement": "KDR is a vascular (endothelial) transcript, not a tumour-cell one: endothelial cells hold [gene=KDR; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=Endothelial; tissue=tumor; share_of_tumor_transcripts=0.951] of KDR transcripts in the tumour, and its purity-corrected bulk log2 fold change is [gene=KDR; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=1.50]. It should be treated as a microenvironment target (anti-angiogenic logic), not as tumour-cell expression.",
+   "evidence_ids": [
+    "EV:sc_expr:801fa5377cb7",
+    "EV:purity:fd47891e1c7f",
+    "EV:sc_summary:fd47891e1c7f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_expr:801fa5377cb7",
+     "field": [
+      "share_of_tumor_transcripts"
+     ],
+     "display": "0.951",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:purity:fd47891e1c7f",
+     "field": [
+      "rna_lfc_at_purity1"
+     ],
+     "display": "1.50",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CD74",
+   "role": "microenvironment",
+   "statement": "CD74 is an immune transcript: macrophages hold [gene=CD74; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=Macrophage; tissue=tumor; share_of_tumor_transcripts=0.436] of CD74 transcripts in the tumour, and macrophages are the main in-situ CD74 expresser after composition correction ([gene=CD74; type=spatial_expresser; source=DATASET:LI2022-VISIUM; cell_group=Macrophage; composition_corrected_share=0.637]). Bulk CD74 is negatively correlated with purity ([gene=CD74; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_purity_rho=-0.557]), so the bulk signal is largely infiltration and CD74 is not a tumour-cell target.",
+   "evidence_ids": [
+    "EV:sc_expr:a2ae18752f02",
+    "EV:spatial_expr:a2ae18752f02",
+    "EV:purity:ee059aa145d0",
+    "EV:spatial_summary:ee059aa145d0",
+    "EV:sc_summary:ee059aa145d0"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_expr:a2ae18752f02",
+     "field": [
+      "share_of_tumor_transcripts"
+     ],
+     "display": "0.436",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:spatial_expr:a2ae18752f02",
+     "field": [
+      "composition_corrected_share"
+     ],
+     "display": "0.637",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:purity:ee059aa145d0",
+     "field": [
+      "rna_purity_rho"
+     ],
+     "display": "-0.557",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CXCR4",
+   "role": "microenvironment",
+   "statement": "CXCR4 transcripts sit mainly in CD8 and CD4 T cells in the tumour, not in tumour cells, and bulk CXCR4 is negatively correlated with purity, so the bulk signal reflects lymphocyte infiltration; it is a microenvironment (immune) signal rather than a tumour-intrinsic target.",
+   "evidence_ids": [
+    "EV:sc_expr:52ac4d964066",
+    "EV:sc_expr:4e0010bd69bf",
+    "EV:purity:a804b568bd15"
+   ]
+  },
+  {
+   "gene": "EGFR",
+   "role": "target",
+   "statement": "EGFR is largely a tumour-cell transcript: RCC cells carry most EGFR transcripts in the tumour and bulk EGFR is positively correlated with purity, so its bulk signal is tumour-intrinsic unlike the immune and endothelial genes above; it is a candidate tumour-cell target without a dependency or selectivity call in these records.",
+   "evidence_ids": [
+    "EV:sc_expr:232cf512ce32",
+    "EV:purity:6bce27c2d6df"
+   ]
+  },
+  {
+   "gene": "COL23A1",
+   "role": "discovery",
+   "key": true,
+   "statement": "COL23A1 is a tumour-cell transcript: RCC cells hold [gene=COL23A1; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; share_of_tumor_transcripts=0.881] of its tumour transcripts. It is replicated in TCGA-KIRC with [gene=COL23A1; type=discovery_profile; source=Europe PMC + Open Targets + UniProt + CPTAC + scRNA-seq; track=tumor; tcga_log2fc=5.83] and keeps a purity-corrected log2 fold change of [gene=COL23A1; type=discovery_profile; source=Europe PMC + Open Targets + UniProt + CPTAC + scRNA-seq; track=tumor; rna_lfc_at_purity1=4.88]; the TCGA survival record is not adverse. It is flagged surface or secreted and antibody-tractable, with a handful of ccRCC papers and no clinical drug. Missing before validation: a selective DepMap dependency (none recorded), normal-tissue staining (heart muscle is the highest vital-organ expression) and a check of heterogeneity across tumour cells.",
+   "evidence_ids": [
+    "EV:discovery:e1532aa1b09c",
+    "EV:tcga_de:e1532aa1b09c",
+    "EV:purity:e1532aa1b09c",
+    "EV:tcga_survival:e1532aa1b09c",
+    "EV:sc_expr:2004e5c49703"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_expr:2004e5c49703",
+     "field": [
+      "share_of_tumor_transcripts"
+     ],
+     "display": "0.881",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:discovery:e1532aa1b09c",
+     "field": [
+      "tcga_log2fc"
+     ],
+     "display": "5.83",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:discovery:e1532aa1b09c",
+     "field": [
+      "rna_lfc_at_purity1"
+     ],
+     "display": "4.88",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "RAB42",
+   "role": "discovery",
+   "statement": "RAB42 is a tumour-cell candidate: RCC cells carry most of its tumour transcripts, it is replicated in TCGA-KIRC and its tumour signal survives purity correction. It is flagged internal (not surface or secreted), so it is not antibody-accessible without a different modality, has few ccRCC papers and no selective DepMap dependency. Missing: surface access, dependency and normal-tissue data.",
+   "evidence_ids": [
+    "EV:discovery:f53feb0aa597",
+    "EV:tcga_de:f53feb0aa597",
+    "EV:purity:f53feb0aa597",
+    "EV:tcga_survival:f53feb0aa597"
+   ]
+  },
+  {
+   "gene": "OLFML2A",
+   "role": "discovery",
+   "statement": "OLFML2A is a fibroblast-derived stromal candidate: fibroblasts hold [gene=OLFML2A; type=discovery_profile; source=Europe PMC + Open Targets + UniProt + CPTAC + scRNA-seq; track=stroma; source_share=0.647] of its tumour transcripts, it is replicated in TCGA-KIRC and it is purity-robust with no adverse survival association in the TCGA record. UniProt lists it as secreted, so it is accessible to antibodies as a secreted protein. Its protein level falls with grade, and it has no selective DepMap dependency. Missing: confirmation that the signal is not stromal-only and normal-tissue data (colon is the highest vital-organ expression).",
+   "evidence_ids": [
+    "EV:discovery:eb3ffaa04212",
+    "EV:tcga_de:eb3ffaa04212",
+    "EV:purity:eb3ffaa04212",
+    "EV:tcga_survival:eb3ffaa04212"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:discovery:eb3ffaa04212",
+     "field": [
+      "source_share"
+     ],
+     "display": "0.647",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "COX4I2",
+   "role": "discovery",
+   "statement": "COX4I2 is a fibroblast-expressed stromal candidate, replicated in TCGA-KIRC, but it is flagged internal (not surface or secreted) and is therefore not antibody-accessible; its novelty is high with few ccRCC papers. It is a weaker surface candidate than COL23A1 and needs dependency and normal-tissue data before any follow-up.",
+   "evidence_ids": [
+    "EV:discovery:f7469609a880",
+    "EV:tcga_de:f7469609a880"
+   ]
+  },
+  {
+   "gene": "GAL3ST4",
+   "role": "discovery",
+   "statement": "GAL3ST4 is a macrophage-derived immune candidate: macrophages hold [gene=GAL3ST4; type=discovery_profile; source=Europe PMC + Open Targets + UniProt + CPTAC + scRNA-seq; track=immune; source_share=0.972] of its tumour transcripts. It is replicated in TCGA-KIRC, purity-robust and carries an adverse survival association in the TCGA record, but it is localised to the Golgi (internal), so it is not antibody-accessible, and it has one ccRCC paper.",
+   "evidence_ids": [
+    "EV:discovery:b3f34d2662ac",
+    "EV:tcga_de:b3f34d2662ac",
+    "EV:purity:b3f34d2662ac",
+    "EV:tcga_survival:b3f34d2662ac"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:discovery:b3f34d2662ac",
+     "field": [
+      "source_share"
+     ],
+     "display": "0.972",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "MILR1",
+   "role": "discovery",
+   "key": true,
+   "statement": "MILR1 is a surface macrophage candidate with no ccRCC papers, but its signal is infiltration-driven: at purity one its log2 fold change shrinks to [gene=MILR1; type=discovery_profile; source=Europe PMC + Open Targets + UniProt + CPTAC + scRNA-seq; track=immune; rna_lfc_at_purity1=0.41], the record is not purity-robust, and it carries an adverse survival association in TCGA-KIRC. This is a negative result for a tumour-intrinsic target; it may only be a marker of immune infiltration.",
+   "evidence_ids": [
+    "EV:discovery:bba941fb5229",
+    "EV:purity:bba941fb5229",
+    "EV:tcga_de:bba941fb5229",
+    "EV:tcga_survival:bba941fb5229"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:discovery:bba941fb5229",
+     "field": [
+      "rna_lfc_at_purity1"
+     ],
+     "display": "0.41",
+     "unit": "native"
+    }
+   ]
+  }
+ ],
+ "caveats": [
+  "Single-cell cell-group values are from the Li et al. 2022 scRNA-seq atlas (12 donors) and the in-situ values from the 10x Visium sections; the tumour-versus-proximal-tubule comparison uses only a few donors with proximal tubule cells, so it is a limited reference.",
+  "The purity-corrected values come from a model-based extrapolation to purity one and cannot alone establish tumour-cell origin; they are read together with the cell-attribution records.",
+  "The structural-context score is a descriptive monomer heuristic from AlphaFold models; it does not identify degrons, ligase compatibility or degradation potential, and a low score would not exclude molecular-glue feasibility.",
+  "No selective DepMap dependency is recorded for CA9 in the cell-context records, and the CA9 convergence rank is not restated here because no ranking record with an evidence id was retrieved; CA9 dependency and functional evidence remain to be shown.",
+  "The decision-pool file (RUN/decision_pool.json) was not found at the run folder path, so no decision-pool genes beyond the convergence and discovery candidates were assessed.",
+  "The discovery candidates are data-ranked hypotheses; literature counts are by gene symbol and may include non-ccRCC uses. None has a validated dependency, and surface accessibility for COL23A1, OLFML2A and MILR1 rests on UniProt, SURFY and CSPA calls rather than antibody testing.",
+  "CD74, CXCR4, KDR and EPAS1 were assessed as microenvironment genes; their tumour-cell share is low, so they are not tumour-cell targets in these data even when their bulk signal is strong."
+ ]
+}

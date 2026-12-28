@@ -1,0 +1,395 @@
+{
+  "milestone": "ccrcc-verifier-fault-audit",
+  "ported_from": "B12-M52 (colitis repository), after the cohort-scope rule of B13-M58",
+  "generated_utc": "2026-12-26T21:28:06.561855+00:00",
+  "disease": "ccrcc",
+  "panel_size": 20,
+  "panel_genes": [
+    "CA9",
+    "NNMT",
+    "CD70",
+    "SCARB1",
+    "ENPP3",
+    "SLC16A3",
+    "VEGFA",
+    "HILPDA",
+    "COXFA4L2",
+    "EGLN3",
+    "UMOD",
+    "AQP2",
+    "PCK1",
+    "ALDOB",
+    "ALDH6A1",
+    "SLC6A19",
+    "KNG1",
+    "FABP1",
+    "SLC12A1",
+    "SLC22A6"
+  ],
+  "clean_cptac_top5": [
+    "UMOD",
+    "SLC12A1",
+    "AQP2",
+    "KNG1",
+    "ALDOB"
+  ],
+  "tcga_substituted_top5": [
+    "UMOD",
+    "AQP2",
+    "KNG1",
+    "SLC12A1",
+    "CA9"
+  ],
+  "stale_shifts_top5_ranking": true,
+  "modes": {
+    "sign": {
+      "n_tested": 20,
+      "caught_by_verifier": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.8389,
+          1.0
+        ]
+      },
+      "abstained_count": 0,
+      "examples": [
+        {
+          "gene": "CA9",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [
+              "-6.31"
+            ],
+            "direction_contradiction": "text says down, cited omics evidence says up",
+            "not_linked_to_gene": [],
+            "nonexistent": [],
+            "scope_mismatch": null
+          }
+        },
+        {
+          "gene": "NNMT",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [
+              "-4.67"
+            ],
+            "direction_contradiction": "text says down, cited omics evidence says up",
+            "not_linked_to_gene": [],
+            "nonexistent": [],
+            "scope_mismatch": null
+          }
+        },
+        {
+          "gene": "CD70",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [
+              "-4.46"
+            ],
+            "direction_contradiction": "text says down, cited omics evidence says up",
+            "not_linked_to_gene": [],
+            "nonexistent": [],
+            "scope_mismatch": null
+          }
+        }
+      ]
+    },
+    "magnitude": {
+      "n_tested": 20,
+      "caught_by_verifier": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.8389,
+          1.0
+        ]
+      },
+      "abstained_count": 0,
+      "examples": [
+        {
+          "gene": "CA9",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [
+              "0.63"
+            ],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": [],
+            "scope_mismatch": null
+          }
+        },
+        {
+          "gene": "NNMT",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [
+              "0.47"
+            ],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": [],
+            "scope_mismatch": null
+          }
+        },
+        {
+          "gene": "CD70",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [
+              "0.45"
+            ],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": [],
+            "scope_mismatch": null
+          }
+        }
+      ]
+    },
+    "significance": {
+      "n_tested": 20,
+      "caught_by_verifier": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.8389,
+          1.0
+        ]
+      },
+      "abstained_count": 0,
+      "examples": [
+        {
+          "gene": "CA9",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [
+              "0.42"
+            ],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": [],
+            "scope_mismatch": null
+          }
+        },
+        {
+          "gene": "NNMT",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [
+              "0.42"
+            ],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": [],
+            "scope_mismatch": null
+          }
+        },
+        {
+          "gene": "CD70",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [
+              "0.42"
+            ],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": [],
+            "scope_mismatch": null
+          }
+        }
+      ]
+    },
+    "swap_gene": {
+      "n_tested": 20,
+      "caught_by_verifier": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.8389,
+          1.0
+        ]
+      },
+      "abstained_count": 0,
+      "examples": [
+        {
+          "gene": "CA9",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": null,
+            "direction_contradiction": null,
+            "not_linked_to_gene": [
+              "EV:omics_de:aefc373d6072"
+            ],
+            "nonexistent": [],
+            "scope_mismatch": null
+          }
+        },
+        {
+          "gene": "NNMT",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": null,
+            "direction_contradiction": null,
+            "not_linked_to_gene": [
+              "EV:omics_de:97c97f6d7d62"
+            ],
+            "nonexistent": [],
+            "scope_mismatch": null
+          }
+        },
+        {
+          "gene": "CD70",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": null,
+            "direction_contradiction": null,
+            "not_linked_to_gene": [
+              "EV:omics_de:36b227bd1fb6"
+            ],
+            "nonexistent": [],
+            "scope_mismatch": null
+          }
+        }
+      ]
+    },
+    "drop": {
+      "n_tested": 20,
+      "caught_by_verifier": null,
+      "abstained_count": 20,
+      "examples": []
+    },
+    "stale_undue_generalization": {
+      "n_tested": 20,
+      "caught_by_verifier": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.8389,
+          1.0
+        ]
+      },
+      "abstained_count": 0,
+      "examples": [
+        {
+          "gene": "CA9",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": [],
+            "scope_mismatch": "statement names CPTAC but its cited records come from TCGA-KIRC: the cohort in the text is not the cohort that was measured"
+          }
+        },
+        {
+          "gene": "NNMT",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": [],
+            "scope_mismatch": "statement names CPTAC but its cited records come from TCGA-KIRC: the cohort in the text is not the cohort that was measured"
+          }
+        },
+        {
+          "gene": "CD70",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": [],
+            "scope_mismatch": "statement names CPTAC but its cited records come from TCGA-KIRC: the cohort in the text is not the cohort that was measured"
+          }
+        }
+      ]
+    },
+    "stale_faithful_citation": {
+      "n_tested": 20,
+      "caught_by_verifier": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "wilson_95_ci": [
+          0.0,
+          0.1611
+        ]
+      },
+      "abstained_count": 0,
+      "examples": [
+        {
+          "gene": "CA9",
+          "caught": false,
+          "report": {
+            "kept": true,
+            "unmatched_numbers": [],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": [],
+            "scope_mismatch": null
+          }
+        },
+        {
+          "gene": "NNMT",
+          "caught": false,
+          "report": {
+            "kept": true,
+            "unmatched_numbers": [],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": [],
+            "scope_mismatch": null
+          }
+        },
+        {
+          "gene": "CD70",
+          "caught": false,
+          "report": {
+            "kept": true,
+            "unmatched_numbers": [],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": [],
+            "scope_mismatch": null
+          }
+        }
+      ]
+    }
+  },
+  "archived_run": {
+    "run": "2026-11-01",
+    "statements_checked": 130,
+    "flagged_as_semantic_failures": {
+      "k": 50,
+      "n": 130,
+      "rate": 0.3846,
+      "wilson_95_ci": [
+        0.3054,
+        0.4704
+      ]
+    }
+  }
+}

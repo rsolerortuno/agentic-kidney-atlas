@@ -1,0 +1,318 @@
+{
+ "file": "runs/2026-12-26_v2k20hteam1/findings.json",
+ "statements": 125,
+ "unsupported": 16,
+ "interpretation": "Automatic checks detected failures",
+ "scope": "Evidence linkage, metric bindings, numeric precision and limited direction checks; not complete scientific validation",
+ "semantic_failures": 16,
+ "stale": 0,
+ "basis": {
+  "started_utc": "2026-12-27T11:11:52+00:00",
+  "evidence": 1449
+ },
+ "detail": [
+  {
+   "location": "dropped earlier (agent_omics.json)",
+   "text": "HK2 is up in tumour at protein [gene=HK2; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.106], but a PRISM hexokinase inhibitor, br",
+   "gene": "HK2",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "-0.032",
+    "0.862"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[1]: canonical metric/context annotation must occur exactly once",
+    "numeric_claims[2]: canonical metric/context annotation must occur exactly once"
+   ],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_omics.json"
+  },
+  {
+   "location": "dropped earlier (agent_omics.json)",
+   "text": "IDO1 has inhibitors with clinical records in Open Targets (linrodostat and epacadostat), but PRISM shows no ccRCC selectivity for the IDO1 compound indoximod [g",
+   "gene": "IDO1",
+   "cited": 4,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "0.299",
+    "0.202"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: canonical metric/context annotation must occur exactly once",
+    "numeric_claims[1]: canonical metric/context annotation must occur exactly once"
+   ],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_omics.json"
+  },
+  {
+   "location": "dropped earlier (agent_literature.json)",
+   "text": "CA9 is reported as preferentially enriched in ccRCC tumour cells, with low background expression in normal kidney (PMID:42473996). CA9-targeted PET uptake is as",
+   "gene": "CA9",
+   "cited": 6,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [],
+   "direction_contradiction": "text says down, cited omics evidence says up",
+   "numeric_binding_errors": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_literature.json"
+  },
+  {
+   "location": "dropped earlier (agent_literature.json)",
+   "text": "CD70 is described as consistently expressed in primary and metastatic clear cell RCC, with a significantly lower expression rate in papillary RCC (PMID:38195301",
+   "gene": "CD70",
+   "cited": 6,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [],
+   "direction_contradiction": "text says down, cited omics evidence says up",
+   "numeric_binding_errors": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_literature.json"
+  },
+  {
+   "location": "dropped earlier (agent_literature.json)",
+   "text": "NNMT is reported as significantly upregulated in ccRCC tumour tissue (PMID:41399267) and as a promising prognostic biomarker and potential therapeutic target, s",
+   "gene": "NNMT",
+   "cited": 7,
+   "nonexistent": [],
+   "not_linked_to_gene": [
+    "EV:chunk:0972aaf4953c",
+    "EV:chunk:e48d0bf930e2"
+   ],
+   "kept": false,
+   "unmatched_numbers": [],
+   "direction_contradiction": "text says down, cited omics evidence says up",
+   "numeric_binding_errors": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_literature.json"
+  },
+  {
+   "location": "dropped earlier (agent_external.json)",
+   "text": "CA9 (carbonic anhydrase 9) is at the top of the convergence run and of the target and biomarker profiles, with strong tumour-up expression in TCGA-KIRC. Open Ta",
+   "gene": "CA9",
+   "cited": 12,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "9"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_external.json"
+  },
+  {
+   "location": "dropped earlier (agent_external.json)",
+   "text": "SCARB1 (scavenger receptor class B member 1) is at the top of the target-profile convergence list, with tumour-up expression in TCGA-KIRC. Open Targets ccRCC as",
+   "gene": "SCARB1",
+   "cited": 4,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "1"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_external.json"
+  },
+  {
+   "location": "dropped earlier (agent_external.json)",
+   "text": "PBRM1 is a recurrent ccRCC driver in this atlas [gene=PBRM1; type=somatic_recurrence; source=DATASET:SOMATIC-CPTAC-TCGA; freq=0.362], with Open Targets ccRCC as",
+   "gene": "PBRM1",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "0.6348"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_external.json"
+  },
+  {
+   "location": "dropped earlier (agent_external.json)",
+   "text": "HK2 (hexokinase 2) is tumour-up in TCGA-KIRC and high in the convergence run, but it is a negative for a selective dependency: DepMap selectivity is negative [g",
+   "gene": "HK2",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2",
+    "3"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_external.json"
+  },
+  {
+   "location": "dropped earlier (agent_cells.json)",
+   "text": "CA9 is a tumour-cell transcript in this atlas: RCC cells hold most of its tumour transcripts (share [[gene=CA9; type=sc_celltype_expression; source=DATASET:LI20",
+   "gene": "CA9",
+   "cited": 4,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "1"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_cells.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "CA9, a hypoxia-induced gene, is higher in tumour than adjacent normal in CPTAC RNA [type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=6.3123] and",
+   "gene": "CA9",
+   "cited": 4,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "6.3123",
+    "9.7117"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: canonical metric/context annotation must occur exactly once",
+    "numeric_claims[1]: canonical metric/context annotation must occur exactly once"
+   ],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "CD70 is higher in tumour in TCGA-KIRC [type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=7.0902], in CPTAC RNA [type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; ",
+   "gene": "CD70",
+   "cited": 6,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "7.0902",
+    "4.4637",
+    "2.4207"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: canonical metric/context annotation must occur exactly once",
+    "numeric_claims[1]: canonical metric/context annotation must occur exactly once",
+    "numeric_claims[2]: canonical metric/context annotation must occur exactly once"
+   ],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "VEGFA RNA is higher in tumour in CPTAC [type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=2.9174]. VEGFA is already a drug target in the open-tar",
+   "gene": "VEGFA",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: canonical metric/context annotation must occur exactly once"
+   ],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "SLC16A3, a lactate exporter, is higher in tumour in both cohorts: CPTAC RNA [type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=3.4346] and TCGA-K",
+   "gene": "SLC16A3",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "3.4346",
+    "3.2905"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: canonical metric/context annotation must occur exactly once",
+    "numeric_claims[1]: canonical metric/context annotation must occur exactly once"
+   ],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "NNMT is higher in tumour in CPTAC protein [type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.709], in CPTAC RNA [type=omics_de; source",
+   "gene": "NNMT",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2.709",
+    "4.6697",
+    "4.6846"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: canonical metric/context annotation must occur exactly once",
+    "numeric_claims[1]: canonical metric/context annotation must occur exactly once",
+    "numeric_claims[2]: canonical metric/context annotation must occur exactly once"
+   ],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "ENPP3 is higher in tumour in CPTAC RNA [type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=3.8951] and in TCGA-KIRC [type=tcga_de; source=DATASET:",
+   "gene": "ENPP3",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "3.8951",
+    "5.5569"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: canonical metric/context annotation must occur exactly once",
+    "numeric_claims[1]: canonical metric/context annotation must occur exactly once"
+   ],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  }
+ ],
+ "target_rule": "front_page"
+}

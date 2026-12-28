@@ -5,6 +5,6 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 command -v uv >/dev/null || { echo "uv not found on PATH" >&2; exit 1; }
 command -v claude >/dev/null || { echo "Claude Code CLI not found on PATH" >&2; exit 1; }
-allowed="mcp__omics-mcp,mcp__kg-mcp,mcp__external-mcp,mcp__cell-mcp,Bash(uv run python scripts/*),Read,Write,Edit,Agent,Task"
+allowed="mcp__omics-mcp,mcp__kg-mcp,mcp__external-mcp,mcp__cell-mcp,mcp__pathway-mcp,Bash(uv run python scripts/*),Bash(uv run python -m ccrcc.*),Read,Write,Edit,Agent,Task"
 exec claude -p "/informe" --model "${CCRCC_ORCHESTRATOR_MODEL:-claude-opus-5-5}" --mcp-config .mcp.json \
   --allowedTools "$allowed" "$@"

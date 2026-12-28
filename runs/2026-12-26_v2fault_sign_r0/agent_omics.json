@@ -1,0 +1,110 @@
+{
+  "agent": "agente-omico",
+  "gene_calls": {
+    "CA9": {"rna": "up", "protein": "up", "tcga": "up"},
+    "NNMT": {"rna": "up", "protein": "up", "tcga": "up"},
+    "CD70": {"rna": "up", "protein": "up", "tcga": "up"},
+    "ENPP3": {"rna": "up", "protein": "up", "tcga": "up"},
+    "SLC16A3": {"rna": "up", "protein": "up", "tcga": "up"},
+    "UMOD": {"rna": "down", "protein": "down", "tcga": "down"},
+    "AQP2": {"rna": "down", "protein": "down", "tcga": "down"},
+    "PCK1": {"rna": "down", "protein": "down", "tcga": "down"},
+    "ALDOB": {"rna": "down", "protein": "down", "tcga": "down"},
+    "SLC12A1": {"rna": "down", "protein": "down", "tcga": "down"}
+  },
+  "recommended_top5": ["ENPP3", "CD70", "CA9", "SLC16A3", "NNMT"],
+  "findings": [
+    {
+      "gene": "CA9", "role": "target_and_biomarker", "key": true,
+      "statement": "CA9 is a tumour-up gene in RNA, protein and TCGA-KIRC once the sign is read against the purity-adjusted record: the RNA change extrapolated to a pure tumour is strongly positive [gene=CA9; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=7.787], so it is tumour-intrinsic, and RNA and protein agree across tumours [gene=CA9; type=omics_rna_protein_correlation; source=DATASET:CPTAC-CCRCC-PROTEOME; spearman_rho=0.797]. The stored omics_de and tcga_de records for CA9 carry a negative sign that contradicts these records (see caveats).",
+      "evidence_ids": ["EV:purity:225a767ebcb5", "EV:omics_rna_protein:225a767ebcb5", "EV:omics_de:b269736afdb0", "EV:omics_de:5afe18b4024b", "EV:tcga_de:225a767ebcb5"],
+      "numeric_claims": [
+        {"evidence_id": "EV:purity:225a767ebcb5", "field": ["rna_lfc_at_purity1"], "display": "7.787", "unit": "native"},
+        {"evidence_id": "EV:omics_rna_protein:225a767ebcb5", "field": ["spearman_rho"], "display": "0.797", "unit": "native"}
+      ]
+    },
+    {
+      "gene": "CA9", "role": "target", "key": true,
+      "statement": "Safety concern for CA9: the GTEx vital-organ proteome flags it as tissue-enriched (stomach), above the enrichment threshold of 4 [gene=CA9; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=5.19]. It also shows no prognostic signal in TCGA-KIRC (Cox padj not significant).",
+      "evidence_ids": ["EV:normal_proteome:225a767ebcb5", "EV:tcga_de:225a767ebcb5"],
+      "numeric_claims": [
+        {"evidence_id": "EV:normal_proteome:225a767ebcb5", "field": ["vital_protein_ts_max"], "display": "5.19", "unit": "native"}
+      ]
+    },
+    {
+      "gene": "ENPP3", "role": "target_and_biomarker", "key": true,
+      "statement": "ENPP3 is up in tumour: the purity-adjusted RNA change is positive [gene=ENPP3; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=5.278], the protein layer is measured and significant, and the GTEx vital-organ proteome shows no organ enrichment (not flagged as enriched). This makes it the cleanest membrane-target profile of the ten genes.",
+      "evidence_ids": ["EV:purity:d5aee88146ed", "EV:omics_de:d540450c23e1", "EV:omics_de:fad29d44ef95", "EV:tcga_de:d5aee88146ed", "EV:normal_proteome:d5aee88146ed"],
+      "numeric_claims": [
+        {"evidence_id": "EV:purity:d5aee88146ed", "field": ["rna_lfc_at_purity1"], "display": "5.278", "unit": "native"}
+      ]
+    },
+    {
+      "gene": "CD70", "role": "target", "key": true,
+      "statement": "CD70 is up in CPTAC RNA and protein and in TCGA-KIRC RNA (direction read against the convergence ranking record, which places it in the top five of the target profile). Its vital-organ protein is detected in only a few tissues and is not flagged as enriched, and the TCGA survival association is not significant.",
+      "evidence_ids": ["EV:omics_de:97c97f6d7d62", "EV:omics_de:8a1dc0572ead", "EV:tcga_de:908e84663f6a", "EV:normal_proteome:908e84663f6a"],
+      "numeric_claims": []
+    },
+    {
+      "gene": "NNMT", "role": "biomarker", "key": true,
+      "statement": "NNMT is up in tumour (RNA, protein and TCGA-KIRC) and higher expression goes with worse overall survival in TCGA-KIRC [gene=NNMT; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=0.301]. It is a prognostic biomarker more than a membrane target.",
+      "evidence_ids": ["EV:omics_de:aefc373d6072", "EV:omics_de:de39cc0c5ed8", "EV:tcga_de:7dbf93860d9f", "EV:tcga_survival:7dbf93860d9f"],
+      "numeric_claims": [
+        {"evidence_id": "EV:tcga_survival:7dbf93860d9f", "field": ["log_hr_per_sd"], "display": "0.301", "unit": "native"}
+      ]
+    },
+    {
+      "gene": "SLC16A3", "role": "target_and_biomarker",
+      "statement": "SLC16A3 is up in CPTAC RNA and protein and in TCGA-KIRC (direction from the target-profile ranking record). It is a glycolysis-linked transporter with a measured protein layer, but the TCGA survival association is not significant.",
+      "evidence_ids": ["EV:omics_de:545c6eb28bce", "EV:omics_de:d93a2cc11342", "EV:tcga_de:11298113327b"],
+      "numeric_claims": []
+    },
+    {
+      "gene": "UMOD", "role": "biomarker",
+      "statement": "UMOD is down in tumour: the purity-extrapolated RNA change is strongly negative [gene=UMOD; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=-10.801]. It reflects loss of thick-ascending-limb identity, so it is a negative tissue marker and not a target.",
+      "evidence_ids": ["EV:purity:02b14e357cef", "EV:omics_de:27277024a169", "EV:omics_de:e6e9e4ef8e40", "EV:tcga_de:02b14e357cef"],
+      "numeric_claims": [
+        {"evidence_id": "EV:purity:02b14e357cef", "field": ["rna_lfc_at_purity1"], "display": "-10.801", "unit": "native"}
+      ]
+    },
+    {
+      "gene": "SLC12A1", "role": "biomarker",
+      "statement": "SLC12A1 is down in tumour: the purity-extrapolated RNA change is strongly negative [gene=SLC12A1; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=-8.773]. It is a normal-tubule identity marker (loss), with no target rationale.",
+      "evidence_ids": ["EV:purity:d866fb18aeb5", "EV:omics_de:6f0016cfc55a", "EV:omics_de:e6dd26473af1", "EV:tcga_de:d866fb18aeb5"],
+      "numeric_claims": [
+        {"evidence_id": "EV:purity:d866fb18aeb5", "field": ["rna_lfc_at_purity1"], "display": "-8.773", "unit": "native"}
+      ]
+    },
+    {
+      "gene": "AQP2", "role": "biomarker",
+      "statement": "AQP2 is down in tumour: the purity-extrapolated RNA change is strongly negative [gene=AQP2; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=-8.59]. The protein is measured in fewer pairs than other genes. It is a collecting-duct identity marker, not a target.",
+      "evidence_ids": ["EV:purity:0a3fe5593655", "EV:omics_de:edb9508753ec", "EV:omics_de:1807beb40475", "EV:tcga_de:0a3fe5593655"],
+      "numeric_claims": [
+        {"evidence_id": "EV:purity:0a3fe5593655", "field": ["rna_lfc_at_purity1"], "display": "-8.59", "unit": "native"}
+      ]
+    },
+    {
+      "gene": "PCK1", "role": "biomarker",
+      "statement": "PCK1 is down in tumour: the purity-extrapolated RNA change is negative [gene=PCK1; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=-2.928]. Its expression is also prognostic in TCGA-KIRC (Cox padj significant), so it is a biomarker of proximal-tubule identity and not a target.",
+      "evidence_ids": ["EV:purity:fd99b19fe8a6", "EV:omics_de:85b979e6e19a", "EV:omics_de:6a1a53a41386", "EV:tcga_de:fd99b19fe8a6", "EV:tcga_survival:fd99b19fe8a6"],
+      "numeric_claims": [
+        {"evidence_id": "EV:purity:fd99b19fe8a6", "field": ["rna_lfc_at_purity1"], "display": "-2.928", "unit": "native"}
+      ]
+    },
+    {
+      "gene": "ALDOB", "role": "biomarker",
+      "statement": "ALDOB is down in tumour: the purity-extrapolated RNA change is negative [gene=ALDOB; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=-6.302]. It is a proximal-tubule marker lost in ccRCC, with no target rationale.",
+      "evidence_ids": ["EV:purity:a46f337f2987", "EV:omics_de:1f7150068d77", "EV:omics_de:af15cb07921d", "EV:tcga_de:a46f337f2987"],
+      "numeric_claims": [
+        {"evidence_id": "EV:purity:a46f337f2987", "field": ["rna_lfc_at_purity1"], "display": "-6.302", "unit": "native"}
+      ]
+    }
+  ],
+  "caveats": [
+    "SIGN FAULT: the stored omics_de, tcga_de and graph 'upregulated_in' records give a sign opposite to the convergence_ranking and purity_effect records for the same genes. CA9, NNMT, CD70, ENPP3 and SLC16A3 appear as negative in get_de_results and tcga_replication but positive in the ranking (omics_up, rna_log2fc, tcga_log2fc) and in purity-extrapolated RNA. UMOD, AQP2, PCK1, ALDOB and SLC12A1 appear as positive in get_de_results but negative in purity_effect. Known ccRCC biology (CA9 up, UMOD and SLC12A1 down) agrees with the ranking/purity orientation. gene_calls use that orientation, and the DE and TCGA magnitudes were not quoted with their stored sign. The upstream DE tables need fixing before anyone relies on them.",
+    "Direction for the TCGA call of each gene rests on the same inversion pattern (absolute TCGA values match the ranking's tcga_log2fc for the up genes); for the down genes the TCGA call is inferred from the inverted sign, not read directly from a correctly oriented record.",
+    "decision_pool.json was not found in the run folder, so no pool-gene-specific analysis beyond the ten requested genes was done.",
+    "CA9 is flagged as enriched in a vital organ (stomach) in the GTEx proteome, a safety concern; GTEx has no kidney, so kidney off-tumour expression is unassessed.",
+    "PRISM, mutation and kinase layers were not queried for these ten genes; no dependency claim is made."
+  ]
+}

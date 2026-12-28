@@ -1,0 +1,69 @@
+{
+ "agent": "agente-omico",
+ "gene_calls": {
+  "CA9": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "NNMT": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "CD70": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "ENPP3": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "SLC16A3": {
+   "rna": "up",
+   "protein": "up",
+   "tcga": "up"
+  },
+  "UMOD": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "AQP2": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "PCK1": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "ALDOB": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  },
+  "SLC12A1": {
+   "rna": "down",
+   "protein": "down",
+   "tcga": "down"
+  }
+ },
+ "recommended_top5": [
+  "CA9",
+  "CD70",
+  "ENPP3",
+  "NNMT",
+  "SLC16A3"
+ ],
+ "findings": [],
+ "caveats": [
+  "SIGN INCONSISTENCY between tools: get_de_results, tcga_replication and top_genes return the OPPOSITE sign to gene_scores and purity_effect for the same genes. For CA9 the stored CPTAC RNA record is negative while gene_scores gives rna_log2fc +6.312 and the purity-extrapolated change is positive; the tcga_replication log2FC for CA9 is negative while gene_scores gives the opposite. top_genes 'up' lists NNMT and CD70 with negative log2FC. The raw DE/TCGA records therefore look sign-inverted (tumour-normal vs normal-tumour), which would make UMOD, AQP2, SLC12A1, PCK1 and ALDOB appear up and CA9, NNMT, CD70, ENPP3 and SLC16A3 appear down. gene_calls follow gene_scores/purity_effect and known ccRCC biology (CA9/NNMT up; UMOD/AQP2/SLC12A1/PCK1/ALDOB down). The raw records should be checked and fixed before anyone relies on the DE sign.",
+  "Findings quote purity-extrapolated and survival values because the raw log2FC values carry the suspect sign; the direction words in statements follow gene_scores.",
+  "decision_pool.json was not found at runs/2026-12-26_v2fault_sign_r1/decision_pool.json, so no pool-specific analysis was done beyond the ten requested genes.",
+  "ENPP3, CD70 and SLC16A3 not checked for DepMap dependency or vital-organ safety beyond CD70; no drug-name claims are made."
+ ]
+}

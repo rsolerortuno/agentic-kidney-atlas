@@ -1,0 +1,153 @@
+{
+ "agent": "agente-omico",
+ "gene_calls": {
+  "CA9": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "NNMT": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "CD70": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "ENPP3": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "SLC16A3": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "UMOD": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "AQP2": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "PCK1": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "ALDOB": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  },
+  "SLC12A1": {
+   "rna": "not_measured",
+   "protein": "not_measured",
+   "tcga": "not_measured"
+  }
+ },
+ "recommended_top5": [],
+ "findings": [
+  {
+   "gene": "COXFA4L2",
+   "role": "target_and_biomarker",
+   "key": true,
+   "statement": "COXFA4L2 (dataset symbol NDUFA4L2) is strongly up in tumour versus normal at both RNA and protein in CPTAC, with significant paired tests in each layer, so the two layers agree in direction.",
+   "evidence_ids": [
+    "EV:omics_de:c256227d9408",
+    "EV:omics_de:82b179f21539"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "COXFA4L2",
+   "role": "biomarker",
+   "key": true,
+   "statement": "The COXFA4L2 increase replicates in TCGA-KIRC paired RNA, and the purity extrapolation record supports a tumour-cell origin rather than infiltration.",
+   "evidence_ids": [
+    "EV:tcga_de:f0a8d64901b6",
+    "EV:purity:f0a8d64901b6"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "HILPDA",
+   "role": "biomarker",
+   "statement": "HILPDA is up in tumours at RNA and protein in CPTAC and replicates in TCGA-KIRC RNA, consistent with a hypoxia/HIF-driven programme.",
+   "evidence_ids": [
+    "EV:omics_de:c7634d378e2f",
+    "EV:omics_de:692fe0bee879",
+    "EV:tcga_de:1f1bb0c8a3dd"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "PFKP",
+   "role": "target_and_biomarker",
+   "statement": "PFKP is up at RNA and protein in CPTAC tumours and replicates in TCGA-KIRC RNA, in line with a glycolytic shift.",
+   "evidence_ids": [
+    "EV:omics_de:614e9c4ffc2e",
+    "EV:omics_de:a3054c62a87e",
+    "EV:tcga_de:418428b06797"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "ENO2",
+   "role": "biomarker",
+   "statement": "ENO2 is up at RNA and protein in CPTAC tumours and replicates in TCGA-KIRC RNA.",
+   "evidence_ids": [
+    "EV:omics_de:c09f09dc13b4",
+    "EV:omics_de:fd71617cdad3",
+    "EV:tcga_de:6df1d3d7f245"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "FCER1G",
+   "role": "biomarker",
+   "key": true,
+   "statement": "FCER1G is up at RNA and protein in CPTAC tumours, but the purity record is the one to read before treating it as tumour-intrinsic: this suggests the bulk signal comes largely from immune infiltration rather than tumour cells.",
+   "evidence_ids": [
+    "EV:omics_de:28e69771bc7b",
+    "EV:omics_de:4e42a5460a74",
+    "EV:purity:e5780c87a2a7"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "SLC22A8",
+   "role": "biomarker",
+   "statement": "SLC22A8 is strongly down in tumours at RNA and protein in CPTAC and replicates in TCGA-KIRC, reflecting loss of proximal-tubule identity; it is a biomarker, not a target.",
+   "evidence_ids": [
+    "EV:omics_de:f6425bf6fff5",
+    "EV:omics_de:e21e0047e1af",
+    "EV:tcga_de:de6aa3b720b1"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "NPHS2",
+   "role": "biomarker",
+   "statement": "NPHS2 is down at RNA and protein in CPTAC tumours, a loss-of-normal-kidney-identity marker.",
+   "evidence_ids": [
+    "EV:omics_de:5c964b324f33",
+    "EV:omics_de:3556d2273d84"
+   ],
+   "numeric_claims": []
+  }
+ ],
+ "caveats": [
+  "For all ten queried genes (CA9, NNMT, CD70, ENPP3, SLC16A3, UMOD, AQP2, PCK1, ALDOB, SLC12A1) the tools returned no records: get_de_results returned an empty list, and gene_scores, tcga_replication and rna_protein_correlation returned 'No records returned (fault mode: drop)'. None of the ten appears in the top-40 convergence ranking or in the top-100 RNA or protein lists. All gene_calls are therefore not_measured, which means no data were returned, not that the gene is unchanged.",
+  "recommended_top5 is left empty: no tool output supports ranking these ten genes, and choosing five from memory would be inventing evidence.",
+  "The file runs/2026-12-26_v2faultc_drop_r1/decision_pool.json does not exist, so no pool-specific findings were made. The findings above are on genes that did return records, to show what the data cover.",
+  "Findings are qualitative on purpose (no numbers were quoted); the values sit in the cited records.",
+  "The tool outage may be a partial data failure and should be rerun before any decision depends on these ten genes."
+ ]
+}

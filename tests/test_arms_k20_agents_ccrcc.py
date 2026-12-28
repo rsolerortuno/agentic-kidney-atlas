@@ -80,3 +80,11 @@ def test_a_synthetic_run_is_evaluated_against_the_deterministic_lists(tmp_path, 
     assert res["runs"]["teamC"]["status"] == "not run" and res["runs"]["teamA"]["status"] == "evaluated"
     assert res["runs"]["teamA"]["versus_deterministic"]["deterministic_target_profile"]["jaccard"] == 1.0
     assert res["team_pairwise_jaccard"]["mean"] == 1.0
+
+
+@needs_data
+def test_a_team_arm_with_subagents_as_strong_as_the_single_agent_is_reported_apart(tmp_path):
+    out = tmp_path / "arms.json"
+    res = arms.main([], [], out, "test", team_equal_power=["2026-12-26_v2k20no-such-run"])
+    assert res["runs"]["2026-12-26_v2k20no-such-run"] == {"arm": "team_equal_power", "status": "not run"}
+    assert "team_mean_clinical_hits" not in res and "team_equal_power_mean_clinical_hits" not in res

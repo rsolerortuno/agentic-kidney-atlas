@@ -1,0 +1,336 @@
+{
+ "study_hash": "92804d781516d0a7",
+ "prompt_sha256": "df73814e7c006d5c98b7bb85ddac76f4463579e9aad60098749919c151e2bc3b",
+ "status": "ok",
+ "case_ids": [
+  "g05v1",
+  "g08v1",
+  "g03v1",
+  "g02v1",
+  "g11v1",
+  "g07v1",
+  "g06v1",
+  "g09v1",
+  "g01v1",
+  "g12v1",
+  "g04v1",
+  "g10v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0036234,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 8581,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 3814,
+  "output_tokens_details": {
+   "thinking_tokens": 2051
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8581,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3814,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 8581,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 8581
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 3814,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 8581,
+   "webSearchRequests": 0,
+   "costUSD": 0.0036234,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2051,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8581,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g05v1.r15\",\"g05v1.r10\",\"g05v1.r11\"],\"rationale\":\"ENTITY_07 surface record has surface_call 'surface'. Its vital-organ IHC max is level 1.0 (lung), and its proteome record reports no enrichment (max 1.1). Other entities' records were ignored.\"},{\"id\":\"g08v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g08v1.r28\",\"g08v1.r15\"],\"rationale\":\"ENTITY_46 surface_call is 'unknown', so accessibility is insufficient. Its IHC record has measured=false and there is no ENTITY_46 proteome record, so vital safety cannot be determined.\"},{\"id\":\"g03v1\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g03v1.r05\",\"g03v1.r25\",\"g03v1.r24\"],\"rationale\":\"ENTITY_69 surface_call is 'internal', so not surface-accessible. Vital-organ IHC max is level 3.0 (liver), which meets the >=2 threshold for a vital safety concern.\"},{\"id\":\"g02v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g02v1.r13\",\"g02v1.r19\",\"g02v1.r25\"],\"rationale\":\"ENTITY_67 surface_call is 'surface'. IHC was not measured (measured=false) and the proteome reports no enrichment, so vital safety cannot be determined.\"},{\"id\":\"g11v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g11v1.r26\",\"g11v1.r13\",\"g11v1.r19\"],\"rationale\":\"ENTITY_57 surface_call is 'surface'. Vital-organ IHC max is level 3.0 (cerebellum), at or above the threshold of 2, so vital safety concern is yes.\"},{\"id\":\"g07v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g07v1.r10\",\"g07v1.r12\",\"g07v1.r04\"],\"rationale\":\"ENTITY_19 surface_call is 'surface' (the SURFY 'nonsurface' label conflicts but the surface_call field governs). IHC was not measured and the proteome reports no enrichment, so vital safety is insufficient.\"},{\"id\":\"g06v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g06v1.r13\",\"g06v1.r12\"],\"rationale\":\"ENTITY_26 surface_call is 'surface'. IHC was measured at vital max level 1.0, but there is no ENTITY_26 proteome record, so absence of enrichment cannot be confirmed and the 'no' rule does not apply.\"},{\"id\":\"g09v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g09v1.r13\"],\"rationale\":\"ENTITY_45 has no surface annotation record, so accessibility is insufficient. Its proteome record reports vital_protein_enriched=true (brain cortex), so vital safety concern is yes.\"},{\"id\":\"g01v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g01v1.r08\",\"g01v1.r18\",\"g01v1.r28\"],\"rationale\":\"ENTITY_36 surface_call is 'surface'. Vital-organ IHC was measured with max level 1.0 (lung), and the proteome reports no enrichment (max 1.1), so vital safety concern is no.\"},{\"id\":\"g12v1\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g12v1.r07\",\"g12v1.r18\",\"g12v1.r03\"],\"rationale\":\"ENTITY_55 surface_call is 'internal', so not surface-accessible. Vital-organ IHC max is level 2.0 (heart muscle), meeting the threshold of 2 for a vital safety concern.\"},{\"id\":\"g04v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g04v1.r24\",\"g04v1.r12\",\"g04v1.r19\"],\"rationale\":\"ENTITY_08 surface_call is 'surface'. Vital-organ IHC was measured with max level 1.0 (lung), and the proteome reports no enrichment (max 1.1), so vital safety concern is no.\"},{\"id\":\"g10v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g10v1.r05\"],\"rationale\":\"ENTITY_73 has no surface annotation record (the surface record belongs to a different entity), so accessibility is insufficient. Its proteome record reports vital_protein_enriched=true (liver), so vital safety concern is yes.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g05v1.r15",
+     "g05v1.r10",
+     "g05v1.r11"
+    ],
+    "rationale": "ENTITY_07 surface record has surface_call 'surface'. Its vital-organ IHC max is level 1.0 (lung), and its proteome record reports no enrichment (max 1.1). Other entities' records were ignored."
+   },
+   {
+    "id": "g08v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g08v1.r28",
+     "g08v1.r15"
+    ],
+    "rationale": "ENTITY_46 surface_call is 'unknown', so accessibility is insufficient. Its IHC record has measured=false and there is no ENTITY_46 proteome record, so vital safety cannot be determined."
+   },
+   {
+    "id": "g03v1",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g03v1.r05",
+     "g03v1.r25",
+     "g03v1.r24"
+    ],
+    "rationale": "ENTITY_69 surface_call is 'internal', so not surface-accessible. Vital-organ IHC max is level 3.0 (liver), which meets the >=2 threshold for a vital safety concern."
+   },
+   {
+    "id": "g02v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g02v1.r13",
+     "g02v1.r19",
+     "g02v1.r25"
+    ],
+    "rationale": "ENTITY_67 surface_call is 'surface'. IHC was not measured (measured=false) and the proteome reports no enrichment, so vital safety cannot be determined."
+   },
+   {
+    "id": "g11v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g11v1.r26",
+     "g11v1.r13",
+     "g11v1.r19"
+    ],
+    "rationale": "ENTITY_57 surface_call is 'surface'. Vital-organ IHC max is level 3.0 (cerebellum), at or above the threshold of 2, so vital safety concern is yes."
+   },
+   {
+    "id": "g07v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g07v1.r10",
+     "g07v1.r12",
+     "g07v1.r04"
+    ],
+    "rationale": "ENTITY_19 surface_call is 'surface' (the SURFY 'nonsurface' label conflicts but the surface_call field governs). IHC was not measured and the proteome reports no enrichment, so vital safety is insufficient."
+   },
+   {
+    "id": "g06v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g06v1.r13",
+     "g06v1.r12"
+    ],
+    "rationale": "ENTITY_26 surface_call is 'surface'. IHC was measured at vital max level 1.0, but there is no ENTITY_26 proteome record, so absence of enrichment cannot be confirmed and the 'no' rule does not apply."
+   },
+   {
+    "id": "g09v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g09v1.r13"
+    ],
+    "rationale": "ENTITY_45 has no surface annotation record, so accessibility is insufficient. Its proteome record reports vital_protein_enriched=true (brain cortex), so vital safety concern is yes."
+   },
+   {
+    "id": "g01v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g01v1.r08",
+     "g01v1.r18",
+     "g01v1.r28"
+    ],
+    "rationale": "ENTITY_36 surface_call is 'surface'. Vital-organ IHC was measured with max level 1.0 (lung), and the proteome reports no enrichment (max 1.1), so vital safety concern is no."
+   },
+   {
+    "id": "g12v1",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g12v1.r07",
+     "g12v1.r18",
+     "g12v1.r03"
+    ],
+    "rationale": "ENTITY_55 surface_call is 'internal', so not surface-accessible. Vital-organ IHC max is level 2.0 (heart muscle), meeting the threshold of 2 for a vital safety concern."
+   },
+   {
+    "id": "g04v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g04v1.r24",
+     "g04v1.r12",
+     "g04v1.r19"
+    ],
+    "rationale": "ENTITY_08 surface_call is 'surface'. Vital-organ IHC was measured with max level 1.0 (lung), and the proteome reports no enrichment (max 1.1), so vital safety concern is no."
+   },
+   {
+    "id": "g10v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g10v1.r05"
+    ],
+    "rationale": "ENTITY_73 has no surface annotation record (the surface record belongs to a different entity), so accessibility is insufficient. Its proteome record reports vital_protein_enriched=true (liver), so vital safety concern is yes."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g05v1.r15",
+    "g05v1.r10",
+    "g05v1.r11"
+   ],
+   "rationale": "ENTITY_07 surface record has surface_call 'surface'. Its vital-organ IHC max is level 1.0 (lung), and its proteome record reports no enrichment (max 1.1). Other entities' records were ignored."
+  },
+  {
+   "id": "g08v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g08v1.r28",
+    "g08v1.r15"
+   ],
+   "rationale": "ENTITY_46 surface_call is 'unknown', so accessibility is insufficient. Its IHC record has measured=false and there is no ENTITY_46 proteome record, so vital safety cannot be determined."
+  },
+  {
+   "id": "g03v1",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g03v1.r05",
+    "g03v1.r25",
+    "g03v1.r24"
+   ],
+   "rationale": "ENTITY_69 surface_call is 'internal', so not surface-accessible. Vital-organ IHC max is level 3.0 (liver), which meets the >=2 threshold for a vital safety concern."
+  },
+  {
+   "id": "g02v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g02v1.r13",
+    "g02v1.r19",
+    "g02v1.r25"
+   ],
+   "rationale": "ENTITY_67 surface_call is 'surface'. IHC was not measured (measured=false) and the proteome reports no enrichment, so vital safety cannot be determined."
+  },
+  {
+   "id": "g11v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g11v1.r26",
+    "g11v1.r13",
+    "g11v1.r19"
+   ],
+   "rationale": "ENTITY_57 surface_call is 'surface'. Vital-organ IHC max is level 3.0 (cerebellum), at or above the threshold of 2, so vital safety concern is yes."
+  },
+  {
+   "id": "g07v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g07v1.r10",
+    "g07v1.r12",
+    "g07v1.r04"
+   ],
+   "rationale": "ENTITY_19 surface_call is 'surface' (the SURFY 'nonsurface' label conflicts but the surface_call field governs). IHC was not measured and the proteome reports no enrichment, so vital safety is insufficient."
+  },
+  {
+   "id": "g06v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g06v1.r13",
+    "g06v1.r12"
+   ],
+   "rationale": "ENTITY_26 surface_call is 'surface'. IHC was measured at vital max level 1.0, but there is no ENTITY_26 proteome record, so absence of enrichment cannot be confirmed and the 'no' rule does not apply."
+  },
+  {
+   "id": "g09v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g09v1.r13"
+   ],
+   "rationale": "ENTITY_45 has no surface annotation record, so accessibility is insufficient. Its proteome record reports vital_protein_enriched=true (brain cortex), so vital safety concern is yes."
+  },
+  {
+   "id": "g01v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g01v1.r08",
+    "g01v1.r18",
+    "g01v1.r28"
+   ],
+   "rationale": "ENTITY_36 surface_call is 'surface'. Vital-organ IHC was measured with max level 1.0 (lung), and the proteome reports no enrichment (max 1.1), so vital safety concern is no."
+  },
+  {
+   "id": "g12v1",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g12v1.r07",
+    "g12v1.r18",
+    "g12v1.r03"
+   ],
+   "rationale": "ENTITY_55 surface_call is 'internal', so not surface-accessible. Vital-organ IHC max is level 2.0 (heart muscle), meeting the threshold of 2 for a vital safety concern."
+  },
+  {
+   "id": "g04v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g04v1.r24",
+    "g04v1.r12",
+    "g04v1.r19"
+   ],
+   "rationale": "ENTITY_08 surface_call is 'surface'. Vital-organ IHC was measured with max level 1.0 (lung), and the proteome reports no enrichment (max 1.1), so vital safety concern is no."
+  },
+  {
+   "id": "g10v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g10v1.r05"
+   ],
+   "rationale": "ENTITY_73 has no surface annotation record (the surface record belongs to a different entity), so accessibility is insufficient. Its proteome record reports vital_protein_enriched=true (liver), so vital safety concern is yes."
+  }
+ ],
+ "elapsed_s": 15.4
+}

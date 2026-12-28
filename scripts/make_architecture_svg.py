@@ -193,7 +193,7 @@ def build(root: Path, atlas: str) -> str:
     a_items = [(AGENT_NAMES.get(a, a), "", None) for a in analysis]
     ha = max(Svg.measure((inner - (len(a_items) - 1) * 12) / len(a_items), t_, "", 15.5, 12) for t_, _, _ in a_items)
     r_items = [("Orchestrator", "chooses the targets to test first from the pools and writes the summary", None)]
-    r_items += [(ROLE_NAMES[r], role_text[r], "built, not yet run" if (A["built_not_run"] and r in ("lector-afirmaciones", "revisor-experto")) else None) for r in roles]
+    r_items += [(ROLE_NAMES[r], role_text[r], "run once, not in this report" if (A["built_not_run"] and r in ("lector-afirmaciones", "revisor-experto")) else None) for r in roles]
     hr = max(Svg.measure((inner - (len(r_items) - 1) * 12) / len(r_items), t_, b_, 15.5, 13, tag) for t_, b_, tag in r_items)
     s.layer(y, 44 + ha + 12 + hr + 14, f"Claude Code orchestration: {len(analysis)} specialist agents and {len(roles)} support roles", "#fdf2de", "#f0a030")
     s.row(44, y + 44, inner, a_items, "#ffffff", "#f5cb8a", gap=12, tsize=15.5, bsize=12, min_h=ha)
@@ -204,8 +204,8 @@ def build(root: Path, atlas: str) -> str:
 
     # 6 checks
     checks = [("Verifier", "record exists and belongs to the gene · number, unit and sign · direction · cohort scope · record not changed · " + A["verifier"], None),
-              ("Reading check", "every claim of every finding and paragraph read against the record it cites; a quote must be verbatim", "built, not yet run" if A["built_not_run"] else None),
-              ("Expert review", "a verdict per decision card; every fact it adds is a verbatim sentence of a peer-reviewed abstract", "built, not yet run" if A["built_not_run"] else None),
+              ("Reading check", "every claim of every finding and paragraph read against the record it cites; a quote must be verbatim", "run once, not in this report" if A["built_not_run"] else None),
+              ("Expert review", "a verdict per decision card; every fact it adds is a verbatim sentence of a peer-reviewed abstract", "run once, not in this report" if A["built_not_run"] else None),
               ("Audits", "sabotage test of the verifier · tool fault injection, six modes · epistemic blinding of gene and drug names", None)]
     h = max(Svg.measure((inner - 3 * 14) / 4, t_, b_, 16, 13, tag) for t_, b_, tag in checks)
     s.layer(y, 44 + h + 14, "Checks that no agent can skip", "#fbe9ee", "#e0607e")

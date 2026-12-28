@@ -98,3 +98,89 @@ def test_structured_schema_fixes_ids_labels_and_count():
     assert item["properties"]["id"]["enum"] == ["a", "b"]
     assert item["properties"]["protein_up"]["enum"] == ["insufficient", "no", "yes"]
     assert "verdict" in item["required"] and item["additionalProperties"] is False
+
+
+def _fake_run(commands):
+    """A test double of subprocess.run for the Claude Code calls: records the command and the prompt, answers with a CLI error."""
+    import subprocess
+
+    def run(cmd, input=None, **kw):
+        commands.append((list(cmd), input))
+        return subprocess.CompletedProcess(cmd, 1, stdout=json.dumps({"is_error": True, "subtype": "error", "total_cost_usd": 0.01,
+                                                                         "modelUsage": {cmd[cmd.index("--model") + 1]: {"costUSD": 0.01}}}),
+                                           stderr="")
+    return run
+
+
+def test_the_specialists_use_the_weak_model_and_the_single_agent_and_the_orchestrator_the_strong_one(tmp_path, monkeypatch):
+    from pathlib import Path
+    from benchmarks.architecture_v2 import run as R
+    commands = []
+    monkeypatch.setattr(R.subprocess, "run", _fake_run(commands))
+    monkeypatch.setitem(R.SETTINGS, "specialist_model", "claude-haiku-5-5")
+    R.run_batch(Path("claude"), 1, 0, CASES[:2], "h", tmp_path)
+    by_role = {}
+    for cmd, prompt in commands:
+        role = "B" if "single analyst" in prompt else "D" if "orchestrator of a team" in prompt else "C"
+        by_role.setdefault(role, set()).add(cmd[cmd.index("--model") + 1])
+    assert by_role == {"B": {"claude-sonnet-5-5"}, "D": {"claude-sonnet-5-5"}, "C": {"claude-haiku-5-5"}}
+    assert len(commands) == 6 and all("--tools" in c and c[c.index("--tools") + 1] == "" for c, _ in commands)
+    saved = json.loads((tmp_path / "rep1" / "batch0" / "C_safety.json").read_text(encoding="utf-8"))
+    assert saved["model"] == "claude-haiku-5-5" and saved["model_usage"] == {"claude-haiku-5-5": {"costUSD": 0.01}}
+
+
+def test_without_a_specialist_model_every_role_keeps_the_one_model_of_the_earlier_runs(tmp_path, monkeypatch):
+    from pathlib import Path
+    from benchmarks.architecture_v2 import run as R
+    commands = []
+    monkeypatch.setattr(R.subprocess, "run", _fake_run(commands))
+    monkeypatch.setitem(R.SETTINGS, "specialist_model", None)
+    R.run_batch(Path("claude"), 1, 0, CASES[:2], "h", tmp_path)
+    assert {c[c.index("--model") + 1] for c, _ in commands} == {R.SETTINGS["model"]}
+
+
+def test_a_saved_answer_is_reused_only_for_the_same_prompt_and_the_same_model(tmp_path, monkeypatch):
+    import hashlib
+    from pathlib import Path
+    from benchmarks.architecture_v2 import run as R
+    commands = []
+    monkeypatch.setattr(R.subprocess, "run", _fake_run(commands))
+    prompt = "p"
+    path = tmp_path / "C_x.json"
+    saved = {"status": "ok", "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(), "answers": [], "cost_usd": 0.5, "elapsed_s": 1.0,
+             "model": "claude-sonnet-5-5"}
+    path.write_text(json.dumps(saved), encoding="utf-8")
+    assert R.call(Path("claude"), path, prompt, ["a"], ["protein_up"], False, "h", "claude-sonnet-5-5")["cost_usd"] == 0.5 and not commands
+    again = R.call(Path("claude"), path, prompt, ["a"], ["protein_up"], False, "h", "claude-haiku-5-5")
+    assert len(commands) == 1 and again["model"] == "claude-haiku-5-5" and again["previous_attempt"]["status"] == "ok"
+    old = {k: v for k, v in saved.items() if k != "model"}          # a record of the runs of 2026-11-04 has no model field
+    path.write_text(json.dumps(old), encoding="utf-8")
+    assert R.call(Path("claude"), path, prompt, ["a"], ["protein_up"], False, "h")["cost_usd"] == 0.5 and len(commands) == 1
+
+
+def test_the_evaluation_reports_the_cost_of_each_arm_by_model(tmp_path):
+    from benchmarks.architecture_v2.evaluate import _calls
+    d = tmp_path / "rep1" / "batch0"
+    d.mkdir(parents=True)
+    rec = lambda cost, model: {"status": "ok", "cost_usd": cost, "elapsed_s": 1.0, "usage": {"output_tokens": 10}, "model_usage": {model: {"costUSD": cost}}}
+    files = {"B_single": rec(0.04, "claude-sonnet-5-5"), "D_orchestrator": rec(0.05, "claude-sonnet-5-5"),
+             **{f"C_{n}": rec(0.01, "claude-haiku-5-5") for n in ("expression", "cells", "safety", "clinical")}}
+    for name, r in files.items():
+        (d / f"{name}.json").write_text(json.dumps(r), encoding="utf-8")
+    out = _calls(tmp_path)
+    assert dict(out[("rep1", "B")]["by_model"]) == {"claude-sonnet-5-5": 0.04}
+    assert dict(out[("rep1", "C")]["by_model"]) == {"claude-haiku-5-5": 0.04}
+    assert {m: round(v, 2) for m, v in out[("rep1", "D")]["by_model"].items()} == {"claude-haiku-5-5": 0.04, "claude-sonnet-5-5": 0.05}
+    assert out[("rep1", "D")]["calls"] == 5 and out[("rep1", "D")]["cost"] == pytest.approx(0.09)
+
+
+def test_the_dry_run_names_the_specialist_model_and_the_tiered_folder(monkeypatch, capsys):
+    import sys
+    from benchmarks.architecture_v2 import run as R
+    monkeypatch.setitem(R.SETTINGS, "specialist_model", None)
+    monkeypatch.setitem(R.SETTINGS, "structured", False)
+    monkeypatch.setitem(R.SETTINGS, "batch_size", 4)
+    monkeypatch.setattr(sys, "argv", ["run", "--structured", "--specialist-model", "claude-haiku-5-5", "--batch-size", "12"])
+    R.main()
+    out = json.loads(capsys.readouterr().out)
+    assert out["settings"]["specialist_model"] == "claude-haiku-5-5" and out["settings"]["structured"] is True and out["calls_per_replicate"] == 12

@@ -1,0 +1,394 @@
+{
+ "agent": "agente-externo",
+ "findings": [
+  {
+   "gene": "CA9",
+   "key": true,
+   "role": "target",
+   "statement": "CA9 is not a selective dependency of ccRCC lines. In DepMap 26Q1 none of the ccRCC lines tested falls below the dependency threshold (fraction dependent [gene=CA9; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; frac_ccrcc_dependent=0.0]), selectivity over other lines is near zero [gene=CA9; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; selectivity=0.031], and it is not a common essential. PRISM: the most ccRCC-selective compound annotated to CA9 is para-toluenesulfonamide, a compound with several annotated targets, selectivity [gene=CA9; type=prism_response; source=DATASET:PRISM-20Q2; selectivity=0.333] with BH q [gene=CA9; type=prism_response; source=DATASET:PRISM-20Q2; padj=0.146], which is not significant. CA9 is therefore supported as a tumour-high marker and antibody target, not as a demonstrated ccRCC vulnerability.",
+   "evidence_ids": [
+    "EV:depmap_dependency:225a767ebcb5",
+    "EV:prism_response:225a767ebcb5"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:depmap_dependency:225a767ebcb5",
+     "field": [
+      "frac_ccrcc_dependent"
+     ],
+     "display": "0.0",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:depmap_dependency:225a767ebcb5",
+     "field": [
+      "selectivity"
+     ],
+     "display": "0.031",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:prism_response:225a767ebcb5",
+     "field": [
+      "selectivity"
+     ],
+     "display": "0.333",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:prism_response:225a767ebcb5",
+     "field": [
+      "padj"
+     ],
+     "display": "0.146",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "EPAS1",
+   "key": true,
+   "role": "target",
+   "statement": "EPAS1 (HIF-2 alpha) is the target of belzutifan, recorded at max clinical stage APPROVAL. Open Targets association score [gene=EPAS1; type=open_targets_association; source=Open Targets Platform; score=0.4871], with genetic and somatic components. In DepMap ccRCC lines the mean effect is [gene=EPAS1; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; mean_effect_ccrcc=-0.143] and the dependent fraction is [gene=EPAS1; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; frac_ccrcc_dependent=0.208], selectivity [gene=EPAS1; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; selectivity=0.3]. Somatic mutation frequency in the atlas is [gene=EPAS1; type=somatic_recurrence; source=DATASET:SOMATIC-CPTAC-TCGA; freq=0.004], not recurrent, so EPAS1 is a pathway target and not a driver. The PRISM compound annotated to EPAS1 (PT-2385, HIF inhibitor, single annotated target) has selectivity [gene=EPAS1; type=prism_response; source=DATASET:PRISM-20Q2; selectivity=0.197] and BH q [gene=EPAS1; type=prism_response; source=DATASET:PRISM-20Q2; padj=0.232], not significant; this suggests that two-dimensional culture under-represents HIF-2 biology and the PRISM test is weak. UniProt places EPAS1 in the nucleus.",
+   "evidence_ids": [
+    "EV:open_targets_drug:199c475802ce",
+    "EV:open_targets_assoc:61983038a898",
+    "EV:depmap_dependency:6a657326c9fd",
+    "EV:somatic_recurrence:6a657326c9fd",
+    "EV:prism_response:6a657326c9fd",
+    "EV:uniprot:d332bcfb6c96"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:open_targets_assoc:61983038a898",
+     "field": [
+      "score"
+     ],
+     "display": "0.4871",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:depmap_dependency:6a657326c9fd",
+     "field": [
+      "mean_effect_ccrcc"
+     ],
+     "display": "-0.143",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:depmap_dependency:6a657326c9fd",
+     "field": [
+      "frac_ccrcc_dependent"
+     ],
+     "display": "0.208",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:depmap_dependency:6a657326c9fd",
+     "field": [
+      "selectivity"
+     ],
+     "display": "0.3",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:somatic_recurrence:6a657326c9fd",
+     "field": [
+      "freq"
+     ],
+     "display": "0.004",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:prism_response:6a657326c9fd",
+     "field": [
+      "selectivity"
+     ],
+     "display": "0.197",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:prism_response:6a657326c9fd",
+     "field": [
+      "padj"
+     ],
+     "display": "0.232",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "MTOR",
+   "key": true,
+   "role": "target",
+   "statement": "MTOR is a dependency in ccRCC lines (fraction dependent [gene=MTOR; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; frac_ccrcc_dependent=1.0]), but it is also a dependency across most lines in the atlas (all-line fraction [gene=MTOR; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; frac_all_dependent=0.964]) and the DepMap record flags it as a common essential. Systemic MTOR inhibition therefore carries a toxicity risk and ccRCC selectivity is not shown. Open Targets association score [gene=MTOR; type=open_targets_association; source=Open Targets Platform; score=0.525]. Drugs recorded with approved stage: ridaforolimus (APPROVAL). Other agents recorded at clinical stage: gedatolisib (PHASE_3), dactolisib (PHASE_3). Listed for context of the mTOR class, not as a ccRCC-selective option.",
+   "evidence_ids": [
+    "EV:depmap_dependency:95bc7fa85685",
+    "EV:open_targets_drug:47a49b68dd99",
+    "EV:open_targets_drug:5e12506a2e98",
+    "EV:open_targets_drug:28015e30d11c",
+    "EV:open_targets_assoc:900f88933f86",
+    "EV:open_targets_tract:95bc7fa85685",
+    "EV:prism_response:95bc7fa85685"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:depmap_dependency:95bc7fa85685",
+     "field": [
+      "frac_ccrcc_dependent"
+     ],
+     "display": "1.0",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:depmap_dependency:95bc7fa85685",
+     "field": [
+      "frac_all_dependent"
+     ],
+     "display": "0.964",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:open_targets_assoc:900f88933f86",
+     "field": [
+      "score"
+     ],
+     "display": "0.525",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "VHL",
+   "role": "mechanism",
+   "statement": "VHL is the top-scored target in the Open Targets ccRCC list (score [gene=VHL; type=open_targets_association; source=Open Targets Platform; score=0.6466]) and a recurrent driver, mutated in [gene=VHL; type=somatic_recurrence; source=DATASET:SOMATIC-CPTAC-TCGA; freq=0.483] of tumours in the atlas. In DepMap ccRCC lines VHL is not a dependency (fraction dependent [gene=VHL; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; frac_ccrcc_dependent=0.083]). This suggests that VHL loss defines the tumour state rather than an actionable vulnerability, so VHL is a mechanism and classifier, not a drug target in these data.",
+   "evidence_ids": [
+    "EV:open_targets_assoc:730901c424b4",
+    "EV:somatic_recurrence:52e5aeb6c197",
+    "EV:depmap_dependency:52e5aeb6c197"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:open_targets_assoc:730901c424b4",
+     "field": [
+      "score"
+     ],
+     "display": "0.6466",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:somatic_recurrence:52e5aeb6c197",
+     "field": [
+      "freq"
+     ],
+     "display": "0.483",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:depmap_dependency:52e5aeb6c197",
+     "field": [
+      "frac_ccrcc_dependent"
+     ],
+     "display": "0.083",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CD70",
+   "role": "target",
+   "statement": "CD70 is strongly up in TCGA-KIRC tumour versus normal pairs (log fold change [gene=CD70; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=7.0902]) and is a cell-membrane protein (UniProt; ligand of CD27 on T cells). Tractable by antibody (advanced clinical label) and by antibody-drug conjugate-type modality. Agents recorded: cusatuzumab (PHASE_2), vorsetuzumab (PHASE_1), vorsetuzumab mafodotin (PHASE_1), MDX-1411 (PHASE_1). DepMap: no ccRCC dependency (fraction dependent [gene=CD70; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; frac_ccrcc_dependent=0.0]; selectivity [gene=CD70; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; selectivity=0.006]). No PRISM compound is annotated to CD70. Because CD70 is a lymphocyte-activation ligand, part of the bulk signal could come from immune cells; this suggests that a single-cell check is needed before CD70 is read as tumour-intrinsic. No single-cell record was available to this agent.",
+   "evidence_ids": [
+    "EV:tcga_de:908e84663f6a",
+    "EV:open_targets_tract:908e84663f6a",
+    "EV:open_targets_drug:0a02c566ec75",
+    "EV:open_targets_drug:fcadbe214e8c",
+    "EV:open_targets_drug:289429f80a55",
+    "EV:open_targets_drug:48624a88569c",
+    "EV:uniprot:e21e5815e1a4",
+    "EV:depmap_dependency:908e84663f6a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tcga_de:908e84663f6a",
+     "field": [
+      "log2fc"
+     ],
+     "display": "7.0902",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:depmap_dependency:908e84663f6a",
+     "field": [
+      "frac_ccrcc_dependent"
+     ],
+     "display": "0.0",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:depmap_dependency:908e84663f6a",
+     "field": [
+      "selectivity"
+     ],
+     "display": "0.006",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "ENPP3",
+   "role": "target",
+   "statement": "ENPP3 is up in TCGA-KIRC tumour versus normal pairs (log fold change [gene=ENPP3; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=5.557]). Tractable by antibody (advanced clinical label), small molecule (high-quality ligand) and small-molecule binder. The only drug recorded is AGS-16C3F (PHASE_2). DepMap shows no selective dependency in ccRCC lines (selectivity [gene=ENPP3; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; selectivity=0.026], not significant). ENPP3 is a membrane candidate with a single clinical-stage agent and no demonstrated dependency.",
+   "evidence_ids": [
+    "EV:tcga_de:d5aee88146ed",
+    "EV:open_targets_tract:d5aee88146ed",
+    "EV:open_targets_drug:49872cd86a77",
+    "EV:depmap_dependency:d5aee88146ed",
+    "EV:omics_de:d540450c23e1"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tcga_de:d5aee88146ed",
+     "field": [
+      "log2fc"
+     ],
+     "display": "5.557",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:depmap_dependency:d5aee88146ed",
+     "field": [
+      "selectivity"
+     ],
+     "display": "0.026",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "PIGR",
+   "role": "biomarker",
+   "statement": "PIGR is down in TCGA-KIRC tumour versus normal pairs (log fold change [gene=PIGR; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=-3.721]). Germline Mendelian randomisation, plasma protein exposure, lead only (colocalises with the kidney cancer GWAS; the plasma positive control was not met): higher genetically predicted PIGR is associated with lower ccRCC risk, odds ratio per SD [gene=PIGR; type=germline_etiology_mr; source=DATASET:MR_GERMLINE_ETIOLOGY_CCRCC; layer=plasma; odds_ratio_per_sd=0.359], beta [gene=PIGR; type=germline_etiology_mr; source=DATASET:MR_GERMLINE_ETIOLOGY_CCRCC; layer=plasma; beta=-1.025]. This is inherited risk, not tumour target evidence. PIGR has no recorded drug. Its tumour-down pattern and protective germline direction are consistent with a tumour-suppressive or epithelial-maintenance role, which is an interpretation and not tested here.",
+   "evidence_ids": [
+    "EV:tcga_de:6d388106d837",
+    "EV:germline_etiology_mr:aee2da71f005",
+    "EV:open_targets_assoc:1170ea2f4d6c",
+    "EV:omics_de:567a00d72eaa"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tcga_de:6d388106d837",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-3.721",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:germline_etiology_mr:aee2da71f005",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "0.359",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:germline_etiology_mr:aee2da71f005",
+     "field": [
+      "beta"
+     ],
+     "display": "-1.025",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "SCARB1",
+   "role": "biomarker",
+   "statement": "SCARB1 is in the Open Targets ccRCC top association list with a genetic component, making it an association-led candidate rather than a drug-tractable target in these data. No Mendelian randomisation estimate and no DepMap dependency were available to this agent for SCARB1.",
+   "evidence_ids": [
+    "EV:open_targets_assoc:ee2e17841173"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "KDR",
+   "role": "target",
+   "statement": "KDR (VEGFR2) belongs to the VEGFR class that already has drugs in ccRCC-relevant records. Drugs recorded for KDR: sunitinib (PHASE_4), pazopanib hydrochloride (APPROVAL), cabozantinib S-malate (APPROVAL), axitinib (APPROVAL), lenvatinib mesylate (APPROVAL), sorafenib tosylate (APPROVAL). Tractable by antibody, small molecule and protein-degrader-related labels. DepMap: no ccRCC dependency (fraction dependent [gene=KDR; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; frac_ccrcc_dependent=0.0]); somatic mutation rare (frequency [gene=KDR; type=somatic_recurrence; source=DATASET:SOMATIC-CPTAC-TCGA; freq=0.012]). This suggests that VEGFR-class drugs act through the vascular compartment rather than through a tumour-intrinsic dependency on KDR.",
+   "evidence_ids": [
+    "EV:open_targets_drug:26912698cb08",
+    "EV:open_targets_drug:68eab9876e4e",
+    "EV:open_targets_drug:05470c496cf3",
+    "EV:open_targets_drug:8c76bcbe6697",
+    "EV:open_targets_drug:1e1d102696d6",
+    "EV:open_targets_drug:a9b3d9e656ca",
+    "EV:open_targets_assoc:07cfe399d2b3",
+    "EV:depmap_dependency:fd47891e1c7f",
+    "EV:somatic_recurrence:fd47891e1c7f",
+    "EV:open_targets_tract:fd47891e1c7f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:depmap_dependency:fd47891e1c7f",
+     "field": [
+      "frac_ccrcc_dependent"
+     ],
+     "display": "0.0",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:somatic_recurrence:fd47891e1c7f",
+     "field": [
+      "freq"
+     ],
+     "display": "0.012",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "PBRM1",
+   "role": "mechanism",
+   "statement": "PBRM1 is a recurrent ccRCC driver in the atlas (mutated in [gene=PBRM1; type=somatic_recurrence; source=DATASET:SOMATIC-CPTAC-TCGA; freq=0.362] of tumours) and shows no selective dependency in ccRCC lines (fraction dependent [gene=PBRM1; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; frac_ccrcc_dependent=0.0]; selectivity [gene=PBRM1; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; selectivity=-0.113]). As a tumour-suppressor loss, it is not a direct drug target in these data.",
+   "evidence_ids": [
+    "EV:somatic_recurrence:07b6205e67e5",
+    "EV:depmap_dependency:07b6205e67e5"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:somatic_recurrence:07b6205e67e5",
+     "field": [
+      "freq"
+     ],
+     "display": "0.362",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:depmap_dependency:07b6205e67e5",
+     "field": [
+      "frac_ccrcc_dependent"
+     ],
+     "display": "0.0",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:depmap_dependency:07b6205e67e5",
+     "field": [
+      "selectivity"
+     ],
+     "display": "-0.113",
+     "unit": "native"
+    }
+   ]
+  }
+ ],
+ "caveats": [
+  "The decision pool file (RUN/decision_pool.json) was not found at the run folder path given (runs/2026-12-26_v2k20hteam2b/), so no pool-gene findings were written; only genes on the convergence and disease lists were assessed.",
+  "No single-cell or spatial tool was available to this agent, so the cell of origin of the CA9, CD70 and ENPP3 signals is not established here.",
+  "DepMap ccRCC panel is small (about two dozen lines) and PRISM uses two-dimensional culture, which under-represents HIF-2 and microenvironment biology; negative PRISM results are weak evidence.",
+  "Mendelian randomisation: the plasma positive control was not met; the PIGR estimate is a lead only. No MR instrument exists for CA9, EPAS1, SCARB1 or KDR in these layers. These estimates concern inherited risk and are not tumour target evidence.",
+  "MGI mouse phenotype returned no kidney record for EPAS1 or CA9; this reflects absence of curated records and is not evidence against these genes.",
+  "Drug entries are reported as the Open Targets record gives them (name and max clinical stage); stage is not an indication claim. The convergence ranks come from the stored run and are not independently re-derived.",
+  "Open Targets association scores mix literature, genetics and somatic evidence; for CA9 the score is literature-driven, and VHL's top score is largely genetic and somatic."
+ ]
+}

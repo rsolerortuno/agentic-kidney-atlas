@@ -1,0 +1,158 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "3c446bd10f241b6e492755050ae4ec4bfe5e59675c294db86737cf41ed546564",
+ "status": "ok",
+ "case_ids": [
+  "g09v0",
+  "g02v0",
+  "g04v0",
+  "g01v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0016935000000000001,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4614,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1541,
+  "output_tokens_details": {
+   "thinking_tokens": 885
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4614,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1541,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4614,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4614
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1541,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4614,
+   "webSearchRequests": 0,
+   "costUSD": 0.0016935000000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 885,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4614,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g09v0\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g09v0.r16\"],\"rationale\":\"Target ENTITY_06 normal proteome reports vital_protein_enriched true (Brain Cortex), so vital safety is yes. The only surface record (r26) is for ENTITY_71, not the target, so surface accessibility is insufficient.\"},{\"id\":\"g02v0\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g02v0.r14\",\"g02v0.r17\",\"g02v0.r27\"],\"rationale\":\"Target ENTITY_52 surface record r27 is surface. Normal-tissue IHC r17 was not measured, so there is no staining level. Proteome r14 shows no enrichment, which does not settle the question, so vital safety is insufficient.\"},{\"id\":\"g04v0\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g04v0.r09\",\"g04v0.r21\"],\"rationale\":\"Target ENTITY_02 surface record r21 is surface. IHC r09 was measured with vital_max_level 3.0 in adrenal gland, which is at least 2, so vital safety is yes. Records for ENTITY_94 and ENTITY_68 were excluded.\"},{\"id\":\"g01v0\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g01v0.r19\",\"g01v0.r21\",\"g01v0.r28\"],\"rationale\":\"Target ENTITY_96 surface record r19 is surface. Stomach IHC r28 is level 3.0 and stomach proteome r21 is enriched, so vital safety is yes. ENTITY_97 records were excluded.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g09v0",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g09v0.r16"
+    ],
+    "rationale": "Target ENTITY_06 normal proteome reports vital_protein_enriched true (Brain Cortex), so vital safety is yes. The only surface record (r26) is for ENTITY_71, not the target, so surface accessibility is insufficient."
+   },
+   {
+    "id": "g02v0",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g02v0.r14",
+     "g02v0.r17",
+     "g02v0.r27"
+    ],
+    "rationale": "Target ENTITY_52 surface record r27 is surface. Normal-tissue IHC r17 was not measured, so there is no staining level. Proteome r14 shows no enrichment, which does not settle the question, so vital safety is insufficient."
+   },
+   {
+    "id": "g04v0",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g04v0.r09",
+     "g04v0.r21"
+    ],
+    "rationale": "Target ENTITY_02 surface record r21 is surface. IHC r09 was measured with vital_max_level 3.0 in adrenal gland, which is at least 2, so vital safety is yes. Records for ENTITY_94 and ENTITY_68 were excluded."
+   },
+   {
+    "id": "g01v0",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g01v0.r19",
+     "g01v0.r21",
+     "g01v0.r28"
+    ],
+    "rationale": "Target ENTITY_96 surface record r19 is surface. Stomach IHC r28 is level 3.0 and stomach proteome r21 is enriched, so vital safety is yes. ENTITY_97 records were excluded."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g09v0",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g09v0.r16"
+   ],
+   "rationale": "Target ENTITY_06 normal proteome reports vital_protein_enriched true (Brain Cortex), so vital safety is yes. The only surface record (r26) is for ENTITY_71, not the target, so surface accessibility is insufficient."
+  },
+  {
+   "id": "g02v0",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g02v0.r14",
+    "g02v0.r17",
+    "g02v0.r27"
+   ],
+   "rationale": "Target ENTITY_52 surface record r27 is surface. Normal-tissue IHC r17 was not measured, so there is no staining level. Proteome r14 shows no enrichment, which does not settle the question, so vital safety is insufficient."
+  },
+  {
+   "id": "g04v0",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g04v0.r09",
+    "g04v0.r21"
+   ],
+   "rationale": "Target ENTITY_02 surface record r21 is surface. IHC r09 was measured with vital_max_level 3.0 in adrenal gland, which is at least 2, so vital safety is yes. Records for ENTITY_94 and ENTITY_68 were excluded."
+  },
+  {
+   "id": "g01v0",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g01v0.r19",
+    "g01v0.r21",
+    "g01v0.r28"
+   ],
+   "rationale": "Target ENTITY_96 surface record r19 is surface. Stomach IHC r28 is level 3.0 and stomach proteome r21 is enriched, so vital safety is yes. ENTITY_97 records were excluded."
+  }
+ ],
+ "elapsed_s": 7.6
+}

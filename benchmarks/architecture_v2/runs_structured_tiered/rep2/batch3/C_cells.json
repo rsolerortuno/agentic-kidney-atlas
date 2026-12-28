@@ -1,0 +1,146 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "2967187631bad297ce77377d9d418db78efda0626fda1d53233b9c29b2f6b8fe",
+ "status": "ok",
+ "case_ids": [
+  "g04v0",
+  "g07v0",
+  "g10v0",
+  "g09v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0019444000000000002,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5676,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1618,
+  "output_tokens_details": {
+   "thinking_tokens": 1043
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5676,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1618,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5676,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5676
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1618,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5676,
+   "webSearchRequests": 0,
+   "costUSD": 0.0019444000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1043,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5676,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g04v0\",\"tumour_intrinsic\":\"yes\",\"evidence_ids\":[\"g04v0.r13\",\"g04v0.r17\"],\"rationale\":\"ENTITY_02 single-cell record: RCC share 0.327 is largest (Macrophage 0.272). Purity record: 3.821 - 1.96*0.33 = 3.17 > 0. Both criteria met, so yes.\"},{\"id\":\"g07v0\",\"tumour_intrinsic\":\"yes\",\"evidence_ids\":[\"g07v0.r23\",\"g07v0.r20\"],\"rationale\":\"ENTITY_74 single-cell record: RCC share 0.881 is largest (NK 0.055). Purity record: 4.88 - 1.96*0.598 = 3.71 > 0. Both criteria met, so yes.\"},{\"id\":\"g10v0\",\"tumour_intrinsic\":\"insufficient\",\"evidence_ids\":[\"g10v0.r10\",\"g10v0.r17\"],\"rationale\":\"ENTITY_63 single-cell record: RCC share 0.964 is largest, so no 'no' trigger. Purity record: -2.928 + 1.96*1.029 = -0.91 < 0, so the interval is below 0 and yes fails.\"},{\"id\":\"g09v0\",\"tumour_intrinsic\":\"no\",\"evidence_ids\":[\"g09v0.r03\"],\"rationale\":\"ENTITY_06 single-cell record: CD8_T share 0.737 exceeds RCC share 0.072, a non-RCC group larger than RCC, so no. This rule applies regardless of the purity record.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g04v0",
+    "tumour_intrinsic": "yes",
+    "evidence_ids": [
+     "g04v0.r13",
+     "g04v0.r17"
+    ],
+    "rationale": "ENTITY_02 single-cell record: RCC share 0.327 is largest (Macrophage 0.272). Purity record: 3.821 - 1.96*0.33 = 3.17 > 0. Both criteria met, so yes."
+   },
+   {
+    "id": "g07v0",
+    "tumour_intrinsic": "yes",
+    "evidence_ids": [
+     "g07v0.r23",
+     "g07v0.r20"
+    ],
+    "rationale": "ENTITY_74 single-cell record: RCC share 0.881 is largest (NK 0.055). Purity record: 4.88 - 1.96*0.598 = 3.71 > 0. Both criteria met, so yes."
+   },
+   {
+    "id": "g10v0",
+    "tumour_intrinsic": "insufficient",
+    "evidence_ids": [
+     "g10v0.r10",
+     "g10v0.r17"
+    ],
+    "rationale": "ENTITY_63 single-cell record: RCC share 0.964 is largest, so no 'no' trigger. Purity record: -2.928 + 1.96*1.029 = -0.91 < 0, so the interval is below 0 and yes fails."
+   },
+   {
+    "id": "g09v0",
+    "tumour_intrinsic": "no",
+    "evidence_ids": [
+     "g09v0.r03"
+    ],
+    "rationale": "ENTITY_06 single-cell record: CD8_T share 0.737 exceeds RCC share 0.072, a non-RCC group larger than RCC, so no. This rule applies regardless of the purity record."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g04v0",
+   "tumour_intrinsic": "yes",
+   "evidence_ids": [
+    "g04v0.r13",
+    "g04v0.r17"
+   ],
+   "rationale": "ENTITY_02 single-cell record: RCC share 0.327 is largest (Macrophage 0.272). Purity record: 3.821 - 1.96*0.33 = 3.17 > 0. Both criteria met, so yes."
+  },
+  {
+   "id": "g07v0",
+   "tumour_intrinsic": "yes",
+   "evidence_ids": [
+    "g07v0.r23",
+    "g07v0.r20"
+   ],
+   "rationale": "ENTITY_74 single-cell record: RCC share 0.881 is largest (NK 0.055). Purity record: 4.88 - 1.96*0.598 = 3.71 > 0. Both criteria met, so yes."
+  },
+  {
+   "id": "g10v0",
+   "tumour_intrinsic": "insufficient",
+   "evidence_ids": [
+    "g10v0.r10",
+    "g10v0.r17"
+   ],
+   "rationale": "ENTITY_63 single-cell record: RCC share 0.964 is largest, so no 'no' trigger. Purity record: -2.928 + 1.96*1.029 = -0.91 < 0, so the interval is below 0 and yes fails."
+  },
+  {
+   "id": "g09v0",
+   "tumour_intrinsic": "no",
+   "evidence_ids": [
+    "g09v0.r03"
+   ],
+   "rationale": "ENTITY_06 single-cell record: CD8_T share 0.737 exceeds RCC share 0.072, a non-RCC group larger than RCC, so no. This rule applies regardless of the purity record."
+  }
+ ],
+ "elapsed_s": 8.5
+}

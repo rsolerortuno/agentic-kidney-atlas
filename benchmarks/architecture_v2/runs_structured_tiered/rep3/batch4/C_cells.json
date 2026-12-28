@@ -1,0 +1,146 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "d191ac8f8303fa6ba24a15b27439266b747af237d25542dead58f42f02cd9462",
+ "status": "ok",
+ "case_ids": [
+  "g05v1",
+  "g07v1",
+  "g03v1",
+  "g12v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0017178,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4998,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1436,
+  "output_tokens_details": {
+   "thinking_tokens": 749
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4998,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1436,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4998,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4998
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1436,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4998,
+   "webSearchRequests": 0,
+   "costUSD": 0.0017178,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 749,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4998,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v1\",\"tumour_intrinsic\":\"yes\",\"evidence_ids\":[\"g05v1.r25\",\"g05v1.r20\"],\"rationale\":\"RCC has the largest transcript share (0.949) among ENTITY_07 cell groups. rna_lfc_at_purity1 = 5.278, SE 0.665; lower bound 5.278 - 1.96*0.665 = 3.97 > 0. Meets the yes rule. Records of ENTITY_65 excluded.\"},{\"id\":\"g07v1\",\"tumour_intrinsic\":\"yes\",\"evidence_ids\":[\"g07v1.r01\",\"g07v1.r09\"],\"rationale\":\"ENTITY_19 RCC share 0.881 is the largest group. rna_lfc_at_purity1 = 4.88, SE 0.598; lower bound 4.88 - 1.96*0.598 = 3.71 > 0. Meets the yes rule. ENTITY_37 record excluded.\"},{\"id\":\"g03v1\",\"tumour_intrinsic\":\"yes\",\"evidence_ids\":[\"g03v1.r18\",\"g03v1.r16\"],\"rationale\":\"ENTITY_69 RCC share 0.97 is the largest group. rna_lfc_at_purity1 = 5.256, SE 0.617; lower bound 5.256 - 1.96*0.617 = 4.05 > 0. Meets the yes rule. ENTITY_90 single-cell record excluded as other entity.\"},{\"id\":\"g12v1\",\"tumour_intrinsic\":\"no\",\"evidence_ids\":[\"g12v1.r22\"],\"rationale\":\"ENTITY_55 single-cell record: Macrophage share 0.574 exceeds RCC share 0.233, so a non-RCC group is larger. This triggers the no rule regardless of purity. Purity lower bound 3.18 > 0 is not sufficient. ENTITY_59 record excluded.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v1",
+    "tumour_intrinsic": "yes",
+    "evidence_ids": [
+     "g05v1.r25",
+     "g05v1.r20"
+    ],
+    "rationale": "RCC has the largest transcript share (0.949) among ENTITY_07 cell groups. rna_lfc_at_purity1 = 5.278, SE 0.665; lower bound 5.278 - 1.96*0.665 = 3.97 > 0. Meets the yes rule. Records of ENTITY_65 excluded."
+   },
+   {
+    "id": "g07v1",
+    "tumour_intrinsic": "yes",
+    "evidence_ids": [
+     "g07v1.r01",
+     "g07v1.r09"
+    ],
+    "rationale": "ENTITY_19 RCC share 0.881 is the largest group. rna_lfc_at_purity1 = 4.88, SE 0.598; lower bound 4.88 - 1.96*0.598 = 3.71 > 0. Meets the yes rule. ENTITY_37 record excluded."
+   },
+   {
+    "id": "g03v1",
+    "tumour_intrinsic": "yes",
+    "evidence_ids": [
+     "g03v1.r18",
+     "g03v1.r16"
+    ],
+    "rationale": "ENTITY_69 RCC share 0.97 is the largest group. rna_lfc_at_purity1 = 5.256, SE 0.617; lower bound 5.256 - 1.96*0.617 = 4.05 > 0. Meets the yes rule. ENTITY_90 single-cell record excluded as other entity."
+   },
+   {
+    "id": "g12v1",
+    "tumour_intrinsic": "no",
+    "evidence_ids": [
+     "g12v1.r22"
+    ],
+    "rationale": "ENTITY_55 single-cell record: Macrophage share 0.574 exceeds RCC share 0.233, so a non-RCC group is larger. This triggers the no rule regardless of purity. Purity lower bound 3.18 > 0 is not sufficient. ENTITY_59 record excluded."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v1",
+   "tumour_intrinsic": "yes",
+   "evidence_ids": [
+    "g05v1.r25",
+    "g05v1.r20"
+   ],
+   "rationale": "RCC has the largest transcript share (0.949) among ENTITY_07 cell groups. rna_lfc_at_purity1 = 5.278, SE 0.665; lower bound 5.278 - 1.96*0.665 = 3.97 > 0. Meets the yes rule. Records of ENTITY_65 excluded."
+  },
+  {
+   "id": "g07v1",
+   "tumour_intrinsic": "yes",
+   "evidence_ids": [
+    "g07v1.r01",
+    "g07v1.r09"
+   ],
+   "rationale": "ENTITY_19 RCC share 0.881 is the largest group. rna_lfc_at_purity1 = 4.88, SE 0.598; lower bound 4.88 - 1.96*0.598 = 3.71 > 0. Meets the yes rule. ENTITY_37 record excluded."
+  },
+  {
+   "id": "g03v1",
+   "tumour_intrinsic": "yes",
+   "evidence_ids": [
+    "g03v1.r18",
+    "g03v1.r16"
+   ],
+   "rationale": "ENTITY_69 RCC share 0.97 is the largest group. rna_lfc_at_purity1 = 5.256, SE 0.617; lower bound 5.256 - 1.96*0.617 = 4.05 > 0. Meets the yes rule. ENTITY_90 single-cell record excluded as other entity."
+  },
+  {
+   "id": "g12v1",
+   "tumour_intrinsic": "no",
+   "evidence_ids": [
+    "g12v1.r22"
+   ],
+   "rationale": "ENTITY_55 single-cell record: Macrophage share 0.574 exceeds RCC share 0.233, so a non-RCC group is larger. This triggers the no rule regardless of purity. Purity lower bound 3.18 > 0 is not sufficient. ENTITY_59 record excluded."
+  }
+ ],
+ "elapsed_s": 7.5
+}

@@ -1,0 +1,160 @@
+{
+ "study_hash": "2a614031a2fc230b",
+ "prompt_sha256": "d74fc1e0fd970e229d89160b274d57db8cfff0b5af83b790e7671e0a610a3ea8",
+ "status": "ok",
+ "case_ids": [
+  "g05v1",
+  "g08v1",
+  "g03v1",
+  "g02v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0016292,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4560,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1434,
+  "output_tokens_details": {
+   "thinking_tokens": 739
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4560,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1434,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4560,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4560
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1434,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4560,
+   "webSearchRequests": 0,
+   "costUSD": 0.0016292,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 739,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4560,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g05v1.r15\",\"g05v1.r10\",\"g05v1.r11\"],\"rationale\":\"Target ENTITY_07 has surface_call 'surface' (r15). Its IHC was measured with vital_max_level 1.0 (r11), and its proteome shows no enrichment (r10, vital_protein_enriched false). Other-entity records were excluded.\"},{\"id\":\"g08v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g08v1.r28\",\"g08v1.r15\"],\"rationale\":\"Target ENTITY_46 surface_call is 'unknown' (r28), so surface accessibility is insufficient. Its IHC was not measured (r15), and no normal-proteome record exists for ENTITY_46; the only proteome record is for ENTITY_15, which was excluded.\"},{\"id\":\"g03v1\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g03v1.r05\",\"g03v1.r25\"],\"rationale\":\"Target ENTITY_69 is classified 'internal' (r05), so it is not surface accessible. Its IHC shows vital_max_level 3.0 in Liver (r25), which is >=2, so vital safety concern is yes despite no proteome enrichment (r24).\"},{\"id\":\"g02v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"insufficient\",\"evidence_ids\":[\"g02v1.r13\",\"g02v1.r19\",\"g02v1.r25\"],\"rationale\":\"Target ENTITY_67 has surface_call 'surface' (r13). Its IHC was not measured (r19). The proteome shows no enrichment (r25, max 0.34), but without measured staining the vital safety call cannot be resolved, so it is insufficient.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g05v1.r15",
+     "g05v1.r10",
+     "g05v1.r11"
+    ],
+    "rationale": "Target ENTITY_07 has surface_call 'surface' (r15). Its IHC was measured with vital_max_level 1.0 (r11), and its proteome shows no enrichment (r10, vital_protein_enriched false). Other-entity records were excluded."
+   },
+   {
+    "id": "g08v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g08v1.r28",
+     "g08v1.r15"
+    ],
+    "rationale": "Target ENTITY_46 surface_call is 'unknown' (r28), so surface accessibility is insufficient. Its IHC was not measured (r15), and no normal-proteome record exists for ENTITY_46; the only proteome record is for ENTITY_15, which was excluded."
+   },
+   {
+    "id": "g03v1",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g03v1.r05",
+     "g03v1.r25"
+    ],
+    "rationale": "Target ENTITY_69 is classified 'internal' (r05), so it is not surface accessible. Its IHC shows vital_max_level 3.0 in Liver (r25), which is >=2, so vital safety concern is yes despite no proteome enrichment (r24)."
+   },
+   {
+    "id": "g02v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "insufficient",
+    "evidence_ids": [
+     "g02v1.r13",
+     "g02v1.r19",
+     "g02v1.r25"
+    ],
+    "rationale": "Target ENTITY_67 has surface_call 'surface' (r13). Its IHC was not measured (r19). The proteome shows no enrichment (r25, max 0.34), but without measured staining the vital safety call cannot be resolved, so it is insufficient."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g05v1.r15",
+    "g05v1.r10",
+    "g05v1.r11"
+   ],
+   "rationale": "Target ENTITY_07 has surface_call 'surface' (r15). Its IHC was measured with vital_max_level 1.0 (r11), and its proteome shows no enrichment (r10, vital_protein_enriched false). Other-entity records were excluded."
+  },
+  {
+   "id": "g08v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g08v1.r28",
+    "g08v1.r15"
+   ],
+   "rationale": "Target ENTITY_46 surface_call is 'unknown' (r28), so surface accessibility is insufficient. Its IHC was not measured (r15), and no normal-proteome record exists for ENTITY_46; the only proteome record is for ENTITY_15, which was excluded."
+  },
+  {
+   "id": "g03v1",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g03v1.r05",
+    "g03v1.r25"
+   ],
+   "rationale": "Target ENTITY_69 is classified 'internal' (r05), so it is not surface accessible. Its IHC shows vital_max_level 3.0 in Liver (r25), which is >=2, so vital safety concern is yes despite no proteome enrichment (r24)."
+  },
+  {
+   "id": "g02v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "insufficient",
+   "evidence_ids": [
+    "g02v1.r13",
+    "g02v1.r19",
+    "g02v1.r25"
+   ],
+   "rationale": "Target ENTITY_67 has surface_call 'surface' (r13). Its IHC was not measured (r19). The proteome shows no enrichment (r25, max 0.34), but without measured staining the vital safety call cannot be resolved, so it is insufficient."
+  }
+ ],
+ "elapsed_s": 7.5
+}
