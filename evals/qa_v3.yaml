@@ -1,9 +1,9 @@
-# Structured scientific claim benchmark v3.0 (ccRCC v4).
+# Structured scientific claim benchmark v3.1 (ccRCC v4).
 # Preserves evals/qa.yaml (legacy regex), evals/qa_answers.json, and evals/qa_v2.yaml untouched.
 # Evaluated by ccrcc.qa_v3.grade_answer_v3() / grade_answers_v3() with explicit ScientificClaim
 # subject-relation-object binding, contrast orientation equivalence, strict context checks, and
 # three-state verdicts (correct / incorrect / abstain_review) with stable reason codes.
-schema_version: "3.0"
+schema_version: "3.1"
 snapshot: "ccrcc_v4"
 provenance: "Derived from data/processed/cnv_arm_summary.parquet (44 arms; 3p median per-gene loss frequency 0.80 across 486 genes), EV:omics_cnv:52e5aeb6c197 (VHL loss_freq=0.791, gain_freq=0.027, threshold |log2ratio|>0.2, n=110), CPTAC DE, Open Targets/STRING caches, and runs/2026-12-28."
 questions:
@@ -12,6 +12,8 @@ questions:
     expected: "3p has the highest median per-gene copy-number loss frequency (0.80 across 486 genes)"
     expected_claim:
       relation: "arm_cnv_loss"
+      statistic: "median_per_gene"
+      arms_compared: 44
       species: "human"
       disease: "ccrcc"
       dataset: "cptac"
@@ -47,6 +49,7 @@ questions:
     expected_claim:
       subject: "CA9"
       relation: "targets"
+      phase: 3
       entities: ["girentuximab"]
       entity_role: "antibody"
   - id: q04
@@ -75,6 +78,7 @@ questions:
     expected_claim:
       subject: "VHL"
       relation: "copy_number_loss"
+      denominator_unit: "tumours"
       species: "human"
       disease: "ccrcc"
       dataset: "cptac"
@@ -90,6 +94,7 @@ questions:
       subject: "EPAS1"
       subject_aliases: ["HIF-2alpha", "HIF2A", "HIF-2α"]
       relation: "targets"
+      approved: true
       entities: ["belzutifan"]
       entity_role: "drug"
   - id: q08
@@ -121,6 +126,7 @@ questions:
     expected_claim:
       subject: "CA9"
       relation: "interacts_with"
+      confidence: "high"
       symmetric: true
       entities:
         - "HIF1A"

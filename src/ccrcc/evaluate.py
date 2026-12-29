@@ -129,7 +129,7 @@ def run_qa(
             grader = _grade_answer_v21 if legacy_v21 else grade_answer_v3
             g = grader(answer, item) if not error else {"correct": False, "verdict": "incorrect", "reasons": [error], "reason_codes": ["execution_error"], "status_classification": "error"}
             results.append({"id": item["id"], "question": item["question"], "expected": item["expected"],
-                            "answer": answer[:500], "correct": g["correct"], "verdict": g["verdict"],
+                            "answer": answer, "correct": g["correct"], "verdict": g["verdict"],
                             "reasons": g["reasons"], "reason_codes": g.get("reason_codes", []),
                             "status_classification": g["status_classification"], "error": error})
         else:
@@ -140,6 +140,7 @@ def run_qa(
     return {
         "model": model,
         "grader_version": grader_version,
+        "use": "exploratory_free_text",
         "qa_spec": str(spec_file.relative_to(ROOT)).replace("\\", "/") if spec_file.is_relative_to(ROOT) else str(spec_file),
         "qa_spec_schema_version": meta.get("schema_version"),
         "qa_spec_sha256": sha,

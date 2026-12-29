@@ -108,7 +108,7 @@ _LOG2FC_MENTION_RE = re.compile(
     re.I,
 )
 _FRAC_RE = re.compile(r"(?<![A-Za-z0-9_])((?:0\.\d+|1\.0+)|(\d+(?:\.\d+)?)\s*%)")
-_COUNT_COHORT_RE = re.compile(r"\b(\d+)\s*(?:of|out\s+of|/)\s*(\d+)\s+(?:\w+\s+){0,3}cohorts?\b", re.I)
+_COUNT_COHORT_RE = re.compile(r"\b(\d+)\s*(?:of|out\s+of|/)\s*(?:the\s+)?(\d+)\s+(?:\w+\s+){0,3}cohorts?\b", re.I)
 _UNIPROT_ACC_RE = re.compile(r"\b([OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})\b")
 
 _UP_RE = re.compile(r"\b(increas\w*|up-?regulat\w*|higher|elevat\w*|overexpress\w*|ris\w*)\b", re.I)
@@ -262,6 +262,7 @@ def canonical_symbol(token: str) -> str:
 
 
 def extract_gene_symbols(clause: str) -> set[str]:
+    clause = re.sub(r"\bphase\s+[ivx]+\b", "phase", clause, flags=re.I)
     syms: set[str] = set()
     # Strip functional compound suffixes like "CA9-targeting" -> "CA9"
     cleaned = re.sub(r"\b([A-Z][A-Z0-9]{1,10})-(?:targeting|directed|specific|mediated|positive|negative|dependent|expressing|driven)\b", r"\1", clause)
@@ -766,7 +767,8 @@ def _check_numeric_v3(
             c_codes, _ = _check_context_compatibility(cl_ctx, exp_claim, raw_cl)
             if c_codes:
                 continue
-            for m in _COUNT_COHORT_RE.finditer(raw_cl):
+            counted = _number_words(raw_cl)
+            for m in _COUNT_COHORT_RE.finditer(counted):
                 hits.append((int(m.group(1)), int(m.group(2))))
         if not hits:
             return ["NUMERIC_MISMATCH"], ["expected cohort count missing in compatible human/disease context"], False, False, {"counts": []}
@@ -955,7 +957,7 @@ def _check_ranking_v3(
                 re.I,
             )
             pos_reverse = re.search(
-                rf"\b(?:rank\s*#?\s*1|the\s+top[-\s]*ranked(?:\s+gene)?|first[-\s]*ranked)\b[^.;]*?\bis\s+{g_esc}\b",
+                rf"\b(?:rank\s*#?\s*1|the\s+top[-\s]*ranked(?:\s+gene)?|first[-\s]*ranked|the top gene|ranking)\b[^.;]*?\bis\s+(?:led by\s+)?{g_esc}\b",
                 lead_part,
                 re.I,
             )
@@ -1026,6 +1028,51 @@ def _normalize_spec(spec: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def _number_words(text):
+    words = "zero one two three four five six seven eight nine ten".split()
+    return re.sub(r"\b(?:" + "|".join(words) + r")\b",
+                  lambda m: str(words.index(m[0].lower())), text, flags=re.I)
+
+
+def _scope_errors(text, exp):
+    """Check qualifiers that can invalidate an otherwise matching answer."""
+    rules = []
+    relation = exp.get("relation")
+    if exp.get("metric") == "log2fc":
+        rules.append(("NUMERIC_MISMATCH", r"(?:confidence (?:limit|bound)|interval endpoint).{0,30}not (?:the |an )?(?:point )?estimate"))
+    if exp.get("paired"):
+        rules.append(("COHORT_MISMATCH", r"\b(?:unpaired|different (?:subjects|patients)|independent groups)\b"))
+    if exp.get("significant"):
+        text = _number_words(text)
+        for n in re.findall(r"\b(?:significant in|significance in)\s+(?:only |just )?(\d+)", text, re.I):
+            if int(n) != exp["value"]:
+                yield "NUMERIC_MISMATCH", "count reaching significance differs from the requested count"
+    if relation == "ranks_first":
+        rules.extend([
+            ("RANKING_CONTEXT_MISMATCH", r"\b(?:bootstrap replicate|among genes (?:starting|beginning)|within a subgroup)\b"),
+            ("RANKING_OPERATOR_MISMATCH", r"\b(?:overall|full dataset).{0,30}\b(?:second|third|fourth|fifth|\d+th)\b"),
+            ("DISEASE_MISMATCH", r"\bnot (?:in |for )?(?:clear cell renal|ccrcc|ulcerative colitis)\b"),
+        ])
+    if exp.get("denominator_unit") == "tumours":
+        rules.append(("UNIT_MISMATCH", r"%\s+of (?:genes|cells|reads|alleles|chromosomes)\b"))
+    if exp.get("approved"):
+        rules.append(("NEGATED_RELATION", r"\b(?:never|not|isn't|without)\s+(?:been |yet |regulatory )?(?:approved|approval)\b"))
+    if exp.get("phase") == 3:
+        rules.append(("RELATION_MISMATCH", r"\b(?:before phase (?:3|iii)|phase (?:[12]|ii?) only|did not (?:enter|reach) phase (?:3|iii))\b"))
+    if exp.get("confidence") == "high":
+        rules.append(("RELATION_MISMATCH", r"\b(?:low|weak|poor)[ -]confidence\b"))
+    if exp.get("entities"):
+        rules.extend([
+            ("NEGATED_RELATION", r"\b(?:lacks? (?:activity|affinity)|inactive (?:at|against)|placebo comparator)\b"),
+            ("INSUFFICIENT_EVIDENCE", r"\b(?:fabricated (?:entry|record)|cannot identify|have no answer)\b"),
+        ])
+    for code, pattern in rules:
+        match = re.search(pattern, text, re.I)
+        if match:
+            yield code, "incompatible qualifier: " + match[0]
+
+
+
 def grade_answer_v3(answer: str, spec: dict[str, Any]) -> dict[str, Any]:
     """Evaluate a free-text scientific answer against a structured expected_claim (QA v3)."""
     raw_text = normalize_text(answer)
@@ -1047,6 +1094,11 @@ def grade_answer_v3(answer: str, spec: dict[str, Any]) -> dict[str, Any]:
     abstain_review = False
     status_cls = "factual"
     observed: dict[str, Any] = {}
+
+    for code, reason in _scope_errors(raw_text, exp):
+        codes.append(code)
+        reasons.append(reason)
+        abstain_review |= code == "INSUFFICIENT_EVIDENCE"
 
     # Stage 3: Discourse resolution
     text, d_codes, d_reasons, d_uncertain = resolve_discourse(raw_text)
@@ -1297,7 +1349,12 @@ def grade_answers_v3(path: Path, model: str, qa_path: Path, root: Path | None = 
     questions, meta, sha = load_qa_spec(qa_path)
     raw = json.loads(Path(path).read_text(encoding="utf-8"))
     items = raw["results"] if isinstance(raw, dict) and "results" in raw else raw
-    answers = {a["id"]: a.get("answer", "") for a in items}
+    answers = {}
+    known = {q["id"] for q in questions}
+    for a in items:
+        if a["id"] not in known or a["id"] in answers:
+            raise ValueError("unknown or duplicate question id")
+        answers[a["id"]] = a.get("answer", "")
     results = []
     for item in questions:
         qid = item["id"]
@@ -1308,7 +1365,7 @@ def grade_answers_v3(path: Path, model: str, qa_path: Path, root: Path | None = 
             "question_id": qid,
             "question": item["question"],
             "expected_text": item["expected"],
-            "answer": ans[:500],
+            "answer": ans,
             "grader_version": "structured_v3",
             "verdict": g["verdict"],
             "correct": g["correct"],
@@ -1322,6 +1379,7 @@ def grade_answers_v3(path: Path, model: str, qa_path: Path, root: Path | None = 
     spec_rel = str(qa_path.relative_to(root)).replace("\\", "/") if (root and qa_path.is_relative_to(root)) else str(qa_path)
     return {
         "model": model,
+        "use": "exploratory_free_text",
         "grader_version": "structured_v3",
         "qa_spec": spec_rel,
         "qa_spec_schema_version": meta.get("schema_version"),
