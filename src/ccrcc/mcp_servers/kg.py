@@ -99,9 +99,10 @@ def numeric_annotation(evidence_id: str, field: list, display: str, unit: str = 
 
 
 def _latest_convergence() -> dict | None:
-    from ..integrate import run_dir
-    if os.environ.get("CCRCC_RUN_DIR") and (run_dir() / "convergence.json").exists():
-        return json.loads((run_dir() / "convergence.json").read_text())
+    # Explicit selection is read-only and never falls through to another run.
+    if selected := os.environ.get("CCRCC_RUN_DIR"):
+        path = RUNS / selected / "convergence.json"
+        return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
     runs = sorted(p for p in RUNS.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/convergence.json"))
     return json.loads(runs[-1].read_text()) if runs else None
 
