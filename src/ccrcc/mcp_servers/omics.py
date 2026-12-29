@@ -274,4 +274,3 @@ def confirmatory_replication(gene: str) -> dict:
 
 if __name__ == "__main__":
     mcp.run()
-

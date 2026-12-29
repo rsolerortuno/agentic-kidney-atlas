@@ -371,4 +371,3 @@ def cohort_scope_mismatch(text: str, gene: str | None, evidence: list[dict]) -> 
     if pooled and len(cited) == 1 and re.search(pooled, text, re.I):
         return f"pooled / meta-analysis scope claimed while citing a single cohort ({next(iter(cited))})"
     return None
-

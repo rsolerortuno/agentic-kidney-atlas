@@ -2,7 +2,7 @@
 
 Spec: [OBJECTIVE.md](OBJECTIVE.md). A milestone is closed only when its check passes; evidence is recorded below.
 
-**Current milestone:** the agentic parity pass (2026-12-26), merged into `main`. M0-M16 are the first table below; the sections after it follow in date order, Blocks 13 to 17 and the parity pass.
+**Current milestone:** Block 18 v2 (Claude arm), standalone read-only MCP package (`kidney-atlas`), and scientific integrity audit branch `audit/validate-t00-t03-20261229` (2026-12-29). M0-M16 are the first table below; the sections after it follow in date order through Block 18 v2 and repair readiness.
 
 | Milestone | Status | Evidence |
 |---|---|---|

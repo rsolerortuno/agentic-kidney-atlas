@@ -107,6 +107,91 @@ def grade_answers(path: Path, model: str) -> dict:
     return {"model": model, "correct": sum(r["correct"] for r in results), "total": len(results), "results": results}
 
 
+_UP_RE = re.compile(r"\b(increas\w*|up-?regulat\w*|higher|elevat\w*|overexpress\w*|ris\w*)\b", re.I)
+_DOWN_RE = re.compile(r"\b(decreas\w*|down-?regulat\w*|lower\w*|reduc\w*|underexpress\w*|deplet\w*)\b", re.I)
+_LOG2FC_RE = re.compile(r"log2\s*fc\s*(?:=|of|:|≈|~|is)?\s*([+-]?\d+(?:\.\d+)?)", re.I)
+
+
+def grade_answer_structured(answer: str, spec: dict) -> dict:
+    """Contradiction-aware QA grader (v2, separate from the preserved historical regex grader).
+
+    Rejects answers with negated/contradictory direction ('CA9 decreased, not increased'),
+    conflicting top-rank entities ('EGFR ranks first, not CA9'), or sign/value mismatches
+    ('AQP8 decreased, log2FC = +9.0'), while accepting exact concise negatives such as 'No' for EGLN3.
+    """
+    text = (answer or "").strip()
+    reasons: list[str] = []
+    if not text:
+        return {"correct": False, "reasons": ["empty answer"]}
+
+    if spec.get("expected_boolean") is False:
+        if re.fullmatch(r"(?:no|not measured|not present|absent|missing)\.?", text, re.I):
+            return {"correct": True, "reasons": []}
+
+    pat = spec.get("pattern")
+    if pat and not re.search(pat, text, re.I):
+        reasons.append("required pattern not matched")
+
+    for fpat in spec.get("forbidden_patterns", []):
+        if re.search(fpat, text, re.I):
+            reasons.append(f"forbidden pattern matched: {fpat}")
+
+    exp_gene = spec.get("expected_top_gene")
+    if exp_gene:
+        if re.search(rf"\bnot\s+{re.escape(exp_gene)}\b", text, re.I):
+            reasons.append(f"negates expected top gene {exp_gene}")
+        m_first = re.search(r"\b([A-Z0-9][A-Z0-9-]{1,14})\s+ranks?\s+(?:first|#?1)\b", text)
+        if m_first and m_first.group(1).upper() != exp_gene.upper():
+            reasons.append(f"names {m_first.group(1)} as first instead of {exp_gene}")
+
+    exp_dir = spec.get("expected_direction")
+    if exp_dir in ("up", "down"):
+        opposite_re = _DOWN_RE if exp_dir == "up" else _UP_RE
+        target_re = _UP_RE if exp_dir == "up" else _DOWN_RE
+        if re.search(rf"\b(?:not|no|never)\s+(?:\w+\s+){{0,2}}(?:{target_re.pattern})", text, re.I):
+            reasons.append(f"negates expected direction '{exp_dir}'")
+        for m in opposite_re.finditer(text):
+            prefix = text[max(0, m.start() - 24):m.start()]
+            if not re.search(r"\b(?:not|no|never|rather than|instead of)\s+(?:\w+\s+){0,2}$", prefix, re.I):
+                reasons.append(f"states opposite direction '{m.group(0)}' for expected '{exp_dir}'")
+                break
+
+    exp_num = spec.get("expected_numeric")
+    log2_matches = [float(x) for x in _LOG2FC_RE.findall(text)]
+    if exp_dir in ("up", "down") and log2_matches:
+        for val in log2_matches:
+            if (exp_dir == "up" and val < 0) or (exp_dir == "down" and val > 0):
+                reasons.append(f"log2FC sign ({val:+g}) contradicts expected direction '{exp_dir}'")
+    if exp_num is not None:
+        target_val = float(exp_num["value"])
+        tol = float(exp_num.get("tol", 0.25))
+        if not log2_matches:
+            reasons.append("expected numeric log2FC missing")
+        elif not any(abs(v - target_val) <= tol for v in log2_matches):
+            reasons.append(f"numeric log2FC {log2_matches} outside {target_val} +/- {tol}")
+
+    return {"correct": not reasons, "reasons": reasons}
+
+
+def v4_arm_loss_check() -> dict:
+    """Verify across all 44 chromosome arms (not just two genes) that 3p leads by median gene loss frequency."""
+    from .paths import PROCESSED
+
+    df = pd.read_parquet(PROCESSED / "cnv_arm_summary.parquet").sort_values("median_loss_freq", ascending=False).reset_index(drop=True)
+    top = df.iloc[0]
+    second = df.iloc[1]
+    return {
+        "snapshot": "ccrcc_v4_cnv_arms",
+        "n_arms_compared": int(len(df)),
+        "top_arm": str(top["arm"]),
+        "top_arm_n_genes": int(top["n_genes"]),
+        "top_arm_median_loss_freq": round(float(top["median_loss_freq"]), 4),
+        "second_arm": str(second["arm"]),
+        "second_arm_median_loss_freq": round(float(second["median_loss_freq"]), 4),
+        "scope_note": "Median per-gene copy-number loss frequency across measured genes on each chromosome arm, not a whole-arm segment loss rate.",
+    }
+
+
 def _family_note(genes: list[str]) -> str:
     """Gold genes from one gene family usually share one drug class; the bootstrap treats them as independent."""
     fam: dict[str, list[str]] = {}

@@ -120,4 +120,3 @@ class AuditedServer(FastMCP):
             return wrapped
 
         return decorator
-

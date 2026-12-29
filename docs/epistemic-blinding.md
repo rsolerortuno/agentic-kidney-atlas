@@ -41,9 +41,10 @@ name, no alias in the blinded reply and the evidence id intact), `audit_drug_lea
 ## What has been measured, and what has not
 
 - **Offline:** the zero-leak audits above pass, on the HGNC table of this workspace when it is present and on a small built map otherwise.
-- **A blinded run: not yet.** The experiment that matters, the same team run with and without names and the overlap of the two target lists
-  (in colitis `prior_knowledge_dependent`, Jaccard 0.36 against the normal team and 0.22 against a data-only ranking), has not been made on
-  ccRCC. The re-identification audit that Block 12 ran on ccRCC from the colitis repository (M51/M52, pharmacological re-identification of
-  masked genes) lives in that repository. Both belong to the Block 18 repetition on the structure of this branch, with their own
-  pre-registration.
-- **Not ported:** the scoring of blinded runs (unblinding a finished run folder and comparing it with the normal one) needs runs to score.
+- **Paired blinded runs on Claude (Block 18 v2, X5, merged 2026-12-28):** measured in `evals/block13/b18v2_blinding_ccrcc.json` and
+  `evals/block13/b18v2_blinding_ccrcc_b.json` (with `v2normal2` repeated clean as `v2normal2b`). Zero of `466` audited replies from the atlas
+  tools carried a real gene symbol (`scripts/audit_tool_replies.py`; note that raw stream-json transcripts remain outside git and future audits
+  record per-transcript byte counts and SHA-256 digests). Blinded-versus-normal target-list Jaccard was `0.56` (colitis `0.51`); clinical
+  target hits were `5` and `5` in normal runs versus `2` and `2` in blinded runs (confidence intervals overlap); the zero-tool auditor guessed
+  `10` of `40` blinded targets (`16` of `60` in colitis).
+- **Still pending:** cross-family replications on Codex and Gemini under the model-tier rule (`docs/objective-b18-v2.md`).

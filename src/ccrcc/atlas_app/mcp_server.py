@@ -60,8 +60,9 @@ class AtlasMCPService:
         limit = max(1, min(int(limit), 50))
         try:
             with self._pm().open_store(atlas_id, version) as store:
-                recs = store.explore_gene(gene, limit=limit)
-                return {
+                node, alias_resolved = store.resolve_with_alias(gene)
+                recs = store.explore_gene(gene, limit=limit) if node else []
+                out: dict[str, Any] = {
                     "atlas_id": store.manifest.atlas_id,
                     "atlas_version": store.manifest.version,
                     "disease": store.manifest.disease,
@@ -70,6 +71,10 @@ class AtlasMCPService:
                     "count": len(recs),
                     "records": [r.model_dump() for r in recs],
                 }
+                if node and alias_resolved:
+                    out["resolved_gene"] = node["name"]
+                    out["alias_resolved"] = True
+                return out
         except (PackageError, FileNotFoundError, ValueError) as exc:
             return {"error": str(exc), "atlas_id": atlas_id, "gene": gene}
 
@@ -124,7 +129,13 @@ class AtlasMCPService:
     ) -> dict[str, Any]:
         try:
             with self._pm().open_store(atlas_id, version) as store:
-                return store.plot_data_for_gene(gene)
+                node, alias_resolved = store.resolve_with_alias(gene)
+                out = store.plot_data_for_gene(gene)
+                if node and alias_resolved:
+                    out["requested_gene"] = gene
+                    out["resolved_gene"] = node["name"]
+                    out["alias_resolved"] = True
+                return out
         except (PackageError, FileNotFoundError, ValueError) as exc:
             return {"error": str(exc), "found": False, "atlas_id": atlas_id, "gene": gene}
 
@@ -370,4 +381,3 @@ def run_stdio_server(home: Path | None = None) -> None:
 
 if __name__ == "__main__":
     run_stdio_server()
-

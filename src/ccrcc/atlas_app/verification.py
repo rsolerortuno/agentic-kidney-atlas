@@ -45,8 +45,9 @@ def verify_claims_against_store(
         stmt_dict: dict = {"gene": claim.gene, "statement": claim.statement, "evidence_ids": valid_ids}
         if claim.numeric_claims:
             stmt_dict["numeric_claims"] = claim.numeric_claims
-        if claim.gene and store.resolve(claim.gene):
-            cc_verify.resolve_gene = lambda g: g  # type: ignore[assignment]
+        if claim.gene and (resolved_node := store.resolve(claim.gene)):
+            canonical_name = resolved_node["name"]
+            cc_verify.resolve_gene = lambda g, _c=canonical_name, _q=claim.gene: _c if g == _q else ((n := store.resolve(g))["name"] if n else g)  # type: ignore[assignment]
         try:
             ok, log = verifier.check_statement(stmt_dict)
         finally:

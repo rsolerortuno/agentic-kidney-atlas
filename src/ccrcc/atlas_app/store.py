@@ -143,15 +143,70 @@ class ReadOnlyAtlasStore:
         r = self.conn.execute("SELECT * FROM nodes WHERE id = ?", (node_id,)).fetchone()
         return self._node(r) if r else None
 
-    def resolve(self, entity: str) -> dict[str, Any] | None:
+    def _alias_lookup(self, entity: str) -> str | None:
+        """Resolve an unambiguous previous/alias HGNC symbol without inventing nonexistent genes."""
+        key = entity.strip().upper()
+        if not key:
+            return None
+        if not hasattr(self, "_pkg_aliases"):
+            alias_path = self.pkg_dir / "aliases.json"
+            if alias_path.is_file():
+                try:
+                    raw = json.loads(alias_path.read_text(encoding="utf-8"))
+                    self._pkg_aliases = {str(k).upper(): str(v).upper() for k, v in raw.items()} if isinstance(raw, dict) else {}
+                except (OSError, ValueError):
+                    self._pkg_aliases = {}
+            else:
+                self._pkg_aliases = {}
+        if key in self._pkg_aliases:
+            return self._pkg_aliases[key]
+        try:
+            from ..literature_entities import resolve_gene
+            resolved = resolve_gene(entity)
+            if resolved and resolved.upper() != key:
+                return resolved.upper()
+        except Exception:
+            pass
+        _BUILTIN_HGNC_PREV = {
+            "IL8": "CXCL8",
+            "NDUFA4L2": "COXFA4L2",
+            "PDL1": "CD274",
+            "PD-L1": "CD274",
+            "CAIX": "CA9",
+            "HIF2A": "EPAS1",
+            "VEGF": "VEGFA",
+            "MASPIN": "SERPINB5",
+            "P40": "IL12B",
+            "TNFA": "TNF",
+            "TNFALPHA": "TNF",
+            "IL1R": "IL1R1",
+        }
+        return _BUILTIN_HGNC_PREV.get(key)
+
+    def resolve_with_alias(self, entity: str) -> tuple[dict[str, Any] | None, bool]:
+        """Resolve an entity to a graph node, returning (node, alias_resolved). Never fabricates."""
         n = self.get_node(entity)
         if n:
-            return n
+            return n, False
         rows = self.conn.execute(
             "SELECT * FROM nodes WHERE LOWER(name) = LOWER(?) ORDER BY CASE type WHEN 'Gene' THEN 0 ELSE 1 END LIMIT 1",
             (entity,),
         ).fetchall()
-        return self._node(rows[0]) if rows else None
+        if rows:
+            return self._node(rows[0]), False
+        cand = self._alias_lookup(entity)
+        if cand and cand.lower() != entity.strip().lower():
+            rows = self.conn.execute(
+                "SELECT * FROM nodes WHERE LOWER(name) = LOWER(?) AND type = 'Gene' LIMIT 1",
+                (cand,),
+            ).fetchall()
+            if rows:
+                return self._node(rows[0]), True
+        return None, False
+
+    def resolve(self, entity: str) -> dict[str, Any] | None:
+        node, _ = self.resolve_with_alias(entity)
+        return node
 
     def check_evidence_ids(self, ids: list[str]) -> dict[str, list[str]]:
         if not ids:
