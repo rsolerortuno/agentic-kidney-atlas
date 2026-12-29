@@ -21,6 +21,12 @@ import yaml
 from .config import load
 from .integrate import compute
 from .paths import PROCESSED, ROOT
+from .qa_v3 import (
+    ScientificClaim,
+    evaluate_confusion,
+    grade_answer_v3,
+    grade_answers_v3 as _grade_answers_v3_impl,
+)
 
 CURATED = ["VHL", "PBRM1", "SETD2", "BAP1", "KDM5C", "EPAS1", "CA9", "VEGFA", "MTOR", "HIF1A"]
 EVALS = ROOT / "evals"
@@ -86,11 +92,21 @@ def run_qa(
     timeout: int = 300,
     *,
     structured: bool = True,
+    legacy_v21: bool = False,
     qa_path: Path | None = None,
 ) -> dict:
-    """Run known-answer QA with `claude -p`. Defaults to structured v2 (`evals/qa_v2.yaml`) for new runs;
-    pass `structured=False` to reproduce the legacy frozen regex benchmark (`evals/qa.yaml`)."""
-    spec_file = qa_path if qa_path is not None else (EVALS / ("qa_v2.yaml" if structured and (EVALS / "qa_v2.yaml").is_file() else "qa.yaml"))
+    """Run known-answer QA with `claude -p`. Defaults to compositional QA v3 (`evals/qa_v3.yaml`);
+    pass `legacy_v21=True` for v2.1 (`evals/qa_v2.yaml`) or `structured=False` for frozen regex v1 (`evals/qa.yaml`)."""
+    if qa_path is not None:
+        spec_file = qa_path
+    elif not structured:
+        spec_file = EVALS / "qa.yaml"
+    elif legacy_v21:
+        spec_file = EVALS / "qa_v2.yaml"
+    elif (EVALS / "qa_v3.yaml").is_file():
+        spec_file = EVALS / "qa_v3.yaml"
+    else:
+        spec_file = EVALS / "qa_v2.yaml"
     questions, meta, sha = _load_qa_spec(spec_file)
     claude = find_claude()
     allowed = "mcp__omics-mcp,mcp__kg-mcp,mcp__external-mcp"
@@ -110,17 +126,20 @@ def run_qa(
             except subprocess.TimeoutExpired:
                 error = "timeout"
         if structured:
-            g = grade_answer_structured(answer, item) if not error else {"correct": False, "verdict": "incorrect", "reasons": [error], "status_classification": "error"}
+            grader = _grade_answer_v21 if legacy_v21 else grade_answer_v3
+            g = grader(answer, item) if not error else {"correct": False, "verdict": "incorrect", "reasons": [error], "reason_codes": ["execution_error"], "status_classification": "error"}
             results.append({"id": item["id"], "question": item["question"], "expected": item["expected"],
                             "answer": answer[:500], "correct": g["correct"], "verdict": g["verdict"],
-                            "reasons": g["reasons"], "status_classification": g["status_classification"], "error": error})
+                            "reasons": g["reasons"], "reason_codes": g.get("reason_codes", []),
+                            "status_classification": g["status_classification"], "error": error})
         else:
             correct = bool(not error and re.search(item["pattern"], answer, re.I))
             results.append({"id": item["id"], "question": item["question"], "expected": item["expected"],
                             "answer": answer[:500], "correct": correct, "error": error})
+    grader_version = "legacy_regex_v1" if not structured else ("structured_v2" if legacy_v21 else "structured_v3")
     return {
         "model": model,
-        "grader_version": "structured_v2" if structured else "legacy_regex_v1",
+        "grader_version": grader_version,
         "qa_spec": str(spec_file.relative_to(ROOT)).replace("\\", "/") if spec_file.is_relative_to(ROOT) else str(spec_file),
         "qa_spec_schema_version": meta.get("schema_version"),
         "qa_spec_sha256": sha,
@@ -137,13 +156,14 @@ def grade_answers(
     model: str,
     *,
     structured: bool = False,
+    legacy_v21: bool = False,
     qa_path: Path | None = None,
 ) -> dict:
     """Grade a saved answers file ([{"id", "answer"}]). Defaults to legacy regex (`structured=False`) so
-    historical archived `evals/qa_answers.json` re-grading remains untouched; use `structured=True` or
-    `grade_answers_v2()` for the structured v2 benchmark."""
+    historical archived `evals/qa_answers.json` re-grading remains untouched; use `structured=True`,
+    `grade_answers_v3()`, or `grade_answers_v2()` for the structured compositional benchmark."""
     if structured:
-        return grade_answers_v2(path, model, qa_path=qa_path)
+        return grade_answers_v2(path, model, qa_path=qa_path, legacy_v21=legacy_v21)
     spec_file = qa_path if qa_path is not None else (EVALS / "qa.yaml")
     questions, _meta, sha = _load_qa_spec(spec_file)
     qa_map = {q["id"]: q for q in questions}
@@ -159,8 +179,19 @@ def grade_answers(
             "correct": sum(r["correct"] for r in results), "total": len(results), "results": results}
 
 
-def grade_answers_v2(path: Path, model: str, qa_path: Path | None = None) -> dict:
-    """Grade a saved answers file against the versioned structured QA v2 benchmark (`evals/qa_v2.yaml`)."""
+def grade_answers_v3(path: Path, model: str, qa_path: Path | None = None) -> dict:
+    """Grade a saved answers file against the compositional scientific QA v3 benchmark (`evals/qa_v3.yaml`)."""
+    spec_file = qa_path if qa_path is not None else (EVALS / "qa_v3.yaml")
+    return _grade_answers_v3_impl(path, model, qa_path=spec_file, root=ROOT)
+
+
+def grade_answers_v2(path: Path, model: str, qa_path: Path | None = None, *, legacy_v21: bool = False) -> dict:
+    """Grade a saved answers file. Routes to compositional QA v3 (`evals/qa_v3.yaml`) by default so
+    existing callers automatically receive v3 semantic protections; pass `legacy_v21=True` to reproduce
+    historical v2.1 behavior on `evals/qa_v2.yaml`."""
+    if not legacy_v21:
+        spec_file = qa_path if qa_path is not None else (EVALS / "qa_v3.yaml" if (EVALS / "qa_v3.yaml").is_file() else EVALS / "qa_v2.yaml")
+        return _grade_answers_v3_impl(path, model, qa_path=spec_file, root=ROOT)
     spec_file = qa_path if qa_path is not None else (EVALS / "qa_v2.yaml")
     questions, meta, sha = _load_qa_spec(spec_file)
     raw = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -170,7 +201,7 @@ def grade_answers_v2(path: Path, model: str, qa_path: Path | None = None) -> dic
     for item in questions:
         qid = item["id"]
         ans = answers.get(qid, "")
-        g = grade_answer_structured(ans, item)
+        g = _grade_answer_v21(ans, item)
         results.append({
             "id": qid,
             "question": item["question"],
@@ -690,14 +721,8 @@ def _check_ranking(text: str, exp_gene: str, exp_ctx: str | None) -> list[str]:
     return list(dict.fromkeys(reasons))
 
 
-def grade_answer_structured(answer: str, spec: dict) -> dict:
-    """Contradiction-aware structured QA grader (v2.1, separate from the preserved historical regex grader).
-
-    Checks discourse retractions/corrections/uncertainty, polarity-aware expected entities, 7-state
-    epistemic boolean status, biological event binding (CNV loss/gain, expression up/down,
-    risk/protection, response/non-response), metric- and context-bound numerics, and ranking
-    subject/position/polarity/conditionality/context.
-    """
+def _grade_answer_v21(answer: str, spec: dict) -> dict:
+    """Preserved historical structured QA grader (v2.1) kept for reproducible v2.1 vs v3 comparison."""
     raw_text = _norm_text(answer)
     if not raw_text:
         return {"correct": False, "verdict": "incorrect", "reasons": ["empty answer"], "status_classification": "empty"}
@@ -823,6 +848,10 @@ def grade_answer_structured(answer: str, spec: dict) -> dict:
         "status_classification": status_cls,
     }
 
+
+def grade_answer_structured(answer: str, spec: dict) -> dict:
+    """Default structured scientific QA grader (delegates to compositional QA v3 engine)."""
+    return grade_answer_v3(answer, spec)
 
 
 def v4_arm_loss_check() -> dict:
