@@ -35,9 +35,12 @@ def expression(record, *, gene, layer, contrast, provenance):
     sign = "unknown" if value is None else "positive" if value > 0 else "negative" if value < 0 else "zero"
     if record.get("direction", sign) != sign:
         raise ValueError("direction disagrees with effect")
+    significant = record.get("significant", q < .05 if q is not None else None)
+    if significant is not None and type(significant) is not bool:
+        raise ValueError("invalid significance flag")
     return {**record, "direction": sign, "measurement_status": state, "unit": "log2",
-            "provenance": dict(provenance), "significance": "unknown" if value is None or q is None
-            else "significant" if q < .05 else "non_significant"}
+            "provenance": dict(provenance), "significance": "unknown" if value is None or significant is None
+            else "significant" if significant else "non_significant"}
 
 
 def render_expression(record, **context):
@@ -122,3 +125,19 @@ def guard(fn, resolve=None):
                     stream.write(json.dumps(event) + "\n")
 
     return checked
+
+
+def adapt_legacy(record, *, gene, layer, contrast, provenance):
+    """Require caller-supplied source metadata for legacy rows missing contrast."""
+    copy = dict(record)
+    unit = copy.get("unit")
+    native = {"rna": "log2 FPKM", "protein": "TMT log2 ratio",
+              "phospho": "TMT log2 ratio (gene-level)"}
+    if unit and unit == native.get(layer):
+        copy["native_unit"] = unit
+        copy["unit"] = "log2"
+    if "contrast" not in copy:
+        if provenance.get("source_contrast") != contrast or provenance.get("source") != copy.get("source"):
+            raise ValueError("unverified legacy contrast")
+        copy["contrast"] = contrast
+    return expression(copy, gene=gene, layer=layer, contrast=contrast, provenance=provenance)
