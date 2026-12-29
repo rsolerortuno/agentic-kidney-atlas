@@ -40,7 +40,9 @@ def get_de_results(gene: str, layer: str | None = None) -> list[dict]:
     g = canonical_gene(gene)
     de = _de()
     sub = de[de["hgnc_symbol"] == g]
-    if layer:
+    if layer is not None:
+        if layer not in LAYERS:
+            raise ValueError("invalid layer")
         sub = sub[sub["layer"] == layer]
     if sub.empty:
         return [{"gene": g, "message": "not measured in the requested layer(s)"}]
@@ -51,6 +53,11 @@ def get_de_results(gene: str, layer: str | None = None) -> list[dict]:
 def top_genes(layer: str = "protein", n: int = 20, direction: str = "up") -> list[dict]:
     """Top differentially expressed genes in one layer ('rna', 'protein', 'phospho'), ranked by |log2FC|
     among genes passing padj and fold-change thresholds. direction: 'up', 'down' or 'both'. n <= 100."""
+    direction = direction.strip().lower()
+    if type(n) is not int or n < 1:
+        raise ValueError("n must be a positive integer")
+    if direction not in ("up", "down", "both"):
+        raise ValueError("invalid direction")
     if layer not in LAYERS:
         raise ValueError(f"layer must be one of {LAYERS}")
     thr = load()["omics"]
@@ -267,3 +274,4 @@ def confirmatory_replication(gene: str) -> dict:
 
 if __name__ == "__main__":
     mcp.run()
+
