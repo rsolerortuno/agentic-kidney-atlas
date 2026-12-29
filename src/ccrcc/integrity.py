@@ -141,3 +141,28 @@ def adapt_legacy(record, *, gene, layer, contrast, provenance):
             raise ValueError("unverified legacy contrast")
         copy["contrast"] = contrast
     return expression(copy, gene=gene, layer=layer, contrast=contrast, provenance=provenance)
+
+
+
+def expression_origin(path):
+    """Identify the exact processed input once per build. Commit is the graph builder revision."""
+    import hashlib
+    import subprocess
+    from pathlib import Path
+
+    revision = os.getenv("ATLAS_BUILD_COMMIT") or subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=Path(__file__).parent, text=True
+    ).strip()
+    with path.open("rb") as stream:
+        digest = "sha256:" + hashlib.file_digest(stream, "sha256").hexdigest()
+    return dict(commit=revision, dataset_version=digest, input_hash=digest, input_file=path.name)
+
+
+def add_expression(store, ev_id, kind, source, date, *, origin, contrast, method, **props):
+    """Validate before insertion, keeping identity in the graph's dedicated columns."""
+    record = dict(props, evidence_id=ev_id, type=kind, source=source, contrast=contrast, method=method)
+    row = adapt_legacy(record, gene=props["gene"], layer=props["layer"], contrast=contrast,
+                       provenance=dict(origin, method=method))
+    for key in ("evidence_id", "type", "source"):
+        del row[key]
+    return store.add_evidence(ev_id, kind, source, date, **row)

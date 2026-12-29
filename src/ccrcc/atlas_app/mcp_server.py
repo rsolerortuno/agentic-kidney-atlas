@@ -12,6 +12,7 @@ from typing import Any
 
 from mcp.server.fastmcp import FastMCP
 
+from ccrcc.integrity import guard
 from .contracts import DraftClaim
 from .packages import PackageError, PackageManager, atlas_home
 from .verification import verify_claims_against_store

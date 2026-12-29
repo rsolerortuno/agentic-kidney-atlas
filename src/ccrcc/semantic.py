@@ -254,10 +254,17 @@ def _direction(text: str, gene: str | None, evidence: list[dict]) -> str | None:
             # A survival statement such as "higher expression predicts better survival"
             # is not a claim that expression increased in tumour versus normal tissue.
             # Keep this a narrow DE wording check, not a bag of direction words.
-            denial = re.search(r"\bnot\s+(increased|decreased|upregulated|downregulated)\s*[.!?]?\s*$", clause, re.I)
-            if denial and not DIRECTION_EXEMPT.search(clause):
+            denial = re.search(
+                r"\b(?:not|never)\s+(?:significantly\s+)?(increased|decreased|upregulated|downregulated)"
+                r"\s*[.!?]?\s*$", clause, re.I)
+            neither = re.search(
+                r"\bneither\s+(increased|decreased|upregulated|downregulated)\s+nor\s+"
+                r"(increased|decreased|upregulated|downregulated)\s*[.!?]?\s*$", clause, re.I)
+            denied = {1 if UP.fullmatch(word) else -1 for word in
+                      (denial or neither).groups()} if denial or neither else set()
+            if denied and not DIRECTION_EXEMPT.search(clause):
                 layer = _layer_of(clause) or "*"
-                if signs.get(target, {}).get(layer) == ({1} if UP.fullmatch(denial[1]) else {-1}):
+                if (observed := signs.get(target, {}).get(layer)) and observed <= denied:
                     return "text denies the direction of significant expression evidence"
             if DIRECTION_EXEMPT.search(clause) or NEGATION.search(clause):
                 continue

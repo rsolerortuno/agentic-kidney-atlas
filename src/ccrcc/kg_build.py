@@ -8,6 +8,7 @@ from datetime import date
 import pandas as pd
 
 from .config import load
+from .integrity import add_expression, expression_origin
 from .graph import GraphStore, evidence_id
 from .literature_entities import is_ccrcc, resolve_gene
 from .paths import LITERATURE, PROCESSED, RAW
@@ -56,6 +57,7 @@ def build(store: GraphStore | None = None) -> dict:
 
         # ---------------------------------------------------------- omics (M2)
         thr = cfg["omics"]
+        origin = expression_origin(PROCESSED / "de_results.parquet")
         de = pd.read_parquet(PROCESSED / "de_results.parquet").dropna(subset=["hgnc_symbol"])
         de = de.sort_values("padj").drop_duplicates(["layer", "hgnc_symbol"])
         for r in de.itertuples():
@@ -65,9 +67,9 @@ def build(store: GraphStore | None = None) -> dict:
             sig = r.padj < thr["padj"] and abs(r.log2fc) >= thr["min_abs_log2fc"][r.layer]
             pred = ("upregulated_in" if r.log2fc > 0 else "downregulated_in") if sig else "not_changed_in"
             did = DATASETS[r.layer][0]
-            ev = store.add_evidence(evidence_id("omics_de", r.layer, r.hgnc_symbol), "omics_de", did, TODAY,
-                                    layer=r.layer, gene=r.hgnc_symbol, log2fc=round(r.log2fc, 4),
-                                    padj=float(f"{r.padj:.3g}"), pvalue=float(f"{r.pvalue:.3g}"), method=r.method,
+            ev = add_expression(store, evidence_id("omics_de", r.layer, r.hgnc_symbol), "omics_de", did, TODAY, origin=origin,
+                                    contrast="tumor_vs_normal", layer=r.layer, gene=r.hgnc_symbol, log2fc=r.log2fc,
+                                    padj=r.padj, pvalue=float(f"{r.pvalue:.3g}"), method=r.method,
                                     n_pairs=int(r.n_pairs), n_tumor=int(r.n_tumor), n_normal=int(r.n_normal),
                                     unit=r.unit, significant=bool(sig))
             store.add_claim(gid, pred, DISEASE, ev)

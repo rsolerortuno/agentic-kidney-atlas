@@ -65,5 +65,13 @@ class Regression(unittest.TestCase):
             ranking()(n=-1)
 
 
+    def test_denial_scope(self):
+        check = self.check_text
+        assert check("SORT1 RNA was not significantly upregulated.")
+        assert check("SORT1 RNA was neither increased nor decreased.")
+        assert not check("SORT1 RNA was not significantly decreased.")
+        assert not check("SORT1 RNA was not only increased but also replicated.")
+
+
 if __name__ == "__main__":
     unittest.main()
