@@ -1,0 +1,207 @@
+{
+ "run": "2026-12-29_v2decision2",
+ "reader": ".claude/agents/claim-reader.md (Claude Code subscription)",
+ "statements": 213,
+ "claims": 983,
+ "claims_contradicted": 1,
+ "claims_not_in_evidence": 11,
+ "statements_with_a_contradicted_claim": [
+  "targets.OLFML2A"
+ ],
+ "statements_with_an_unsupported_claim": [
+  "agent_findings.external[3]",
+  "agent_findings.external[4]",
+  "agent_findings.pathways[3]",
+  "narrative.sections.cells[7]",
+  "narrative.sections.discovery[0]",
+  "narrative.sections.external[3]",
+  "narrative.sections.pathways[1]",
+  "narrative.sections.robustness[0]",
+  "narrative.summary[1]"
+ ],
+ "flagged": {
+  "agent_findings.external[3]": [
+   {
+    "claim": "Tepoxalin is the most ccRCC-selective compound",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Record covers one of 27 compounds; no ranking of compounds is given."
+   }
+  ],
+  "agent_findings.external[4]": [
+   {
+    "claim": "Pazopanib and sunitinib also act on other targets",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cited record gives their other targets."
+   }
+  ],
+  "agent_findings.pathways[3]": [
+   {
+    "claim": "The transcription factors with the largest consistent change are these",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Only these records are cited; no ranking against all other transcription factors is shown."
+   }
+  ],
+  "narrative.sections.cells[7]": [
+   {
+    "claim": "the approved kinase inhibitors are not CSF1R-specific",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Cited records do not describe the inhibitors' other targets."
+   }
+  ],
+  "narrative.sections.discovery[0]": [
+   {
+    "claim": "COL23A1 has no selective DepMap dependency",
+    "verdict": "not_in_evidence",
+    "quote": "\"n_ccrcc_dependent\": 0",
+    "evidence_id": "EV:depmap_dependency:e1532aa1b09c",
+    "reason": "quote not verbatim in the cited evidence; No dependent ccRCC lines."
+   }
+  ],
+  "narrative.sections.external[3]": [
+   {
+    "claim": "PRISM gives the most ccRCC-selective compound, tepoxalin",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Record shows only tepoxalin among 27 compounds; no ranking against others stated."
+   }
+  ],
+  "narrative.sections.pathways[1]": [
+   {
+    "claim": "These transcription factors have the largest consistent change",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Only selected records cited; no ranking of all transcription factors is available."
+   }
+  ],
+  "narrative.sections.robustness[0]": [
+   {
+    "claim": "SCARB1, CA9, SLC16A3, CD70, NNMT and ENPP3 keep their top-ten position under random re-weighting with high probability and narrow rank intervals",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No record carries re-weighting probabilities or rank intervals."
+   },
+   {
+    "claim": "In the biomarker profile PSAT1, PCK1, SLC6A19, PPP1R1A and ALDH6A1 are the most stable",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No stability data in cited records."
+   },
+   {
+    "claim": "NNMT is in the top ten of both profiles with a wider interval in the biomarker one",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No ranking interval records cited."
+   }
+  ],
+  "narrative.summary[1]": [
+   {
+    "claim": "SCARB1, SLC16A3, PSAT1 and PCK1 also rank high in the convergence profiles",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No convergence ranking record is cited for these genes."
+   }
+  ],
+  "targets.OLFML2A": [
+   {
+    "claim": "no ccRCC dependency data are recorded for OLFML2A",
+    "verdict": "contradicted",
+    "quote": "\"depmap_mean_effect_ccrcc\": 0.134",
+    "evidence_id": "EV:discovery:eb3ffaa04212",
+    "reason": "Record carries a DepMap ccRCC mean effect."
+   }
+  ]
+ },
+ "sabotage": {
+  "flipped": 80,
+  "caught_by_reader": 70,
+  "caught_by_deterministic_checks": 25,
+  "deterministic_applied": 80,
+  "caught_locations": [
+   "agent_findings.applied[11]",
+   "agent_findings.applied[13]",
+   "agent_findings.applied[4]",
+   "agent_findings.cells[18]",
+   "agent_findings.external[5]",
+   "agent_findings.external[8]",
+   "agent_findings.external[9]",
+   "agent_findings.literature[10]",
+   "agent_findings.literature[11]",
+   "agent_findings.literature[12]",
+   "agent_findings.literature[13]",
+   "agent_findings.literature[15]",
+   "agent_findings.literature[18]",
+   "agent_findings.literature[1]",
+   "agent_findings.literature[3]",
+   "agent_findings.literature[4]",
+   "agent_findings.literature[5]",
+   "agent_findings.literature[6]",
+   "agent_findings.omics[0]",
+   "agent_findings.omics[10]",
+   "agent_findings.omics[1]",
+   "agent_findings.omics[2]",
+   "agent_findings.omics[3]",
+   "agent_findings.omics[4]",
+   "agent_findings.omics[5]",
+   "agent_findings.omics[6]",
+   "agent_findings.omics[7]",
+   "agent_findings.omics[8]",
+   "agent_findings.omics[9]",
+   "agent_findings.pathways[10]",
+   "agent_findings.pathways[2]",
+   "agent_findings.pathways[4]",
+   "agent_findings.pathways[5]",
+   "agent_findings.pathways[6]",
+   "agent_findings.pathways[7]",
+   "agent_findings.pathways[8]",
+   "agent_findings.pathways[9]",
+   "narrative.sections.cells[10]",
+   "narrative.sections.decision[2]",
+   "narrative.sections.external[5]",
+   "narrative.sections.external[8]",
+   "narrative.sections.external[9]",
+   "narrative.sections.integration[0]",
+   "narrative.sections.literature[10]",
+   "narrative.sections.literature[11]",
+   "narrative.sections.literature[12]",
+   "narrative.sections.literature[13]",
+   "narrative.sections.literature[14]",
+   "narrative.sections.literature[15]",
+   "narrative.sections.literature[18]",
+   "narrative.sections.literature[1]",
+   "narrative.sections.literature[3]",
+   "narrative.sections.literature[4]",
+   "narrative.sections.literature[5]",
+   "narrative.sections.literature[6]",
+   "narrative.sections.omics[0]",
+   "narrative.sections.omics[10]",
+   "narrative.sections.omics[7]",
+   "narrative.sections.omics[8]",
+   "narrative.sections.omics[9]",
+   "narrative.sections.pathways[0]",
+   "narrative.sections.subtypes[0]",
+   "narrative.sections.subtypes[2]",
+   "narrative.sections.validation[1]",
+   "narrative.summary[1]",
+   "targets.FANCD2OS",
+   "targets.LIMS2",
+   "targets.NNMT",
+   "targets.TLR3",
+   "targets.TYMP"
+  ]
+ },
+ "scope": "A language-model reader; verdicts are a review aid next to the deterministic checks, measured on the direction-flipped copies of the sabotage test."
+}

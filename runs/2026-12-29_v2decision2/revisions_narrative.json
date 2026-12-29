@@ -1,0 +1,322 @@
+{
+ "narrative.summary[1]": {
+  "statement": "The strongest convergent evidence of the whole atlas sits outside the decision, because the decision only admits genes with no therapy tested in ccRCC. CA9 leads the convergence ranking: it is up in tumour at protein level [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.269], replicates in TCGA-KIRC, is tumour-cell intrinsic in single-cell data and already has clinical antibody agents (girentuximab at phase 3). CD70 is also a top-ranked surface gene with antibody agents in phase 1 and phase 2 and literature calling it a potential therapeutic target. Neither shows a selective dependency in ccRCC cell lines, so both are antigen cases for antibody, imaging or conjugate use, not dependency cases. The CD70 association with benefit on atezolizumab plus bevacizumab does not survive correction (adjusted p [gene=CD70; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.atezolizumab_bevacizumab.padj=0.166]). Other targets and biomarkers also rank high in the convergence profiles (SCARB1, SLC16A3, PSAT1, PCK1 and others) and are named in the limitations because they are not in the decision pools.",
+  "claims": [
+   {
+    "claim": "CD70 shows no selective dependency in ccRCC cell lines",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No DepMap record for CD70 cited."
+   }
+  ]
+ },
+ "narrative.summary[3]": {
+  "statement": "What the decision cannot say. Every choice rests on public cohorts and single-cell and spatial datasets, and on classified literature, so each is a hypothesis to test, not evidence that treating the gene helps a patient. No gene differs between the arms of either randomised trial after correction, and the germline Mendelian randomisation results are leads about the cause of the tumour. Several tempting candidates weaken on closer reading: the HK2 protein rise does not replicate in the confirmatory cohort (adjusted p [gene=HK2; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_padj=0.074]), SCARB1 changes dominant cell group between two single-cell datasets, CSF1R is a macrophage gene whose RNA rise collapses in a pure tumour, and the anti-ENPP3 conjugate already failed a randomised phase 2 trial.",
+  "claims": [
+   {
+    "claim": "CSF1R is a macrophage gene",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cell-origin record for CSF1R cited; only purity dependence."
+   }
+  ]
+ },
+ "narrative.sections.literature[8]": {
+  "statement": "FCER1G is a macrophage-linked prognostic marker, not a tumour-cell target: it is abundantly expressed in tumour tissue and prognostic for patients treated with nivolumab but not everolimus, relates positively to macrophage infiltration and is related to T cell suppression. The signal reflects immune infiltration and rests on a single study.",
+  "claims": [
+   {
+    "claim": "the FCER1G signal rests on a single study",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Only one paper is cited, but nothing says no other study exists."
+   }
+  ]
+ },
+ "narrative.sections.external[4]": {
+  "statement": "CSF1R is tractable by AB, PR and SM, and Open Targets lists approved or late-stage agents including PAZOPANIB and SUNITINIB, which also act on other targets, so this suggests CSF1R inhibition is not separable from their effect. The PRISM compound pexidartinib shows a modest ccRCC lean that is not significant. The pool dossier places its expression mainly in macrophages, so this suggests CSF1R is a tumour-microenvironment target, not a tumour-cell dependency.",
+  "claims": [
+   {
+    "claim": "pazopanib and sunitinib also act on other targets",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cited record states their other targets."
+   }
+  ]
+ },
+ "narrative.sections.external[5]": {
+  "statement": "TYMP (genetics-first pool) has a germline plasma pQTL Mendelian-randomisation signal: higher genetically predicted plasma protein lowers ccRCC risk (odds ratio per SD [gene=TYMP; type=germline_etiology_mr; source=DATASET:MR_GERMLINE_ETIOLOGY_CCRCC; layer=plasma; odds_ratio_per_sd=0.415]), colocalising with the kidney cancer GWAS. The direction is protective, so inhibiting TYMP is not supported as a therapy. This concerns the risk of developing ccRCC, not established tumours, so it is a lead only; the plasma positive control of the layer was not met.",
+  "claims": [
+   {
+    "claim": "the plasma positive control of the layer was not met",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cited record mentions a positive control."
+   }
+  ]
+ },
+ "narrative.sections.pathways[2]": {
+  "statement": "Every circuit below is a hypothesis from the communication layer, which failed its pre-registered control: co-expression of pseudobulk values is not proof of signalling. Endothelial cells send JAG2 to NOTCH4 and NOTCH1 on endothelial cells and to NOTCH3 on fibroblasts, present in tumour and absent in adjacent normal; JAG2 has no clinical drug, so it is an untargeted axis, and its DepMap record shows no ccRCC dependency. Mast-cell CSF1 acting on CSF1R on macrophages, monocytes and cDC is the other circuit; the sender is an immune cell, so this is a partly drugged immune axis (VEGF, mTOR and HIF-2 alpha remain the known drugged axes and were not tested here as circuits). The communication tool returned no ligand-receptor pair above threshold for OSMR, so no tumour-cell circuit supports it.",
+  "claims": [
+   {
+    "claim": "the communication layer failed its pre-registered control",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cited record mentions a pre-registered control or its outcome."
+   }
+  ]
+ },
+ "narrative.sections.validation[2]": {
+  "statement": "The purity layer supports COL23A1, RAB42, COL8A1 and OLFML2A as changes that persist at a pure tumour, and flags MILR1 and IGSF6 as infiltration-driven; the second single-cell dataset keeps tumour cells as the dominant group for COL23A1, but only a few donors back that call. These candidates are data-ranked hypotheses: no candidate is a selective dependency.",
+  "claims": [
+   {
+    "claim": "no candidate is a selective dependency",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No DepMap record is cited in this line."
+   }
+  ]
+ },
+ "narrative.sections.robustness[0]": {
+  "statement": "In the target profile SCARB1, CA9, SLC16A3, CD70, NNMT and ENPP3 keep their position in the top ten under random re-weighting of the scoring (their probability of staying in the top ten is high and their ninety-percent rank intervals are narrow), followed by FABP6, CYP2J2 and HK2. In the biomarker profile PSAT1, PCK1, SLC6A19, PPP1R1A and ALDH6A1 are the most stable, and NNMT is in the top ten of both profiles but with a wider interval in the biomarker one. By contrast HILPDA, a decision-pool gene of the well-known list, is outside the stable top ten in the overall ranking, so its position depends on the chosen weights.",
+  "claims": [
+   {
+    "claim": "SCARB1, CA9, SLC16A3, CD70, NNMT and ENPP3 keep their position in the top ten under random re-weighting of the scoring, with narrow rank intervals",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No rank-stability or re-weighting record is cited."
+   },
+   {
+    "claim": "In the biomarker profile PSAT1, PCK1, SLC6A19, PPP1R1A and ALDH6A1 are the most stable",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No rank-stability record is cited."
+   },
+   {
+    "claim": "HILPDA is outside the stable top ten in the overall ranking, so its position depends on the chosen weights",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Cited HILPDA record is TCGA differential expression only."
+   }
+  ]
+ },
+ "narrative.sections.robustness[1]": {
+  "statement": "The decision does not rely on the convergence ranking alone: the ranking rewards literature and existing drugs, so it cannot put a little-studied gene on top. The decision pools hold only genes that stay among the first ten of their list under every way of scoring, and inside each pool the order rests on the cell, safety and evidence layers described above, not on the rank interval.",
+  "claims": [
+   {
+    "claim": "the convergence ranking rewards literature and existing drugs, so it cannot put a little-studied gene on top",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cited record describes the ranking's weighting."
+   },
+   {
+    "claim": "the decision pools hold only genes that stay among the first ten of their list under every way of scoring",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cited record shows rank stability under scoring changes."
+   }
+  ]
+ },
+ "narrative.sections.integration[0]": {
+  "statement": "Where the layers converge. CA9 and CD70 are the best-supported tumour-up surface genes, with replication in TCGA-KIRC and clinical antibody agents, and neither depends on its gene for ccRCC cell growth; CA9 is tumour-cell intrinsic in single-cell and in situ data, while the HIF axis behind it (hypoxia, VEGF, EPAS1 and HIF1A regulons) is the known background. NNMT converges across omics, replication, functional literature and a documented inhibitor series, and disagrees only on safety (liver) and dependency (none). Where they disagree: ENPP3 has a strong omics signal and a failed conjugate; TYMP rises in the tumour but is protective in germline genetics; CSF1R and the immune-track genes rise because macrophages and T cells arrive. Target versus biomarker: CA9, NNMT, ENPP3 and COL23A1 are target and biomarker; TYMP and EPAS1 are mechanism; KDR, CD74 and CXCR4 are microenvironment targets; NNMT is the stronger biomarker than target.",
+  "claims": [
+   {
+    "claim": "CD70 replicates in TCGA-KIRC",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No CD70 TCGA record cited."
+   },
+   {
+    "claim": "CD70 does not depend on its gene for ccRCC cell growth",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No CD70 DepMap record cited."
+   },
+   {
+    "claim": "NNMT converges across omics and replication",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No NNMT omics or replication record cited."
+   },
+   {
+    "claim": "NNMT disagrees on safety (liver)",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No NNMT liver or safety record cited."
+   }
+  ]
+ },
+ "narrative.sections.decision[0]": {
+  "statement": "First-in-class list: COL23A1, RAB42, COL8A1, MYOF and OLFML2A were chosen. Not chosen: PAG1 is almost entirely an immune-cell transcript whose cell attribution does not replicate between single-cell datasets; SIGLEC9 tracks immune infiltration and its rise reflects infiltration, not a tumour-cell change; EMILIN2, DOCK4, MPEG1 and PILRA are macrophage genes whose rise is immune infiltration by design in the dossier; IGSF6 is macrophage-made and its bulk rise vanishes in a pure tumour; ADAP2 has one direct ccRCC paper but is a macrophage-made gene in the dossier; RECQL, BTN3A2 and SLC38A1 are T-cell genes in the dossier with no tumour-cell reading; RNF149 has one recent functional paper that is unreplicated and shows no ccRCC dependency; JAG2 has an RNAi screen that the CRISPR record does not reproduce; and COX4I2 has an internal mitochondrial protein, not antibody-accessible, with its highest vital-organ expression in lung.",
+  "claims": [
+   {
+    "claim": "DOCK4 is a macrophage gene whose rise is immune infiltration",
+    "verdict": "contradicted",
+    "quote": "\"infiltration_driven\": false",
+    "evidence_id": "EV:discovery:d4263bb701df",
+    "reason": "Macrophage source but record marks it not infiltration-driven and purity-robust."
+   }
+  ]
+ },
+ "narrative.sections.decision[1]": {
+  "statement": "Well-known-with-no-drug list: NNMT, NPTX2, HILPDA, LOX and TNFAIP6 were chosen. Not chosen: PFKP has contradictory survival associations in the literature, no selective dependency and no PRISM compound; FCER1G is a macrophage-linked gene whose signal reflects infiltration and which carries high bone-marrow expression in the dossier; IGFBP3 is a secreted protein with its highest normal expression in liver and mixed-direction functional literature in the classified record; AHNAK2 is an internal protein with its highest normal expression in colon.",
+  "claims": [
+   {
+    "claim": "PFKP has contradictory survival associations in the literature",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Cited literature gives low PFKP with poor survival; no contradictory pair stated."
+   }
+  ]
+ },
+ "narrative.sections.decision[2]": {
+  "statement": "Repurposing list: OSMR, ALOX5, ENPP3, CSF1R and TLR3 were chosen. Not chosen: VWF restrains tumour cell survival in the literature and higher expression tracks better survival, so inhibiting it may harm; TLR7 and CD2 carry a protective functional record in the dossier, so blockade is not supported; TBXAS1 and CD86 are macrophage-made immune genes whose rise is infiltration by design; LCK, CD3E and CD3G are T-cell genes with approved agents that act on the immune system rather than on the tumour cell.",
+  "claims": [
+   {
+    "claim": "TBXAS1 rise is infiltration",
+    "verdict": "contradicted",
+    "quote": "\"infiltration_driven\": false",
+    "evidence_id": "EV:discovery:6cc20ff07702",
+    "reason": "Record marks it not infiltration-driven and purity-robust."
+   },
+   {
+    "claim": "CD86 rise is infiltration",
+    "verdict": "contradicted",
+    "quote": "\"infiltration_driven\": false",
+    "evidence_id": "EV:discovery:bb02c3a846a0",
+    "reason": "Record marks it not infiltration-driven and purity-robust."
+   }
+  ]
+ },
+ "narrative.sections.decision[3]": {
+  "statement": "Genetics-first list: the pool holds exactly five genes (TYMP, PMF1, IRF5, FANCD2OS and LIMS2) and all five were taken, so no gene was left out. TYMP is listed first only because it is the only gene of group A, colocalised and with a tumour increase, even though its direction is protective and it carries no experiment; LIMS2 follows because its germline direction points to inhibition; the others are group B and rest on weaker germline layers, two of them (PMF1 and IRF5) on kidney-tissue transcript-usage or splicing estimates whose direction is not interpretable.",
+  "claims": [
+   {
+    "claim": "TYMP has a tumour increase",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Only germline records cited; no tumour record for TYMP."
+   }
+  ]
+ },
+ "targets.MYOF": {
+  "statement": "Exploratory: its cell of origin is not stable across single-cell datasets and no selective dependency is seen in CRISPR data. Direction: inhibit, because the protein is raised in tumours and its RNA change persists at pure tumour. Cell: the pool dossier attributes most of its tumour RNA to macrophages in one dataset while a different group dominates in the second, so the tumour change versus arriving cells is unresolved. Drug route: antibody-tractable in the dossier with no clinical drug. Safety: moderate expression in lung. First experiment: silence or block it in tumour cells and in polarised macrophages in parallel, to find which cell carries the effect, using the published ccRCC knockdown studies as a starting point.",
+  "claims": [
+   {
+    "claim": "a different group dominates in the second dataset",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No second single-cell dataset record cited for MYOF."
+   }
+  ]
+ },
+ "targets.OLFML2A": {
+  "statement": "Exploratory: no ccRCC functional or dependency data are recorded for it. Direction: inhibit, because it rises in the tumour. Cell: stromal, made by fibroblasts (in both single-cell datasets per the dossier), so a microenvironment target. Drug route: secreted and antibody-tractable, no clinical drug. Safety: expression in colon is the main normal-tissue point. First experiment: antibody blocking in cancer-associated fibroblasts co-cultured with ccRCC cells, reading matrix remodelling, cytokine release and tumour-cell growth.",
+  "claims": [
+   {
+    "claim": "fibroblast attribution holds in both single-cell datasets",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No single-cell replication record cited."
+   }
+  ]
+ },
+ "targets.TNFAIP6": {
+  "statement": "Direction: inhibit, because it rises in the tumour and the change is purity-robust. Cell: tumour-intrinsic, most tumour transcripts are in RCC cells (per the dossier in both single-cell datasets). Drug route: secreted and antibody-tractable, no chemical matter and no clinical drug. Safety: low normal expression, highest in heart muscle. First experiment: antibody neutralisation in VHL-null ccRCC cells and Caki-1 with proliferation and hypoxia-survival read-outs; the ccRCC literature is thin, so the first aim is to see whether any functional effect exists.",
+  "claims": [
+   {
+    "claim": "RCC cells dominate in both single-cell datasets",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No single-cell replication record cited."
+   }
+  ]
+ },
+ "targets.OSMR": {
+  "statement": "Direction: inhibit, because it rises in the tumour and the change is purity-robust. Cell: tumour-intrinsic, most tumour transcripts are in RCC cells, and the communication tool found no ligand-receptor circuit for it. Drug route: the dossier lists an antibody against the receptor (vixarelimab, phase 2) that has not been tried in ccRCC, so dose comparisons would come from other indications. Safety: moderate expression in lung. First experiment: vixarelimab or an anti-OSMR antibody in VHL-null ccRCC cells and Caki-1 with proliferation and hypoxia-survival read-outs; the classified literature finds no paper about the gene in ccRCC, so the first aim is to test whether the receptor matters at all.",
+  "claims": [
+   {
+    "claim": "the communication tool found no ligand-receptor circuit for it",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cell-communication record cited."
+   },
+   {
+    "claim": "vixarelimab has not been tried in ccRCC",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Records give no trial history for the drug."
+   }
+  ]
+ },
+ "targets.ALOX5": {
+  "statement": "Direction: inhibit, because the protein rises in the tumour. Cell: mostly macrophages in single-cell data per the dossier, so the change is largely immune and stromal, not tumour-intrinsic. Drug route: approved small-molecule inhibitors exist (zileuton and others) and none has been tried in ccRCC; PRISM gives a ccRCC-selective lead only for tepoxalin, which also inhibits cyclooxygenase. Safety: lung is the highest normal expression. First experiment: zileuton and related drugs in macrophages polarised in tumour-conditioned medium, then in patient-derived slices; the ccRCC literature has functional studies in both directions.",
+  "claims": [
+   {
+    "claim": "none of the approved inhibitors has been tried in ccRCC",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No trial-history record; literature even cites zileuton in renal carcinoma cells."
+   }
+  ]
+ },
+ "targets.TLR3": {
+  "statement": "Direction: activate, not inhibit. The dossier labels the gene as rising in the tumour, but a ccRCC paper reports that polyinosinic-polycytidilic acid, a TLR3 ligand, exerted a growth-inhibitory effect against RCC cells in a TLR3-dependent manner, and higher TLR3 expression tracks with longer survival in KIRC, so the dossier's inhibit label is not supported and agonism is the direction to test (the classified record had found no ccRCC paper). Cell: tumour-intrinsic by single-cell attribution (about half of tumour transcripts in RCC cells), purity-robust and replicated. Drug route: rintatolimod, a TLR3 agonist, is listed in phase 3 for other indications and has not been tried in ccRCC. Safety: low expression in small intestine. First experiment: a TLR3 agonist (poly I:C or rintatolimod) and a TLR3 knockdown in VHL-null ccRCC cells and Caki-1, to confirm the agonist effect depends on the receptor.",
+  "claims": [
+   {
+    "claim": "rintatolimod has not been tried in ccRCC",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No record gives rintatolimod trial history."
+   }
+  ]
+ },
+ "targets.TYMP": {
+  "statement": "Direction: activate or restore, not inhibit, because a genetically higher plasma level lowers ccRCC risk and colocalises with the kidney cancer association signal; no route is known by which a drug could raise TYMP in a patient. Cell: no single-cell or spatial record, and the tumour protein rise with worse survival conflicts with the germline direction. Drug route: none for activation. Safety: not assessed. First experiment: the evidence is germline and is about the cause of the tumour, so no experiment in an established tumour is proposed, and it stays a lead. The reviewer is against this gene because high TYMP in ccRCC tumours is reported with poor survival, in line with the tumour record here, and tipiracil, a selective TYMP inhibitor, is already in clinical use, so the only available pharmacology points opposite to the germline direction; it is listed first of its list only because it is the single gene of group A, as a genetics follow-up and not as a treatment target.",
+  "claims": [
+   {
+    "claim": "tipiracil is already in clinical use",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Cited sentence gives no clinical-use statement."
+   }
+  ]
+ },
+ "targets.LIMS2": {
+  "statement": "Direction: inhibit, because a higher level in immune cells raises ccRCC risk, with colocalisation; of the five genes of the list it is the one whose direction points to inhibition, and it comes from an immune-cell layer without tumour replication of an increase. Cell: germline effect seen in immune cells, not a tumour-cell change. Drug route: none documented. Safety: not assessed. First experiment: the evidence is germline, about the cause of the tumour, so no experiment in an established tumour is proposed. The reviewer is against this gene because the effect is in immune cells with no tumour increase, no drug route and no experiment; it is recorded as a fine-mapping follow-up and not as a target to treat an established tumour.",
+  "claims": [
+   {
+    "claim": "of the five genes of the list it is the one whose direction points to inhibition",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Only LIMS2 record cited; the other four genes are not."
+   }
+  ]
+ }
+}

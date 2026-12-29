@@ -1,0 +1,33 @@
+{
+ "agent_file": "agent_external.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 3,
+   "statement": "ALOX5 (repurposing pool) has many approved or late-stage drugs in Open Targets (for example ZILEUTON PHASE_4, MECLOFENAMIC ACID APPROVAL, ATRELEUTON PHASE_3). PRISM gives the most ccRCC-selective compound, tepoxalin (a single-target-annotated cyclooxygenase and lipoxygenase inhibitor), with a positive ccRCC selectivity ([gene=ALOX5; type=prism_response; source=DATASET:PRISM-20Q2; selectivity=0.631]). The BH q is borderline, so this is a lead, and tepoxalin also inhibits cyclooxygenase. The pool dossier says the transcript is mainly macrophage.",
+   "claims": [
+    {
+     "claim": "The pool dossier says the transcript is mainly macrophage",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Cited ALOX5 dossier does not mention cell source."
+    }
+   ]
+  },
+  {
+   "finding": 4,
+   "statement": "CSF1R (repurposing pool) is tractable by AB, PR and SM. Open Targets lists approved or late-stage agents including PAZOPANIB and SUNITINIB, but these are multikinase VEGFR drugs, so CSF1R inhibition is not separable from their ccRCC effect. The PRISM compound pexidartinib is annotated to a few targets and shows a modest ccRCC-lean that is not significant. The pool dossier places its expression mainly in macrophages, so CSF1R is a tumour-microenvironment target, not a tumour-cell dependency.",
+   "claims": [
+    {
+     "claim": "PAZOPANIB and SUNITINIB are multikinase VEGFR drugs",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No cited record describes their mechanism."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": []
+}

@@ -1,0 +1,59 @@
+{
+ "agent_file": "agent_omics.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 0,
+   "statement": "CA9 is the top gene of the convergence ranking and is up in tumour at the protein layer, in CPTAC proteome: [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.269]. The RNA rise is also very large (EV:omics_de:b269736afdb0) and replicates in paired TCGA-KIRC tumour vs normal (EV:tcga_de:225a767ebcb5), so it is the best-supported tissue biomarker; it already has drugs, so it is not a novel target.",
+   "claims": [
+    {
+     "claim": "CA9 already has drugs",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No drug record is cited for CA9 in this line."
+    }
+   ]
+  },
+  {
+   "finding": 6,
+   "statement": "TYMP (genetics-first pool): the germline plasma Mendelian randomisation says a higher level lowers ccRCC risk: [gene=TYMP; type=germline_etiology_mr; source=DATASET:MR_GERMLINE_ETIOLOGY_CCRCC; layer=plasma; odds_ratio_per_sd=0.415]. In established tumours TYMP is up at RNA, protein and phospho level (EV:omics_de:8421c263805a) and higher TCGA-KIRC expression is associated with worse survival: [gene=TYMP; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=0.397]. The germline protective direction and the tumour-up, poor-prognosis direction conflict, so inhibiting TYMP is not supported as a target; it is a cause-of-disease signal, not a treatment lever.",
+   "claims": [
+    {
+     "claim": "In established tumours TYMP is up at RNA and phospho level",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Only a protein tumour-vs-normal record is cited; no RNA or phospho DE record."
+    }
+   ]
+  },
+  {
+   "finding": 7,
+   "statement": "CSF1R (repurposing pool) is up in bulk RNA: [gene=CSF1R; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=1.417]. Extrapolated to a pure tumour the RNA change collapses: [gene=CSF1R; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_lfc_at_purity1=0.284]. The rise therefore reflects macrophage infiltration, not tumour cells, and the TCGA-KIRC survival association is not significant (EV:tcga_survival:9c1171d96d9a).",
+   "claims": [
+    {
+     "claim": "The rise reflects macrophage infiltration",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Negative purity correlation implies non-tumour cells, but macrophages are not named in the records."
+    }
+   ]
+  },
+  {
+   "finding": 10,
+   "statement": "ALOX5 (repurposing pool) is up at the protein layer: [gene=ALOX5; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=1.64]. It is an immune-cell gene (macrophage-dominant in the pool dossier), so the rise partly reflects infiltration and it needs a tumour-purity check before being treated as a tumour-cell target.",
+   "claims": [
+    {
+     "claim": "ALOX5 is macrophage-dominant in the pool dossier",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "The cited dossier record has no cell-type or macrophage information."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": []
+}

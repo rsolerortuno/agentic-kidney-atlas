@@ -105,8 +105,10 @@ def problems(rec: dict, quotes: list[str]) -> list[str]:
     return out
 
 
-def entries() -> list[dict]:
-    return json.loads(DATA.read_text(encoding="utf-8"))["entries"] if DATA.exists() else []
+def entries(path=None) -> list[dict]:
+    """The registry (`data/pubmed_quotes.json`), or the snapshot of it that a run kept (`runs/<run>/pubmed_quotes_at_run.json`)."""
+    p = path or DATA
+    return json.loads(p.read_text(encoding="utf-8"))["entries"] if p.exists() else []
 
 
 def _key(e: dict) -> str:
@@ -155,13 +157,13 @@ def add(run: str, by: str, pmid: int, genes: list[str], quotes: list[str], drug:
     return ids
 
 
-def load(store=None) -> int:
-    """Rebuild step: write every stored entry to the graph again."""
+def load(store=None, path=None) -> int:
+    """Rebuild step: write every stored entry (or those of the snapshot `path`) to the graph again."""
     from .graph import GraphStore
     store = store or GraphStore()
     n = 0
     with store.batch():
-        for e in entries():
+        for e in entries(path):
             n += len(_write_entry(store, e))
     return n
 

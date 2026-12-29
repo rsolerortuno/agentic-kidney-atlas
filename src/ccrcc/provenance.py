@@ -98,6 +98,7 @@ def run_store(run: Path):
         src.backup(store.conn)
     if "literature" in kinds:
         shortlist_literature.load(store, day=basis.get("started_utc", "")[:10] or None)
-    if "quotes" in kinds:
-        pubmed_quotes.load(store)
+    if "quotes" in kinds:      # the registry as the run saw it, when the run kept a snapshot (a later run may re-register an entry with its own run and date)
+        snap = run / "pubmed_quotes_at_run.json"
+        pubmed_quotes.load(store, path=snap if snap.exists() else None)
     return store
