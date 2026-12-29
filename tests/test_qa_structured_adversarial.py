@@ -209,7 +209,10 @@ def test_qa_v2_spec_and_grade_answers_v2_integration(tmp_path: Path):
     ans_path = tmp_path / "answers_good.json"
     ans_path.write_text(json.dumps(answers), encoding="utf-8")
     res_good = evaluate.grade_answers_v2(ans_path, "test-model")
-    assert res_good["grader_version"] == "structured_v2"
+    assert res_good["grader_version"] == "structured_v3"
+    res_good_v21 = evaluate.grade_answers_v2(ans_path, "test-model", legacy_v21=True)
+    assert res_good_v21["grader_version"] == "structured_v2"
+    assert res_good_v21["correct"] == res_good_v21["total"] == 10
     assert len(res_good["qa_spec_sha256"]) == 64
     assert res_good["correct"] == res_good["total"] == 10, [r for r in res_good["results"] if not r["correct"]]
 
@@ -314,8 +317,10 @@ def test_qa_grade_answers_structured_flag_and_legacy_separation(tmp_path: Path):
     answers = [{"id": f"q{i:02d}", "answer": "No"} for i in range(1, 11)]
     ans_in = tmp_path / "in.json"
     ans_in.write_text(json.dumps(answers), encoding="utf-8")
-    res_v2 = evaluate.grade_answers(ans_in, "cli-test", structured=True)
-    assert res_v2["grader_version"] == "structured_v2" and res_v2["correct"] == 1 and res_v2["total"] == 10
+    res_v3 = evaluate.grade_answers(ans_in, "cli-test", structured=True)
+    assert res_v3["grader_version"] == "structured_v3" and res_v3["correct"] == 1 and res_v3["total"] == 10
+    res_v21 = evaluate.grade_answers(ans_in, "cli-test", structured=True, legacy_v21=True)
+    assert res_v21["grader_version"] == "structured_v2" and res_v21["correct"] == 1 and res_v21["total"] == 10
     res_legacy = evaluate.grade_answers(ans_in, "cli-test", structured=False)
     assert res_legacy["grader_version"] == "legacy_regex_v1" and res_legacy["total"] == 10
     # Unrelated/directionless text must fail expected_direction even without expected_numeric or pattern

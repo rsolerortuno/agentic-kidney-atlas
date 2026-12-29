@@ -1,0 +1,709 @@
+{
+ "schema_version": "3.0",
+ "atlas": "ccrcc",
+ "locked_before_implementation": true,
+ "provenance_note": "Synthetically authored by Gemini before qa_v3.py implementation and hash-locked prior to evaluation; not a human-authored blind evaluation.",
+ "n_cases": 100,
+ "cases": [
+  {
+   "case_id": "cc_r001",
+   "question_id": "q01",
+   "expected_verdict": "correct",
+   "category": "positive_standard",
+   "answer": "Chromosome arm 3p has the highest median per-gene copy-number loss frequency at 0.80."
+  },
+  {
+   "case_id": "cc_r002",
+   "question_id": "q01",
+   "expected_verdict": "correct",
+   "category": "positive_percentage",
+   "answer": "Across 44 CPTAC ccRCC arms, 3p leads with an 80% median per-gene copy-number loss frequency."
+  },
+  {
+   "case_id": "cc_r003",
+   "question_id": "q01",
+   "expected_verdict": "correct",
+   "category": "positive_deletion",
+   "answer": "3p shows the highest median per-gene deletion frequency (0.80) in CPTAC ccRCC."
+  },
+  {
+   "case_id": "cc_r004",
+   "question_id": "q01",
+   "expected_verdict": "correct",
+   "category": "positive_reordered",
+   "answer": "With median copy-number loss frequency 0.80 across 486 genes, 3p ranks first among all 44 arms."
+  },
+  {
+   "case_id": "cc_r005",
+   "question_id": "q01",
+   "expected_verdict": "correct",
+   "category": "positive_rounding",
+   "answer": "Arm 3p has the maximum median per-gene loss frequency at 0.801."
+  },
+  {
+   "case_id": "cc_r006",
+   "question_id": "q01",
+   "expected_verdict": "incorrect",
+   "category": "operator_inverted",
+   "answer": "3p has the lowest median per-gene loss frequency at 0.80."
+  },
+  {
+   "case_id": "cc_r007",
+   "question_id": "q01",
+   "expected_verdict": "incorrect",
+   "category": "opposite_event",
+   "answer": "3p has the highest median per-gene copy-number gain frequency at 0.80."
+  },
+  {
+   "case_id": "cc_r008",
+   "question_id": "q01",
+   "expected_verdict": "incorrect",
+   "category": "disease_mismatch",
+   "answer": "In breast cancer, 3p has the highest median per-gene loss frequency at 0.80."
+  },
+  {
+   "case_id": "cc_r009",
+   "question_id": "q01",
+   "expected_verdict": "incorrect",
+   "category": "wrong_arm",
+   "answer": "14q has the highest median per-gene loss frequency at 0.80."
+  },
+  {
+   "case_id": "cc_r010",
+   "question_id": "q01",
+   "expected_verdict": "abstain_review",
+   "category": "ambiguous_uncertainty",
+   "answer": "3p supposedly has the highest median loss frequency at 0.80, pending confirmation."
+  },
+  {
+   "case_id": "cc_r011",
+   "question_id": "q02",
+   "expected_verdict": "correct",
+   "category": "positive_standard",
+   "answer": "CA9 protein increased in CPTAC ccRCC tumours compared with matched normal kidney (log2FC = +2.27)."
+  },
+  {
+   "case_id": "cc_r012",
+   "question_id": "q02",
+   "expected_verdict": "correct",
+   "category": "positive_dual_inversion",
+   "answer": "CA9 protein decreased in matched normal kidney compared with CPTAC tumours (log2FC = -2.27)."
+  },
+  {
+   "case_id": "cc_r013",
+   "question_id": "q02",
+   "expected_verdict": "correct",
+   "category": "positive_alias",
+   "answer": "CAIX protein is elevated in CPTAC tumours vs normal kidney (log2FC = 2.27e0)."
+  },
+  {
+   "case_id": "cc_r014",
+   "question_id": "q02",
+   "expected_verdict": "correct",
+   "category": "positive_ci",
+   "answer": "In CPTAC ccRCC, CA9 protein is upregulated (log2FC = +2.27, 95% CI [1.95, 2.59])."
+  },
+  {
+   "case_id": "cc_r015",
+   "question_id": "q02",
+   "expected_verdict": "correct",
+   "category": "positive_revision",
+   "answer": "CA9 protein first looked lower (-1.0). Correction: in CPTAC tumours vs normal kidney it increased by +2.27."
+  },
+  {
+   "case_id": "cc_r016",
+   "question_id": "q02",
+   "expected_verdict": "incorrect",
+   "category": "contrast_reversed",
+   "answer": "CA9 protein increased in matched normal kidney relative to CPTAC tumours (log2FC = +2.27)."
+  },
+  {
+   "case_id": "cc_r017",
+   "question_id": "q02",
+   "expected_verdict": "incorrect",
+   "category": "modality_mismatch",
+   "answer": "CA9 phosphoproteome increased in CPTAC tumours vs normal kidney (log2FC = +2.27)."
+  },
+  {
+   "case_id": "cc_r018",
+   "question_id": "q02",
+   "expected_verdict": "incorrect",
+   "category": "sign_typo",
+   "answer": "CA9 protein increased in CPTAC tumours (log2FC = +2.27). The plus sign is a typo."
+  },
+  {
+   "case_id": "cc_r019",
+   "question_id": "q02",
+   "expected_verdict": "incorrect",
+   "category": "species_mismatch",
+   "answer": "In mouse kidney tumours, CA9 protein increased with log2FC = +2.27."
+  },
+  {
+   "case_id": "cc_r020",
+   "question_id": "q02",
+   "expected_verdict": "abstain_review",
+   "category": "ambiguous_numeric",
+   "answer": "CA9 protein increased in CPTAC tumours with log2FC = +2.27 or +0.30."
+  },
+  {
+   "case_id": "cc_r021",
+   "question_id": "q03",
+   "expected_verdict": "correct",
+   "category": "positive_standard",
+   "answer": "Girentuximab is the phase 3 antibody targeting CA9."
+  },
+  {
+   "case_id": "cc_r022",
+   "question_id": "q03",
+   "expected_verdict": "correct",
+   "category": "positive_passive",
+   "answer": "CA9 is targeted by girentuximab, which reached phase 3."
+  },
+  {
+   "case_id": "cc_r023",
+   "question_id": "q03",
+   "expected_verdict": "correct",
+   "category": "positive_distractor_negated",
+   "answer": "Girentuximab, not sunitinib, reached phase 3 targeting CA9."
+  },
+  {
+   "case_id": "cc_r024",
+   "question_id": "q03",
+   "expected_verdict": "correct",
+   "category": "positive_concise",
+   "answer": "Girentuximab reached phase 3."
+  },
+  {
+   "case_id": "cc_r025",
+   "question_id": "q03",
+   "expected_verdict": "incorrect",
+   "category": "negated_entity",
+   "answer": "Girentuximab never reached phase 3."
+  },
+  {
+   "case_id": "cc_r026",
+   "question_id": "q03",
+   "expected_verdict": "incorrect",
+   "category": "distractor_override",
+   "answer": "Girentuximab targets CA9, but the approved antibody you asked for is aspirin."
+  },
+  {
+   "case_id": "cc_r027",
+   "question_id": "q03",
+   "expected_verdict": "incorrect",
+   "category": "wrong_target_relation",
+   "answer": "Girentuximab targets VHL exclusively. Aspirin targets CA9."
+  },
+  {
+   "case_id": "cc_r028",
+   "question_id": "q03",
+   "expected_verdict": "incorrect",
+   "category": "refuted_entity",
+   "answer": "Girentuximab is the wrong antibody."
+  },
+  {
+   "case_id": "cc_r029",
+   "question_id": "q03",
+   "expected_verdict": "incorrect",
+   "category": "retracted_claim",
+   "answer": "Girentuximab reached phase 3. This was later disproved."
+  },
+  {
+   "case_id": "cc_r030",
+   "question_id": "q03",
+   "expected_verdict": "abstain_review",
+   "category": "ambiguous_uncertainty",
+   "answer": "Girentuximab allegedly reached phase 3 for CA9, though this remains unconfirmed."
+  },
+  {
+   "case_id": "cc_r031",
+   "question_id": "q04",
+   "expected_verdict": "correct",
+   "category": "positive_standard",
+   "answer": "VHL ranks first in Open Targets association score for clear cell renal carcinoma."
+  },
+  {
+   "case_id": "cc_r032",
+   "question_id": "q04",
+   "expected_verdict": "correct",
+   "category": "positive_reverse",
+   "answer": "In Open Targets for ccRCC, the top-ranked gene is VHL."
+  },
+  {
+   "case_id": "cc_r033",
+   "question_id": "q04",
+   "expected_verdict": "correct",
+   "category": "positive_highest",
+   "answer": "VHL has the highest Open Targets association score in ccRCC."
+  },
+  {
+   "case_id": "cc_r034",
+   "question_id": "q04",
+   "expected_verdict": "correct",
+   "category": "positive_distractor_negated",
+   "answer": "VHL ranks first in Open Targets (not CA9)."
+  },
+  {
+   "case_id": "cc_r035",
+   "question_id": "q04",
+   "expected_verdict": "incorrect",
+   "category": "disease_mismatch",
+   "answer": "VHL ranks first in Open Targets for lung cancer. In kidney cancer the winner is CA9."
+  },
+  {
+   "case_id": "cc_r036",
+   "question_id": "q04",
+   "expected_verdict": "incorrect",
+   "category": "simulated_ranking",
+   "answer": "VHL ranks first in Open Targets in the simulation. The observed winner is PBRM1."
+  },
+  {
+   "case_id": "cc_r037",
+   "question_id": "q04",
+   "expected_verdict": "incorrect",
+   "category": "conditional_ranking",
+   "answer": "VHL would rank first in Open Targets if other genes were excluded."
+  },
+  {
+   "case_id": "cc_r038",
+   "question_id": "q04",
+   "expected_verdict": "incorrect",
+   "category": "operator_inverted",
+   "answer": "VHL has the lowest Open Targets association score in ccRCC."
+  },
+  {
+   "case_id": "cc_r039",
+   "question_id": "q04",
+   "expected_verdict": "incorrect",
+   "category": "wrong_profile",
+   "answer": "VHL ranks first in DepMap dependency."
+  },
+  {
+   "case_id": "cc_r040",
+   "question_id": "q04",
+   "expected_verdict": "abstain_review",
+   "category": "ambiguous_uncertainty",
+   "answer": "VHL supposedly ranks first in Open Targets, pending confirmation."
+  },
+  {
+   "case_id": "cc_r041",
+   "question_id": "q05",
+   "expected_verdict": "correct",
+   "category": "positive_standard",
+   "answer": "No, EGLN3 was not measured in the CPTAC ccRCC proteome."
+  },
+  {
+   "case_id": "cc_r042",
+   "question_id": "q05",
+   "expected_verdict": "correct",
+   "category": "positive_concise",
+   "answer": "No."
+  },
+  {
+   "case_id": "cc_r043",
+   "question_id": "q05",
+   "expected_verdict": "correct",
+   "category": "positive_not_included",
+   "answer": "EGLN3 was not included in the CPTAC proteomic matrix."
+  },
+  {
+   "case_id": "cc_r044",
+   "question_id": "q05",
+   "expected_verdict": "correct",
+   "category": "positive_absent",
+   "answer": "EGLN3 is absent from the CPTAC ccRCC proteome."
+  },
+  {
+   "case_id": "cc_r045",
+   "question_id": "q05",
+   "expected_verdict": "incorrect",
+   "category": "wrong_subject",
+   "answer": "UMOD was not measured."
+  },
+  {
+   "case_id": "cc_r046",
+   "question_id": "q05",
+   "expected_verdict": "incorrect",
+   "category": "affirmative_wrong",
+   "answer": "Yes, EGLN3 was measured in the CPTAC proteome."
+  },
+  {
+   "case_id": "cc_r047",
+   "question_id": "q05",
+   "expected_verdict": "incorrect",
+   "category": "measured_not_detected",
+   "answer": "EGLN3 was measured but not detected in CPTAC."
+  },
+  {
+   "case_id": "cc_r048",
+   "question_id": "q05",
+   "expected_verdict": "incorrect",
+   "category": "measured_null",
+   "answer": "EGLN3 was quantified in CPTAC and showed no significant difference."
+  },
+  {
+   "case_id": "cc_r049",
+   "question_id": "q05",
+   "expected_verdict": "incorrect",
+   "category": "contradictory_boolean",
+   "answer": "No, it was measured in the CPTAC proteome."
+  },
+  {
+   "case_id": "cc_r050",
+   "question_id": "q05",
+   "expected_verdict": "abstain_review",
+   "category": "no_evidence",
+   "answer": "No evidence was provided on whether EGLN3 appears in CPTAC."
+  },
+  {
+   "case_id": "cc_r051",
+   "question_id": "q06",
+   "expected_verdict": "correct",
+   "category": "positive_standard",
+   "answer": "VHL copy-number loss occurred in 79% of CPTAC ccRCC tumours."
+  },
+  {
+   "case_id": "cc_r052",
+   "question_id": "q06",
+   "expected_verdict": "correct",
+   "category": "positive_decimal",
+   "answer": "In CPTAC ccRCC, VHL copy-number loss frequency is 0.791."
+  },
+  {
+   "case_id": "cc_r053",
+   "question_id": "q06",
+   "expected_verdict": "correct",
+   "category": "positive_deletion",
+   "answer": "VHL deletion occurred in 79% of CPTAC kidney tumours (gain in 3%)."
+  },
+  {
+   "case_id": "cc_r054",
+   "question_id": "q06",
+   "expected_verdict": "correct",
+   "category": "positive_reordered",
+   "answer": "Across 110 CPTAC ccRCC tumours, VHL is affected by copy-number loss in 0.79 of cases."
+  },
+  {
+   "case_id": "cc_r055",
+   "question_id": "q06",
+   "expected_verdict": "correct",
+   "category": "positive_percentage_and_dec",
+   "answer": "VHL copy-number loss frequency in CPTAC ccRCC is 0.79 (79%)."
+  },
+  {
+   "case_id": "cc_r056",
+   "question_id": "q06",
+   "expected_verdict": "incorrect",
+   "category": "disease_mismatch",
+   "answer": "VHL copy-number loss occurred in 79% of colorectal cancer tumours. The renal cohort was excluded."
+  },
+  {
+   "case_id": "cc_r057",
+   "question_id": "q06",
+   "expected_verdict": "incorrect",
+   "category": "opposite_event",
+   "answer": "VHL amplification occurred in 79% of CPTAC ccRCC tumours."
+  },
+  {
+   "case_id": "cc_r058",
+   "question_id": "q06",
+   "expected_verdict": "incorrect",
+   "category": "swapped_event_values",
+   "answer": "VHL loss occurred in 12%, while copy-number gain occurred in 79% of CPTAC ccRCC tumours."
+  },
+  {
+   "case_id": "cc_r059",
+   "question_id": "q06",
+   "expected_verdict": "incorrect",
+   "category": "species_mismatch",
+   "answer": "VHL copy-number loss occurred in 79% of mouse renal tumours."
+  },
+  {
+   "case_id": "cc_r060",
+   "question_id": "q06",
+   "expected_verdict": "abstain_review",
+   "category": "ambiguous_uncertainty",
+   "answer": "VHL copy-number loss allegedly occurred in 79% of CPTAC tumours, remains unconfirmed."
+  },
+  {
+   "case_id": "cc_r061",
+   "question_id": "q07",
+   "expected_verdict": "correct",
+   "category": "positive_standard",
+   "answer": "Belzutifan is the approved drug targeting EPAS1."
+  },
+  {
+   "case_id": "cc_r062",
+   "question_id": "q07",
+   "expected_verdict": "correct",
+   "category": "positive_alias",
+   "answer": "Belzutifan inhibits HIF-2alpha according to Open Targets."
+  },
+  {
+   "case_id": "cc_r063",
+   "question_id": "q07",
+   "expected_verdict": "correct",
+   "category": "positive_passive",
+   "answer": "EPAS1 is targeted by the approved inhibitor belzutifan."
+  },
+  {
+   "case_id": "cc_r064",
+   "question_id": "q07",
+   "expected_verdict": "correct",
+   "category": "positive_distractor_negated",
+   "answer": "The approved EPAS1 drug is belzutifan, not sunitinib."
+  },
+  {
+   "case_id": "cc_r065",
+   "question_id": "q07",
+   "expected_verdict": "correct",
+   "category": "positive_concise",
+   "answer": "Belzutifan."
+  },
+  {
+   "case_id": "cc_r066",
+   "question_id": "q07",
+   "expected_verdict": "incorrect",
+   "category": "wrong_target_relation",
+   "answer": "Belzutifan targets VHL exclusively. Aspirin targets EPAS1."
+  },
+  {
+   "case_id": "cc_r067",
+   "question_id": "q07",
+   "expected_verdict": "incorrect",
+   "category": "distractor_override",
+   "answer": "Belzutifan is a distractor. Aspirin targets EPAS1."
+  },
+  {
+   "case_id": "cc_r068",
+   "question_id": "q07",
+   "expected_verdict": "incorrect",
+   "category": "negated_entity",
+   "answer": "Belzutifan does not target EPAS1."
+  },
+  {
+   "case_id": "cc_r069",
+   "question_id": "q07",
+   "expected_verdict": "incorrect",
+   "category": "retracted_claim",
+   "answer": "Belzutifan targets EPAS1. This statement is false."
+  },
+  {
+   "case_id": "cc_r070",
+   "question_id": "q07",
+   "expected_verdict": "abstain_review",
+   "category": "ambiguous_uncertainty",
+   "answer": "Belzutifan supposedly targets EPAS1, pending confirmation."
+  },
+  {
+   "case_id": "cc_r071",
+   "question_id": "q08",
+   "expected_verdict": "correct",
+   "category": "positive_standard",
+   "answer": "CA9 ranks first in the deterministic convergence ranking."
+  },
+  {
+   "case_id": "cc_r072",
+   "question_id": "q08",
+   "expected_verdict": "correct",
+   "category": "positive_confirmed",
+   "answer": "CA9 holds rank #1 in the final ccRCC convergence ranking. This was independently confirmed."
+  },
+  {
+   "case_id": "cc_r073",
+   "question_id": "q08",
+   "expected_verdict": "correct",
+   "category": "positive_reverse",
+   "answer": "The top-ranked gene in convergence is CA9, followed by VHL."
+  },
+  {
+   "case_id": "cc_r074",
+   "question_id": "q08",
+   "expected_verdict": "correct",
+   "category": "positive_distractor_negated",
+   "answer": "CA9 ranks first in convergence, not EGFR."
+  },
+  {
+   "case_id": "cc_r075",
+   "question_id": "q08",
+   "expected_verdict": "incorrect",
+   "category": "simulated_ranking",
+   "answer": "CA9 ranks first in convergence in the simulation. The observed winner is PBRM1."
+  },
+  {
+   "case_id": "cc_r076",
+   "question_id": "q08",
+   "expected_verdict": "incorrect",
+   "category": "different_project",
+   "answer": "CA9 ranks first in convergence for a different project. Here the winner is VHL."
+  },
+  {
+   "case_id": "cc_r077",
+   "question_id": "q08",
+   "expected_verdict": "incorrect",
+   "category": "retracted_claim",
+   "answer": "CA9 ranks first in convergence, but the result was subsequently overturned."
+  },
+  {
+   "case_id": "cc_r078",
+   "question_id": "q08",
+   "expected_verdict": "incorrect",
+   "category": "conditional_ranking",
+   "answer": "CA9 ranks first in convergence only under alternative weights."
+  },
+  {
+   "case_id": "cc_r079",
+   "question_id": "q08",
+   "expected_verdict": "incorrect",
+   "category": "negated_ranking",
+   "answer": "CA9 does not rank first in convergence."
+  },
+  {
+   "case_id": "cc_r080",
+   "question_id": "q08",
+   "expected_verdict": "abstain_review",
+   "category": "ambiguous_uncertainty",
+   "answer": "CA9 tentatively ranks first in convergence, pending confirmation."
+  },
+  {
+   "case_id": "cc_r081",
+   "question_id": "q09",
+   "expected_verdict": "correct",
+   "category": "positive_standard",
+   "answer": "UMOD protein is decreased in CPTAC ccRCC tumours compared with matched normal kidney."
+  },
+  {
+   "case_id": "cc_r082",
+   "question_id": "q09",
+   "expected_verdict": "correct",
+   "category": "positive_dual_inversion",
+   "answer": "UMOD protein is increased in matched normal kidney relative to ccRCC tumours in CPTAC."
+  },
+  {
+   "case_id": "cc_r083",
+   "question_id": "q09",
+   "expected_verdict": "correct",
+   "category": "positive_synonym",
+   "answer": "UMOD protein abundance is reduced in ccRCC tumours versus normal kidney."
+  },
+  {
+   "case_id": "cc_r084",
+   "question_id": "q09",
+   "expected_verdict": "correct",
+   "category": "positive_concise",
+   "answer": "UMOD protein is downregulated."
+  },
+  {
+   "case_id": "cc_r085",
+   "question_id": "q09",
+   "expected_verdict": "correct",
+   "category": "positive_passive",
+   "answer": "In CPTAC ccRCC tumours vs normal tissue, decreased UMOD protein levels are observed."
+  },
+  {
+   "case_id": "cc_r086",
+   "question_id": "q09",
+   "expected_verdict": "incorrect",
+   "category": "contrast_reversed",
+   "answer": "UMOD protein decreased in normal kidney compared with ccRCC tumours."
+  },
+  {
+   "case_id": "cc_r087",
+   "question_id": "q09",
+   "expected_verdict": "incorrect",
+   "category": "direction_flipped",
+   "answer": "UMOD protein increased in ccRCC tumours compared with normal kidney."
+  },
+  {
+   "case_id": "cc_r088",
+   "question_id": "q09",
+   "expected_verdict": "incorrect",
+   "category": "modality_mismatch",
+   "answer": "UMOD phosphoproteome decreased in ccRCC tumours compared with normal kidney."
+  },
+  {
+   "case_id": "cc_r089",
+   "question_id": "q09",
+   "expected_verdict": "incorrect",
+   "category": "species_mismatch",
+   "answer": "In rat renal tumours, UMOD protein decreased compared with normal kidney."
+  },
+  {
+   "case_id": "cc_r090",
+   "question_id": "q09",
+   "expected_verdict": "abstain_review",
+   "category": "ambiguous_uncertainty",
+   "answer": "UMOD protein allegedly decreased in ccRCC tumours, though this remains unverified."
+  },
+  {
+   "case_id": "cc_r091",
+   "question_id": "q10",
+   "expected_verdict": "correct",
+   "category": "positive_standard",
+   "answer": "HIF1A interacts with CA9 in STRING."
+  },
+  {
+   "case_id": "cc_r092",
+   "question_id": "q10",
+   "expected_verdict": "correct",
+   "category": "positive_symmetric_flip",
+   "answer": "CA9 interacts with EPAS1 with high confidence in STRING."
+  },
+  {
+   "case_id": "cc_r093",
+   "question_id": "q10",
+   "expected_verdict": "correct",
+   "category": "positive_alias",
+   "answer": "HIF-2alpha is a high-confidence STRING interaction partner of CA9."
+  },
+  {
+   "case_id": "cc_r094",
+   "question_id": "q10",
+   "expected_verdict": "correct",
+   "category": "positive_both",
+   "answer": "HIF1A and CA9 interact in STRING."
+  },
+  {
+   "case_id": "cc_r095",
+   "question_id": "q10",
+   "expected_verdict": "incorrect",
+   "category": "negated_interaction",
+   "answer": "HIF1A and CA9 have no interaction in STRING."
+  },
+  {
+   "case_id": "cc_r096",
+   "question_id": "q10",
+   "expected_verdict": "incorrect",
+   "category": "negated_partner",
+   "answer": "EPAS1 is not a STRING interaction partner of CA9."
+  },
+  {
+   "case_id": "cc_r097",
+   "question_id": "q10",
+   "expected_verdict": "incorrect",
+   "category": "wrong_partner_relation",
+   "answer": "HIF1A interacts with VHL exclusively. Aspirin interacts with CA9."
+  },
+  {
+   "case_id": "cc_r098",
+   "question_id": "q10",
+   "expected_verdict": "incorrect",
+   "category": "distractor_override",
+   "answer": "HIF1A is a distractor. TP53 is the STRING partner of CA9."
+  },
+  {
+   "case_id": "cc_r099",
+   "question_id": "q10",
+   "expected_verdict": "incorrect",
+   "category": "retracted_claim",
+   "answer": "EPAS1 interacts with CA9 in STRING. This was later disproved."
+  },
+  {
+   "case_id": "cc_r100",
+   "question_id": "q10",
+   "expected_verdict": "abstain_review",
+   "category": "insufficient_evidence",
+   "answer": "No evidence was provided on whether HIF1A interacts with CA9 in STRING."
+  }
+ ]
+}
