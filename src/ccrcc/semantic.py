@@ -25,8 +25,8 @@ EXEMPT_BEFORE = re.compile(r"(\b(phase|rank|ranked|top|grade|stage|tier|version|
 THRESHOLD_BEFORE = re.compile(r"(\bat|<|≤|<=|>|≥|>=|threshold|cut-?off|alpha|α|fdr|bh)\s*$", re.I)
 THRESHOLDS = {0.001, 0.01, 0.05, 0.1, 0.25}   # significance levels written as such ("not significant at 0.05")
 DRUG_AFTER = re.compile(r"^\s+[A-Z][A-Z0-9-]{3,}")   # "IODINE I 124 GIRENTUXIMAB": part of a drug name
-UP = re.compile(r"\b(up|upregulated|up-regulated|increased|elevated|higher|overexpress\w*|induced|gained|raised|rises?|rising)\b", re.I)
-DOWN = re.compile(r"\b(down|downregulated|down-regulated|decreased|reduced|lower|lowered|depleted|suppressed|underexpress\w*|diminished)\b", re.I)
+UP = re.compile(r"\b(up|up-?regulation|upregulated|up-regulated|increased|elevated|higher|overexpress\w*|induced|gained|raised|rises?|rising)\b", re.I)
+DOWN = re.compile(r"\b(down|down-?regulation|downregulated|down-regulated|decreased|reduced|lower|lowered|depleted|suppressed|underexpress\w*|diminished)\b", re.I)
 # A negated sentence ("is not higher") states the opposite of its direction word; it is skipped, not read literally.
 NEGATION = re.compile(r"\b(not|no|never|neither|nor|without|n't)\b|n't\b", re.I)
 # ordering words: "placed lower", "listed higher" describe a position in a list, not expression
@@ -203,6 +203,8 @@ def _de_signs(evidence: list[dict]) -> dict[str, dict[str, set[int]]]:
     signs: dict[str, dict[str, set[int]]] = {}
     for e in evidence:
         if e.get("type") == "omics_de" and e.get("significant") and e.get("log2fc") is not None and e.get("gene"):
+            if not math.isfinite(e["log2fc"]) or e["log2fc"] == 0:
+                continue
             sign = 1 if e["log2fc"] > 0 else -1
             g = signs.setdefault(e["gene"].upper(), {})
             g.setdefault("*", set()).add(sign)
@@ -252,6 +254,11 @@ def _direction(text: str, gene: str | None, evidence: list[dict]) -> str | None:
             # A survival statement such as "higher expression predicts better survival"
             # is not a claim that expression increased in tumour versus normal tissue.
             # Keep this a narrow DE wording check, not a bag of direction words.
+            denial = re.search(r"\bnot\s+(increased|decreased|upregulated|downregulated)\s*[.!?]?\s*$", clause, re.I)
+            if denial and not DIRECTION_EXEMPT.search(clause):
+                layer = _layer_of(clause) or "*"
+                if signs.get(target, {}).get(layer) == ({1} if UP.fullmatch(denial[1]) else {-1}):
+                    return "text denies the direction of significant expression evidence"
             if DIRECTION_EXEMPT.search(clause) or NEGATION.search(clause):
                 continue
             # in a survival / ranking sentence only clauses that name the tumour, a layer or a log2FC are about
@@ -357,3 +364,4 @@ def cohort_scope_mismatch(text: str, gene: str | None, evidence: list[dict]) -> 
     if pooled and len(cited) == 1 and re.search(pooled, text, re.I):
         return f"pooled / meta-analysis scope claimed while citing a single cohort ({next(iter(cited))})"
     return None
+
