@@ -141,9 +141,12 @@ def main(argv=None) -> int:
                  "sc-replication", "spatial-viewer", "confirmatory", "applied-graph", "m16", "download-m16"):
         sub.add_parser(name)
     ev = sub.choices["eval"]
-    ev.add_argument("--qa", action="store_true", help="also run the known-answer questions with claude -p")
+    ev.add_argument("--qa", action="store_true", help="also run the known-answer questions with claude -p (compositional v3 by default)")
+    ev.add_argument("--qa-v21", action="store_true", help="use preserved structured v2.1 QA benchmark (evals/qa_v2.yaml)")
+    ev.add_argument("--qa-legacy", action="store_true", help="use the frozen legacy regex QA benchmark (evals/qa.yaml)")
     ev.add_argument("--answers", help="grade a saved answers JSON instead of calling claude -p")
     ev.add_argument("--answers-model", default="saved answers")
+    ev.add_argument("--structured", action="store_true", help="grade --answers with compositional QA v3 (evals/qa_v3.yaml, or v2.1 with --qa-v21)")
     args = p.parse_args(argv)
 
     if args.cmd == "run-all":
@@ -213,11 +216,19 @@ def main(argv=None) -> int:
         from .integrate import write
         print(json.dumps(write(), indent=1))
     elif args.cmd == "eval":
-        from .evaluate import EVALS, grade_answers, recall, run_qa, write_results
+        from .evaluate import EVALS, grade_answers, grade_answers_v2, grade_answers_v3, recall, run_qa, write_results
         from .integrate import compute
         from .outcomes import run as outcome_eval
         rec = recall()
-        qa = run_qa() if args.qa else (grade_answers(args.answers, args.answers_model) if args.answers else None)
+        if args.qa:
+            qa = run_qa(structured=not args.qa_legacy, legacy_v21=args.qa_v21)
+        elif args.answers:
+            if args.structured:
+                qa = grade_answers_v2(args.answers, args.answers_model, legacy_v21=True) if args.qa_v21 else grade_answers_v3(args.answers, args.answers_model)
+            else:
+                qa = grade_answers(args.answers, args.answers_model)
+        else:
+            qa = None
         if qa is None and (EVALS / "results.json").exists():   # keep the last QA run unless asked to re-run it
             qa = json.loads((EVALS / "results.json").read_text(encoding="utf-8")).get("qa")
         outc = outcome_eval(compute())

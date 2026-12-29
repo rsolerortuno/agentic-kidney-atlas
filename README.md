@@ -1,5 +1,7 @@
 # Clear Cell Kidney Cancer Target Atlas
 
+[Manuscript validation, corrections and limits of automated checks](docs/manuscript-validation.md)
+
 [![tests](https://github.com/rsolerortuno/agentic-kidney-atlas/actions/workflows/tests.yml/badge.svg)](https://github.com/rsolerortuno/agentic-kidney-atlas/actions/workflows/tests.yml)
 
 **Which proteins are worth testing first as clear cell renal cell carcinoma (ccRCC) targets or biomarkers? This atlas ranks them by combining every public omic layer, from tumour RNA, protein and phosphorylation to single cells, tissue sections, cell-line screens and human genetics, and checks each sentence it writes against the evidence behind it.**

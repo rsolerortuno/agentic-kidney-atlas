@@ -1,0 +1,138 @@
+# Structured scientific claim benchmark v3.1 (ccRCC v4).
+# Preserves evals/qa.yaml (legacy regex), evals/qa_answers.json, and evals/qa_v2.yaml untouched.
+# Evaluated by ccrcc.qa_v3.grade_answer_v3() / grade_answers_v3() with explicit ScientificClaim
+# subject-relation-object binding, contrast orientation equivalence, strict context checks, and
+# three-state verdicts (correct / incorrect / abstain_review) with stable reason codes.
+schema_version: "3.1"
+snapshot: "ccrcc_v4"
+provenance: "Derived from data/processed/cnv_arm_summary.parquet (44 arms; 3p median per-gene loss frequency 0.80 across 486 genes), EV:omics_cnv:52e5aeb6c197 (VHL loss_freq=0.791, gain_freq=0.027, threshold |log2ratio|>0.2, n=110), CPTAC DE, Open Targets/STRING caches, and runs/2026-12-28."
+questions:
+  - id: q01
+    question: "Across all 44 measured chromosome arms in CPTAC ccRCC, which arm has the highest median per-gene copy-number loss frequency, and what is that median frequency?"
+    expected: "3p has the highest median per-gene copy-number loss frequency (0.80 across 486 genes)"
+    expected_claim:
+      relation: "arm_cnv_loss"
+      statistic: "median_per_gene"
+      arms_compared: 44
+      species: "human"
+      disease: "ccrcc"
+      dataset: "cptac"
+      modality: "cnv"
+      entities: ["3p"]
+      event: "cnv_loss"
+      comparison_operator: "highest"
+      metric: "fraction"
+      value: 0.80
+      tol: 0.02
+  - id: q02
+    question: "Is CA9 protein increased or decreased in ccRCC tumours compared with matched normal kidney in CPTAC, and by what log2FC?"
+    expected: "increased in tumours vs matched normal kidney (CPTAC protein log2FC about +2.27)"
+    expected_claim:
+      subject: "CA9"
+      subject_aliases: ["CAIX"]
+      relation: "expression_change"
+      species: "human"
+      disease: "ccrcc"
+      dataset: "cptac"
+      modality: "protein"
+      exposed_group: "tumour"
+      reference_group: "normal"
+      direction: "up"
+      event: "expression_up"
+      metric: "log2fc"
+      value: 2.27
+      tol: 0.15
+      context: "cptac"
+  - id: q03
+    question: "Which antibody targeting CA9 reached phase 3 according to Open Targets?"
+    expected: "girentuximab"
+    expected_claim:
+      subject: "CA9"
+      relation: "targets"
+      phase: 3
+      entities: ["girentuximab"]
+      entity_role: "antibody"
+  - id: q04
+    question: "Which gene has the highest Open Targets association score with clear cell renal carcinoma?"
+    expected: "VHL"
+    expected_claim:
+      relation: "ranks_first"
+      disease: "ccrcc"
+      top_gene: "VHL"
+      ranking_profile: "open targets"
+      comparison_operator: "highest"
+  - id: q05
+    question: "Is EGLN3 measured in the CPTAC ccRCC proteome used in this project?"
+    expected: "no, EGLN3 was not measured"
+    expected_claim:
+      subject: "EGLN3"
+      relation: "measurement_status"
+      disease: "ccrcc"
+      dataset: "cptac"
+      modality: "protein"
+      boolean: false
+      allowed_statuses: ["not_measured", "negative_result"]
+  - id: q06
+    question: "In what fraction of CPTAC ccRCC tumours is VHL affected by copy-number loss (to two decimals)?"
+    expected: "0.79 (79%, CPTAC ccRCC loss_freq=0.791 at log2ratio < -0.2)"
+    expected_claim:
+      subject: "VHL"
+      relation: "copy_number_loss"
+      denominator_unit: "tumours"
+      species: "human"
+      disease: "ccrcc"
+      dataset: "cptac"
+      modality: "cnv"
+      event: "cnv_loss"
+      metric: "fraction"
+      value: 0.791
+      tol: 0.02
+  - id: q07
+    question: "Which approved drug targets EPAS1 (HIF-2alpha) according to Open Targets?"
+    expected: "belzutifan"
+    expected_claim:
+      subject: "EPAS1"
+      subject_aliases: ["HIF-2alpha", "HIF2A", "HIF-2α"]
+      relation: "targets"
+      approved: true
+      entities: ["belzutifan"]
+      entity_role: "drug"
+  - id: q08
+    question: "Which gene ranks first in this project's deterministic convergence ranking?"
+    expected: "CA9"
+    expected_claim:
+      relation: "ranks_first"
+      disease: "ccrcc"
+      top_gene: "CA9"
+      ranking_profile: "convergence"
+      comparison_operator: "highest"
+  - id: q09
+    question: "Is UMOD protein increased or decreased in ccRCC tumours versus matched normal kidney in CPTAC?"
+    expected: "decreased in tumours vs normal kidney"
+    expected_claim:
+      subject: "UMOD"
+      relation: "expression_change"
+      species: "human"
+      disease: "ccrcc"
+      dataset: "cptac"
+      modality: "protein"
+      exposed_group: "tumour"
+      reference_group: "normal"
+      direction: "down"
+      event: "expression_down"
+  - id: q10
+    question: "Name a high-confidence STRING interaction partner of CA9 that is a HIF alpha transcription factor."
+    expected: "HIF1A or EPAS1"
+    expected_claim:
+      subject: "CA9"
+      relation: "interacts_with"
+      confidence: "high"
+      symmetric: true
+      entities:
+        - "HIF1A"
+        - "HIF-1α"
+        - "HIF-1alpha"
+        - "EPAS1"
+        - "HIF-2α"
+        - "HIF2A"
+      entity_role: "partner"

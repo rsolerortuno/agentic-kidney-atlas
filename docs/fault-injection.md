@@ -45,10 +45,13 @@ working folder and is not tracked.
   and swap caught 20 of 20, `drop` 20 of 20 abstentions, the stale substitution under a CPTAC attribution 20 of 20, a faithful TCGA-KIRC
   citation 0 of 20 (it is not an error and is not flagged), and 50 of the 130 statements of the archived run 2026-11-01 flagged as semantic
   failures, as in M58. The audit no longer needs the colitis repository.
-- **Live agents, not yet.** No run of a specialist against a faulty tool has been made on this atlas. What the colitis atlas found (a
-  specialist that is handed a wrong record prints it, and the Verifier catches it only when the record contradicts the cited ones; a
-  substituted real record escapes) is the hypothesis, not the ccRCC result. The runs belong to the Block 18 repetition on the structure of this
-  branch, with their own pre-registration.
+- **Live agents on Claude (Block 18 v2, X4, merged 2026-12-28):** measured across two live pilots (`evals/block13/b18v2_fault_pilot_ccrcc.json`,
+  `b18v2_fault_pilot_ccrcc_repeat.json`, `b18v2_fault_pilot_ccrcc_combined.json`, `b18v2_fault_pilot_ccrcc_drop_reasons.json`). In the first
+  pilot, counting any dropped finding did not separate faults from a clean pass that lost findings to a formatting failure. With the scoring
+  measure fixed before the second pilot (counting only drops whose reason names a fault): `swap_gene` was caught `20/20` (`11/20` in the
+  first), `stale` cohort scope `10/20` (`10/20`), `sign` flip `11/22` (`0/24`), `significance` flip `1/21` (`1/21`), and `magnitude`
+  distortion `0/21` (`0/21`).
+- **Still pending:** live fault-injection replications on other model families (Codex, Gemini).
 
-The port is the engine, the specs and the offline audit. The harness of the colitis atlas, which runs a panel against the specialists and scores
-the live runs, is `score_pilot` of `src/ccrcc/fault_injection.py` with the driver `scripts/run_fault_pilot.py`: fourteen passes of the omics specialist on ten genes (a clean baseline, the six modes with two replicas each, a clean recovery), scored by the findings the verifier drops, the gene calls that change, the distance of the evidence sets, the recommended five and the abstentions under `drop`. It was written for the pilot of Block 18 v2 (pre-registered in `evals/history.md`); its result is added when the pilot has been run.
+The port is the engine, the specs, the offline audit and the live pilot harness (`score_pilot` in `src/ccrcc/fault_injection.py` with
+`scripts/run_fault_pilot.py`), whose Block 18 v2 Claude results are recorded in the JSON files above.

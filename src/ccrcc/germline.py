@@ -31,7 +31,8 @@ def negative_genes(panels: list[dict]) -> dict:
     for p in panels:
         path = Path(p["path"])
         try:
-            d = json.loads(open(path if path.is_absolute() else ROOT / path, encoding="utf-8").read())      # relative paths start at the repository root
+            with open(path if path.is_absolute() else ROOT / path, encoding="utf-8") as fh:
+                d = json.load(fh)      # relative paths start at the repository root
         except OSError:
             continue
         found += 1

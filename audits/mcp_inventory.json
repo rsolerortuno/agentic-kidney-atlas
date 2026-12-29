@@ -1,0 +1,724 @@
+[
+  {
+    "module": "src/ccrcc/atlas_app/mcp_server.py",
+    "line": 223,
+    "name": "list_atlases",
+    "parameters": "",
+    "returns": "dict[str, Any]",
+    "description": "List installed read-only atlas packages, versions, schema, SHA-256 integrity, and redistributable status.",
+    "review": [
+      "return svc.list_atlases()"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/atlas_app/mcp_server.py",
+    "line": 228,
+    "name": "list_cohorts",
+    "parameters": "atlas_id: str='ccrcc', version: str | None=None",
+    "returns": "dict[str, Any]",
+    "description": "List cohort and dataset provenance records for an installed atlas package.",
+    "review": [
+      "return svc.list_cohorts(atlas_id=atlas_id, version=version)"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/atlas_app/mcp_server.py",
+    "line": 233,
+    "name": "explore_gene",
+    "parameters": "atlas_id: str, gene: str, limit: int=15, version: str | None=None",
+    "returns": "dict[str, Any]",
+    "description": "Return prioritized multi-omic evidence for a ccRCC gene: tumour against normal (RNA, protein), replication, purity, dependency, mutation, cells, surface and safety, genetics, drugs.",
+    "review": [
+      "return svc.explore_gene(atlas_id=atlas_id, gene=gene, limit=limit, version=version)"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/atlas_app/mcp_server.py",
+    "line": 238,
+    "name": "search_evidence",
+    "parameters": "atlas_id: str, query: str, limit: int=12, version: str | None=None",
+    "returns": "dict[str, Any]",
+    "description": "Search evidence records in an installed atlas using explicit EV IDs, entity resolution, cohorts, and BM25.",
+    "review": [
+      "return svc.search_evidence(atlas_id=atlas_id, query=query, limit=limit, version=version)"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/atlas_app/mcp_server.py",
+    "line": 243,
+    "name": "get_evidence",
+    "parameters": "atlas_id: str, evidence_ids: list[str], version: str | None=None",
+    "returns": "dict[str, Any]",
+    "description": "Fetch exact evidence records by EV:... IDs in the selected atlas package and report any invalid IDs.",
+    "review": [
+      "return svc.get_evidence(atlas_id=atlas_id, evidence_ids=evidence_ids, version=version)"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/atlas_app/mcp_server.py",
+    "line": 248,
+    "name": "plot_data_gene",
+    "parameters": "atlas_id: str, gene: str, version: str | None=None",
+    "returns": "dict[str, Any]",
+    "description": "Return structured, evidence-backed numeric series for plotting a gene without fabricating numbers.",
+    "review": [
+      "return svc.plot_data_gene(atlas_id=atlas_id, gene=gene, version=version)"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/atlas_app/mcp_server.py",
+    "line": 253,
+    "name": "numeric_annotation",
+    "parameters": "atlas_id: str, evidence_id: str, field: list[str | int], display: str, unit: str='native', version: str | None=None",
+    "returns": "dict[str, Any]",
+    "description": "Build canonical numeric annotation + numeric_claim for metrics outside log2FC/padj/pvalue/log HR (e.g. log2_ratio, i2, retained_fraction, spearman_rho, odds_ratio_per_sd, nested arms). Paste `annotation` once into your statement and pass `numeric_claim` in `claims[*].numeric_claims` to `verify_claims`.",
+    "review": [
+      "return svc.numeric_annotation("
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/atlas_app/mcp_server.py",
+    "line": 272,
+    "name": "verify_claims",
+    "parameters": "atlas_id: str, claims: list[dict[str, Any]], version: str | None=None",
+    "returns": "dict[str, Any]",
+    "description": "Deterministically verify drafted claims ({statement, gene, evidence_ids, optional numeric_claims}) against the active atlas package before answering.",
+    "review": [
+      "return svc.verify_claims(atlas_id=atlas_id, claims=claims, version=version)"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/cell.py",
+    "line": 39,
+    "name": "celltype_expression",
+    "parameters": "gene: str, tissue: str='tumor', n: int=6",
+    "returns": "list[dict]",
+    "description": "Which cell types express a gene in ccRCC (Li et al. 2022 scRNA-seq, 12 donors).\n\ntissue: 'tumor', 'interface' (tumour-normal) or 'normal'. Returns, per cell group ranked by mean\nlog-normalized expression: % of cells with >= 1 UMI, donor-averaged pseudobulk CPM, and the group's share of\nall transcripts of that gene in the tissue \u2014 the last one answers whether a bulk signal is tumor-intrinsic\nor contributed by infiltrating cells. cpm_share is the abundance-independent version (per-cell level of the\ngroup relative to the other groups): use it to say which cell type expresses the gene most per cell, since\ntranscript shares also depend on how many cells of each type were captured. evidence_id_summary (tumour tissue)\nholds every group of the gene plus the tumour-vs-proximal-tubule result: cite it when a sentence mentions more than\none cell group. evidence_id is present for groups\nloaded into the graph.",
+    "review": [
+      "return [{\"gene\": g, \"message\": f\"not measured in the scRNA-seq {tissue} compartment\"}]",
+      "return [clean({\"gene\": g, \"tissue\": tissue, \"cell_group\": r.cell_group, \"cell_ontology\": r.cell_ontology,"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/cell.py",
+    "line": 70,
+    "name": "tumor_cell_vs_proximal_tubule",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Pseudobulk differential expression of a gene between ccRCC tumor cells and normal proximal tubule cells\n(the cell of origin), paired by donor. This removes the stromal and immune contribution that bulk\ntumor-vs-normal comparisons mix in.",
+    "review": [
+      "return {\"gene\": g, \"message\": \"not testable (absent from the scRNA-seq pseudobulks)\"}",
+      "r = sub.iloc[0]",
+      "return clean({\"gene\": g, \"log2fc\": round(float(r.log2fc), 3), \"padj\": float(f\"{r.padj:.3g}\"),"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/cell.py",
+    "line": 88,
+    "name": "spatial_context",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "In situ context of a gene (Li et al. 2022 10x Visium, tumour core + tumour-normal interface).\n\n'in_situ_expressers': cell groups whose spot abundance explains the gene's spot expression (NNLS), with the\ncomposition-corrected share of its transcripts. 'enriched_neighbors': cell groups over-represented in the\nring-1 neighbours of the gene's high-expression spots relative to section-matched random spots\n(observed/expected, so abundant cell types are not favoured), BH-adjusted over all targets x groups.\n'evidence_id_summary' covers every value returned here: cite it when a sentence mentions more than one cell group.",
+    "review": [
+      "return {\"gene\": g, \"message\": \"not covered by the Visium sections\"}",
+      "return clean({"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/cell.py",
+    "line": 121,
+    "name": "structure_pockets",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "AlphaFold model quality and detected cavities with a descriptive structural-context heuristic in [0, 1].\n\nThe score weights model confidence (pLDDT of the lining residues), pocket geometry (volume and depth),\nnearby solvent-accessible lysines and exposed non-helical loops. These describe a predicted monomer;\nthey do not identify degrons, establish ligase compatibility or predict degradation.\n'ligand_site_validation' reports coverage of experimental ligand-contact residues by detected cavities;\nit validates cavity detection only. A low score does not exclude molecular-glue feasibility.",
+    "review": [
+      "return {\"gene\": g, \"message\": \"no structural analysis for this gene\"}",
+      "return {\"gene\": g, \"modeled\": False, \"reason\": res[\"reason\"]}",
+      "return clean({"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/cell.py",
+    "line": 154,
+    "name": "structural_context_ranking",
+    "parameters": "n: int=10",
+    "returns": "list[dict]",
+    "description": "Candidate genes ranked by their best structural-context score, with the cell type that expresses them in the tumor.\nDescribes monomer cavities and sampled cell attribution. It does not prioritize validated molecular glues,\nidentify degrons or predict degradation. n <= 30.",
+    "review": [
+      "\"main_expressing_cell_group\": None if top.empty else top.iloc[0][\"cell_group\"],",
+      "\"share_of_tumor_transcripts\": None if top.empty else round(float(top.iloc[0][\"share_of_tissue_transcripts\"]), 3),",
+      "return rows[:min(n, 30)]"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/cell.py",
+    "line": 219,
+    "name": "novel_targets",
+    "parameters": "track: str | None=None, status: str='first-in-class opportunity', n: int=10",
+    "returns": "list[dict]",
+    "description": "Under-studied, undrugged target candidates from the discovery screen, ranked by novelty score.\n\nThe screen covers genes up in ccRCC tumors in both CPTAC RNA and protein that scRNA-seq attributes mostly to one cell\ntype. track: 'tumor' (expressed by tumor cells), 'stroma' (endothelium / fibroblasts / normal epithelium) or 'immune';\nomit for all. status: 'first-in-class opportunity' (no clinical drug, <= 15 ccRCC papers, small-molecule or antibody\ntractable, low vital-organ expression, replicated in TCGA-KIRC and, for tumor / stroma genes, purity-robust),\n'novel, not replicated in TCGA', 'novel, not purity-robust (may be stromal / immune signal)',\n'novel, vital-organ safety unknown (no HPA data)', 'novel, off-tumor risk (vital-organ expression)',\n'novel, harder to drug',\n'has clinical drug (repurposing)', 'under-studied vs. established', or 'any' for no filter. n <= 30. These are\ndata-ranked hypotheses: concordant tumor-up expression does not show that the gene is required for tumor growth.\nRanked within the chosen track (the pool is mostly immune genes); each row carries the M14 layers: TCGA replication,\nlog2FC at purity 1 (infiltration check), TCGA survival and DepMap dependency, with their evidence ids.",
+    "review": [
+      "return [_disc_row(r) for r in d.head(min(n, 30)).itertuples()]"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/cell.py",
+    "line": 242,
+    "name": "discovery_profile",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Discovery-screen profile of one gene: literature volume (ccRCC and overall), clinical drugs, tractability, location,\nvital-organ expression (Human Protein Atlas), grade association, novelty score and status.",
+    "review": [
+      "return {\"gene\": g, \"message\": \"not in the discovery pool (needs concordant tumor-up RNA and protein and a dominant cell type)\"}",
+      "return _disc_row(next(sub.itertuples()))"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/cell.py",
+    "line": 254,
+    "name": "treatment_response",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Does the gene predict response to treatment in kidney cancer trials? IMmotion150 (263 patients: atezolizumab +\nbevacizumab, atezolizumab, sunitinib) per arm: log hazard ratio of progression per SD of expression (negative =\nlonger benefit with higher expression), adjusted p-value and sample size, plus the difference between the\ncombination and sunitinib, the 16-patient Choueiri 2016 nivolumab trial (direction only) and CheckMate 025\n(250 patients: nivolumab vs everolimus, per arm and the difference between them). No gene differs between the arms\nof either randomised trial after correction, so say 'associated with' and never 'predicts'. Cite evidence_id.",
+    "review": [
+      "return applied_record(gene, \"treatment_response\", \"gene not tested in the treatment-response trials (too little expression variation)\")"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/cell.py",
+    "line": 265,
+    "name": "subtype_profile",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Does the gene differ between tumour subgroups? Mutant minus wild-type log2 difference and adjusted p-value for\nVHL, PBRM1, BAP1 and SETD2 mutation (CPTAC RNA, CPTAC protein, TCGA-KIRC RNA) and the ccB minus ccA difference\n(ClearCode34 split) with a flag for subgroup target candidates. Immune genes can differ because of infiltration.",
+    "review": [
+      "return applied_record(gene, \"subtype_profile\", \"gene has no subtype comparison (not measured or too few tumours)\")"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/cell.py",
+    "line": 273,
+    "name": "adc_profile",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Suitability as an antibody-drug conjugate or radioligand target: surface topology (UniProt), tumour increase,\nstaining in vital normal tissues (Human Protein Atlas immunohistochemistry, levels 0 none to 3 high), kidney staining,\nshare of tumour cells expressing it in the weakest quarter of donors, the 0-1 suitability score and its rank.",
+    "review": [
+      "return applied_record(gene, \"adc_profile\", \"gene is not among the tumour-up candidates screened for ADC suitability\")"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/cell.py",
+    "line": 281,
+    "name": "immune_profile",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Immune-target profile: share of the gene's tumour transcripts made by immune cells, Spearman correlation across\nCPTAC tumours with CD8 T cells, regulatory T cells, M2 macrophages and the xCell immune score, log hazard ratio on\natezolizumab + bevacizumab, and the immune-target score and rank. Checkpoint genes are controls.",
+    "review": [
+      "return applied_record(gene, \"immune_profile\", \"gene is not in the immune-profile focus set\")"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/cell.py",
+    "line": 289,
+    "name": "sc_replication_check",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Is the cell-type attribution the same in a second single-cell dataset (Zhang 2021, 7 ccRCC donors)? Dominant cell\ngroup and tumour-cell share in Li 2022 and in Zhang 2021 (seven shared groups), and the tumour vs proximal tubule\nlog2 fold change in both.",
+    "review": [
+      "return applied_record(gene, \"sc_replication\", \"gene not measured in the second single-cell dataset\")"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/external.py",
+    "line": 23,
+    "name": "open_targets_association",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Open Targets Platform overall association score between a gene and clear cell renal carcinoma\n(MONDO_0005005), its rank among associated targets, and the evidence_id.",
+    "review": [
+      "ot = pd.read_parquet(PROCESSED / \"external_ot_associations.parquet\").reset_index(drop=True)",
+      "return {\"gene\": g, \"message\": f\"not among the top {len(ot)} Open Targets associations for ccRCC\"}",
+      "r = sub.iloc[0]",
+      "return clean({\"gene\": g, \"score\": round(r[\"score\"], 4), \"rank\": int(sub.index[0]) + 1, \"of\": len(ot),"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/external.py",
+    "line": 37,
+    "name": "open_targets_target",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Open Targets target profile: tractability (small molecule, antibody, PROTAC), known drugs with\nmaximum clinical stage, and Reactome pathways. Includes evidence ids for each drug/tractability record.",
+    "review": [
+      "return {\"gene\": g, \"message\": \"no Ensembl id\"}",
+      "return {\"gene\": g, \"message\": \"not in Open Targets\"}",
+      "return clean(t)"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/external.py",
+    "line": 55,
+    "name": "string_interactions",
+    "parameters": "gene: str, limit: int=10",
+    "returns": "list[dict]",
+    "description": "High-confidence (score >= 0.7) STRING protein interaction partners for a gene.",
+    "review": [
+      "return clean(out)"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/external.py",
+    "line": 65,
+    "name": "uniprot_entry",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "UniProtKB/Swiss-Prot entry for the human gene: accession, protein name, function, subcellular location.",
+    "review": [
+      "return {\"gene\": g, \"message\": \"no reviewed UniProt entry\"}",
+      "return clean(u)"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/external.py",
+    "line": 76,
+    "name": "disease_top_targets",
+    "parameters": "n: int=25",
+    "returns": "list[dict]",
+    "description": "Top Open Targets associated targets for ccRCC (MONDO_0005005), with scores.",
+    "review": [
+      "ot = pd.read_parquet(PROCESSED / \"external_ot_associations.parquet\").head(min(n, 200))",
+      "return clean([{\"gene\": r.symbol, \"score\": round(r.score, 4),"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/external.py",
+    "line": 90,
+    "name": "mendelian_randomization",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Germline Mendelian randomisation of a gene's level on the risk of DEVELOPING ccRCC (outcome GWAS GCST90320058,\nPurdue 2024). It is a separate slot from the tumour: inherited aetiology, not the state of an established,\nVHL-inactivated tumour, and it does not feed the target ranking. Five exposures, each with its own evidence_id and\neach possibly not tested for a gene: plasma_protein (UKB-PPP cis-pQTL), kidney_tissue_expression (kidney-cortex eQTL),\nkidney_splicing (sQTL), kidney_transcript_usage (tuQTL) and immune_cell_expression (circulating immune cells, the\nstrongest cell state; not the tumour microenvironment). Each block gives the estimate (log odds of ccRCC per SD of\nthe exposure), odds ratio per SD, p, BH q over the genes tested in that layer, the number of instruments, the\ndirection and whether the signal colocalises with the kidney cancer GWAS. beta > 0: genetically higher exposure\nraises ccRCC risk. The plasma positive control was not met and a significant estimate without colocalisation may come\nfrom a neighbouring causal variant: read every result as a lead. Cite the evidence_id.",
+    "review": [
+      "return clean(out)"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/external.py",
+    "line": 112,
+    "name": "mr_hits",
+    "parameters": "layer: str='plasma', n: int=25",
+    "returns": "list[dict]",
+    "description": "Genes with the strongest germline Mendelian-randomisation evidence for the risk of developing ccRCC in one layer\n(layer: plasma, kidney_tissue_eqtl, kidney_tissue_sqtl, kidney_tissue_tuqtl or immune_cell), ordered by p: odds ratio\nper SD, p, BH q, instruments, direction and colocalisation. Each row carries its evidence_id. Leads, not target\nevidence (see mendelian_randomization).",
+    "review": [
+      "return clean([{\"message\": f\"layer must be one of {sorted(MR_LAYERS.values())}\"}])",
+      "d = pd.read_parquet(PROCESSED / f\"germline_mr_{layer}.parquet\").sort_values(\"p\").head(max(1, min(n, 100)))",
+      "return clean([{\"gene\": x.gene, \"odds_ratio_per_sd\": round(x.or_per_sd, 3), \"p\": float(f\"{x.p:.3g}\"), \"q\": float(f\"{x.q:.3g}\"),"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/external.py",
+    "line": 128,
+    "name": "mouse_phenotype",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Mouse models (MGI): single-gene genotypes (conditional knockouts included) with a kidney phenotype, and among them kidney tumour\nterms. This is biology and safety evidence about the gene's role in the kidney in the mouse, not evidence that it is a ccRCC target; most\nalleles are loss of function. Cite the evidence_id. No evidence_id means the record is not in the graph (the layer was built but is not\nloaded until the graph is rebuilt), and then the numbers cannot be cited.",
+    "review": [
+      "return {\"gene\": g, \"message\": \"the mouse kidney-phenotype layer has not been built\"}",
+      "d = pd.read_parquet(path)",
+      "return {\"gene\": g, \"message\": \"no kidney phenotype recorded in MGI for a single-gene mouse model, which includes genes never tested in the kidney\",",
+      "r = r.iloc[0]",
+      "return clean(out)"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/kg.py",
+    "line": 22,
+    "name": "neighbors",
+    "parameters": "entity: str, predicate: str | None=None, limit: int=50",
+    "returns": "dict",
+    "description": "Neighbors of a graph entity (gene symbol, node id such as 'MONDO:0005005', 'PMID:123', drug name).\nEach neighbor lists the predicate, direction and the evidence_ids supporting the link.\nOptional predicate filter, e.g. 'targets', 'interacts_with', 'in_pathway', 'upregulated_in'.",
+    "review": [
+      "return {\"error\": f\"entity '{entity}' not found\"}",
+      "return clean({\"entity\": {k: n[k] for k in (\"id\", \"type\", \"name\")}, \"neighbors\": nb[:limit],"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/kg.py",
+    "line": 39,
+    "name": "evidence_for",
+    "parameters": "entity: str, evidence_type: str | None=None, limit: int=50",
+    "returns": "dict",
+    "description": "All evidence records attached to an entity's relations (omics statistics, literature sentences with\nPMID, Open Targets scores, drugs, STRING, UniProt). Optional evidence_type filter, e.g.\n'literature_relation', 'omics_de', 'open_targets_drug', 'open_targets_association'.",
+    "review": [
+      "return {\"error\": f\"entity '{entity}' not found\"}",
+      "return clean({\"entity\": {k: n[k] for k in (\"id\", \"type\", \"name\")}, \"evidence\": out[:limit], \"total\": len(out)})"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/kg.py",
+    "line": 59,
+    "name": "search_literature",
+    "parameters": "query: str, k: int=10",
+    "returns": "list[dict]",
+    "description": "BM25 search over sentences of the ingested ccRCC abstracts. Returns sentence text, PMID and the\nevidence_id of the sentence chunk (cite it, or cite literature_relation evidence from evidence_for).",
+    "review": [
+      "return hits"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/kg.py",
+    "line": 71,
+    "name": "check_evidence_ids",
+    "parameters": "ids: list[str]",
+    "returns": "dict",
+    "description": "Check which evidence ids exist in the graph. Use before returning findings.",
+    "review": [
+      "return store().check_evidence_ids(ids)"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/kg.py",
+    "line": 77,
+    "name": "get_evidence",
+    "parameters": "ids: list[str]",
+    "returns": "list[dict]",
+    "description": "Full records for a list of evidence ids (max 50).",
+    "review": [
+      "return clean(store().get_evidence(ids[:50]))"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/kg.py",
+    "line": 83,
+    "name": "numeric_annotation",
+    "parameters": "evidence_id: str, field: list, display: str, unit: str='native'",
+    "returns": "dict",
+    "description": "Build the exact annotation a number needs to pass verification (docs/numeric-claims.md). field = path of keys\ninto the cited record, e.g. [\"log2fc\"] or [\"arms\", \"sunitinib\", \"log_hr_per_sd\"]; display = the number as you will\nprint it, e.g. \"2.27\" (sign and decimals must match the record); unit = \"native\", \"percent\" (registered fractions)\nor \"native_percent\" (fields already 0-100). Returns `annotation` (paste it once, unchanged, into the statement where\nthe number goes) and `numeric_claim` (put it in the finding's \"numeric_claims\" list), or `error` explaining why the\nnumber does not match the record. Use it for every number you write.",
+    "review": [
+      "return {\"error\": f\"evidence id {evidence_id} does not exist\"}",
+      "return {\"annotation\": numeric_claim_text(claim, recs[0]), \"numeric_claim\": claim}",
+      "except (ValueError, TypeError) as exc:",
+      "return {\"error\": str(exc), \"record\": clean(recs[0])}"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/kg.py",
+    "line": 110,
+    "name": "convergence_ranking",
+    "parameters": "n: int=25, profile: str='convergence'",
+    "returns": "list[dict]",
+    "description": "Deterministic ranking from the latest scripts/integrate.py run.\n\nprofile: 'convergence' (all evidence streams, including literature and drugs), 'target' (tumour-up expression,\npurity-robust tumour-intrinsic signal, selective DepMap dependency, driver status, kinase activity, predicted\ntractability) or 'biomarker' (change in either direction, TCGA replication, prognosis, grade, RNA-protein\nagreement). Profiles leave out literature and drug history. Each row carries its components, the M13 values\n(mutation, DepMap, TCGA, purity, kinase) and `rank_interval_90`: 5th-95th percentile rank and probability of\nstaying in the top 10/25/100 when the weights are randomly perturbed (robustness).",
+    "review": [
+      "return [{\"message\": \"no convergence run yet; the orchestrator runs scripts/integrate.py\"}]",
+      "return conv[\"ranking\"][:n]",
+      "return [{\"message\": f\"unknown profile '{profile}'; use convergence, target or biomarker\"}]",
+      "return rows[:n]"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/kg.py",
+    "line": 131,
+    "name": "gene_scores",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Where one gene sits in the convergence ranking and in the target / biomarker profiles (rank, score,\ncomponents, robustness interval). Returns only what the latest run computed; absent = outside the stored top.",
+    "review": [
+      "return {\"message\": \"no convergence run yet\"}",
+      "return clean(out)"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/kg.py",
+    "line": 146,
+    "name": "pubmed_search",
+    "parameters": "query: str, n: int=10",
+    "returns": "list[dict]",
+    "description": "Search PubMed (NCBI E-utilities) for papers outside the local corpus: PMID, title, journal, year, publication\ntypes, whether it is citable (a peer-reviewed journal article, not retracted) and the abstract. What you read here\ncannot be cited directly: register the sentence you need with `python -m ccrcc.pubmed_quotes add` (orchestrator)\nor put the PMID and a verbatim abstract sentence in your output (reviewer); both are checked against PubMed.",
+    "review": [
+      "return search(query, n=min(n, 20))"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/kg.py",
+    "line": 156,
+    "name": "pubmed_abstract",
+    "parameters": "pmid: int",
+    "returns": "dict",
+    "description": "One PubMed record with its full abstract, publication types and whether it is citable.",
+    "review": [
+      "return {**r, \"citable\": not problems(r, []), \"problems\": problems(r, [])}"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/omics.py",
+    "line": 34,
+    "name": "get_de_results",
+    "parameters": "gene: str, layer: str | None=None",
+    "returns": "list[dict]",
+    "description": "Tumor-vs-normal differential expression for one gene in CPTAC ccRCC.\n\nlayer: 'rna', 'protein' or 'phospho' (default: all layers). Returns log2 fold change (tumor - normal),\nBH-adjusted p-value, test used, sample sizes, whether it passes the configured thresholds, and the\nevidence_id to cite.",
+    "review": [
+      "return [{\"gene\": g, \"message\": \"not measured in the requested layer(s)\"}]",
+      "return [_row(r) for _, r in sub.iterrows()]"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/omics.py",
+    "line": 51,
+    "name": "top_genes",
+    "parameters": "layer: str='protein', n: int=20, direction: str='up'",
+    "returns": "list[dict]",
+    "description": "Top differentially expressed genes in one layer ('rna', 'protein', 'phospho'), ranked by |log2FC|\namong genes passing padj and fold-change thresholds. direction: 'up', 'down' or 'both'. n <= 100.",
+    "review": [
+      "raise ValueError(f\"layer must be one of {LAYERS}\")",
+      "return [_row(r) for _, r in d.iterrows()]"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/omics.py",
+    "line": 68,
+    "name": "rna_protein_correlation",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Spearman correlation between RNA and protein abundance across CPTAC ccRCC tumors for one gene.",
+    "review": [
+      "c = pd.read_parquet(PROCESSED / \"rna_protein_correlation.parquet\")",
+      "return {\"gene\": g, \"message\": \"not available (gene missing from RNA or proteome, or < 20 paired tumors)\"}",
+      "r = sub.iloc[0]",
+      "return clean({\"gene\": g, \"spearman_rho\": round(r[\"spearman_rho\"], 3), \"padj\": float(f\"{r['padj']:.3g}\"),"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/omics.py",
+    "line": 81,
+    "name": "cnv_frequency",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Fraction of CPTAC ccRCC tumors with copy-number loss / gain (|log2 ratio| > 0.2) for one gene,\nplus its chromosome arm. evidence_id is present when loss or gain frequency >= 0.3.",
+    "review": [
+      "c = pd.read_parquet(PROCESSED / \"cnv_frequencies.parquet\")",
+      "return {\"gene\": g, \"message\": \"not in CNV data\"}",
+      "r = sub.iloc[0]",
+      "return clean({\"gene\": g, \"loss_freq\": round(r[\"loss_freq\"], 3), \"gain_freq\": round(r[\"gain_freq\"], 3),"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/omics.py",
+    "line": 116,
+    "name": "mutation_recurrence",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Somatic nonsynonymous mutation recurrence in ccRCC (CPTAC discovery patients + TCGA-KIRC, 511 tumours),\ntested against a background rate scaled by the gene's coding length (so long genes such as TTN are not called\ndrivers). Returns mutated patients, frequency, observed/expected and BH q-value, with the evidence_id.",
+    "review": [
+      "return {\"gene\": g, \"message\": \"no nonsynonymous mutation in either cohort (or no coding length)\"}",
+      "return clean({\"gene\": g, \"mutated_patients\": int(r[\"mutated\"]), \"patients\": int(r[\"patients\"]),"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/omics.py",
+    "line": 131,
+    "name": "cis_copy_number",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Does the gene's copy-number change move its own RNA / protein in CPTAC tumours? Spearman rho and BH q for\ncopy number vs RNA and vs protein. A frequent loss with a positive cis effect (e.g. 3p genes) is a real dosage\neffect; a frequent loss without one is a passenger of the arm-level event.",
+    "review": [
+      "return {\"gene\": g, \"message\": \"not in copy-number data\"}",
+      "return clean({\"gene\": g, \"rna_rho\": _num(r[\"rna_rho\"]), \"rna_padj\": _num(r[\"rna_padj\"]),"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/omics.py",
+    "line": 145,
+    "name": "depmap_dependency",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "DepMap Public 26Q1 CRISPR (Chronos) dependency: mean gene effect in clear cell RCC lines vs all other lines\n(more negative = more essential), fraction of ccRCC lines with effect < -0.5, selectivity (other - ccRCC),\nWelch BH q-value and whether the gene is a common essential (dependent in >= 90 % of all lines: toxicity risk).",
+    "review": [
+      "return {\"gene\": g, \"message\": \"not screened in DepMap 26Q1\"}",
+      "return clean({\"gene\": g, \"n_ccrcc_lines\": int(r[\"n_ccrcc_lines\"]), \"mean_effect_ccrcc\": _num(r[\"mean_effect_ccrcc\"]),"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/omics.py",
+    "line": 161,
+    "name": "tcga_replication",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "External replication in TCGA-KIRC: paired tumour vs adjacent normal RNA (72 pairs; log2FC, BH q) and\nunivariate Cox regression of overall survival on standardized tumour expression (log HR per SD, BH q).\nPositive log HR = higher expression, worse survival.",
+    "review": [
+      "return {\"gene\": g, \"message\": \"not in TCGA-KIRC RNA-seq\"}",
+      "return clean({\"gene\": g, \"log2fc\": _num(r[\"log2fc\"]), \"padj\": _num(r[\"padj\"]), \"n_pairs\": _num(r[\"n_pairs\"], 0),"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/omics.py",
+    "line": 177,
+    "name": "purity_effect",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Tumour purity (ESTIMATE) check: Spearman of tumour expression with purity (negative = comes with stroma /\nimmune cells) and the paired log2FC extrapolated to a pure tumour (purity = 1) with its standard error, for RNA\nand protein. A large bulk log2FC that shrinks towards 0 at purity 1 is infiltration, not tumour-cell expression.",
+    "review": [
+      "return {\"gene\": g, \"message\": \"not in CPTAC RNA / protein\"}",
+      "return clean({\"gene\": g, **{k: _num(r[k]) for k in keys}, \"evidence_id\": existing(evidence_id(\"purity\", g))})"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/omics.py",
+    "line": 192,
+    "name": "normal_tissue_protein",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Protein in vital normal organs (GTEx proteome, Jiang et al. 2020; 16 vital tissues, no kidney): how many vital\ntissues detect it, the highest median log2 abundance relative to the run reference and where, and the highest\ntissue-specificity (TS) score. TS >= 4 = enriched in that organ, an on-target, off-tumour safety concern. Absence\nfrom this proteome is not proof of absence (detection limit). Cite evidence_id.",
+    "review": [
+      "return {\"gene\": g, \"message\": \"not detected in the GTEx normal-tissue proteome\"}",
+      "return clean({\"gene\": g, \"vital_tissues_detected\": _num(r[\"vital_protein_detected\"], 0),"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/omics.py",
+    "line": 209,
+    "name": "drug_response",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Do compounds against this gene's product kill ccRCC cell lines more than other lines? PRISM Repurposing 20Q2\nprimary screen (2.5 uM, viability log2 fold change; 10-14 ccRCC lines vs about 550 others). Returns the most selective\ncompound annotated to the gene (preferring compounds with <= 3 annotated targets), its mechanism, selectivity\n(mean LFC other - mean LFC ccRCC; positive = ccRCC lines more sensitive), BH q and how many compounds target the gene.\nCell lines in 2D culture miss HIF-2 biology (belzutifan-type drugs are not selective here). Cite evidence_id.",
+    "review": [
+      "return {\"gene\": g, \"message\": \"no PRISM compound is annotated to this gene\"}",
+      "return clean({\"gene\": g, \"compound\": r[\"compound\"], \"moa\": r[\"moa\"], \"phase\": r[\"phase\"],"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/omics.py",
+    "line": 227,
+    "name": "phosphosites",
+    "parameters": "gene: str, n: int=10",
+    "returns": "list[dict]",
+    "description": "Site-level tumour vs normal phosphorylation for one gene (CPTAC BCM pipeline, paired t-test, BH), with the\nsite change adjusted for the protein's own change. evidence_id exists for sites with BH < 0.05 and |log2FC| >= 1.",
+    "review": [
+      "return [{\"gene\": g, \"message\": \"no quantified phosphosite\"}]",
+      "return [clean({\"gene\": g, \"site\": r[\"site\"], \"log2fc\": _num(r[\"log2fc\"]),"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/omics.py",
+    "line": 242,
+    "name": "kinase_activity",
+    "parameters": "gene: str | None=None, n: int=15",
+    "returns": "list[dict]",
+    "description": "Inferred kinase activity in tumours vs normal (KSEA on protein-adjusted phosphosite changes, OmniPath\nkinase-substrate relations). With gene: that kinase only; without: the top n by z (activated first).",
+    "review": [
+      "return [{\"message\": \"kinase activity not computed\"}]",
+      "return [{\"gene\": canonical_gene(gene), \"message\": \"fewer than 5 quantified substrate sites\"}]",
+      "return [clean({\"gene\": r[\"gene\"], \"ksea_z\": _num(r[\"z\"]), \"padj\": _num(r[\"padj\"]),"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/omics.py",
+    "line": 259,
+    "name": "confirmatory_replication",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Does the protein (and phosphosite) change replicate in the confirmatory CPTAC cohort? That cohort has different\npatients and a different technology (label-free DIA mass spectrometry, Proteomic Data Commons PDC000411), so\nabsolute fold changes differ from the discovery TMT data: judge direction and significance. Returns the\nconfirmatory and discovery protein log2 fold change, adjusted p-value, pairs and whether it replicates, plus the\nnumber of phosphosites of the gene that were measured in both cohorts and replicate.",
+    "review": [
+      "return applied_record(gene, \"confirmatory_replication\", \"gene not tested in the confirmatory cohort: absent or too sparse there (fewer than 10 matched tumour-normal pairs)\")"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/pathway.py",
+    "line": 26,
+    "name": "pathway_activity",
+    "parameters": "pathway: str | None=None",
+    "returns": "list[dict]",
+    "description": "PROGENy pathway activity (Androgen, EGFR, Estrogen, Hypoxia, JAK-STAT, MAPK, NFkB, PI3K, TGFb, TNFa, Trail, VEGF,\nWNT, p53), tumour vs normal in each of two cohorts (CPTAC and TCGA-KIRC: t and BH padj) and the number of cohorts with\na significant increase or decrease. With two cohorts the strongest statement is \"more active in both\". It is inferred\nfrom expression, not measured. Without an argument, all 14 pathways.",
+    "review": [
+      "d = pd.read_parquet(PROCESSED / \"pathway_activity.parquet\")",
+      "return [r for n in names if (r := _rec(evidence_id(\"pathway_activity\", n)))]"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/pathway.py",
+    "line": 44,
+    "name": "tf_activity",
+    "parameters": "tf: str",
+    "returns": "dict",
+    "description": "Transcription-factor activity (CollecTRI regulons, decoupler ulm) of one TF, tumour vs normal in CPTAC and\nTCGA-KIRC. Activity is inferred from the TF's target genes, not from its own mRNA.",
+    "review": [
+      "return _rec(evidence_id(\"tf_activity\", g)) or clean({\"tf\": g, \"message\": \"no CollecTRI regulon for this TF\"})"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/pathway.py",
+    "line": 52,
+    "name": "top_tfs",
+    "parameters": "direction: str='up', n: int=20",
+    "returns": "list[dict]",
+    "description": "TFs whose inferred activity changes in the most cohorts (then by mean t), up or down in the tumour.",
+    "review": [
+      "return [r for s in d[\"source\"] if (r := _rec(evidence_id(\"tf_activity\", s)))]"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ccrcc/mcp_servers/pathway.py",
+    "line": 66,
+    "name": "communication",
+    "parameters": "gene: str, n: int=10",
+    "returns": "list[dict]",
+    "description": "Ligand-receptor pairs that involve a gene (as ligand or receptor subunit) between the cell groups of the ccRCC single\ncell data: sender and receiver groups, score (ligand pseudobulk CPM/100 in the sender x receptor in the receiver) in\ntumour and in adjacent normal, and log2 change. A score is co-expression, not proof of signalling. This layer failed its\npre-registered control (the known pair VEGFA to KDR, from tumour to endothelial cells, was not among the top pairs):\nread it as unvalidated, report circuits as hypotheses and do not quote the control's numbers.",
+    "review": [
+      "return out or clean([{\"gene\": g, \"message\": \"no ligand-receptor pair with this gene above the expression thresholds\"}])"
+    ],
+    "test_name_mentioned": false
+  }
+]

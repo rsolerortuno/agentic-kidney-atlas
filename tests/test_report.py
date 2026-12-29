@@ -14,7 +14,7 @@ HAVE_GRAPH = GRAPH_DB.exists() and GRAPH_DB.stat().st_size > 0 and (RAW / "hgnc_
 
 @pytest.mark.skipif(not FINDINGS or not HAVE_GRAPH, reason="no orchestrated run or graph yet (run `ccrcc run-all`)")
 def test_findings_have_no_unsupported_statements():
-    rep = verify_final(FINDINGS[-1])
+    rep = verify_final(FINDINGS[-1], write=False)
     assert rep["statements"] > 0
     assert rep["unsupported"] == 0, rep["detail"][:3]
 

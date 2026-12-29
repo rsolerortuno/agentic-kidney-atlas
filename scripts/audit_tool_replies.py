@@ -12,6 +12,7 @@ training; the guess rate of the zero-tool auditor (b18v2_blinding_score.py) is t
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib
 import json
 import re
@@ -125,7 +126,16 @@ def audit(blinder, transcripts: list[Path]) -> dict:
                 (symbols if blinder.encode_gene(term) != term else protein_or_drug)[term] += 1
             if len(examples) < 12:
                 examples.append({"transcript": Path(tp).name, "tool": tool, "terms": terms[:8], "excerpt": re.sub(r"\s+", " ", text)[:160]})
-        per_file.append({"transcript": Path(tp).name, "tool_replies": t_total, "exposed_replies": t_exposed})
+        tp_path = Path(tp)
+        tp_bytes = tp_path.read_bytes()
+        per_file.append({
+            "transcript": tp_path.name,
+            "run": tp_path.parent.parent.name if tp_path.parent.name == "transcripts" else tp_path.parent.name,
+            "bytes": len(tp_bytes),
+            "sha256": hashlib.sha256(tp_bytes).hexdigest(),
+            "tool_replies": t_total,
+            "exposed_replies": t_exposed,
+        })
         n_total += t_total
         n_exposed += t_exposed
     audited = n_total - n_errors
@@ -134,7 +144,8 @@ def audit(blinder, transcripts: list[Path]) -> dict:
             "distinct_real_symbols": len(symbols), "real_symbols": dict(symbols.most_common(40)),
             "other_exposed_terms": dict(protein_or_drug.most_common(20)),
             "by_tool": {t: {"replies": by_tool_total[t], "exposed": by_tool_exposed[t]} for t in sorted(by_tool_total)},
-            "per_transcript": per_file, "examples": examples}
+            "per_transcript": per_file, "examples": examples,
+            "transcript_archive_policy": "Raw stream-json transcripts remain outside git under runs/*/transcripts/ (size and local-path hygiene); each audited file is fingerprinted here by bytes and SHA-256 so local archive holders can verify exact replay identity."}
 
 
 def main(argv: list[str] | None = None) -> int:

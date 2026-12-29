@@ -12,6 +12,7 @@ from typing import Any
 
 from mcp.server.fastmcp import FastMCP
 
+from ccrcc.integrity import guard
 from .contracts import DraftClaim
 from .packages import PackageError, PackageManager, atlas_home
 from .verification import verify_claims_against_store
@@ -59,8 +60,9 @@ class AtlasMCPService:
         limit = max(1, min(int(limit), 50))
         try:
             with self._pm().open_store(atlas_id, version) as store:
-                recs = store.explore_gene(gene, limit=limit)
-                return {
+                node, alias_resolved = store.resolve_with_alias(gene)
+                recs = store.explore_gene(gene, limit=limit) if node else []
+                out: dict[str, Any] = {
                     "atlas_id": store.manifest.atlas_id,
                     "atlas_version": store.manifest.version,
                     "disease": store.manifest.disease,
@@ -69,6 +71,10 @@ class AtlasMCPService:
                     "count": len(recs),
                     "records": [r.model_dump() for r in recs],
                 }
+                if node and alias_resolved:
+                    out["resolved_gene"] = node["name"]
+                    out["alias_resolved"] = True
+                return out
         except (PackageError, FileNotFoundError, ValueError) as exc:
             return {"error": str(exc), "atlas_id": atlas_id, "gene": gene}
 
@@ -123,7 +129,13 @@ class AtlasMCPService:
     ) -> dict[str, Any]:
         try:
             with self._pm().open_store(atlas_id, version) as store:
-                return store.plot_data_for_gene(gene)
+                node, alias_resolved = store.resolve_with_alias(gene)
+                out = store.plot_data_for_gene(gene)
+                if node and alias_resolved:
+                    out["requested_gene"] = gene
+                    out["resolved_gene"] = node["name"]
+                    out["alias_resolved"] = True
+                return out
         except (PackageError, FileNotFoundError, ValueError) as exc:
             return {"error": str(exc), "found": False, "atlas_id": atlas_id, "gene": gene}
 
@@ -220,36 +232,43 @@ def build_mcp_server(home: Path | None = None, server_name: str = SERVER_NAME) -
     server = FastMCP(server_name)
 
     @server.tool()
+    @guard
     def list_atlases() -> dict[str, Any]:
         """List installed read-only atlas packages, versions, schema, SHA-256 integrity, and redistributable status."""
         return svc.list_atlases()
 
     @server.tool()
+    @guard
     def list_cohorts(atlas_id: str = "ccrcc", version: str | None = None) -> dict[str, Any]:
         """List cohort and dataset provenance records for an installed atlas package."""
         return svc.list_cohorts(atlas_id=atlas_id, version=version)
 
     @server.tool()
+    @guard
     def explore_gene(atlas_id: str, gene: str, limit: int = 15, version: str | None = None) -> dict[str, Any]:
         """Return prioritized multi-omic evidence for a ccRCC gene: tumour against normal (RNA, protein), replication, purity, dependency, mutation, cells, surface and safety, genetics, drugs."""
         return svc.explore_gene(atlas_id=atlas_id, gene=gene, limit=limit, version=version)
 
     @server.tool()
+    @guard
     def search_evidence(atlas_id: str, query: str, limit: int = 12, version: str | None = None) -> dict[str, Any]:
         """Search evidence records in an installed atlas using explicit EV IDs, entity resolution, cohorts, and BM25."""
         return svc.search_evidence(atlas_id=atlas_id, query=query, limit=limit, version=version)
 
     @server.tool()
+    @guard
     def get_evidence(atlas_id: str, evidence_ids: list[str], version: str | None = None) -> dict[str, Any]:
         """Fetch exact evidence records by EV:... IDs in the selected atlas package and report any invalid IDs."""
         return svc.get_evidence(atlas_id=atlas_id, evidence_ids=evidence_ids, version=version)
 
     @server.tool()
+    @guard
     def plot_data_gene(atlas_id: str, gene: str, version: str | None = None) -> dict[str, Any]:
         """Return structured, evidence-backed numeric series for plotting a gene without fabricating numbers."""
         return svc.plot_data_gene(atlas_id=atlas_id, gene=gene, version=version)
 
     @server.tool()
+    @guard
     def numeric_annotation(
         atlas_id: str,
         evidence_id: str,
@@ -269,6 +288,7 @@ def build_mcp_server(home: Path | None = None, server_name: str = SERVER_NAME) -
         )
 
     @server.tool()
+    @guard
     def verify_claims(atlas_id: str, claims: list[dict[str, Any]], version: str | None = None) -> dict[str, Any]:
         """Deterministically verify drafted claims ({statement, gene, evidence_ids, optional numeric_claims}) against the active atlas package before answering."""
         return svc.verify_claims(atlas_id=atlas_id, claims=claims, version=version)

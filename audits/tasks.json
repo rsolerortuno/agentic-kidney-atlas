@@ -1,0 +1,585 @@
+{
+  "unique_offline_tests": 16,
+  "passed": 16,
+  "failed": 0,
+  "skipped": 0,
+  "model_runs": 0,
+  "tasks": [
+    {
+      "id": "T00.1",
+      "repo": "rsolerortuno/agentic-kidney-atlas",
+      "base": "0ca19e5ca6145e9552e038db9fb38769a253fc87",
+      "implementation": "e1ff052fd41ed82e751985912dfbe4f15c4cabe0",
+      "status": "partial",
+      "files_changed": [
+        "audits/baseline/manifest.json",
+        "audits/README.md"
+      ],
+      "problem": "Baseline pin",
+      "goal": "Freeze source and dependency versions",
+      "change": "Pinned Git blobs and normalized hashes",
+      "reproduction": [
+        "Compare inventory with pinned sources and run python -m pytest -q in a full checkout"
+      ],
+      "tests_executed": [],
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "unexecuted": "Full pytest, live MCP, matched data and end-to-end reruns. Counts overlap across tasks.",
+      "scientific_impact": "No scientific artifacts changed",
+      "limitations": "Dataset versions and full installation unavailable",
+      "dependencies": "Full checkout and version-matched data"
+    },
+    {
+      "id": "T00.2",
+      "repo": "rsolerortuno/agentic-kidney-atlas",
+      "base": "0ca19e5ca6145e9552e038db9fb38769a253fc87",
+      "implementation": "e1ff052fd41ed82e751985912dfbe4f15c4cabe0",
+      "status": "partial",
+      "files_changed": [
+        "audits/baseline/artifacts.csv",
+        "audits/README.md"
+      ],
+      "problem": "Artifact inventory",
+      "goal": "Identify versions of prior results",
+      "change": "Indexed selected runs, QA, config and input modules",
+      "reproduction": [
+        "Compare inventory with pinned sources and run python -m pytest -q in a full checkout"
+      ],
+      "tests_executed": [],
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "unexecuted": "Full pytest, live MCP, matched data and end-to-end reruns. Counts overlap across tasks.",
+      "scientific_impact": "No scientific artifacts changed",
+      "limitations": "No exhaustive matrix inventory",
+      "dependencies": "Full checkout and version-matched data"
+    },
+    {
+      "id": "T00.3",
+      "repo": "rsolerortuno/agentic-kidney-atlas",
+      "base": "0ca19e5ca6145e9552e038db9fb38769a253fc87",
+      "implementation": "e1ff052fd41ed82e751985912dfbe4f15c4cabe0",
+      "status": "partial",
+      "files_changed": [
+        "audits/mcp_inventory.json",
+        "audits/README.md"
+      ],
+      "problem": "Tool inventory",
+      "goal": "Discover MCP signatures",
+      "change": "AST inventory with module, line, defaults, documentation, return paths and test mentions",
+      "reproduction": [
+        "Compare inventory with pinned sources and run python -m pytest -q in a full checkout"
+      ],
+      "tests_executed": [],
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "unexecuted": "Full pytest, live MCP, matched data and end-to-end reruns. Counts overlap across tasks.",
+      "scientific_impact": "No scientific artifacts changed",
+      "limitations": "Manual review of underlying data sources incomplete",
+      "dependencies": "Full checkout and version-matched data"
+    },
+    {
+      "id": "T00.4",
+      "repo": "rsolerortuno/agentic-kidney-atlas",
+      "base": "0ca19e5ca6145e9552e038db9fb38769a253fc87",
+      "implementation": "e1ff052fd41ed82e751985912dfbe4f15c4cabe0",
+      "status": "blocked",
+      "files_changed": [
+        "audits/baseline/before.txt",
+        "audits/README.md"
+      ],
+      "problem": "Baseline suite",
+      "goal": "Measure pre-existing defects",
+      "change": "Captured failing tests and attempted pytest",
+      "reproduction": [
+        "Compare inventory with pinned sources and run python -m pytest -q in a full checkout"
+      ],
+      "tests_executed": [],
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "unexecuted": "Full pytest, live MCP, matched data and end-to-end reruns. Counts overlap across tasks.",
+      "scientific_impact": "No scientific artifacts changed",
+      "limitations": "Missing pytest, FastMCP, complete checkout and matching graph",
+      "dependencies": "Full checkout and version-matched data"
+    },
+    {
+      "id": "T00.5",
+      "repo": "rsolerortuno/agentic-kidney-atlas",
+      "base": "0ca19e5ca6145e9552e038db9fb38769a253fc87",
+      "implementation": "e1ff052fd41ed82e751985912dfbe4f15c4cabe0",
+      "status": "completed_scoped",
+      "files_changed": [
+        "audits/README.md"
+      ],
+      "problem": "Risk register",
+      "goal": "Map SciXray findings",
+      "change": "Documented scoped risks and residual uncertainty",
+      "reproduction": [
+        "Compare inventory with pinned sources and run python -m pytest -q in a full checkout"
+      ],
+      "tests_executed": [],
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "unexecuted": "Full pytest, live MCP, matched data and end-to-end reruns. Counts overlap across tasks.",
+      "scientific_impact": "No scientific artifacts changed",
+      "limitations": "",
+      "dependencies": "Full checkout and version-matched data"
+    },
+    {
+      "id": "T01.1",
+      "repo": "rsolerortuno/agentic-kidney-atlas",
+      "base": "0ca19e5ca6145e9552e038db9fb38769a253fc87",
+      "implementation": "e1ff052fd41ed82e751985912dfbe4f15c4cabe0",
+      "status": "partial",
+      "files_changed": [
+        "src/ccrcc/integrity.py",
+        "tests/test_expression_contract.py",
+        "audits/README.md"
+      ],
+      "problem": "Evidence model",
+      "goal": "Explicit signed measurements",
+      "change": "Added expression adapter and typed runtime checks",
+      "reproduction": [
+        "python tests/test_expression_contract.py"
+      ],
+      "tests_executed": [
+        "tests/test_expression_contract.py"
+      ],
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "unexecuted": "Full pytest, live MCP, matched data and end-to-end reruns. Counts overlap across tasks.",
+      "scientific_impact": "No scientific artifacts changed",
+      "limitations": "Only measured differential expression and meta-analysis",
+      "dependencies": "T00 baseline and original data schemas"
+    },
+    {
+      "id": "T01.2",
+      "repo": "rsolerortuno/agentic-kidney-atlas",
+      "base": "0ca19e5ca6145e9552e038db9fb38769a253fc87",
+      "implementation": "e1ff052fd41ed82e751985912dfbe4f15c4cabe0",
+      "status": "partial",
+      "files_changed": [
+        "src/ccrcc/integrity.py",
+        "tests/test_expression_contract.py",
+        "audits/README.md"
+      ],
+      "problem": "Measurement states",
+      "goal": "Distinguish null, zero and significance",
+      "change": "Separated measurement, sign and significance",
+      "reproduction": [
+        "python tests/test_expression_contract.py"
+      ],
+      "tests_executed": [
+        "tests/test_expression_contract.py"
+      ],
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "unexecuted": "Full pytest, live MCP, matched data and end-to-end reruns. Counts overlap across tasks.",
+      "scientific_impact": "No scientific artifacts changed",
+      "limitations": "No cross-source consensus model",
+      "dependencies": "T00 baseline and original data schemas"
+    },
+    {
+      "id": "T01.3",
+      "repo": "rsolerortuno/agentic-kidney-atlas",
+      "base": "0ca19e5ca6145e9552e038db9fb38769a253fc87",
+      "implementation": "e1ff052fd41ed82e751985912dfbe4f15c4cabe0",
+      "status": "partial",
+      "files_changed": [
+        "src/ccrcc/integrity.py",
+        "tests/test_expression_contract.py",
+        "audits/README.md"
+      ],
+      "problem": "Identifiers",
+      "goal": "Prevent wrong entity",
+      "change": "Reuse canonical resolver and compare selected returned genes",
+      "reproduction": [
+        "python tests/test_expression_contract.py"
+      ],
+      "tests_executed": [
+        "tests/test_expression_contract.py"
+      ],
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "unexecuted": "Full pytest, live MCP, matched data and end-to-end reruns. Counts overlap across tasks.",
+      "scientific_impact": "No scientific artifacts changed",
+      "limitations": "Variant, protein, tissue and ontology crosswalks not migrated",
+      "dependencies": "T00 baseline and original data schemas"
+    },
+    {
+      "id": "T01.4",
+      "repo": "rsolerortuno/agentic-kidney-atlas",
+      "base": "0ca19e5ca6145e9552e038db9fb38769a253fc87",
+      "implementation": "e1ff052fd41ed82e751985912dfbe4f15c4cabe0",
+      "status": "partial",
+      "files_changed": [
+        "src/ccrcc/integrity.py",
+        "tests/test_expression_contract.py",
+        "audits/README.md"
+      ],
+      "problem": "Provenance",
+      "goal": "Preserve origin",
+      "change": "Require input hash, dataset version, commit and method in adapter",
+      "reproduction": [
+        "python tests/test_expression_contract.py"
+      ],
+      "tests_executed": [
+        "tests/test_expression_contract.py"
+      ],
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "unexecuted": "Full pytest, live MCP, matched data and end-to-end reruns. Counts overlap across tasks.",
+      "scientific_impact": "No scientific artifacts changed",
+      "limitations": "Caller supplies metadata, not auto-captured across pipelines",
+      "dependencies": "T00 baseline and original data schemas"
+    },
+    {
+      "id": "T01.5",
+      "repo": "rsolerortuno/agentic-kidney-atlas",
+      "base": "0ca19e5ca6145e9552e038db9fb38769a253fc87",
+      "implementation": "e1ff052fd41ed82e751985912dfbe4f15c4cabe0",
+      "status": "partial",
+      "files_changed": [
+        "src/ccrcc/integrity.py",
+        "tests/test_expression_contract.py",
+        "audits/README.md"
+      ],
+      "problem": "Central validators",
+      "goal": "Reject inconsistent fields",
+      "change": "Added unit, contrast, numeric, sign, probability and entity checks",
+      "reproduction": [
+        "python tests/test_expression_contract.py"
+      ],
+      "tests_executed": [
+        "tests/test_expression_contract.py"
+      ],
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "unexecuted": "Full pytest, live MCP, matched data and end-to-end reruns. Counts overlap across tasks.",
+      "scientific_impact": "No scientific artifacts changed",
+      "limitations": "Not yet enforced on every producer",
+      "dependencies": "T00 baseline and original data schemas"
+    },
+    {
+      "id": "T02.1",
+      "repo": "rsolerortuno/agentic-kidney-atlas",
+      "base": "0ca19e5ca6145e9552e038db9fb38769a253fc87",
+      "implementation": "e1ff052fd41ed82e751985912dfbe4f15c4cabe0",
+      "status": "partial",
+      "files_changed": [
+        "src/ccrcc/integrity.py",
+        "src/ccrcc/semantic.py",
+        "tests/test_integrity_offline.py",
+        "audits/README.md"
+      ],
+      "problem": "Direction",
+      "goal": "Noun forms escaped polarity check",
+      "change": "Recognize up/down-regulation nouns",
+      "reproduction": [
+        "python tests/test_integrity_offline.py"
+      ],
+      "tests_executed": [
+        "tests/test_integrity_offline.py"
+      ],
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "unexecuted": "Full pytest, live MCP, matched data and end-to-end reruns. Counts overlap across tasks.",
+      "scientific_impact": "Some contradictory wording now rejected. No archived output rewritten.",
+      "limitations": "Other biological predicates remain limited",
+      "dependencies": "T01 adapters and independent language cases"
+    },
+    {
+      "id": "T02.2",
+      "repo": "rsolerortuno/agentic-kidney-atlas",
+      "base": "0ca19e5ca6145e9552e038db9fb38769a253fc87",
+      "implementation": "e1ff052fd41ed82e751985912dfbe4f15c4cabe0",
+      "status": "partial",
+      "files_changed": [
+        "src/ccrcc/integrity.py",
+        "src/ccrcc/semantic.py",
+        "tests/test_integrity_offline.py",
+        "audits/README.md"
+      ],
+      "problem": "Negation",
+      "goal": "Direct denial escaped check",
+      "change": "Detect terminal simple denial against unambiguous significant sign",
+      "reproduction": [
+        "python tests/test_integrity_offline.py"
+      ],
+      "tests_executed": [
+        "tests/test_integrity_offline.py"
+      ],
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "unexecuted": "Full pytest, live MCP, matched data and end-to-end reruns. Counts overlap across tasks.",
+      "scientific_impact": "Some contradictory wording now rejected. No archived output rewritten.",
+      "limitations": "Compound uncertainty, negations and comparisons remain limited",
+      "dependencies": "T01 adapters and independent language cases"
+    },
+    {
+      "id": "T02.3",
+      "repo": "rsolerortuno/agentic-kidney-atlas",
+      "base": "0ca19e5ca6145e9552e038db9fb38769a253fc87",
+      "implementation": "e1ff052fd41ed82e751985912dfbe4f15c4cabe0",
+      "status": "partial",
+      "files_changed": [
+        "src/ccrcc/integrity.py",
+        "src/ccrcc/semantic.py",
+        "tests/test_expression_contract.py",
+        "audits/README.md"
+      ],
+      "problem": "Field binding",
+      "goal": "Avoid unrelated evidence",
+      "change": "Checked DE entity, context and measurement in adapter alongside existing verifier",
+      "reproduction": [
+        "python tests/test_expression_contract.py"
+      ],
+      "tests_executed": [
+        "tests/test_expression_contract.py"
+      ],
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "unexecuted": "Full pytest, live MCP, matched data and end-to-end reruns. Counts overlap across tasks.",
+      "scientific_impact": "Some contradictory wording now rejected. No archived output rewritten.",
+      "limitations": "Not all modalities or free prose covered",
+      "dependencies": "T01 adapters and independent language cases"
+    },
+    {
+      "id": "T02.4",
+      "repo": "rsolerortuno/agentic-kidney-atlas",
+      "base": "0ca19e5ca6145e9552e038db9fb38769a253fc87",
+      "implementation": "e1ff052fd41ed82e751985912dfbe4f15c4cabe0",
+      "status": "partial",
+      "files_changed": [
+        "src/ccrcc/integrity.py",
+        "src/ccrcc/semantic.py",
+        "tests/test_expression_contract.py",
+        "audits/README.md"
+      ],
+      "problem": "Deterministic rendering",
+      "goal": "Generate faithful text",
+      "change": "Added render_expression for validated records",
+      "reproduction": [
+        "python tests/test_expression_contract.py"
+      ],
+      "tests_executed": [
+        "tests/test_expression_contract.py"
+      ],
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "unexecuted": "Full pytest, live MCP, matched data and end-to-end reruns. Counts overlap across tasks.",
+      "scientific_impact": "Some contradictory wording now rejected. No archived output rewritten.",
+      "limitations": "Not integrated in all agent narratives",
+      "dependencies": "T01 adapters and independent language cases"
+    },
+    {
+      "id": "T02.5",
+      "repo": "rsolerortuno/agentic-kidney-atlas",
+      "base": "0ca19e5ca6145e9552e038db9fb38769a253fc87",
+      "implementation": "e1ff052fd41ed82e751985912dfbe4f15c4cabe0",
+      "status": "partial",
+      "files_changed": [
+        "src/ccrcc/integrity.py",
+        "src/ccrcc/semantic.py",
+        "tests/test_integrity_offline.py",
+        "audits/README.md"
+      ],
+      "problem": "Acceptance policy",
+      "goal": "Avoid unsupported prose",
+      "change": "Documented triage and extended existing rejection path",
+      "reproduction": [
+        "python tests/test_integrity_offline.py"
+      ],
+      "tests_executed": [
+        "tests/test_integrity_offline.py"
+      ],
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "unexecuted": "Full pytest, live MCP, matched data and end-to-end reruns. Counts overlap across tasks.",
+      "scientific_impact": "Some contradictory wording now rejected. No archived output rewritten.",
+      "limitations": "No complete automated triage for ambiguous hypotheses",
+      "dependencies": "T01 adapters and independent language cases"
+    },
+    {
+      "id": "T03.1",
+      "repo": "rsolerortuno/agentic-kidney-atlas",
+      "base": "0ca19e5ca6145e9552e038db9fb38769a253fc87",
+      "implementation": "e1ff052fd41ed82e751985912dfbe4f15c4cabe0",
+      "status": "partial",
+      "files_changed": [
+        "src/ccrcc/integrity.py",
+        "src/ccrcc/mcp_servers/omics.py",
+        "src/ccrcc/mcp_servers/common.py",
+        "src/ccrcc/atlas_app/mcp_server.py",
+        "tests/test_expression_contract.py",
+        "tests/test_registration_offline.py",
+        "audits/README.md"
+      ],
+      "problem": "MCP parameters",
+      "goal": "Invalid inputs silently accepted",
+      "change": "Guard direction, positive limits, selected layers, tissue and empty identities",
+      "reproduction": [
+        "python tests/test_expression_contract.py",
+        "python tests/test_registration_offline.py"
+      ],
+      "tests_executed": [
+        "tests/test_expression_contract.py",
+        "tests/test_registration_offline.py"
+      ],
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "unexecuted": "Full pytest, live MCP, matched data and end-to-end reruns. Counts overlap across tasks.",
+      "scientific_impact": "No scientific artifacts changed",
+      "limitations": "Other tool-specific filters and upper limits still need review",
+      "dependencies": "T01 and installed MCP package with graph"
+    },
+    {
+      "id": "T03.2",
+      "repo": "rsolerortuno/agentic-kidney-atlas",
+      "base": "0ca19e5ca6145e9552e038db9fb38769a253fc87",
+      "implementation": "e1ff052fd41ed82e751985912dfbe4f15c4cabe0",
+      "status": "completed_scoped",
+      "files_changed": [
+        "src/ccrcc/integrity.py",
+        "src/ccrcc/mcp_servers/omics.py",
+        "src/ccrcc/mcp_servers/common.py",
+        "src/ccrcc/atlas_app/mcp_server.py",
+        "tests/test_integrity_offline.py",
+        "audits/README.md"
+      ],
+      "problem": "Top genes",
+      "goal": "Wrong direction and invalid counts",
+      "change": "Normalize and validate directions, enforce positive n and UC pooled sign with cohort limits",
+      "reproduction": [
+        "python tests/test_integrity_offline.py"
+      ],
+      "tests_executed": [
+        "tests/test_integrity_offline.py"
+      ],
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "unexecuted": "Full pytest, live MCP, matched data and end-to-end reruns. Counts overlap across tasks.",
+      "scientific_impact": "Corrects synthetic ranking membership. Real rankings not recalculated.",
+      "limitations": "",
+      "dependencies": "T01 and installed MCP package with graph"
+    },
+    {
+      "id": "T03.3",
+      "repo": "rsolerortuno/agentic-kidney-atlas",
+      "base": "0ca19e5ca6145e9552e038db9fb38769a253fc87",
+      "implementation": "e1ff052fd41ed82e751985912dfbe4f15c4cabe0",
+      "status": "partial",
+      "files_changed": [
+        "src/ccrcc/integrity.py",
+        "src/ccrcc/mcp_servers/omics.py",
+        "src/ccrcc/mcp_servers/common.py",
+        "src/ccrcc/atlas_app/mcp_server.py",
+        "tests/test_expression_contract.py",
+        "tests/test_registration_offline.py",
+        "audits/README.md"
+      ],
+      "problem": "Fallbacks",
+      "goal": "Silent substitutions",
+      "change": "Removed default direction fallthrough and empty-layer substitution",
+      "reproduction": [
+        "python tests/test_expression_contract.py",
+        "python tests/test_registration_offline.py"
+      ],
+      "tests_executed": [
+        "tests/test_expression_contract.py",
+        "tests/test_registration_offline.py"
+      ],
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "unexecuted": "Full pytest, live MCP, matched data and end-to-end reruns. Counts overlap across tasks.",
+      "scientific_impact": "No scientific artifacts changed",
+      "limitations": "Remaining first-row, missing-value and cache paths require data-backed review",
+      "dependencies": "T01 and installed MCP package with graph"
+    },
+    {
+      "id": "T03.4",
+      "repo": "rsolerortuno/agentic-kidney-atlas",
+      "base": "0ca19e5ca6145e9552e038db9fb38769a253fc87",
+      "implementation": "e1ff052fd41ed82e751985912dfbe4f15c4cabe0",
+      "status": "partial",
+      "files_changed": [
+        "src/ccrcc/integrity.py",
+        "src/ccrcc/mcp_servers/omics.py",
+        "src/ccrcc/mcp_servers/common.py",
+        "src/ccrcc/atlas_app/mcp_server.py",
+        "tests/test_expression_contract.py",
+        "tests/test_registration_offline.py",
+        "audits/README.md"
+      ],
+      "problem": "Response identity",
+      "goal": "Wrong entity or context",
+      "change": "Check selected gene, layer and tissue replies outside blinded mode",
+      "reproduction": [
+        "python tests/test_expression_contract.py",
+        "python tests/test_registration_offline.py"
+      ],
+      "tests_executed": [
+        "tests/test_expression_contract.py",
+        "tests/test_registration_offline.py"
+      ],
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "unexecuted": "Full pytest, live MCP, matched data and end-to-end reruns. Counts overlap across tasks.",
+      "scientific_impact": "No scientific artifacts changed",
+      "limitations": "Not all tools or blinded paths covered",
+      "dependencies": "T01 and installed MCP package with graph"
+    },
+    {
+      "id": "T03.5",
+      "repo": "rsolerortuno/agentic-kidney-atlas",
+      "base": "0ca19e5ca6145e9552e038db9fb38769a253fc87",
+      "implementation": "e1ff052fd41ed82e751985912dfbe4f15c4cabe0",
+      "status": "partial",
+      "files_changed": [
+        "src/ccrcc/integrity.py",
+        "src/ccrcc/mcp_servers/omics.py",
+        "src/ccrcc/mcp_servers/common.py",
+        "src/ccrcc/atlas_app/mcp_server.py",
+        "tests/test_expression_contract.py",
+        "tests/test_registration_offline.py",
+        "audits/README.md"
+      ],
+      "problem": "Trace",
+      "goal": "No consistent call record",
+      "change": "Optional JSONL instrumentation at specialist and package tool boundaries",
+      "reproduction": [
+        "python tests/test_expression_contract.py",
+        "python tests/test_registration_offline.py"
+      ],
+      "tests_executed": [
+        "tests/test_expression_contract.py",
+        "tests/test_registration_offline.py"
+      ],
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "unexecuted": "Full pytest, live MCP, matched data and end-to-end reruns. Counts overlap across tasks.",
+      "scientific_impact": "No scientific artifacts changed",
+      "limitations": "Effective caps, full nested output IDs and live transport not verified",
+      "dependencies": "T01 and installed MCP package with graph"
+    }
+  ]
+}

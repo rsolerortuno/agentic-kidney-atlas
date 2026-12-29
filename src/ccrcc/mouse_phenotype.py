@@ -32,7 +32,8 @@ def _cfg() -> dict:
 
 
 def _text(path) -> str:
-    b = open(path, "rb").read()
+    with open(path, "rb") as fh:
+        b = fh.read()
     return (gzip.decompress(b) if b[:2] == b"\x1f\x8b" else b).decode("utf-8", errors="replace")
 
 

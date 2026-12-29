@@ -130,7 +130,11 @@ def verify_agents(run_dir: Path) -> dict:
         report["agents"][name] = {"submitted": len(logs), "kept": len(kept), "dropped": len(logs) - len(kept),
                                   "dropped_detail": [l for l in logs if not l["kept"]],
                                   "semantic_failures": sum(1 for l in logs if l.get("semantic_failure")),
+                                  "duplicates_removed": sum(len(l.get("duplicates_removed", [])) for l in logs),
                                   "ids_removed": sum(len(l["nonexistent"]) + len(l["not_linked_to_gene"]) for l in logs)}
+    report["duplicates_removed_total"] = sum(
+        a.get("duplicates_removed", 0) for a in report["agents"].values() if isinstance(a, dict)
+    )
     (run_dir / "verification_agents.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     return report
 
@@ -160,15 +164,16 @@ def _relative(path: Path) -> str:
     return p.relative_to(ROOT.resolve()).as_posix() if p.is_relative_to(ROOT.resolve()) else p.name
 
 
-def verify_final(path: Path) -> dict:
+def verify_final(path: Path, *, write: bool = True) -> dict:
     """Final check on findings.json: count statements without valid, gene-linked evidence."""
     basis = provenance.load_basis(path.parent)
     v = Verifier(store=provenance.run_store(path.parent), conv_path=path.parent / "convergence.json", basis=basis)
     findings = json.loads(path.read_text(encoding="utf-8"))
-    unsupported, total = [], 0
+    unsupported, total, dup_removed = [], 0, 0
     for loc, stmt in _statements(findings):
         total += 1
         ok, log = v.check_statement(stmt)
+        dup_removed += len(log.get("duplicates_removed", []))
         if not ok or len(ok["evidence_ids"]) != len(stmt.get("evidence_ids", [])):
             unsupported.append({"location": loc, **log})
     # Earlier rejected statements remain failures: filtering must not manufacture a clean report.
@@ -189,6 +194,7 @@ def verify_final(path: Path) -> dict:
     if fp:
         unsupported += [{"location": "targets", "decision_rule": p} for p in fp["problems"]]
     report = {"file": _relative(path), "statements": total, "unsupported": len(unsupported),
+              "duplicates_removed": dup_removed,
               "interpretation": "No failures detected by the automatic checks" if not unsupported else "Automatic checks detected failures",
               "scope": "Evidence linkage, metric bindings, numeric precision and limited direction checks; not complete scientific validation",
               "semantic_failures": sum(1 for u in unsupported if u.get("semantic_failure")),
@@ -199,5 +205,6 @@ def verify_final(path: Path) -> dict:
         report["decision"] = {k: fp[k] for k in ("chosen", "per_list", "abstained_slots", "abstained_per_list", "abstention_rate", "conditional_coverage", "problems")}
     if front_page_rule():                  # only the k = 20 runs carry the key: the report of the published run is unchanged byte for byte
         report["target_rule"] = "front_page"
-    (path.parent / "verification_final.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+    if write:
+        (path.parent / "verification_final.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     return report

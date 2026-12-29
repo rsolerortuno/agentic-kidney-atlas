@@ -1,0 +1,66 @@
+test_case (__main__.Regression.test_case) ... FAIL
+test_controls (__main__.Regression.test_controls) ... ok
+test_invalid (__main__.Regression.test_invalid) ... FAIL
+test_limits (__main__.Regression.test_limits) ... FAIL
+test_mixed (__main__.Regression.test_mixed) ... ok
+test_negated (__main__.Regression.test_negated) ... FAIL
+test_negative_effect (__main__.Regression.test_negative_effect) ... ok
+test_noun (__main__.Regression.test_noun) ... FAIL
+
+======================================================================
+FAIL: test_case (__main__.Regression.test_case)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_integrity_offline.py", line 53, in test_case
+    self.assertEqual(ranking()(direction=" UP ".strip()), ["A"])
+AssertionError: Lists differ: ['B', 'A'] != ['A']
+
+First differing element 0:
+'B'
+'A'
+
+First list contains 1 additional elements.
+First extra element 1:
+'A'
+
+- ['B', 'A']
++ ['A']
+
+======================================================================
+FAIL: test_invalid (__main__.Regression.test_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_integrity_offline.py", line 60, in test_invalid
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_limits (__main__.Regression.test_limits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_integrity_offline.py", line 64, in test_limits
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_negated (__main__.Regression.test_negated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_integrity_offline.py", line 42, in test_negated
+    self.assertTrue(self.check_text("SORT1 RNA was not increased."))
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_noun (__main__.Regression.test_noun)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_integrity_offline.py", line 39, in test_noun
+    self.assertTrue(self.check_text("SORT1 RNA log2FC = 0.058. Strong expression downregulation predicted across liver tissues."))
+AssertionError: None is not true
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.069s
+
+FAILED (failures=5)

@@ -10,6 +10,8 @@ from functools import lru_cache
 
 from mcp.server.fastmcp import FastMCP
 
+from ..integrity import guard
+
 from ..graph import GraphStore
 from ..literature_entities import resolve_gene
 
@@ -112,6 +114,7 @@ class AuditedServer(FastMCP):
         register = super().tool(*args, **kwargs)
 
         def decorator(fn):
+            fn = guard(fn, canonical_gene)
             wrapped = audited(fn)
             register(wrapped)
             return wrapped
