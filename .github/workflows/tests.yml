@@ -12,8 +12,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: The other atlas, for the test that the agentic contract is identical in both repositories
+        uses: actions/checkout@v4
+        with:
+          repository: rsolerortuno/agentic-colitis-atlas
+          path: peer
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.12"
       - run: uv sync --frozen
+      - name: Audit, contract and package tests (no data, no network)
+        run: uv run --frozen pytest -q tests/test_qa_v3_regressions.py tests/test_qa_v3_metamorphic.py tests/test_qa_v3_stats.py tests/test_paper_scope.py tests/test_atlas_packages.py tests/test_agentic_parity.py
+        env:
+          ATLAS_PEER_REPO: ${{ github.workspace }}/peer
       - run: uv run pytest -q -m "not network"
+        env:
+          ATLAS_PEER_REPO: ${{ github.workspace }}/peer

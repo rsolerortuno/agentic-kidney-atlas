@@ -160,7 +160,7 @@ lists candidates and is not a validated ranking.
 | Known-answer questions answered with the project's tools | 10 of 10 |
 | Agent text against its evidence | 212 statements checked, no failures detected by the automatic checks; a reader agent found 46 of 942 claims unsupported (1 contradicted, 45 not in the cited record) |
 | Deliberately corrupted copies of the 118 statements of the earlier run | Caught: 100 % of changed numbers, other-gene attributions and swapped evidence; 74 % of flipped directions where the sentence cites expression evidence, 28 % of all flipped directions (literature and treatment sentences are not direction-checked) |
-| Report validator | 853 claims, 2,043 evidence records, 2,219 citation links, all resolvable, no external resources (23 tabs, checked against the v4 graph) |
+| Report validator | 927 claims, 2,089 evidence records, 2,554 citation links, all resolvable, no external resources (23 tabs, checked against the v4 graph; the report of the complete run X3) |
 | Agents against a model answering from memory | The memory-only model gives the textbook list (60 % clinical targets, nothing citable); the pipeline gives data-backed candidates |
 | Repeat agent runs | Mean overlap (Jaccard) 0.86 between the final target lists of three runs. The overlap mostly reflects the shared deterministic ranking |
 | Agents against a list taken straight from the rankings | Overlap 0.53 with a same-length list alternating target profile, biomarker profile and discovery screen; the agents add ENPP3, EPAS1, COXFA4L2 and ALDOB and leave out ALDH6A1, TNFAIP6, SLC6A19 and FABP6 |

@@ -1,16 +1,17 @@
 {
- "about": "The clean evidence package of this atlas, published as a GitHub release asset so that it can be installed without rebuilding the graph (`install --source <zip>`). The zip holds manifest.json, chunks.json and kg.sqlite at its root; the installer checks the SHA-256 of each file against the manifest.",
+ "about": "The clean evidence package of this atlas, published as a GitHub release asset so that it can be installed without rebuilding the graph (`install --source <zip>`). The zip holds manifest.json, aliases.json (HGNC alias and previous symbols, so that the package resolves them with no repository), chunks.json and kg.sqlite at its root; the installer checks the SHA-256 of each file against the manifest.",
  "atlas": "ccrcc",
- "package_version": "2026.11.03",
- "release_tag": "atlas-package-2026.11.03",
- "asset": "ccrcc-atlas-package-2026.11.03.zip",
- "url": "https://github.com/rsolerortuno/agentic-kidney-atlas/releases/download/atlas-package-2026.11.03/ccrcc-atlas-package-2026.11.03.zip",
- "asset_bytes": 34738013,
- "asset_sha256": "07d053842a4740f877474da3d7d243c5063fc3ed284c96e55ab75ad7f3e5cb63",
- "unpacked_bytes": 201353534,
+ "package_version": "2026.12.29",
+ "release_tag": "atlas-package-2026.12.29",
+ "asset": "ccrcc-atlas-package-2026.12.29.zip",
+ "url": "https://github.com/rsolerortuno/agentic-kidney-atlas/releases/download/atlas-package-2026.12.29/ccrcc-atlas-package-2026.12.29.zip",
+ "asset_bytes": 35009236,
+ "asset_sha256": "c0b1949939c959814b3b2a63cad66f03b102f217f2f69d02b058401c261e98fe",
+ "unpacked_bytes": 202127310,
  "files_sha256": {
   "kg.sqlite": "e4d06d5a2ef385cf955babd32014c02cf8046d8c4a9386d4b20d19b24bcba253",
-  "chunks.json": "abb8be0fa57fd3f638a144b53515a467d728d7871f1a40b6ea6a52e0c6a37963"
+  "chunks.json": "abb8be0fa57fd3f638a144b53515a467d728d7871f1a40b6ea6a52e0c6a37963",
+  "aliases.json": "0c6179b41226f24bbf7af6f1332149c822622740a955fe947b3b6cf7b292217d"
  },
  "exported_from_graph_sha256": "1c5a4e92537223adfcaa998e19f8ed1b3cdd6b69bfd06f911a2b1ddab257030e",
  "license": "CC BY 4.0 (original structured outputs; third-party sources retain provider terms)",
@@ -21,6 +22,7 @@
   "pubmed_quote",
   "chunk"
  ],
- "built": "2026-12-28",
- "built_with": "uv run ccrcc-atlas install ccrcc (export of the pinned graph, read-only), then a zip of the three files"
+ "built": "2026-12-29",
+ "built_with": "uv run ccrcc-atlas install ccrcc (export of the pinned graph, read-only; aliases.json from the HGNC complete set), then a zip of the four files",
+ "not_in_the_package": "The verbatim PubMed sentences (literature_relation, literature_review, pubmed_quote, chunk) and the quote registry pubmed_quotes.json: publisher licences."
 }

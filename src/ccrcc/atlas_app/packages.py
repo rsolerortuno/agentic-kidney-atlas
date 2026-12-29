@@ -56,7 +56,7 @@ CCRCC_BM25_TYPES = frozenset({
     "pathway_activity", "uniprot_entry", "discovery_profile", "analysis_ranking", "cohort_metadata",
 })
 PROFILE = AtlasProfile(
-    atlas_id=ATLAS_ID, default_version="2026.11.03", title="Clear Cell Renal Cell Carcinoma Multi-Omics Atlas (Query Package)",
+    atlas_id=ATLAS_ID, default_version="2026.12.29", title="Clear Cell Renal Cell Carcinoma Multi-Omics Atlas (Query Package)",
     disease="clear cell renal cell carcinoma (MONDO:0005005)", contrast_label="in ccRCC tumour vs normal kidney",
     provenance="Derived from the knowledge graph of agentic-kidney-atlas (ccrcc-graphrag), opened read-only",
     license="CC BY 4.0 (original structured outputs; third-party sources retain provider terms)", redistributable=True,
@@ -169,6 +169,41 @@ def build_demo_package(dest_dir: Path, version: str = "1.0.0") -> AtlasManifest:
     )
 
 
+def hgnc_aliases(kg: Path, hgnc_table: Path | None = None) -> dict[str, str]:
+    """Alias and previous HGNC symbols that name one gene only, mapped to the approved symbol of a Gene node of this graph, so that a package resolves them with no repository (a standalone zip).
+    Read from the HGNC complete set of the checkout (data/raw/hgnc_complete_set.txt); empty when the table is not there. A symbol that is itself approved for another gene, or that two genes claim, is left out."""
+    import csv
+    from ..paths import RAW
+    table = hgnc_table or (RAW / "hgnc_complete_set.txt")
+    if not Path(table).is_file():
+        return {}
+    con = sqlite3.connect(f"file:{Path(kg).as_posix()}?mode=ro", uri=True)
+    genes = {r[0] for r in con.execute("SELECT name FROM nodes WHERE type = 'Gene'")}
+    con.close()
+    approved, claims = set(), {}
+    with open(table, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            sym = (row.get("symbol") or "").strip()
+            if not sym:
+                continue
+            approved.add(sym.upper())
+            for col in ("prev_symbol", "alias_symbol"):
+                for a in (row.get(col) or "").split("|"):
+                    a = a.strip().strip('"')
+                    if a and sym in genes:
+                        claims.setdefault(a.upper(), set()).add(sym)
+    return {a: next(iter(v)) for a, v in sorted(claims.items()) if len(v) == 1 and a not in approved}
+
+
+def write_aliases(dest: Path) -> list[str]:
+    """Write aliases.json next to the graph of a package (part of the manifest, hashed with the other files); the names of the files written."""
+    aliases = hgnc_aliases(dest / "kg.sqlite")
+    if not aliases:
+        return []
+    (dest / "aliases.json").write_text(json.dumps(aliases, sort_keys=True, separators=(",", ":")), encoding="utf-8")
+    return ["aliases.json"]
+
+
 def export_kg_package(
     profile: AtlasProfile,
     source_kg: Path,
@@ -251,6 +286,7 @@ def export_kg_package(
     src_conn.close()
     dst_conn.close()
     (dest / "chunks.json").write_text(json.dumps(chunks), encoding="utf-8")
+    extra_files = write_aliases(dest)
 
     redistributable = False if local_full else profile.redistributable
     exclusions = (
@@ -284,7 +320,7 @@ def export_kg_package(
             "report_url": profile.report_url,
             "is_synthetic": False,
         },
-        ["kg.sqlite", "chunks.json"],
+        ["kg.sqlite", "chunks.json", *extra_files],
     )
 
 

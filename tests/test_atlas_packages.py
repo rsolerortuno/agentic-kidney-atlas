@@ -189,3 +189,18 @@ def test_the_published_package_registry_matches_what_the_readme_and_the_guide_sa
     for doc in ("README.md", "docs/mcp-setup.md"):
         text = (ROOT / doc).read_text(encoding="utf-8")
         assert reg["url"] in text and reg["asset_sha256"] in text.lower(), doc
+
+
+def test_the_package_carries_the_unambiguous_hgnc_aliases_of_its_genes(tmp_path):
+    """aliases.json lets a standalone zip resolve an old symbol with no repository: only aliases that name one gene of the graph, and are not approved for another gene, are written."""
+    from ccrcc.atlas_app.packages import hgnc_aliases
+    from ccrcc.graph import GraphStore
+    table = tmp_path / "hgnc.txt"
+    table.write_text("symbol\talias_symbol\tprev_symbol\\nCXCL8\t\tIL8|3-10C\\nXYZ1\tAMB|ONLY1\t\\nXYZ2\tAMB\t\\nGENEB\t\tXYZ1\\nNOTINGRAPH\tNIG1\t\\n".replace("\\n", "\n"), encoding="utf-8")
+    st = GraphStore(tmp_path / "kg.sqlite")
+    for g in ("CXCL8", "XYZ1", "XYZ2", "GENEB"):
+        st.add_node(f"GENE:{g}", "Gene", g)
+    st.conn.commit()
+    st.conn.close()
+    got = hgnc_aliases(tmp_path / "kg.sqlite", table)
+    assert got == {"3-10C": "CXCL8", "IL8": "CXCL8", "ONLY1": "XYZ1"}      # AMB names two genes, XYZ1 is itself approved, NIG1 belongs to a gene that is not in the graph
