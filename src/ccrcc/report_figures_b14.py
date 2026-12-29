@@ -37,7 +37,7 @@ def mr_volcano(layer: str, title: str, label_n: int = 15) -> str:
 def mr_agreement() -> str | None:
     p = _mr("plasma").set_index("gene")
     k = _mr("kidney_tissue_eqtl").set_index("gene")
-    j = p[["beta", "q"]].join(k[["beta", "q"]], rsuffix="_kidney", how="inner")
+    j = p[["beta", "q"]].merge(k[["beta", "q"]], left_index=True, right_index=True, suffixes=("", "_kidney"), how="inner")
     if j.empty:
         return None
     sig = (j.q < 0.05) | (j.q_kidney < 0.05)

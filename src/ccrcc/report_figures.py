@@ -525,7 +525,7 @@ def tcga_replication(highlight: set[str]) -> str | None:
     t = pd.read_parquet(p).set_index("gene")
     de = pd.read_parquet(PROCESSED / "de_results.parquet")
     c = de[(de.layer == "rna")].dropna(subset=["hgnc_symbol"]).drop_duplicates("hgnc_symbol").set_index("hgnc_symbol")
-    j = c[["log2fc", "padj"]].join(t[["log2fc", "padj"]], rsuffix="_tcga", how="inner").dropna()
+    j = c[["log2fc", "padj"]].merge(t[["log2fc", "padj"]], left_index=True, right_index=True, suffixes=("", "_tcga"), how="inner").dropna()
     rho = float(j["log2fc"].corr(j["log2fc_tcga"], method="spearman"))
     sample = j.sample(min(len(j), 6000), random_state=1)
     fig = go.Figure(go.Scattergl(x=sample["log2fc"], y=sample["log2fc_tcga"], mode="markers", name="genes",
