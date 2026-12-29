@@ -755,3 +755,21 @@ What changes in the complete `/report` run (the same in both atlases, `docs/agen
 
 Planned run: one complete run in ccRCC, `runs/2026-12-28_v2decision2`, `scripts/run_report_k20.ps1 -Mode full` with the models of the agent definitions (Sonnet 5.5), cap 60 USD, the same launcher, graph restore and held-out check as X3 and X6c, one at a time. A run that dies before writing any output is repeated once under `v2decision2b` (amendment 6); a usage-limit cut is declared as such.
 Measures, all from files: the findings dropped at the first pass (`dropped_first_pass.json`) and at the end (`verification_agents.json`), the numbers removed as duplicates, the claims flagged at each loop and by the final reading check (`scripts/analyse_flagged_claims.py`), the statements and claims of the run, the cost and the minutes. No direction is predicted. They are reported beside 2026-12-28 (X3); one run per atlas does not measure a rate, so a difference is described, not called detectable. If the run is better the published report may be replaced by it, with the same note of what changed; if it is not, nothing changes.
+
+### Block 18 v2, amendment 11, result: the complete ccRCC run v2decision2 (2026-12-29)
+
+`runs/2026-12-29_v2decision2`, launched at 09:08 and finished at 09:47 on 2026-12-29 (the date of the name is the date of launch), `scripts/run_report_k20.ps1 -Mode full`, Sonnet 5.5 for every role, one call, no refusal, no usage-limit cut. The graph SHA-256 is unchanged (`1c5a4e92…257030e`). Beside X3 (`runs/2026-12-28`, a copy of `2026-12-26_v2decision1`); one run per atlas, so the differences are described and not called detectable.
+
+| Measure (all from files) | X3 | v2decision2 |
+|---|---|---|
+| Statements checked, unsupported at the end (`verify.py final`) | 212, 0 | 213, 1 (a pathway finding still dropped after the repair) |
+| Findings dropped at the first pass (`dropped_first_pass.json`) | not kept | 10 (literature 3, external 2, cells 2, pathways 2, applied 1) |
+| Findings dropped at the end | 0 | 1 |
+| Statements the duplicate-number rule changed | not applicable | 0 (the ccRCC specialists did not write plain copies) |
+| Claims read, flagged at the first loops | 942, 113 | 983, 44 |
+| Claims flagged by the final reading check | 46 (1 contradicted, 45 not in the cited record) | 12 (1 contradicted, 11 not in the cited record) |
+| Where the 46 and the 12 are | narrative 29, decision statements 6, specialists 11 | narrative 8, decision statements 1, specialists 3 |
+| Reversed copies caught by the reader, by the deterministic checks | 89 of 94, 15 of 54 | 70 of 80, 25 of 80 |
+| Cost, wall minutes | 17.95 USD | 23.32 USD, 39 minutes |
+
+Reading: the flagged claims fell from 46 to 12 and the first loops from 113 to 44 with the second loops and the new instructions, at 5.4 USD more; one dropped finding remains where X3 had none. One run each does not say how much of this is the repair and how much is the run. Files: `evals/block13/2026-12-29_v2decision2_claim_check.json`, `..._verifier_sabotage.json`, `evals/block13/b18v2_flagged_claims_ccrcc_v2decision2.json`. The PubMed quotes the orchestrator and the reviewer registered are in `data/pubmed_quotes.json`. The published report is still the one of X3; replacing it by this run is the user's decision.

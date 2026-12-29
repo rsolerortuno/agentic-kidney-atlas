@@ -1,0 +1,92 @@
+{
+ "run": "2026-12-29_v2decision2",
+ "kept": [
+  {
+   "id": "C19",
+   "kind": "factual",
+   "claim": "no ccRCC paper about it exists in the classified record",
+   "objection": "A 2007 ccRCC study found TLR3 overexpressed and its ligand poly I:C growth-inhibitory in RCC cells, so direction is not wholly unresolved; it points to agonism, which also conflicts with the dossier label 'inhibit'.",
+   "suggestion": "State that a ccRCC paper reports growth inhibition by a TLR3 agonist, so the direction to test is activation, and that the dossier's 'inhibit' label is not supported.",
+   "pmid": 17908959,
+   "quote": "Polyinosinic-polycytidilic acid, a TLR3 ligand, exerted a growth-inhibitory effect against RCC cells in a TLR3-dependent manner.",
+   "genes": [
+    "TLR3"
+   ],
+   "drug": "rintatolimod",
+   "location": "targets.TLR3",
+   "evidence_ids": [
+    "EV:pubmed_quote:5cc507adac3f"
+   ]
+  },
+  {
+   "id": "C18",
+   "kind": "factual",
+   "claim": "many agents exist (antibodies and kinase inhibitors that also act on other targets)",
+   "objection": "Omits that the listed kinase inhibitors include sunitinib and pazopanib, standard ccRCC drugs. CSF1R has therefore been hit in ccRCC patients, which breaks the repurposing definition far more than the phase 1 mentioned.",
+   "suggestion": "Name sunitinib and pazopanib as approved ccRCC drugs among the CSF1R agents, and say that the target is not untried in ccRCC.",
+   "pmid": 19894779,
+   "quote": "Sunitinib is currently approved for the treatment of GISTs in this setting, and as first-line therapy for the treatment of advanced RCC.",
+   "genes": [
+    "CSF1R"
+   ],
+   "drug": "sunitinib",
+   "location": "targets.CSF1R",
+   "evidence_ids": [
+    "EV:pubmed_quote:2458dc168121"
+   ]
+  },
+  {
+   "id": "C01",
+   "kind": "factual",
+   "claim": "CSF1R is hit by kinase inhibitors that also act on other targets",
+   "objection": "Understates the breach: the kinase inhibitors include sunitinib and pazopanib, first-line ccRCC drugs. CSF1R is not merely confounded; it has been inhibited in ccRCC practice.",
+   "suggestion": "Reword to say CSF1R is already hit by approved ccRCC kinase inhibitors (sunitinib, pazopanib) that also act on other targets.",
+   "pmid": 19894779,
+   "quote": "Sunitinib is currently approved for the treatment of GISTs in this setting, and as first-line therapy for the treatment of advanced RCC.",
+   "genes": [
+    "CSF1R"
+   ],
+   "drug": "sunitinib",
+   "location": "narrative.summary[0]",
+   "evidence_ids": [
+    "EV:pubmed_quote:2458dc168121"
+   ]
+  },
+  {
+   "id": "C13",
+   "kind": "factual",
+   "claim": "Safety: moderate expression in heart muscle; vascular tissue is the question to test for systemic inhibition.",
+   "objection": "Omits that Lox knockout is perinatal lethal with aortic aneurysms, a decisive safety fact for a vascular-wall enzyme. Expression in heart muscle is the wrong safety framing.",
+   "suggestion": "State that Lox-null mice die with aortic aneurysms and that vascular toxicity is the main safety concern, ahead of heart-muscle expression.",
+   "pmid": 12417550,
+   "quote": "Lox(-/-) mice died at the end of gestation or as neonates, necropsy of the live-born pups revealing large aortic aneurysms.",
+   "genes": [
+    "LOX"
+   ],
+   "location": "targets.LOX",
+   "evidence_ids": [
+    "EV:pubmed_quote:0a945c6eceb2"
+   ]
+  },
+  {
+   "id": "C22",
+   "kind": "framing",
+   "claim": "it is kept because the genetics-first pool holds exactly five genes",
+   "objection": "The selection rule allows an explicit insufficient-evidence abstention. Keeping genes with no interpretable direction, route or experiment as 'choices' pads the decision; C22, C23 and C24 share this problem.",
+   "suggestion": "Say the slot is recorded as insufficient evidence, read as a fine-mapping follow-up, and drop the wording that presents it as a chosen target.",
+   "location": "targets.FANCD2OS",
+   "rule": "framing: reword, reorder or remove what the text already says; add no fact"
+  },
+  {
+   "id": "C01",
+   "kind": "framing",
+   "claim": "In priority order inside each list the first choices are COL23A1 (first-in-class), NNMT (well known, no drug), OSMR (repurposing) and TYMP (genetics first).",
+   "objection": "Names TYMP as the first choice of its list although no experiment is proposed and the direction is restore. Putting it with the other leaders implies equal readiness; the summary admits later that it is not a drug target.",
+   "suggestion": "Move the statement that TYMP is a cause-of-tumour lead, not a target, into this sentence, or list only the three lists that have testable choices.",
+   "location": "narrative.summary[0]",
+   "rule": "framing: reword, reorder or remove what the text already says; add no fact"
+  }
+ ],
+ "discarded": [],
+ "instruction": "For each kept objection, correct the text at `location` in narrative.json once: a factual objection is fixed citing its evidence_ids (or by removing the claim it disputes); a framing objection only rewords, reorders or removes. Then continue with the reading check."
+}

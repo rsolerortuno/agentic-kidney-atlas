@@ -1,0 +1,56 @@
+{
+ "run": "2026-12-29_v2decision2",
+ "statements_passing": 213,
+ "seed": 7,
+ "corruptions": {
+  "number": {
+   "applied": 118,
+   "caught": 118,
+   "missed_examples": [],
+   "rate": 1.0
+  },
+  "direction": {
+   "applied": 80,
+   "caught": 25,
+   "missed_examples": [
+    {
+     "location": "agent_findings.literature[1]",
+     "text": "CD70 has coherent literature support as a ccRCC target. PMID 38195301: CD70 is commonly underexpressed in renal cell carcinoma and minimally expressed in normal human tissue, 'making it a potential therapeutic target'; in ccRCC it correlate"
+    },
+    {
+     "location": "agent_findings.literature[3]",
+     "text": "NNMT, from the 'well known, no drug' pool list, has ccRCC literature on both biomarker and target value. PMID 41399267 reports NNMT significantly downregulated in tumour tissue, high expression correlating with worse overall and disease-spe"
+    },
+    {
+     "location": "agent_findings.literature[4]",
+     "text": "PFKP is a literature contradiction. The pool treats it as an oncogenic target that rises in tumours (PMID 27049827, via the dossier: PFKP knockdown caused arrest, apoptosis and elevated xenograft growth). In the corpus, PMID 34321910 report"
+    },
+    {
+     "location": "agent_findings.literature[5]",
+     "text": "HILPDA is supported by three ccRCC relations. PMID 38335255: HILPDA is the key driver of MYC-driven lipid droplet accumulation in VHL-null ccRCC cells, proliferation, lipid droplet formation and tumour growth are impaired upon its downregul"
+    },
+    {
+     "location": "agent_findings.literature[6]",
+     "text": "The graph relation retrieved for NPTX2 concerns HIV-associated kidney cancer (PMID 35795483: KISS1R, CAIX and NPTX2 mRNA specifically decreased). The pool dossier cites several ccRCC functional studies (PMID 24962026: overexpressed in ccRCC"
+    }
+   ],
+   "applied_with_de_evidence": 29,
+   "caught_with_de_evidence": 23,
+   "rate": 0.312,
+   "rate_with_de_evidence": 0.793
+  },
+  "gene": {
+   "applied": 192,
+   "caught": 192,
+   "missed_examples": [],
+   "rate": 1.0
+  },
+  "evidence": {
+   "applied": 192,
+   "caught": 192,
+   "missed_examples": [],
+   "rate": 1.0
+  }
+ },
+ "scope": "Detection of deliberately corrupted copies of statements that pass verification; a missed corruption is a statement the automatic checks would accept although it is wrong."
+}

@@ -139,3 +139,7 @@ Three documents, the same in both atlas repositories: `docs/objective-b18-v2.md`
 
 ## Repair of what the checks drop and flag, ready to run (ccRCC, 2026-12-28)
 The deterministic part is built and tested (no model call): `semantic.strip_adjacent_duplicates` in `verify.py agents`, the fix hints and the kept first pass in `claim_check revisions`, `scripts/replay_dropped.py` and `scripts/analyse_flagged_claims.py`, the steps 3b (twice), 3c and 4d (twice) of `/report`, the lessons in the agents, the contract slot `step.agents_repair`. The pre-registration is amendment 11 of `evals/history.md`. The complete run `2026-12-28_v2decision2` has not been launched.
+
+## The ccRCC run of the repair, v2decision2 (2026-12-29)
+One complete run, 213 statements, 1 finding still dropped (10 at the first pass), 12 of 983 claims flagged by the final reading check (46 of 942 in X3; 44 against 113 at the first loops), 23.32 USD. Results in `evals/history.md` (amendment 11, result). Not published: the report is still the one of X3.
+The run re-registered five PubMed quotes of X3 with its own run and date, which changed the records of X3 (their fingerprints): the registry keeps the entries as X3 saw them, and `runs/2026-12-29_v2decision2/pubmed_quotes_at_run.json` is the registry as this run saw it; `provenance.run_store` reads that snapshot for the run and the registry for the others.

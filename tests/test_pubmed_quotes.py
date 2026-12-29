@@ -92,3 +92,11 @@ def test_check_refetches_every_stored_paper(tmp_path: Path, monkeypatch):
     monkeypatch.setattr(P, "fetch_many", lambda pmids: {1: _rec(retracted=True)})
     out = P.check()
     assert out["entries"] == 2 and out["problems"]["k1"] == ["retracted"] and out["problems"]["k2"] == ["not found in PubMed"]
+
+
+def test_a_run_reads_the_snapshot_of_the_registry_it_kept(tmp_path):
+    """A later run may re-register an entry with its own run and date; the runs before it keep reading the registry, the run itself reads its snapshot (runs/<run>/pubmed_quotes_at_run.json)."""
+    snap = tmp_path / "pubmed_quotes_at_run.json"
+    snap.write_text(json.dumps({"entries": [{"key": "k1", "run": "later"}]}), encoding="utf-8")
+    assert [e["key"] for e in P.entries(snap)] == ["k1"] and P.entries(tmp_path / "missing.json") == []
+    assert P.entries() == P.entries(P.DATA)

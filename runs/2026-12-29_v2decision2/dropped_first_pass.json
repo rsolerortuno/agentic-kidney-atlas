@@ -1,0 +1,123 @@
+{
+ "about": "The findings the verifier dropped at the first pass (verify.py agents), before any repair.",
+ "dropped": {
+  "agent_literature.json": 3,
+  "agent_external.json": 2,
+  "agent_cells.json": 2,
+  "agent_pathways.json": 2,
+  "agent_applied.json": 1
+ },
+ "detail": {
+  "agent_literature.json": [
+   {
+    "gene": "CA9",
+    "text_start": "CA9 leads the convergence ranking and is the best-documented tumour-selective marker in the corpus. PMID 42473996 states that CA9 is preferentially enriched in ",
+    "why": {
+     "unmatched_numbers": [
+      "124"
+     ]
+    },
+    "how_to_fix": [
+     "These numbers are written in plain text and are not bound to a cited record: 124. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number."
+    ]
+   },
+   {
+    "gene": "COXFA4L2",
+    "text_start": "COXFA4L2 (NDUFA4L2) has the densest mechanistic literature among top-ranked genes. Hypoxic signalling and HIF-1alpha induce NDUFA4L2 in ccRCC (PMIDs 36722045, 4",
+    "why": {
+     "unmatched_numbers": [
+      "36722045",
+      "42331208"
+     ]
+    },
+    "how_to_fix": [
+     "These numbers are written in plain text and are not bound to a cited record: 36722045, 42331208. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number."
+    ]
+   },
+   {
+    "gene": "ALOX5",
+    "text_start": "ALOX5 (repurposing pool) has mixed ccRCC literature per the pool dossier: 5-LOX inhibitors reduced RCC cell growth and induced apoptosis (PMIDs 15944770, 150673",
+    "why": {
+     "unmatched_numbers": [
+      "5",
+      "15944770",
+      "15067367",
+      "5",
+      "5"
+     ]
+    },
+    "how_to_fix": [
+     "These numbers are written in plain text and are not bound to a cited record: 5, 15944770, 15067367, 5, 5. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number."
+    ]
+   }
+  ],
+  "agent_external.json": [
+   {
+    "gene": "ALOX5",
+    "text_start": "ALOX5 (repurposing pool) has many approved or late-stage drugs in Open Targets (for example ZILEUTON PHASE_4, MECLOFENAMIC ACID APPROVAL, ATRELEUTON PHASE_3). P",
+    "why": {
+     "unmatched_numbers": [
+      "5"
+     ]
+    },
+    "how_to_fix": [
+     "These numbers are written in plain text and are not bound to a cited record: 5. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number."
+    ]
+   },
+   {
+    "gene": "CSF1R",
+    "text_start": "CSF1R (repurposing pool) is tractable by AB, PR and SM. Open Targets lists approved or late-stage agents including PAZOPANIB and SUNITINIB, but these are multik",
+    "why": {
+     "unmatched_numbers": [
+      "90"
+     ]
+    },
+    "how_to_fix": [
+     "These numbers are written in plain text and are not bound to a cited record: 90. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number."
+    ]
+   }
+  ],
+  "agent_cells.json": [
+   {
+    "gene": "IGSF6",
+    "text_start": "IGSF6 is a macrophage-made surface protein that replicates in TCGA-KIRC bulk, but its rise vanishes in a pure tumour [gene=IGSF6; type=discovery_profile; source",
+    "why": {},
+    "how_to_fix": []
+   },
+   {
+    "gene": "NNMT",
+    "text_start": "NNMT (known-no-drug pool) is strongly tumour-intrinsic, purity-robust, replicates in TCGA-KIRC and ranks well in the convergence ranking, but its liver RNA is f",
+    "why": {},
+    "how_to_fix": []
+   }
+  ],
+  "agent_pathways.json": [
+   {
+    "gene": "COL23A1",
+    "text_start": "COL23A1 RNA is higher in the tumour in CPTAC [gene=COL23A1; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=4.0687], with a protein increase in",
+    "why": {},
+    "how_to_fix": []
+   },
+   {
+    "gene": "LOX",
+    "text_start": "LOX RNA is higher in the tumour in CPTAC [gene=LOX; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=3.0028], with a protein increase in the sam",
+    "why": {},
+    "how_to_fix": []
+   }
+  ],
+  "agent_applied.json": [
+   {
+    "gene": "SLC16A3",
+    "text_start": "The SLC16A3 protein increase replicates in the confirmatory cohort [gene=SLC16A3; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA pro",
+    "why": {
+     "unmatched_numbers": [
+      "025"
+     ]
+    },
+    "how_to_fix": [
+     "These numbers are written in plain text and are not bound to a cited record: 025. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number."
+    ]
+   }
+  ]
+ }
+}

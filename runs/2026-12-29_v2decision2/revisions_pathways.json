@@ -1,0 +1,35 @@
+{
+ "agent_file": "agent_pathways.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [],
+ "dropped_by_verifier": [
+  {
+   "gene": "CSF1R",
+   "text_start": "CSF1R RNA is higher in the tumour in CPTAC [gene=CSF1R; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=1.4174], and the pool places 90 percent",
+   "why": {
+    "unmatched_numbers": [
+     "90"
+    ]
+   },
+   "how_to_fix": [
+    "These numbers are written in plain text and are not bound to a cited record: 90. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number."
+   ]
+  },
+  {
+   "gene": "COL23A1",
+   "text_start": "COL23A1 RNA is higher in the tumour in CPTAC [gene=COL23A1; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=4.0687]. A ccRCC knockdown study in",
+   "why": {
+    "direction_contradiction": "text says down, cited omics evidence says up"
+   },
+   "how_to_fix": [
+    "Direction: text says down, cited omics evidence says up. Word the direction as the cited record states it, or cite a record that says what you write."
+   ]
+  },
+  {
+   "gene": "LOX",
+   "text_start": "LOX RNA is higher in the tumour in CPTAC [gene=LOX; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=3.0028]. I have no TCGA-KIRC record for it.",
+   "why": {},
+   "how_to_fix": []
+  }
+ ]
+}
