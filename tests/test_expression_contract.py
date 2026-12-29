@@ -26,6 +26,18 @@ class Contracts(unittest.TestCase):
             with self.subTest(field=k), self.assertRaises(ValueError):
                 api["expression"](dict(row, **{k: v}), **ctx)
 
+
+    def test_native(self):
+        old = dict(row, unit="log2 FPKM", significant=False, padj=.001)
+        del old["contrast"]
+        with self.assertRaises(ValueError):
+            api["adapt_legacy"](old, **ctx)
+        metadata = dict(ctx["provenance"], source="fixture", source_contrast=ctx["contrast"])
+        adapted = api["adapt_legacy"](old, **dict(ctx, provenance=metadata))
+        self.assertEqual(adapted["native_unit"], "log2 FPKM")
+        self.assertEqual(adapted["significance"], "non_significant")
+        self.assertNotIn("contrast", old)
+
     def test_render(self):
         self.assertIn("positive log2FC=1.0 (non_significant)", api["render_expression"](row, **ctx))
 
