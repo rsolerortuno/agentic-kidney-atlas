@@ -63,3 +63,7 @@ def test_the_picture_numbers_match_the_committed_json_and_csv_artifacts():
             rhos = [f"{float(r['value']):.2f}" for r in rows if r["scale"] == "1" and r["metric"] == "spearman_rho" and r["disease"] == "ccrcc"]
             for expected in ("0.86", "0.81", "0.68"):
                 assert expected in spec["heldout"] and expected in rhos
+    # Pin SHA-256 of the visually audited illustrated PNG so any silent pixel edit requires re-auditing its numbers
+    import hashlib
+    png_sha = hashlib.sha256((ROOT / "assets" / "architecture.png").read_bytes()).hexdigest()
+    assert png_sha == "89c41ed613a31ef0254810df721598a652db2c3e7d5fb097d617086c4faf00b2"

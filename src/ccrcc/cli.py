@@ -141,9 +141,11 @@ def main(argv=None) -> int:
                  "sc-replication", "spatial-viewer", "confirmatory", "applied-graph", "m16", "download-m16"):
         sub.add_parser(name)
     ev = sub.choices["eval"]
-    ev.add_argument("--qa", action="store_true", help="also run the known-answer questions with claude -p")
+    ev.add_argument("--qa", action="store_true", help="also run the known-answer questions with claude -p (structured v2 by default)")
+    ev.add_argument("--qa-legacy", action="store_true", help="use the frozen legacy regex QA benchmark (evals/qa.yaml)")
     ev.add_argument("--answers", help="grade a saved answers JSON instead of calling claude -p")
     ev.add_argument("--answers-model", default="saved answers")
+    ev.add_argument("--structured", action="store_true", help="grade --answers with the structured v2 benchmark (evals/qa_v2.yaml)")
     args = p.parse_args(argv)
 
     if args.cmd == "run-all":
@@ -213,11 +215,16 @@ def main(argv=None) -> int:
         from .integrate import write
         print(json.dumps(write(), indent=1))
     elif args.cmd == "eval":
-        from .evaluate import EVALS, grade_answers, recall, run_qa, write_results
+        from .evaluate import EVALS, grade_answers, grade_answers_v2, recall, run_qa, write_results
         from .integrate import compute
         from .outcomes import run as outcome_eval
         rec = recall()
-        qa = run_qa() if args.qa else (grade_answers(args.answers, args.answers_model) if args.answers else None)
+        if args.qa:
+            qa = run_qa(structured=not args.qa_legacy)
+        elif args.answers:
+            qa = grade_answers_v2(args.answers, args.answers_model) if args.structured else grade_answers(args.answers, args.answers_model)
+        else:
+            qa = None
         if qa is None and (EVALS / "results.json").exists():   # keep the last QA run unless asked to re-run it
             qa = json.loads((EVALS / "results.json").read_text(encoding="utf-8")).get("qa")
         outc = outcome_eval(compute())

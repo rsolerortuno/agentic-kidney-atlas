@@ -153,7 +153,15 @@ class ReadOnlyAtlasStore:
             if alias_path.is_file():
                 try:
                     raw = json.loads(alias_path.read_text(encoding="utf-8"))
-                    self._pkg_aliases = {str(k).upper(): str(v).upper() for k, v in raw.items()} if isinstance(raw, dict) else {}
+                    if isinstance(raw, dict):
+                        # Only unambiguous 1-to-1 string mappings are accepted; lists/multi-target entries are skipped
+                        self._pkg_aliases = {
+                            str(k).strip().upper(): v.strip().upper()
+                            for k, v in raw.items()
+                            if isinstance(v, str) and v.strip()
+                        }
+                    else:
+                        self._pkg_aliases = {}
                 except (OSError, ValueError):
                     self._pkg_aliases = {}
             else:
