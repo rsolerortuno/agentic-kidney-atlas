@@ -1,0 +1,200 @@
+{
+  "agent": "omics-agent",
+  "findings": [
+    {
+      "gene": "CA9",
+      "role": "target_and_biomarker",
+      "key": true,
+      "statement": "CPTAC tumour RNA and protein rose together and correlated strongly across tumours. The protein increase persisted at extrapolated full tumour purity, supporting tissue marker development given the observed protein log fold change [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.269].",
+      "evidence_ids": [
+        "EV:omics_de:b269736afdb0",
+        "EV:omics_de:5afe18b4024b",
+        "EV:omics_rna_protein:225a767ebcb5",
+        "EV:purity:225a767ebcb5"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:5afe18b4024b",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.269",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CA9",
+      "role": "target",
+      "key": true,
+      "statement": "GTEx shows normal stomach protein enrichment, raising an on-target safety concern given the maximum tissue specificity score [gene=CA9; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=5.19].",
+      "evidence_ids": [
+        "EV:normal_proteome:225a767ebcb5"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:normal_proteome:225a767ebcb5",
+          "field": [
+            "vital_protein_ts_max"
+          ],
+          "display": "5.19",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CA9",
+      "role": "target",
+      "key": true,
+      "statement": "In PRISM, para-toluenesulfonamide had a more negative mean response in ccRCC lines than in other lines, but selectivity was inconclusive after multiple testing and the compound has multiple targets. The adjusted P value was [gene=CA9; type=prism_response; source=DATASET:PRISM-20Q2; padj=0.146].",
+      "evidence_ids": [
+        "EV:prism_response:225a767ebcb5"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:prism_response:225a767ebcb5",
+          "field": [
+            "padj"
+          ],
+          "display": "0.146",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CA9",
+      "role": "biomarker",
+      "key": false,
+      "statement": "TCGA-KIRC replicated RNA induction without a significant survival association. The CPTAC phosphosite S102 retained a positive log fold change after adjustment for protein abundance [gene=CA9; type=phosphosite_de; source=DATASET:CPTAC-CCRCC-PHOSPHOSITE; protein_adjusted_log2fc=0.587].",
+      "evidence_ids": [
+        "EV:tcga_de:225a767ebcb5",
+        "EV:tcga_survival:225a767ebcb5",
+        "EV:phosphosite_de:f8c337d24d2f"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:phosphosite_de:f8c337d24d2f",
+          "field": [
+            "protein_adjusted_log2fc"
+          ],
+          "display": "0.587",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CD70",
+      "role": "target_and_biomarker",
+      "key": true,
+      "statement": "CPTAC RNA and protein increased and correlated strongly across tumours despite infrequent copy gain. The protein increase persisted at extrapolated full tumour purity with an estimated log fold change of [gene=CD70; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; protein_lfc_at_purity1=2.161].",
+      "evidence_ids": [
+        "EV:omics_de:97c97f6d7d62",
+        "EV:omics_de:8a1dc0572ead",
+        "EV:omics_rna_protein:908e84663f6a",
+        "EV:omics_cnv:908e84663f6a",
+        "EV:purity:908e84663f6a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:purity:908e84663f6a",
+          "field": [
+            "protein_lfc_at_purity1"
+          ],
+          "display": "2.161",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CD70",
+      "role": "target",
+      "key": false,
+      "statement": "GTEx detected protein in vital tissues without flagging enrichment. This supports further safety testing given the maximum tissue specificity score [gene=CD70; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=0.34].",
+      "evidence_ids": [
+        "EV:normal_proteome:908e84663f6a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:normal_proteome:908e84663f6a",
+          "field": [
+            "vital_protein_ts_max"
+          ],
+          "display": "0.34",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CD70",
+      "role": "biomarker",
+      "key": false,
+      "statement": "TCGA-KIRC replicated the CPTAC RNA increase without a significant survival association. This supports evaluating tissue discrimination given the CPTAC protein log fold change [gene=CD70; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.421].",
+      "evidence_ids": [
+        "EV:tcga_de:908e84663f6a",
+        "EV:tcga_survival:908e84663f6a",
+        "EV:omics_de:97c97f6d7d62",
+        "EV:omics_de:8a1dc0572ead"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:8a1dc0572ead",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.421",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "PBRM1",
+      "role": "mechanism",
+      "key": true,
+      "statement": "Recurrent somatic mutation and frequent loss on the short arm of chromosome three support a tumour suppressor mechanism. Copy number correlated positively with both RNA and protein, with an observed loss frequency of [gene=PBRM1; type=omics_cnv; source=DATASET:CPTAC-CCRCC-CNV; arm=3p; loss_freq=0.8].",
+      "evidence_ids": [
+        "EV:somatic_recurrence:07b6205e67e5",
+        "EV:omics_cnv:07b6205e67e5",
+        "EV:cis_dosage:07b6205e67e5"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_cnv:07b6205e67e5",
+          "field": [
+            "loss_freq"
+          ],
+          "display": "0.8",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "PBRM1",
+      "role": "mechanism",
+      "key": false,
+      "statement": "Modest concordant CPTAC RNA and protein decreases became more pronounced at extrapolated full tumour purity. TCGA-KIRC replicated the RNA decrease without a significant survival association, consistent with the direction of the CPTAC protein log fold change [gene=PBRM1; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=-0.265].",
+      "evidence_ids": [
+        "EV:omics_de:27766a00d24b",
+        "EV:omics_de:e0f9ac819ea2",
+        "EV:purity:07b6205e67e5",
+        "EV:tcga_de:07b6205e67e5",
+        "EV:tcga_survival:07b6205e67e5",
+        "EV:omics_rna_protein:07b6205e67e5"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:e0f9ac819ea2",
+          "field": [
+            "log2fc"
+          ],
+          "display": "-0.265",
+          "unit": "native"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "All convergence profiles returned no run. Ranks and robustness intervals were unavailable. The focused review used expression screens and a chromosome three loss candidate, without a decision pool.",
+    "Purity extrapolation cannot identify the expressing cell or demonstrate accessible surface protein. Normal tissue enrichment is a safety signal, not proof of toxicity.",
+    "Substrate coverage was insufficient to assess kinase activity. Missing phosphosite or drug coverage is uninformative. PRISM monolayer assays may miss hypoxia-dependent biology and cannot establish target dependence."
+  ]
+}

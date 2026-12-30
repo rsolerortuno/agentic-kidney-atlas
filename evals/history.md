@@ -814,3 +814,24 @@ Subscription billing, internal turn counts and dollar amounts unavailable.
 Standalone CLI 0.180.0 and b18v2ccrcc profile, Windows elevated sandbox, frozen local
 copy environment. Read and Write equivalents were restricted by prompt. Transcripts
 and the seed key are kept local.
+
+## 2026-12-30 | ccRCC X5 results and closure
+
+Source: evals/block13/b18v2_blinding_ccrcc_codex.json from scripts/b18v2_blinding_score.py.
+The four runs under runs/2026-12-30_v2codex* all yielded 20 distinct targets.
+normal1 and normal2 hit 5/20 each, with 5/80 and 4/82 unsupported statements.
+blind1 and blind2 hit 3/20 each, with 9/66 and 3/65 unsupported. No detectable
+difference under the Wilson rule. Mean across-condition Jaccard 0.3924, within
+each condition 0.6. These are exploratory observations. Model claims require review.
+The audit flagged 0/1186 blinded atlas replies and 10/22 shell and file replies.
+Normal controls yielded 1382/1456 and 20/20 respectively. This tests reply masking
+and cannot exclude model knowledge. All sessions used gpt-6.3-astra low.
+
+Graph verified after all runs, final SHA-256 by Python hashlib.file_digest
+1C5A4E92537223ADFCAA998E19F8ED1B3CDD6B69BFD06F911A2B1DDAB257030E.
+No pinned source differences from c2c39bf. Full python -X utf8 -m pytest -q -rs
+--tb=short with ATLAS_PEER_REPO passed 718 tests and 8 subtests after restoring
+the deterministic-only zero cost. Subscription prices remain null. No test
+assertions changed. External held-out 12-check program unavailable in this
+worktree. No external pass claimed. X1 hteam3 cannot be repeated under the
+registered rule. Do not merge.

@@ -1,0 +1,241 @@
+{
+  "agent": "omics-agent",
+  "findings": [
+    {
+      "gene": "GENE_43322",
+      "role": "target_and_biomarker",
+      "key": true,
+      "statement": "Tumour RNA and protein rose together, with TCGA-KIRC RNA replication and strong within-tumour correlation [gene=GENE_43322; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.4207] [gene=GENE_43322; type=omics_rna_protein_correlation; source=DATASET:CPTAC-CCRCC-PROTEOME; spearman_rho=0.843]. The protein increase persisted at extrapolated full purity and surface annotation supports testing targeted delivery, although DepMap found no dependent ccRCC lines.",
+      "evidence_ids": [
+        "EV:omics_de:97c97f6d7d62",
+        "EV:omics_de:8a1dc0572ead",
+        "EV:tcga_de:908e84663f6a",
+        "EV:purity:908e84663f6a",
+        "EV:adc_profile:908e84663f6a",
+        "EV:omics_rna_protein:908e84663f6a",
+        "EV:depmap_dependency:908e84663f6a",
+        "EV:normal_proteome:908e84663f6a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:8a1dc0572ead",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.4207",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_rna_protein:908e84663f6a",
+          "field": [
+            "spearman_rho"
+          ],
+          "display": "0.843",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "GENE_38715",
+      "role": "target_and_biomarker",
+      "key": true,
+      "statement": "This membrane candidate showed increased RNA and protein, replicated RNA elevation in TCGA-KIRC and sustained protein elevation at extrapolated full purity [gene=GENE_38715; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.2686]. Normal stomach protein enrichment raises a safety concern, and PRISM did not establish selective ccRCC activity for para-toluenesulfonamide [gene=GENE_38715; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=5.19].",
+      "evidence_ids": [
+        "EV:omics_de:b269736afdb0",
+        "EV:omics_de:5afe18b4024b",
+        "EV:tcga_de:225a767ebcb5",
+        "EV:purity:225a767ebcb5",
+        "EV:adc_profile:225a767ebcb5",
+        "EV:normal_proteome:225a767ebcb5",
+        "EV:prism_response:225a767ebcb5"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:5afe18b4024b",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.2686",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:normal_proteome:225a767ebcb5",
+          "field": [
+            "vital_protein_ts_max"
+          ],
+          "display": "5.19",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "GENE_25582",
+      "role": "biomarker",
+      "key": true,
+      "statement": "RNA and protein increased, with TCGA-KIRC RNA replication and persistent protein elevation at extrapolated full purity [gene=GENE_25582; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.709]. Higher TCGA-KIRC expression predicted worse overall survival per standard deviation, but DepMap found no dependent ccRCC lines and PRISM did not establish niacin selectivity [gene=GENE_25582; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; hr_per_sd=1.351].",
+      "evidence_ids": [
+        "EV:omics_de:aefc373d6072",
+        "EV:omics_de:de39cc0c5ed8",
+        "EV:tcga_de:7dbf93860d9f",
+        "EV:purity:7dbf93860d9f",
+        "EV:tcga_survival:7dbf93860d9f",
+        "EV:prism_response:7dbf93860d9f",
+        "EV:depmap_dependency:7dbf93860d9f"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:de39cc0c5ed8",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.709",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:tcga_survival:7dbf93860d9f",
+          "field": [
+            "hr_per_sd"
+          ],
+          "display": "1.351",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "GENE_06522",
+      "role": "biomarker",
+      "key": true,
+      "statement": "RNA and protein rose, TCGA-KIRC replicated the RNA change and the protein increase persisted at extrapolated full purity [gene=GENE_06522; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=3.768]. Mitochondrial inner membrane localization and no dependent ccRCC lines in DepMap favor tissue biomarker testing over surface targeting, with no established overall survival association.",
+      "evidence_ids": [
+        "EV:omics_de:c256227d9408",
+        "EV:omics_de:82b179f21539",
+        "EV:tcga_de:f0a8d64901b6",
+        "EV:purity:f0a8d64901b6",
+        "EV:adc_profile:f0a8d64901b6",
+        "EV:depmap_dependency:f0a8d64901b6",
+        "EV:phosphosite_de:98c1b3cfc432",
+        "EV:tcga_survival:f0a8d64901b6"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:82b179f21539",
+          "field": [
+            "log2fc"
+          ],
+          "display": "3.768",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "GENE_07272",
+      "role": "biomarker",
+      "key": false,
+      "statement": "Tumour RNA and protein increased, with TCGA-KIRC RNA replication and sustained protein elevation at extrapolated full purity [gene=GENE_07272; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.7365]. The secretion annotation suggests testing a soluble marker, while copy number correlated significantly with RNA but not protein.",
+      "evidence_ids": [
+        "EV:omics_de:c7634d378e2f",
+        "EV:omics_de:692fe0bee879",
+        "EV:tcga_de:1f1bb0c8a3dd",
+        "EV:purity:1f1bb0c8a3dd",
+        "EV:adc_profile:1f1bb0c8a3dd",
+        "EV:cis_dosage:1f1bb0c8a3dd"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:692fe0bee879",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.7365",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "GENE_12988",
+      "role": "biomarker",
+      "key": false,
+      "statement": "RNA and protein increased even at extrapolated full purity, and TCGA-KIRC replicated the RNA increase [gene=GENE_12988; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.8627]. Copy number correlated significantly with RNA but not protein, and TCGA-KIRC did not establish an overall survival association.",
+      "evidence_ids": [
+        "EV:omics_de:614e9c4ffc2e",
+        "EV:omics_de:a3054c62a87e",
+        "EV:tcga_de:418428b06797",
+        "EV:purity:418428b06797",
+        "EV:cis_dosage:418428b06797",
+        "EV:tcga_survival:418428b06797"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:a3054c62a87e",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.8627",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "GENE_21528",
+      "role": "biomarker",
+      "key": true,
+      "statement": "RNA and protein fell even at extrapolated full purity, and TCGA-KIRC replicated the RNA decline [gene=GENE_21528; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=-3.4317]. Frequent chromosome-arm loss accompanied the decrease, but somatic mutations showed no significant recurrence, favoring a loss marker interpretation [gene=GENE_21528; type=omics_cnv; source=DATASET:CPTAC-CCRCC-CNV; arm=3p; loss_freq=0.773].",
+      "evidence_ids": [
+        "EV:omics_de:555fb62ac803",
+        "EV:omics_de:61a823d5d7bd",
+        "EV:tcga_de:99902909d141",
+        "EV:purity:99902909d141",
+        "EV:omics_cnv:99902909d141",
+        "EV:somatic_recurrence:99902909d141"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:61a823d5d7bd",
+          "field": [
+            "log2fc"
+          ],
+          "display": "-3.4317",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_cnv:99902909d141",
+          "field": [
+            "loss_freq"
+          ],
+          "display": "0.773",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "GENE_16247",
+      "role": "biomarker",
+      "key": false,
+      "statement": "RNA and protein declined even at extrapolated full purity, and TCGA-KIRC replicated the RNA decrease [gene=GENE_16247; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=-3.2678]. Infrequent copy loss suggests other explanations such as reduced tubular differentiation, with no established TCGA-KIRC overall survival association.",
+      "evidence_ids": [
+        "EV:omics_de:7bad209a49c2",
+        "EV:omics_de:2d41a92313e5",
+        "EV:tcga_de:b16655918244",
+        "EV:purity:b16655918244",
+        "EV:omics_cnv:b16655918244",
+        "EV:tcga_survival:b16655918244"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:2d41a92313e5",
+          "field": [
+            "log2fc"
+          ],
+          "display": "-3.2678",
+          "unit": "native"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "All requested ranking profiles were unavailable, so selection used differential expression and rank robustness could not be assessed. Blinding prevents assignment of named drivers.",
+    "Purity extrapolation cannot identify the expressing cell. Chromosome-arm loss alone does not establish cis dosage or driver status.",
+    "Independent layers were reviewed through available gene records. Missing kinase, phosphosite, mutation, dosage, normal tissue or drug records are uninformative. Phosphosite abundance alone cannot establish kinase activation.",
+    "Cell culture viability can miss context-dependent effects. Normal tissue enrichment flags potential toxicity and does not establish clinical harm."
+  ]
+}

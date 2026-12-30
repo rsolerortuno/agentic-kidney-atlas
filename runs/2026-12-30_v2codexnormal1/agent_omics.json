@@ -1,0 +1,353 @@
+{
+  "agent": "omics-agent",
+  "findings": [
+    {
+      "gene": "CA9",
+      "role": "target_and_biomarker",
+      "key": true,
+      "statement": "RNA and protein rose together and remained elevated at projected full purity, with RNA replication in TCGA-KIRC [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=6.312] [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.269]. Stomach enrichment raises a safety concern, and PRISM did not establish selective killing by para-toluenesulfonamide after adjustment [gene=CA9; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=5.19] [gene=CA9; type=prism_response; source=DATASET:PRISM-20Q2; padj=0.146].",
+      "evidence_ids": [
+        "EV:omics_de:b269736afdb0",
+        "EV:omics_de:5afe18b4024b",
+        "EV:omics_rna_protein:225a767ebcb5",
+        "EV:purity:225a767ebcb5",
+        "EV:normal_proteome:225a767ebcb5",
+        "EV:prism_response:225a767ebcb5",
+        "EV:tcga_de:225a767ebcb5"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:b269736afdb0",
+          "field": [
+            "log2fc"
+          ],
+          "display": "6.312",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_de:5afe18b4024b",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.269",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:normal_proteome:225a767ebcb5",
+          "field": [
+            "vital_protein_ts_max"
+          ],
+          "display": "5.19",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:prism_response:225a767ebcb5",
+          "field": [
+            "padj"
+          ],
+          "display": "0.146",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CD70",
+      "role": "target_and_biomarker",
+      "key": true,
+      "statement": "RNA and protein increased together and protein remained elevated at projected full purity [gene=CD70; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=4.464] [gene=CD70; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.421] [gene=CD70; type=omics_rna_protein_correlation; source=DATASET:CPTAC-CCRCC-PROTEOME; spearman_rho=0.843]. TCGA-KIRC confirmed RNA elevation without a significant survival association, and normal protein showed no flagged vital-tissue enrichment.",
+      "evidence_ids": [
+        "EV:omics_de:97c97f6d7d62",
+        "EV:omics_de:8a1dc0572ead",
+        "EV:omics_rna_protein:908e84663f6a",
+        "EV:purity:908e84663f6a",
+        "EV:normal_proteome:908e84663f6a",
+        "EV:tcga_de:908e84663f6a",
+        "EV:tcga_survival:908e84663f6a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:97c97f6d7d62",
+          "field": [
+            "log2fc"
+          ],
+          "display": "4.464",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_de:8a1dc0572ead",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.421",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_rna_protein:908e84663f6a",
+          "field": [
+            "spearman_rho"
+          ],
+          "display": "0.843",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "COXFA4L2",
+      "role": "biomarker",
+      "key": true,
+      "statement": "RNA and protein increased in CPTAC with RNA replication in TCGA-KIRC [gene=COXFA4L2; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=6.752] [gene=COXFA4L2; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=3.768]. A phosphosite increase reversed after protein adjustment, arguing against interpreting the raw increase as activation [gene=COXFA4L2; type=phosphosite_de; source=DATASET:CPTAC-CCRCC-PHOSPHOSITE; protein_adjusted_log2fc=-1.556].",
+      "evidence_ids": [
+        "EV:omics_de:c256227d9408",
+        "EV:omics_de:82b179f21539",
+        "EV:omics_rna_protein:f0a8d64901b6",
+        "EV:purity:f0a8d64901b6",
+        "EV:normal_proteome:f0a8d64901b6",
+        "EV:phosphosite_de:98c1b3cfc432",
+        "EV:tcga_de:f0a8d64901b6"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:c256227d9408",
+          "field": [
+            "log2fc"
+          ],
+          "display": "6.752",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_de:82b179f21539",
+          "field": [
+            "log2fc"
+          ],
+          "display": "3.768",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:phosphosite_de:98c1b3cfc432",
+          "field": [
+            "protein_adjusted_log2fc"
+          ],
+          "display": "-1.556",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CALB1",
+      "role": "biomarker",
+      "statement": "RNA and protein fell in CPTAC with RNA replication in TCGA-KIRC [gene=CALB1; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=-5.73] [gene=CALB1; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=-2.624]. Protein loss persisted at projected full purity, and cerebellar enrichment raises a targeting concern.",
+      "evidence_ids": [
+        "EV:omics_de:2520fc466c18",
+        "EV:omics_de:d99e33976bf3",
+        "EV:purity:4596ef088b09",
+        "EV:normal_proteome:4596ef088b09",
+        "EV:tcga_de:4596ef088b09"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:2520fc466c18",
+          "field": [
+            "log2fc"
+          ],
+          "display": "-5.73",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_de:d99e33976bf3",
+          "field": [
+            "log2fc"
+          ],
+          "display": "-2.624",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "VHL",
+      "role": "mechanism",
+      "statement": "Recurrent mutation and frequent loss on the short arm of chromosome three accompanied lower RNA in TCGA-KIRC [gene=VHL; type=omics_cnv; source=DATASET:CPTAC-CCRCC-CNV; arm=3p; loss_freq=0.791] [gene=VHL; type=somatic_recurrence; source=DATASET:SOMATIC-CPTAC-TCGA; freq=0.483]. Copy number correlated positively with RNA, with no protein dosage estimate available [gene=VHL; type=cis_dosage; source=DATASET:CPTAC-CCRCC-CNV; arm=3p; rna_rho=0.506].",
+      "evidence_ids": [
+        "EV:omics_de:820a46b9b018",
+        "EV:omics_de:d57df1dca677",
+        "EV:cis_dosage:52e5aeb6c197",
+        "EV:omics_cnv:52e5aeb6c197",
+        "EV:somatic_recurrence:52e5aeb6c197",
+        "EV:tcga_de:52e5aeb6c197"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_cnv:52e5aeb6c197",
+          "field": [
+            "loss_freq"
+          ],
+          "display": "0.791",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:somatic_recurrence:52e5aeb6c197",
+          "field": [
+            "freq"
+          ],
+          "display": "0.483",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:cis_dosage:52e5aeb6c197",
+          "field": [
+            "rna_rho"
+          ],
+          "display": "0.506",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "PBRM1",
+      "role": "mechanism",
+      "key": true,
+      "statement": "Recurrent mutation and frequent loss on the short arm of chromosome three accompanied lower RNA in TCGA-KIRC [gene=PBRM1; type=omics_cnv; source=DATASET:CPTAC-CCRCC-CNV; arm=3p; loss_freq=0.8] [gene=PBRM1; type=somatic_recurrence; source=DATASET:SOMATIC-CPTAC-TCGA; freq=0.362]. Positive copy-number correlations with RNA and protein support a dosage effect despite modest average protein reduction [gene=PBRM1; type=cis_dosage; source=DATASET:CPTAC-CCRCC-CNV; arm=3p; rna_rho=0.714] [gene=PBRM1; type=cis_dosage; source=DATASET:CPTAC-CCRCC-CNV; arm=3p; protein_rho=0.423].",
+      "evidence_ids": [
+        "EV:omics_de:27766a00d24b",
+        "EV:omics_de:e0f9ac819ea2",
+        "EV:cis_dosage:07b6205e67e5",
+        "EV:omics_cnv:07b6205e67e5",
+        "EV:somatic_recurrence:07b6205e67e5",
+        "EV:tcga_de:07b6205e67e5"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_cnv:07b6205e67e5",
+          "field": [
+            "loss_freq"
+          ],
+          "display": "0.8",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:somatic_recurrence:07b6205e67e5",
+          "field": [
+            "freq"
+          ],
+          "display": "0.362",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:cis_dosage:07b6205e67e5",
+          "field": [
+            "rna_rho"
+          ],
+          "display": "0.714",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:cis_dosage:07b6205e67e5",
+          "field": [
+            "protein_rho"
+          ],
+          "display": "0.423",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "SETD2",
+      "role": "mechanism",
+      "statement": "Recurrent mutation and frequent loss on the short arm of chromosome three accompanied lower RNA in TCGA-KIRC [gene=SETD2; type=omics_cnv; source=DATASET:CPTAC-CCRCC-CNV; arm=3p; loss_freq=0.8] [gene=SETD2; type=somatic_recurrence; source=DATASET:SOMATIC-CPTAC-TCGA; freq=0.119]. Copy number correlated positively with RNA but the protein association was inconclusive after adjustment [gene=SETD2; type=cis_dosage; source=DATASET:CPTAC-CCRCC-CNV; arm=3p; rna_rho=0.621] [gene=SETD2; type=cis_dosage; source=DATASET:CPTAC-CCRCC-CNV; arm=3p; protein_rho=0.217].",
+      "evidence_ids": [
+        "EV:omics_de:df2b2b8087d7",
+        "EV:omics_de:5d2b4d74f3cb",
+        "EV:cis_dosage:2fa847d3c583",
+        "EV:omics_cnv:2fa847d3c583",
+        "EV:somatic_recurrence:2fa847d3c583",
+        "EV:tcga_de:2fa847d3c583"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_cnv:2fa847d3c583",
+          "field": [
+            "loss_freq"
+          ],
+          "display": "0.8",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:somatic_recurrence:2fa847d3c583",
+          "field": [
+            "freq"
+          ],
+          "display": "0.119",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:cis_dosage:2fa847d3c583",
+          "field": [
+            "rna_rho"
+          ],
+          "display": "0.621",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:cis_dosage:2fa847d3c583",
+          "field": [
+            "protein_rho"
+          ],
+          "display": "0.217",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "BAP1",
+      "role": "mechanism",
+      "statement": "Recurrent mutation and frequent loss on the short arm of chromosome three accompanied lower RNA in TCGA-KIRC [gene=BAP1; type=omics_cnv; source=DATASET:CPTAC-CCRCC-CNV; arm=3p; loss_freq=0.809] [gene=BAP1; type=somatic_recurrence; source=DATASET:SOMATIC-CPTAC-TCGA; freq=0.104]. Despite a positive RNA dosage association, mean CPTAC protein did not decrease, weakening the case for protein abundance as a deletion marker [gene=BAP1; type=cis_dosage; source=DATASET:CPTAC-CCRCC-CNV; arm=3p; rna_rho=0.29] [gene=BAP1; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=0.067].",
+      "evidence_ids": [
+        "EV:omics_de:a1d2aa0db13b",
+        "EV:omics_de:157f723b5f27",
+        "EV:cis_dosage:61dbc6424a7e",
+        "EV:omics_cnv:61dbc6424a7e",
+        "EV:somatic_recurrence:61dbc6424a7e",
+        "EV:tcga_de:61dbc6424a7e"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_cnv:61dbc6424a7e",
+          "field": [
+            "loss_freq"
+          ],
+          "display": "0.809",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:somatic_recurrence:61dbc6424a7e",
+          "field": [
+            "freq"
+          ],
+          "display": "0.104",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:cis_dosage:61dbc6424a7e",
+          "field": [
+            "rna_rho"
+          ],
+          "display": "0.29",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_de:157f723b5f27",
+          "field": [
+            "log2fc"
+          ],
+          "display": "0.067",
+          "unit": "native"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "All convergence profiles were unavailable, so selection used differential expression screens and prespecified driver genes. Rank robustness could not be assessed.",
+    "Purity extrapolation cannot identify the expressing cell type. Normal tissue enrichment flags potential toxicity and cannot establish clinical safety.",
+    "Kinase activity lacked sufficient substrate coverage. Protein-adjusted site changes are descriptive.",
+    "Missing PRISM coverage leaves selectivity unresolved. Cell culture may miss hypoxia-dependent biology."
+  ]
+}

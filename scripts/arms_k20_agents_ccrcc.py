@@ -143,7 +143,7 @@ def main(team: list[str], single: list[str], out: Path, preregistered: str, team
         hits = [res["runs"][n]["clinical_hits"]["k"] for n in eq]
         res["team_equal_power_mean_clinical_hits"] = {"mean": round(float(np.mean(hits)), 2), "per_run": hits, "k": [res["runs"][n]["k"] for n in eq]}
     costs = [r["session"]["cost_usd"] for r in res["runs"].values() if r.get("session", {}).get("status") == "ok"]
-    res["total_cost_usd"] = round(float(sum(costs)), 2) if costs else None
+    res["total_cost_usd"] = None if any(r.get("session", {}).get("status") == "subscription" for r in res["runs"].values()) else round(float(sum(costs)), 2)
     out.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
     return res
 
