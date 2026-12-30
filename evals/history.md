@@ -773,3 +773,28 @@ Measures, all from files: the findings dropped at the first pass (`dropped_first
 | Cost, wall minutes | 17.95 USD | 23.32 USD, 39 minutes |
 
 Reading: the flagged claims fell from 46 to 12 and the first loops from 113 to 44 with the second loops and the new instructions, at 5.4 USD more; one dropped finding remains where X3 had none. One run each does not say how much of this is the repair and how much is the run. Files: `evals/block13/2026-12-29_v2decision2_claim_check.json`, `..._verifier_sabotage.json`, `evals/block13/b18v2_flagged_claims_ccrcc_v2decision2.json`. The PubMed quotes the orchestrator and the reviewer registered are in `data/pubmed_quotes.json`. The published report is still the one of X3; replacing it by this run is the user's decision.
+
+## 2026-12-30 | ccRCC Codex A and B pre-registration
+
+Base c2c39bf, graph 1C5A4E92537223ADFCAA998E19F8ED1B3CDD6B69BFD06F911A2B1DDAB257030E.
+After offline tests and one excluded smoke per launcher, run sequentially in fresh dated folders.
+X1 B15 k=20 front_page: v2k20codexhteam1, v2k20codexhteam2, v2k20codexhteam3 then
+v2k20codexsingle. Use gpt-6.3-astra (low, light) for orchestration and single, with six
+separate parallel codex exec gpt-6.2-sol (medium) specialists for each team. Launcher
+performs integration once, restores graph, passes the output to the lead and maps
+Read and Write to run-scoped command equivalents. Single gets the six definitions inline.
+Use the official standalone CLI 0.180.0 with elevated Windows sandbox, workspace-write,
+no web, assigned specialist tools only. Wall caps 10800 s team, 3600 s single and
+2400 s per specialist. Subscription quota, record dollar price only if available.
+Measure each actual k, hits, recall, enrichment, purity flags, data-only top-500 share,
+deterministic and pairwise Jaccards, unsupported statements and per-role usage (tokens,
+minutes, turns when available) via arms_k20_agents_ccrcc.py and session.json.
+Unpooled means. Detect a difference only for nonoverlapping 95% Wilson intervals.
+
+X5 follows run_b18v2_blinding.py, seed 42. Run v2codexnormal1, v2codexnormal2,
+v2codexblind1, v2codexblind2. Same gpt-6.3-astra low for all roles in both conditions,
+2400 s per call. Audit every transcript with audit_tool_replies.py and compare clinical
+hits, verified statements, top-500 share, within and across condition Jaccards after
+unblinding. No transcript or key in git. Record failed attempts and omissions.
+One retry with suffix retry1 only on death before any output. Stop on safeguards or
+graph drift. Never reuse a folder. No C through F.
