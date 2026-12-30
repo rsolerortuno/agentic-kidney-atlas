@@ -19,7 +19,7 @@ A team whose subagents are as strong as the single agent is a different arm (`te
 | Family | Harness | Strong | Weak | State |
 |---|---|---|---|---|
 | Claude | Claude Code, `claude -p` | `claude-sonnet-5-5` | `claude-haiku-5-5` | fixed |
-| Codex | Codex CLI | the strongest GPT the tool offers that day | a smaller GPT | to be fixed when the arm is run |
+| Codex | Codex CLI | gpt-6.3-astra (low) | gpt-6.2-sol (medium) | X1 pre-registered, X5 uses Astra throughout |
 | Gemini | Antigravity | the strongest Gemini | the lighter Gemini of the installation | to be fixed when the arm is run |
 
 Claude: Opus 5.5 and 5.6, the strong tier of the first runs, are stopped at the first turn by the safeguards of the model (`[bio]`, 2026-12-24) and are not worked around. The strong tier is therefore Sonnet 5.5, the model of the single agent and of the orchestrator of B15 and of Block 18 v2. `scripts/run_report_k20.ps1` enforces the rule: `-Model` is the strong tier (the orchestrator, the single agent, the complete run) and, in `-Mode team`, every subagent is forced to `-SubagentModel` with `CLAUDE_CODE_SUBAGENT_MODEL` and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1`. The first variable alone is not enough: the `model:` written in an agent definition wins (smoke test of 2026-12-27, `runs/2026-12-27_haikusmoke1` and `haikusmoke2` in the ccRCC repository: Sonnet only, then Sonnet 0.211 and Haiku 0.028 USD). The `modelUsage` of each `session.json` shows the models that ran and what each cost.

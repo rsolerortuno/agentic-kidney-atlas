@@ -798,3 +798,19 @@ hits, verified statements, top-500 share, within and across condition Jaccards a
 unblinding. No transcript or key in git. Record failed attempts and omissions.
 One retry with suffix retry1 only on death before any output. Stop on safeguards or
 graph drift. Never reuse a folder. No C through F.
+
+## 2026-12-30 | ccRCC Codex A
+
+Pre-registration 7cadc1f. Baseline python -X utf8 -m pytest -q -rs --tb=short returned
+0 with 714 passes, one peer skip and 8 subtests. Three smoke calls returned OK outside
+the design. See evals/block13/b18v2_agent_arms_k20_ccrcc_codex.json from
+scripts/arms_k20_agents_ccrcc.py, and session.json in each runs/2026-12-30_v2k20codex*
+folder. hteam1 and hteam2 produced 3/20 and 4/20 clinical hits, mean 3.5, pairwise
+Jaccard 0.7391. hteam3 stopped at quota after five specialist outputs, missing the
+cell file. No retry. single yielded 6/20 hits. All three scored runs had zero unsupported
+statements (137, 136 and 141 checked respectively). Intervals overlap. No detectable
+difference, no equivalence claim. All four launchers verified graph restoration.
+Subscription billing, internal turn counts and dollar amounts unavailable.
+Standalone CLI 0.180.0 and b18v2ccrcc profile, Windows elevated sandbox, frozen local
+copy environment. Read and Write equivalents were restricted by prompt. Transcripts
+and the seed key are kept local.

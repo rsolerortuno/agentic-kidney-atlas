@@ -224,7 +224,7 @@ def main(argv: list[str] | None = None) -> int:
     if PACKAGE == "ucatlas":
         res["v1_reference"] = V1_REFERENCE
     costs = [r.get("cost_usd") or 0 for r in res["runs"].values()] + [v.get("cost_usd") or 0 for v in res.get("auditor", {}).values()]
-    res["total_cost_usd"] = round(float(sum(costs)), 2)
+    res["total_cost_usd"] = None if any(r.get("cost_usd") is None for r in res["runs"].values()) else round(float(sum(costs)), 2)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({"pairs": {k: {x: v[x] for x in ("n", "mean") if x in v} for k, v in res["pairs"].items() if isinstance(v, dict)},

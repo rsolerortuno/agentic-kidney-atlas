@@ -1,0 +1,381 @@
+{
+ "agent": "applied-agent",
+ "findings": [
+  {
+   "gene": "SCARB1",
+   "role": "target",
+   "layer": "immune",
+   "statement": "The protein increase replicated and CSPA observed surface expression, but immune cells contributed most tumour transcripts in the immune profile and the dominant group shifted from myeloid cells to RCC. High adrenal staining and adrenal protein enrichment argue against prioritising an ADC or radioligand, and neither the mutation screen nor the nivolumab versus everolimus comparison supports patient selection..",
+   "evidence_ids": [
+    "EV:immune_profile:2d66f8e78d0c",
+    "EV:sc_replication:2d66f8e78d0c",
+    "EV:adc_profile:2d66f8e78d0c",
+    "EV:confirmatory_replication:2d66f8e78d0c",
+    "EV:subtype_profile:2d66f8e78d0c",
+    "EV:treatment_response:2d66f8e78d0c"
+   ],
+   "numeric_claims": [],
+   "key": true
+  },
+  {
+   "gene": "CA9",
+   "role": "target",
+   "layer": "subtype",
+   "statement": "RCC dominated both datasets, and the surface profile supports testing an ADC or radioligand with attention to high stomach staining and stomach protein enrichment. PBRM1 mutants had higher CPTAC RNA and protein and higher TCGA RNA, but the protein difference was nonsignificant, as were the corrected trial arm differences. The CPTAC protein adjusted p was [gene=CA9; type=subtype_profile; source=CPTAC and TCGA-KIRC tumours split by driver mutation and ccA/ccB; PBRM1.cptac_protein.padj=0.067].",
+   "evidence_ids": [
+    "EV:subtype_profile:225a767ebcb5",
+    "EV:adc_profile:225a767ebcb5",
+    "EV:sc_replication:225a767ebcb5",
+    "EV:treatment_response:225a767ebcb5"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:subtype_profile:225a767ebcb5",
+     "field": [
+      "PBRM1",
+      "cptac_protein",
+      "padj"
+     ],
+     "display": "0.067",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "ENPP3",
+   "role": "target",
+   "layer": "subtype",
+   "statement": "The protein increase replicated, RCC dominated both datasets and CSPA observed surface expression, but high kidney and duodenal staining limit enthusiasm for an ADC or radioligand. Neither trial showed a corrected arm difference, but PBRM1 mutants had higher CPTAC RNA and protein and higher TCGA RNA, with CPTAC protein adjusted p [gene=ENPP3; type=subtype_profile; source=CPTAC and TCGA-KIRC tumours split by driver mutation and ccA/ccB; PBRM1.cptac_protein.padj=0.007].",
+   "evidence_ids": [
+    "EV:subtype_profile:d5aee88146ed",
+    "EV:adc_profile:d5aee88146ed",
+    "EV:sc_replication:d5aee88146ed",
+    "EV:confirmatory_replication:d5aee88146ed",
+    "EV:treatment_response:d5aee88146ed"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:subtype_profile:d5aee88146ed",
+     "field": [
+      "PBRM1",
+      "cptac_protein",
+      "padj"
+     ],
+     "display": "0.007",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CD70",
+   "role": "target",
+   "layer": "immune",
+   "statement": "Immune cells accounted for most tumour transcripts in the immune profile, and the dominant group shifted from T and NK cells to RCC. The surface call warrants ADC or radioligand testing with caution given missing staining data, limited coverage in the weakest donor quarter and no flagged mutation subgroup..",
+   "evidence_ids": [
+    "EV:adc_profile:908e84663f6a",
+    "EV:immune_profile:908e84663f6a",
+    "EV:sc_replication:908e84663f6a",
+    "EV:subtype_profile:908e84663f6a"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "CD70",
+   "role": "biomarker",
+   "layer": "treatment",
+   "statement": "Higher CD70 expression was associated with longer benefit on atezolizumab plus bevacizumab, but neither this association nor the difference from sunitinib survived correction, with adjusted p values in that order [gene=CD70; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.atezolizumab_bevacizumab.padj=0.166] [gene=CD70; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.difference_between_arms.padj=0.934].",
+   "evidence_ids": [
+    "EV:treatment_response:908e84663f6a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:908e84663f6a",
+     "field": [
+      "arms",
+      "atezolizumab_bevacizumab",
+      "padj"
+     ],
+     "display": "0.166",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:908e84663f6a",
+     "field": [
+      "arms",
+      "difference_between_arms",
+      "padj"
+     ],
+     "display": "0.934",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "SLC16A3",
+   "role": "target",
+   "layer": "adc",
+   "statement": "The protein increase and the shared phosphosite change replicated, but most tumour transcripts in the immune profile came from immune cells and the dominant group shifted from T and NK cells to RCC. Despite the surface call, high adrenal staining and absent CSPA observation weaken the ADC or radioligand case, with no flagged mutation subgroup or corrected nivolumab versus everolimus difference..",
+   "evidence_ids": [
+    "EV:adc_profile:11298113327b",
+    "EV:confirmatory_replication:11298113327b",
+    "EV:sc_replication:11298113327b",
+    "EV:immune_profile:11298113327b",
+    "EV:subtype_profile:11298113327b",
+    "EV:treatment_response:11298113327b"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "NNMT",
+   "role": "target_and_biomarker",
+   "layer": "replication",
+   "statement": "The protein increase replicated and RCC dominated both single-cell datasets, supporting a tumour biomarker. Cytoplasmic localisation argues against an ADC or radioligand, and the mutation screen and nivolumab versus everolimus comparison offer no basis for patient selection..",
+   "evidence_ids": [
+    "EV:confirmatory_replication:7dbf93860d9f",
+    "EV:sc_replication:7dbf93860d9f",
+    "EV:adc_profile:7dbf93860d9f",
+    "EV:subtype_profile:7dbf93860d9f",
+    "EV:treatment_response:7dbf93860d9f"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "EPAS1",
+   "role": "mechanism",
+   "layer": "adc",
+   "statement": "Nuclear localisation argues against an ADC or radioligand, and the dominant group shifted from T and NK cells to endothelial cells. No mutation subgroup was flagged and the nivolumab versus everolimus difference was nonsignificant after correction..",
+   "evidence_ids": [
+    "EV:adc_profile:6a657326c9fd",
+    "EV:sc_replication:6a657326c9fd",
+    "EV:subtype_profile:6a657326c9fd",
+    "EV:treatment_response:6a657326c9fd"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "PSAT1",
+   "role": "biomarker",
+   "layer": "replication",
+   "statement": "The protein decrease replicated but the shared phosphosite change did not, and the dominant group shifted from T and NK cells to RCC. I would study loss as a biomarker rather than pursue surface delivery given the decrease, with no flagged mutation subgroup or corrected nivolumab versus everolimus difference..",
+   "evidence_ids": [
+    "EV:sc_replication:58119698ea36",
+    "EV:confirmatory_replication:58119698ea36",
+    "EV:subtype_profile:58119698ea36",
+    "EV:treatment_response:58119698ea36"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "PCK1",
+   "role": "biomarker",
+   "layer": "replication",
+   "statement": "RCC dominated both datasets and the protein decrease and both shared phosphosite changes replicated. The loss supports a biomarker of tumour change and argues against an ADC or radioligand, with no flagged mutation subgroup..",
+   "evidence_ids": [
+    "EV:sc_replication:fd99b19fe8a6",
+    "EV:confirmatory_replication:fd99b19fe8a6",
+    "EV:subtype_profile:fd99b19fe8a6"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "PCK1",
+   "role": "biomarker",
+   "layer": "treatment",
+   "statement": "Higher expression was associated with longer benefit on nivolumab, but the association and the difference from everolimus were nonsignificant after correction, with adjusted p values in that order [gene=PCK1; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.nivolumab_checkmate025.padj=0.704] [gene=PCK1; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.difference_nivolumab_vs_everolimus.padj=0.999].",
+   "evidence_ids": [
+    "EV:treatment_response:fd99b19fe8a6"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:fd99b19fe8a6",
+     "field": [
+      "arms",
+      "nivolumab_checkmate025",
+      "padj"
+     ],
+     "display": "0.704",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:fd99b19fe8a6",
+     "field": [
+      "arms",
+      "difference_nivolumab_vs_everolimus",
+      "padj"
+     ],
+     "display": "0.999",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "HK2",
+   "role": "target",
+   "layer": "confirmatory",
+   "statement": "The discovery protein increase failed to replicate in confirmatory CPTAC, where the estimate was negative and nonsignificant, with adjusted p [gene=HK2; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_padj=0.074].",
+   "evidence_ids": [
+    "EV:confirmatory_replication:c5d66c7fafe1"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:confirmatory_replication:c5d66c7fafe1",
+     "field": [
+      "protein_conf_padj"
+     ],
+     "display": "0.074",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "PPP1R1A",
+   "role": "biomarker",
+   "layer": "confirmatory",
+   "statement": "The protein decrease retained its direction but failed to replicate statistically in confirmatory CPTAC, with adjusted p [gene=PPP1R1A; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_padj=0.17].",
+   "evidence_ids": [
+    "EV:confirmatory_replication:3e933275c7cd"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:confirmatory_replication:3e933275c7cd",
+     "field": [
+      "protein_conf_padj"
+     ],
+     "display": "0.17",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "FABP6",
+   "role": "discovery",
+   "layer": "adc",
+   "statement": "Uncertain surface localisation and high small-intestine staining and protein enrichment argue against prioritising an ADC or radioligand. No mutation subgroup was flagged and neither trial showed a corrected arm difference..",
+   "evidence_ids": [
+    "EV:adc_profile:52f5e4eeb4a8",
+    "EV:subtype_profile:52f5e4eeb4a8",
+    "EV:treatment_response:52f5e4eeb4a8"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "DUSP9",
+   "role": "biomarker",
+   "layer": "replication",
+   "statement": "RCC dominated both datasets and expression was lower in tumour cells than in proximal tubules in both, favouring investigation as a loss marker..",
+   "evidence_ids": [
+    "EV:sc_replication:4e602db6e59d"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "VWF",
+   "role": "microenvironment",
+   "layer": "replication",
+   "statement": "The protein increase replicated, but endothelial cells dominated both datasets, supporting interpretation as a vascular marker..",
+   "evidence_ids": [
+    "EV:confirmatory_replication:542bd3ecd7ad",
+    "EV:sc_replication:542bd3ecd7ad"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "CYP2J2",
+   "role": "discovery",
+   "layer": "confirmatory",
+   "statement": "The tumour protein increase replicated in confirmatory CPTAC..",
+   "evidence_ids": [
+    "EV:confirmatory_replication:800c9f294545"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "ANGPTL4",
+   "role": "discovery",
+   "layer": "confirmatory",
+   "statement": "The tumour protein increase replicated in confirmatory CPTAC..",
+   "evidence_ids": [
+    "EV:confirmatory_replication:54533d65c68e"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "ALDH6A1",
+   "role": "biomarker",
+   "layer": "confirmatory",
+   "statement": "The tumour protein decrease replicated in confirmatory CPTAC..",
+   "evidence_ids": [
+    "EV:confirmatory_replication:df75d3108dd0"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "SLC6A19",
+   "role": "biomarker",
+   "layer": "confirmatory",
+   "statement": "The tumour protein decrease replicated in confirmatory CPTAC and all shared phosphosite changes replicated..",
+   "evidence_ids": [
+    "EV:confirmatory_replication:a68c82cb3c87"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "SLPI",
+   "role": "biomarker",
+   "layer": "confirmatory",
+   "statement": "The tumour protein decrease replicated in confirmatory CPTAC..",
+   "evidence_ids": [
+    "EV:confirmatory_replication:2ebfd435ef8e"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "L1CAM",
+   "role": "biomarker",
+   "layer": "confirmatory",
+   "statement": "The tumour protein decrease replicated in confirmatory CPTAC..",
+   "evidence_ids": [
+    "EV:confirmatory_replication:0cb401d893be"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "MTOR",
+   "statement": "Protein-adjusted substrate analysis did not establish differential mTOR activity.",
+   "evidence_ids": [
+    "EV:kinase_activity:95bc7fa85685"
+   ],
+   "role": "mechanism",
+   "key": false
+  },
+  {
+   "gene": "PDCD1",
+   "statement": "The checkpoint control correlated positively with immune score.",
+   "evidence_ids": [
+    "EV:immune_profile:9720248fc67c"
+   ],
+   "role": "mechanism",
+   "key": false
+  },
+  {
+   "gene": "CTLA4",
+   "statement": "The checkpoint control correlated positively with immune score.",
+   "evidence_ids": [
+    "EV:immune_profile:7e3a2c992b04"
+   ],
+   "role": "mechanism",
+   "key": false
+  }
+ ],
+ "caveats": [
+  "The confirmatory tool reported CA9, CD70, FABP6, DUSP9 and EPAS1 as untested because matched samples were absent or too sparse. These messages carried no evidence IDs. Protein replication remains unknown for these genes.",
+  "The confirmatory cohort used different patients and label-free DIA. Replication depends on direction and significance across cohorts.",
+  "Single-gene associations from one trial arm are leads. Corrected arm contrasts provide no evidence for choosing treatment by expression. Several genes lacked IMmotion combination data.",
+  "A high ADC score cannot establish efficacy. Missing staining data leave normal-tissue exposure uncertain. Immune infiltration can influence subgroup signals.",
+  "For candidates covered only by confirmatory or single-cell evidence, delivery suitability, mutation specificity and treatment associations remain unresolved."
+ ]
+}

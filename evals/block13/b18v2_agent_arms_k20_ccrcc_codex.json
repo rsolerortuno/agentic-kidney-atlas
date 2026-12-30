@@ -1,0 +1,741 @@
+{
+ "milestone": "agent-arms-k20-ccrcc",
+ "date": "2026-12-30",
+ "atlas": "ccrcc",
+ "preregistered_in": "7cadc1f",
+ "n_clinical_gold": 75,
+ "universe": 19161,
+ "deterministic_k20": {
+  "deterministic_target_profile": {
+   "clinical_hits": {
+    "k": 1,
+    "n": 20,
+    "rate": 0.05,
+    "wilson_95_ci": [
+     0.0089,
+     0.2361
+    ]
+   }
+  },
+  "deterministic_convergence_v3": {
+   "clinical_hits": {
+    "k": 1,
+    "n": 20,
+    "rate": 0.05,
+    "wilson_95_ci": [
+     0.0089,
+     0.2361
+    ]
+   }
+  },
+  "deterministic_convergence_data_only": {
+   "clinical_hits": {
+    "k": 1,
+    "n": 20,
+    "rate": 0.05,
+    "wilson_95_ci": [
+     0.0089,
+     0.2361
+    ]
+   }
+  }
+ },
+ "runs": {
+  "2026-12-30_v2k20codexhteam1": {
+   "arm": "team",
+   "status": "evaluated",
+   "session": {
+    "status": "subscription",
+    "cost_usd": null,
+    "calls": [
+     {
+      "role": "omics-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 1.415,
+      "tokens": {
+       "input_tokens": 338906,
+       "cached_input_tokens": 318694,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 3037,
+       "reasoning_output_tokens": 60
+      },
+      "tool_replies": 47,
+      "turns": null,
+      "cost_usd": null
+     },
+     {
+      "role": "literature-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 1.728,
+      "tokens": {
+       "input_tokens": 440638,
+       "cached_input_tokens": 418197,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 3908,
+       "reasoning_output_tokens": 142
+      },
+      "tool_replies": 45,
+      "turns": null,
+      "cost_usd": null
+     },
+     {
+      "role": "external-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 1.663,
+      "tokens": {
+       "input_tokens": 537498,
+       "cached_input_tokens": 508075,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 3821,
+       "reasoning_output_tokens": 187
+      },
+      "tool_replies": 123,
+      "turns": null,
+      "cost_usd": null
+     },
+     {
+      "role": "cell-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 1.632,
+      "tokens": {
+       "input_tokens": 386914,
+       "cached_input_tokens": 367269,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 3762,
+       "reasoning_output_tokens": 82
+      },
+      "tool_replies": 54,
+      "turns": null,
+      "cost_usd": null
+     },
+     {
+      "role": "pathway-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 1.119,
+      "tokens": {
+       "input_tokens": 217752,
+       "cached_input_tokens": 195970,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 2156,
+       "reasoning_output_tokens": 41
+      },
+      "tool_replies": 40,
+      "turns": null,
+      "cost_usd": null
+     },
+     {
+      "role": "applied-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 1.503,
+      "tokens": {
+       "input_tokens": 357629,
+       "cached_input_tokens": 337275,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 3471,
+       "reasoning_output_tokens": 88
+      },
+      "tool_replies": 87,
+      "turns": null,
+      "cost_usd": null
+     },
+     {
+      "role": "orchestrator",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "exit_code": 0,
+      "minutes": 5.299,
+      "tokens": {
+       "input_tokens": 629483,
+       "cached_input_tokens": 599465,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 6644,
+       "reasoning_output_tokens": 111
+      },
+      "tool_replies": 26,
+      "turns": null,
+      "cost_usd": null
+     }
+    ],
+    "is_error": false,
+    "strong": "gpt-6.3-astra",
+    "weak": "gpt-6.2-sol"
+   },
+   "verification": {
+    "status": "ok",
+    "statements": 137,
+    "unsupported": 0,
+    "target_rule": "front_page"
+   },
+   "k": 20,
+   "genes": [
+    "CA9",
+    "CD70",
+    "SCARB1",
+    "NNMT",
+    "SLC16A3",
+    "ENPP3",
+    "PSAT1",
+    "PCK1",
+    "SLC6A19",
+    "ALDH6A1",
+    "EPAS1",
+    "KDR",
+    "COXFA4L2",
+    "ALDOB",
+    "CYP2J2",
+    "FABP6",
+    "PPP1R1A",
+    "ANGPTL4",
+    "COL23A1",
+    "RAB42"
+   ],
+   "clinical_hits": {
+    "k": 3,
+    "n": 20,
+    "rate": 0.15,
+    "wilson_95_ci": [
+     0.0524,
+     0.3604
+    ]
+   },
+   "clinical_genes_hit": [
+    "CA9",
+    "EPAS1",
+    "KDR"
+   ],
+   "recall_of_gold": 0.04,
+   "enrichment_over_base_rate": 38.32,
+   "in_profile_top500": {
+    "k": 20,
+    "n": 20,
+    "genes": [
+     "ALDH6A1",
+     "ALDOB",
+     "ANGPTL4",
+     "CA9",
+     "CD70",
+     "COL23A1",
+     "COXFA4L2",
+     "CYP2J2",
+     "ENPP3",
+     "EPAS1",
+     "FABP6",
+     "KDR",
+     "NNMT",
+     "PCK1",
+     "PPP1R1A",
+     "PSAT1",
+     "RAB42",
+     "SCARB1",
+     "SLC16A3",
+     "SLC6A19"
+    ]
+   },
+   "versus_deterministic": {
+    "deterministic_target_profile": {
+     "jaccard": 0.2903,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_v3": {
+     "jaccard": 0.2121,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_data_only": {
+     "jaccard": 0.1429,
+     "clinical_hits_difference_detectable": false
+    }
+   }
+  },
+  "2026-12-30_v2k20codexhteam2": {
+   "arm": "team",
+   "status": "evaluated",
+   "session": {
+    "status": "subscription",
+    "cost_usd": null,
+    "calls": [
+     {
+      "role": "omics-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 1.28,
+      "tokens": {
+       "input_tokens": 427486,
+       "cached_input_tokens": 398065,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 2790,
+       "reasoning_output_tokens": 79
+      },
+      "tool_replies": 41,
+      "turns": null,
+      "cost_usd": null
+     },
+     {
+      "role": "literature-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 1.395,
+      "tokens": {
+       "input_tokens": 353824,
+       "cached_input_tokens": 320590,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 3288,
+       "reasoning_output_tokens": 50
+      },
+      "tool_replies": 44,
+      "turns": null,
+      "cost_usd": null
+     },
+     {
+      "role": "external-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 1.483,
+      "tokens": {
+       "input_tokens": 498857,
+       "cached_input_tokens": 476366,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 3359,
+       "reasoning_output_tokens": 120
+      },
+      "tool_replies": 74,
+      "turns": null,
+      "cost_usd": null
+     },
+     {
+      "role": "cell-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 2.595,
+      "tokens": {
+       "input_tokens": 716739,
+       "cached_input_tokens": 679956,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 6627,
+       "reasoning_output_tokens": 168
+      },
+      "tool_replies": 214,
+      "turns": null,
+      "cost_usd": null
+     },
+     {
+      "role": "pathway-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 1.246,
+      "tokens": {
+       "input_tokens": 295262,
+       "cached_input_tokens": 273464,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 2931,
+       "reasoning_output_tokens": 203
+      },
+      "tool_replies": 42,
+      "turns": null,
+      "cost_usd": null
+     },
+     {
+      "role": "applied-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 2.515,
+      "tokens": {
+       "input_tokens": 643120,
+       "cached_input_tokens": 614544,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 6277,
+       "reasoning_output_tokens": 134
+      },
+      "tool_replies": 104,
+      "turns": null,
+      "cost_usd": null
+     },
+     {
+      "role": "orchestrator",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "exit_code": 0,
+      "minutes": 7.187,
+      "tokens": {
+       "input_tokens": 979719,
+       "cached_input_tokens": 938219,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 8843,
+       "reasoning_output_tokens": 127
+      },
+      "tool_replies": 61,
+      "turns": null,
+      "cost_usd": null
+     }
+    ],
+    "is_error": false,
+    "strong": "gpt-6.3-astra",
+    "weak": "gpt-6.2-sol"
+   },
+   "verification": {
+    "status": "ok",
+    "statements": 136,
+    "unsupported": 0,
+    "target_rule": "front_page"
+   },
+   "k": 20,
+   "genes": [
+    "CA9",
+    "EPAS1",
+    "KDR",
+    "MTOR",
+    "NNMT",
+    "CD70",
+    "SLC16A3",
+    "SCARB1",
+    "ENPP3",
+    "PSAT1",
+    "PCK1",
+    "SLC6A19",
+    "ALDH6A1",
+    "PPP1R1A",
+    "CYP2J2",
+    "FABP6",
+    "ANGPTL4",
+    "HK2",
+    "COL23A1",
+    "MILR1"
+   ],
+   "clinical_hits": {
+    "k": 4,
+    "n": 20,
+    "rate": 0.2,
+    "wilson_95_ci": [
+     0.0807,
+     0.416
+    ]
+   },
+   "clinical_genes_hit": [
+    "CA9",
+    "EPAS1",
+    "KDR",
+    "MTOR"
+   ],
+   "recall_of_gold": 0.0533,
+   "enrichment_over_base_rate": 51.1,
+   "in_profile_top500": {
+    "k": 20,
+    "n": 20,
+    "genes": [
+     "ALDH6A1",
+     "ANGPTL4",
+     "CA9",
+     "CD70",
+     "COL23A1",
+     "CYP2J2",
+     "ENPP3",
+     "EPAS1",
+     "FABP6",
+     "HK2",
+     "KDR",
+     "MILR1",
+     "MTOR",
+     "NNMT",
+     "PCK1",
+     "PPP1R1A",
+     "PSAT1",
+     "SCARB1",
+     "SLC16A3",
+     "SLC6A19"
+    ]
+   },
+   "versus_deterministic": {
+    "deterministic_target_profile": {
+     "jaccard": 0.3333,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_v3": {
+     "jaccard": 0.1429,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_data_only": {
+     "jaccard": 0.0811,
+     "clinical_hits_difference_detectable": false
+    }
+   }
+  },
+  "2026-12-30_v2k20codexhteam3": {
+   "arm": "team",
+   "status": "no targets",
+   "session": {
+    "status": "subscription",
+    "cost_usd": null,
+    "calls": [
+     {
+      "role": "omics-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 1.255,
+      "tokens": {
+       "input_tokens": 426770,
+       "cached_input_tokens": 398382,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 2847,
+       "reasoning_output_tokens": 95
+      },
+      "tool_replies": 45,
+      "turns": null,
+      "cost_usd": null
+     },
+     {
+      "role": "literature-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 1.759,
+      "tokens": {
+       "input_tokens": 528986,
+       "cached_input_tokens": 506439,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 4107,
+       "reasoning_output_tokens": 147
+      },
+      "tool_replies": 45,
+      "turns": null,
+      "cost_usd": null
+     },
+     {
+      "role": "external-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 1.501,
+      "tokens": {
+       "input_tokens": 430210,
+       "cached_input_tokens": 408041,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 3216,
+       "reasoning_output_tokens": 180
+      },
+      "tool_replies": 80,
+      "turns": null,
+      "cost_usd": null
+     },
+     {
+      "role": "cell-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 1,
+      "minutes": 40.007,
+      "tokens": null,
+      "tool_replies": 216,
+      "turns": null,
+      "cost_usd": null
+     },
+     {
+      "role": "pathway-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 1.257,
+      "tokens": {
+       "input_tokens": 398871,
+       "cached_input_tokens": 359630,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 2836,
+       "reasoning_output_tokens": 96
+      },
+      "tool_replies": 46,
+      "turns": null,
+      "cost_usd": null
+     },
+     {
+      "role": "applied-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 2.333,
+      "tokens": {
+       "input_tokens": 417307,
+       "cached_input_tokens": 396970,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 5991,
+       "reasoning_output_tokens": 178
+      },
+      "tool_replies": 149,
+      "turns": null,
+      "cost_usd": null
+     },
+     {
+      "role": "orchestrator",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "exit_code": 1,
+      "minutes": 5.613,
+      "tokens": null,
+      "tool_replies": 3,
+      "turns": null,
+      "cost_usd": null
+     }
+    ],
+    "is_error": true,
+    "strong": "gpt-6.3-astra",
+    "weak": "gpt-6.2-sol"
+   },
+   "verification": {
+    "status": "no verification_final.json"
+   }
+  },
+  "2026-12-30_v2k20codexsingle": {
+   "arm": "single",
+   "status": "evaluated",
+   "session": {
+    "status": "subscription",
+    "cost_usd": null,
+    "calls": [
+     {
+      "role": "single",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "exit_code": 0,
+      "minutes": 6.815,
+      "tokens": {
+       "input_tokens": 1929481,
+       "cached_input_tokens": 1864690,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 14270,
+       "reasoning_output_tokens": 276
+      },
+      "tool_replies": 1301,
+      "turns": null,
+      "cost_usd": null
+     }
+    ],
+    "is_error": false,
+    "strong": "gpt-6.3-astra",
+    "weak": "gpt-6.2-sol"
+   },
+   "verification": {
+    "status": "ok",
+    "statements": 141,
+    "unsupported": 0,
+    "target_rule": "front_page"
+   },
+   "k": 20,
+   "genes": [
+    "CA9",
+    "EPAS1",
+    "KDR",
+    "MTOR",
+    "NNMT",
+    "CD70",
+    "ENPP3",
+    "SLC16A3",
+    "SCARB1",
+    "PSAT1",
+    "PCK1",
+    "ALDH6A1",
+    "SLC6A19",
+    "VEGFA",
+    "MET",
+    "COXFA4L2",
+    "ALDOB",
+    "VWF",
+    "COL23A1",
+    "RAB42"
+   ],
+   "clinical_hits": {
+    "k": 6,
+    "n": 20,
+    "rate": 0.3,
+    "wilson_95_ci": [
+     0.1455,
+     0.519
+    ]
+   },
+   "clinical_genes_hit": [
+    "CA9",
+    "EPAS1",
+    "KDR",
+    "MET",
+    "MTOR",
+    "VEGFA"
+   ],
+   "recall_of_gold": 0.08,
+   "enrichment_over_base_rate": 76.64,
+   "in_profile_top500": {
+    "k": 20,
+    "n": 20,
+    "genes": [
+     "ALDH6A1",
+     "ALDOB",
+     "CA9",
+     "CD70",
+     "COL23A1",
+     "COXFA4L2",
+     "ENPP3",
+     "EPAS1",
+     "KDR",
+     "MET",
+     "MTOR",
+     "NNMT",
+     "PCK1",
+     "PSAT1",
+     "RAB42",
+     "SCARB1",
+     "SLC16A3",
+     "SLC6A19",
+     "VEGFA",
+     "VWF"
+    ]
+   },
+   "versus_deterministic": {
+    "deterministic_target_profile": {
+     "jaccard": 0.2121,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_v3": {
+     "jaccard": 0.2121,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_data_only": {
+     "jaccard": 0.1429,
+     "clinical_hits_difference_detectable": false
+    }
+   }
+  }
+ },
+ "team_pairwise_jaccard": {
+  "pairs": 1,
+  "mean": 0.7391,
+  "range": [
+   0.7391,
+   0.7391
+  ]
+ },
+ "team_mean_clinical_hits": {
+  "mean": 3.5,
+  "per_run": [
+   3,
+   4
+  ],
+  "k": [
+   20,
+   20
+  ]
+ },
+ "total_cost_usd": null
+}

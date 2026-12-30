@@ -170,7 +170,7 @@ def run(args) -> dict:
         except ValueError:
             n_targets = None
     record.update({"finished_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "distinct_targets": n_targets,
-                   "complete": bool(complete and n_targets == K), "total_cost_usd": round(sum(c["cost_usd"] for c in record["calls"]), 4),
+                   "complete": bool(complete and n_targets == K), "total_cost_usd": None if any(c["cost_usd"] is None for c in record["calls"]) else round(sum(c["cost_usd"] for c in record["calls"]), 4),
                    "graph_unchanged": graph_before == sha()})
     (run_dir / "b18v2_run.json").write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"complete={record['complete']} distinct_targets={n_targets} cost={record['total_cost_usd']} graph_unchanged={record['graph_unchanged']}")

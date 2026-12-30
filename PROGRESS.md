@@ -146,3 +146,19 @@ The run re-registered five PubMed quotes of X3 with its own run and date, which 
 
 ## The public ccRCC package is rebuilt, version 2026.12.29 (2026-12-29)
 The clean package is exported again from the consolidated `main`: `ccrcc-atlas-package-2026.12.29.zip`, 35,009,236 bytes, SHA-256 `c0b1949939c959814b3b2a63cad66f03b102f217f2f69d02b058401c261e98fe`, with `aliases.json` (the unambiguous HGNC alias and previous symbols of its genes, written by `packages.hgnc_aliases`), so that a standalone zip resolves an old gene name with no repository (checked with the repository table disabled: NGAL gives LCN2). It still leaves out the verbatim PubMed sentences and the registry `pubmed_quotes.json` (publisher licences). `reproducibility/atlas_package_release.json`, the README and `docs/mcp-setup.md` give the new asset, size and hash. Not published: no tag and no release yet (the earlier release `atlas-package-2026.11.03` stays online). The CI workflow checks out the other atlas and runs the audit, contract and package tests.
+
+## 2026-12-30 | ccRCC Codex A
+
+Pre-registration 7cadc1f. Baseline python -X utf8 -m pytest -q -rs --tb=short returned
+0 with 714 passes, one peer skip and 8 subtests. Three smoke calls returned OK outside
+the design. See evals/block13/b18v2_agent_arms_k20_ccrcc_codex.json from
+scripts/arms_k20_agents_ccrcc.py, and session.json in each runs/2026-12-30_v2k20codex*
+folder. hteam1 and hteam2 produced 3/20 and 4/20 clinical hits, mean 3.5, pairwise
+Jaccard 0.7391. hteam3 stopped at quota after five specialist outputs, missing the
+cell file. No retry. single yielded 6/20 hits. All three scored runs had zero unsupported
+statements (137, 136 and 141 checked respectively). Intervals overlap. No detectable
+difference, no equivalence claim. All four launchers verified graph restoration.
+Subscription billing, internal turn counts and dollar amounts unavailable.
+Standalone CLI 0.180.0 and b18v2ccrcc profile, Windows elevated sandbox, frozen local
+copy environment. Read and Write equivalents were restricted by prompt. Transcripts
+and the seed key are kept local.

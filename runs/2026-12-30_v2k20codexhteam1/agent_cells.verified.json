@@ -1,0 +1,325 @@
+{
+ "agent": "cell-agent",
+ "findings": [
+  {
+   "gene": "CA9",
+   "role": "target_and_biomarker",
+   "statement": "CA9 is a tumour-cell marker with concordant bulk RNA and protein increases, TCGA replication and a positive pure-tumour RNA estimate. The RCC transcript share and relative per-cell CPM share both support tumour origin, although expression varies across RCC cells and paired expression exceeds normal proximal tubule [gene=CA9; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; share_of_tumor_transcripts=0.976] [gene=CA9; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; cpm_share=0.958] [gene=CA9; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=RCC; tissue=tumor; pct_expressing=54.7%] [gene=CA9; type=sc_tumor_vs_pt; source=DATASET:LI2022-SCRNA; log2fc=7.739].",
+   "evidence_ids": [
+    "EV:sc_summary:225a767ebcb5",
+    "EV:spatial_summary:225a767ebcb5",
+    "EV:sc_tvp:225a767ebcb5",
+    "EV:omics_de:b269736afdb0",
+    "EV:omics_de:5afe18b4024b",
+    "EV:omics_de:29dfc93ac765",
+    "EV:tcga_de:225a767ebcb5",
+    "EV:purity:225a767ebcb5",
+    "EV:sc_expr:35b84fee998f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_expr:35b84fee998f",
+     "field": [
+      "share_of_tumor_transcripts"
+     ],
+     "display": "0.976",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_expr:35b84fee998f",
+     "field": [
+      "cpm_share"
+     ],
+     "display": "0.958",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_expr:35b84fee998f",
+     "field": [
+      "pct_expressing"
+     ],
+     "display": "54.7",
+     "unit": "native_percent"
+    },
+    {
+     "evidence_id": "EV:sc_tvp:225a767ebcb5",
+     "field": [
+      "log2fc"
+     ],
+     "display": "7.739",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CA9",
+   "role": "mechanism",
+   "statement": "High CA9 spots have enriched RCC and macrophage neighbours after adjustment for local abundance. The predicted KAA cavity has confident lining residues and a nearby accessible lysine, with partial recovery of experimental ligand contacts across the detected cavities.",
+   "evidence_ids": [
+    "EV:spatial_summary:225a767ebcb5",
+    "EV:structural_context:cacfae1940f6",
+    "EV:ligand_sites:93360ddb9195"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "EPAS1",
+   "role": "mechanism",
+   "statement": "Endothelium accounts for the largest EPAS1 transcript share and relative per-cell CPM share, with sparse RCC expression and little evidence of a paired increase over proximal tubule. Fibroblasts and endothelial cells are enriched around high-expression spots, supporting a stromal contribution to bulk RNA.",
+   "evidence_ids": [
+    "EV:sc_summary:6a657326c9fd",
+    "EV:spatial_summary:6a657326c9fd",
+    "EV:sc_tvp:6a657326c9fd"
+   ],
+   "numeric_claims": [],
+   "key": true
+  },
+  {
+   "gene": "MET",
+   "role": "target",
+   "statement": "RCC cells account for most MET transcripts and the largest per-cell CPM share, although only a minority express it and the paired increase over proximal tubule is inconclusive after adjustment. High-expression spots have enriched RCC, natural killer cell and macrophage neighbours.",
+   "evidence_ids": [
+    "EV:sc_summary:8314520758de",
+    "EV:spatial_summary:8314520758de",
+    "EV:sc_tvp:8314520758de"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "KDR",
+   "role": "microenvironment",
+   "statement": "KDR is a vascular target with negligible RCC transcript contribution and no convincing paired increase over proximal tubule. Endothelium dominates both transcript and per-cell CPM shares, and high-expression spots have enriched endothelial, RCC and macrophage neighbours [gene=KDR; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=Endothelial; tissue=tumor; share_of_tumor_transcripts=0.951] [gene=KDR; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=Endothelial; tissue=tumor; cpm_share=0.979] [gene=KDR; type=sc_celltype_expression; source=DATASET:LI2022-SCRNA; cell_group=Endothelial; tissue=tumor; pct_expressing=40.5%].",
+   "evidence_ids": [
+    "EV:sc_summary:fd47891e1c7f",
+    "EV:spatial_summary:fd47891e1c7f",
+    "EV:sc_tvp:fd47891e1c7f",
+    "EV:sc_expr:801fa5377cb7"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_expr:801fa5377cb7",
+     "field": [
+      "share_of_tumor_transcripts"
+     ],
+     "display": "0.951",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_expr:801fa5377cb7",
+     "field": [
+      "cpm_share"
+     ],
+     "display": "0.979",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_expr:801fa5377cb7",
+     "field": [
+      "pct_expressing"
+     ],
+     "display": "40.5",
+     "unit": "native_percent"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "KDR",
+   "role": "mechanism",
+   "statement": "The predicted KAP cavity has confident lining residues and nearby solvent-accessible lysines. Experimental ligand-contact recall refers to all detected cavities [gene=KDR; type=structural_context; source=DATASET:ALPHAFOLD-DB; mean_plddt=83.1] [gene=KDR; type=structural_context; source=DATASET:ALPHAFOLD-DB; volume_a3=361.1] [gene=KDR; type=structural_context; source=DATASET:ALPHAFOLD-DB; n_accessible_lysines=7] [gene=KDR; type=ligand_site_validation; source=PDBe-KB ligand sites (experimental holo structures); recall=0.4].",
+   "evidence_ids": [
+    "EV:structural_context:baece750032d",
+    "EV:ligand_sites:03a0601281b2"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:structural_context:baece750032d",
+     "field": [
+      "mean_plddt"
+     ],
+     "display": "83.1",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:structural_context:baece750032d",
+     "field": [
+      "volume_a3"
+     ],
+     "display": "361.1",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:structural_context:baece750032d",
+     "field": [
+      "n_accessible_lysines"
+     ],
+     "display": "7",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:ligand_sites:03a0601281b2",
+     "field": [
+      "recall"
+     ],
+     "display": "0.4",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "EGFR",
+   "role": "target",
+   "statement": "RCC cells supply most EGFR transcripts and lead in relative per-cell CPM, although expression occurs in a minority of RCC cells and the paired increase over proximal tubule is inconclusive after adjustment. RCC cells and macrophages are enriched around high-expression spots.",
+   "evidence_ids": [
+    "EV:sc_summary:6bce27c2d6df",
+    "EV:spatial_summary:6bce27c2d6df",
+    "EV:sc_tvp:6bce27c2d6df"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "CD74",
+   "role": "microenvironment",
+   "statement": "Macrophages supply the largest CD74 transcript share while conventional dendritic cells lead in relative per-cell CPM. Many RCC cells express CD74 but contribute little of the total, and high-expression spots have enriched T cell, macrophage and dendritic cell neighbours.",
+   "evidence_ids": [
+    "EV:sc_summary:ee059aa145d0",
+    "EV:spatial_summary:ee059aa145d0"
+   ],
+   "numeric_claims": [],
+   "key": true
+  },
+  {
+   "gene": "CXCR4",
+   "role": "microenvironment",
+   "statement": "CD8 T cells supply most CXCR4 transcripts while CD4 T cells lead in relative per-cell CPM and RCC cells contribute little. High-expression spots have enriched B and T cell neighbours, supporting an immune origin for the bulk signal.",
+   "evidence_ids": [
+    "EV:sc_summary:a804b568bd15",
+    "EV:spatial_summary:a804b568bd15"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "MET",
+   "role": "mechanism",
+   "statement": "The highest-scoring MET cavity is small and has several nearby accessible lysines.",
+   "evidence_ids": [
+    "EV:structural_context:2545bd364550"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "EGFR",
+   "role": "mechanism",
+   "statement": "The highest-scoring EGFR cavity has several nearby accessible lysines.",
+   "evidence_ids": [
+    "EV:structural_context:8866d65b0347"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "EPAS1",
+   "role": "mechanism",
+   "statement": "The highest-scoring EPAS1 cavity has nearby accessible lysines.",
+   "evidence_ids": [
+    "EV:structural_context:64fb28deaeab"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "CXCR4",
+   "role": "mechanism",
+   "statement": "The highest-scoring CXCR4 cavity is spacious with a single nearby accessible lysine.",
+   "evidence_ids": [
+    "EV:structural_context:09198c3e9eb1"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "COL23A1",
+   "role": "discovery",
+   "statement": "RCC cells supply most COL23A1 transcripts, the increase replicates in TCGA and persists at full purity, and survival shows no adverse association. The antibody hypothesis needs surface staining and functional testing given absent selective dependency, protein detection across the GTEx vital-organ panel and a shallow predicted cavity with low lining confidence.",
+   "evidence_ids": [
+    "EV:discovery:e1532aa1b09c",
+    "EV:tcga_de:e1532aa1b09c",
+    "EV:purity:e1532aa1b09c",
+    "EV:tcga_survival:e1532aa1b09c",
+    "EV:normal_proteome:e1532aa1b09c",
+    "EV:structural_context:3a4161457d4f"
+   ],
+   "numeric_claims": [],
+   "key": true
+  },
+  {
+   "gene": "RAB42",
+   "role": "discovery",
+   "statement": "RCC cells supply most RAB42 transcripts, the increase replicates in TCGA and persists at full purity, and survival shows no adverse association. The screen flags antibody tractability but surface accessibility is unknown, lung RNA warrants protein staining and selective dependency is absent.",
+   "evidence_ids": [
+    "EV:discovery:f53feb0aa597",
+    "EV:tcga_de:f53feb0aa597",
+    "EV:purity:f53feb0aa597",
+    "EV:tcga_survival:f53feb0aa597"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "OLFML2A",
+   "role": "discovery",
+   "statement": "Fibroblasts supply most OLFML2A transcripts despite a replicated TCGA increase that persists at full purity, with no adverse survival association. The antibody hypothesis needs functional testing and normal-tissue staining given broad GTEx protein detection including sigmoid colon and absent selective dependency.",
+   "evidence_ids": [
+    "EV:discovery:eb3ffaa04212",
+    "EV:tcga_de:eb3ffaa04212",
+    "EV:purity:eb3ffaa04212",
+    "EV:tcga_survival:eb3ffaa04212",
+    "EV:normal_proteome:eb3ffaa04212",
+    "EV:structural_context:fd942e8ad819"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "COX4I2",
+   "role": "discovery",
+   "statement": "Fibroblasts dominate COX4I2 expression, the TCGA increase persists at full purity and survival shows no adverse association. The antibody hypothesis needs evidence of surface accessibility, lung protein staining given the normal RNA signal and functional testing given absent selective dependency.",
+   "evidence_ids": [
+    "EV:discovery:f7469609a880",
+    "EV:tcga_de:f7469609a880",
+    "EV:purity:f7469609a880",
+    "EV:tcga_survival:f7469609a880"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "MILR1",
+   "role": "discovery",
+   "statement": "Macrophages dominate MILR1 expression, the TCGA increase tracks adverse survival and the purity model flags infiltration. The antibody hypothesis needs macrophage functional testing and cardiac staining given atrial protein detection and missing dependency measurements.",
+   "evidence_ids": [
+    "EV:discovery:bba941fb5229",
+    "EV:tcga_de:bba941fb5229",
+    "EV:purity:bba941fb5229",
+    "EV:tcga_survival:bba941fb5229",
+    "EV:normal_proteome:bba941fb5229",
+    "EV:structural_context:20d07db56080"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "GAL3ST4",
+   "role": "discovery",
+   "statement": "Macrophages supply nearly all GAL3ST4 transcripts despite a replicated TCGA increase that remains positive at full purity, and higher expression tracks adverse survival. The antibody hypothesis needs surface localization, cortical protein staining given the normal RNA signal and functional evidence given absent selective dependency.",
+   "evidence_ids": [
+    "EV:discovery:b3f34d2662ac",
+    "EV:tcga_de:b3f34d2662ac",
+    "EV:purity:b3f34d2662ac",
+    "EV:tcga_survival:b3f34d2662ac"
+   ],
+   "numeric_claims": []
+  }
+ ],
+ "caveats": [
+  "Discovery candidates are hypotheses with few ccRCC papers counted by gene symbol and no clinical drug listed in the screen. Expression and survival associations leave functional evidence and tumour dependency unresolved.",
+  "The discovery profiles returned a combined surface or secreted flag. Specific localization is unknown from that flag, and internal proteins are inaccessible to antibodies. Normal RNA and protein measurements reflect different assays.",
+  "Transcript shares depend on captured cell abundance. CPM shares compare relative per-cell expression. Spatial enrichment compares neighbouring spots with section-matched random spots and cannot establish direct cell interactions.",
+  "Purity extrapolation models bulk expression. Cell attribution requires independent single-cell evidence.",
+  "The structural context score describes predicted monomer cavities. It cannot identify degrons, establish ligase compatibility or predict degradation. Low scores leave molecular-glue feasibility open."
+ ]
+}

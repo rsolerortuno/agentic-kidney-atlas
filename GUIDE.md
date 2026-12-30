@@ -306,3 +306,5 @@ tests/               automated tests
 | AUROC | How well a score separates true cases from the rest: 0.5 is chance, 1.0 is perfect |
 | Control | A known case scored the same way as the candidates, to test the score |
 | Knowledge graph | A database of claims, each linked to the evidence behind it |
+
+Codex X1 and X5: scripts/b18_codex.py --dry-run RUN, scripts/b18_codex_x5.py RUN. See PROGRESS.md for failed runs. Never reuse a folder.
