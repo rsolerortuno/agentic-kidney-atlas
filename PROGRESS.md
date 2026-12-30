@@ -183,3 +183,17 @@ the deterministic-only zero cost. Subscription prices remain null. No test
 assertions changed. External held-out 12-check program unavailable in this
 worktree. No external pass claimed. X1 hteam3 cannot be repeated under the
 registered rule. Do not merge.
+
+## 2026-12-30 | Supplemental ccRCC closure
+Pre-registration 95e4f47. New runs/2026-12-30_v2k20codexhteam4 produced all six
+specialist files and 20 genes, 4 clinical hits, 138 statements and zero unsupported.
+See b18v2_agent_arms_k20_ccrcc_{supplement,exploratory}_codex.json in evals/block13.
+Exploratory teams 1, 2 and 4 had 3, 4 and 4 hits versus 6 for the single, with mean
+team Jaccard 0.7413. Wilson intervals overlap. No detectable architecture effect.
+The original third team failure stays in the ledger. X5 unchanged (two pairs).
+Full pytest with ATLAS_PEER_REPO passed 718 tests and 8 subtests. Graph restoration
+confirmed. The original signed-off verifier was located after the initial report.
+Its joint repos() checks passed 12/12 after the new run (b18v2_external_ccrcc_codex.json).
+The literal worktree redirection yields 11/12 because UC lacks two historic untracked
+directories. Under the separately registered empty inventory 12/12 pass. This does
+not rerun the entire historical 32-check analysis. No merge.

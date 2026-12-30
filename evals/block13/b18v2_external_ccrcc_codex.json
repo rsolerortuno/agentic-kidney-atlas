@@ -1,0 +1,70 @@
+{
+  "scope": "Original external repos() only. The 12 checks are joint, not 12 per atlas.",
+  "after_runs": {
+    "2026-12-30_v2k20codexhteam4": {
+      "session_sha256": "9a76c31055238a40474c9047fc662f55f9ef5f479cf1d7e97f0520dd6477816a",
+      "external": [
+        {
+          "check": "uc: the SHA of the objective is an ancestor of main and of HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "uc: main is the SHA recorded at the audit or a descendant of it",
+          "ok": true,
+          "detail": "3371b6ae45e02a9ed0d9f15da2dd66aa89a21634 vs ccf24b9b42ab05f91ff407c3fd18347a726cff1b"
+        },
+        {
+          "check": "uc: no tracked file is modified",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "uc: no new untracked entry since the audit",
+          "ok": true,
+          "detail": "['?? data/blinding/', '?? data/fault_injection/'] vs ['?? data/blinding/', '?? data/fault_injection/']"
+        },
+        {
+          "check": "uc: scoring code identical between the audited main, the current main and HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ccrcc: the SHA of the objective is an ancestor of main and of HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ccrcc: main is the SHA recorded at the audit or a descendant of it",
+          "ok": true,
+          "detail": "c2c39bf0983af11bb786894b30a6b38125ba5790 vs aef99009629a6b028e5c3c66b1b2b060c449ca4f"
+        },
+        {
+          "check": "ccrcc: no tracked file is modified",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ccrcc: no new untracked entry since the audit",
+          "ok": true,
+          "detail": "[] vs []"
+        },
+        {
+          "check": "ccrcc: scoring code identical between the audited main, the current main and HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "audited input files (scores, graphs, archives) keep their SHA-256",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "exported V4 input snapshots keep their SHA-256",
+          "ok": true,
+          "detail": "[]"
+        }
+      ]
+    }
+  }
+}
