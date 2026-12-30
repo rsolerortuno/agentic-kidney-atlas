@@ -110,7 +110,7 @@ def run_x1(run):
     def digest():
         with graph.open("rb") as stream:
             return hashlib.file_digest(stream, "sha256").hexdigest().upper()
-    if not re.fullmatch(r"\d{4}-\d\d-\d\d_v2k20codex(hteam[123]|single)(retry1)?", run):
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d_v2k20codex(?:(?:hteam[123]|single)(?:retry1)?|hteam4)", run):
         raise ValueError(run)
     if digest() != SHA:
         raise RuntimeError("Graph drift")

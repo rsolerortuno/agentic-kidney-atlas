@@ -835,3 +835,27 @@ the deterministic-only zero cost. Subscription prices remain null. No test
 assertions changed. External held-out 12-check program unavailable in this
 worktree. No external pass claimed. X1 hteam3 cannot be repeated under the
 registered rule. Do not merge.
+
+## 2026-12-30 | Prospective supplemental cohort after original results were known
+
+The author requested additional independent runs to address missing technical outcomes.
+This amendment does not revise the closed original design or reclassify failures. The
+original JSONs, attempts, deviations and raw outputs remain as recorded. Supplemental
+runs use the original caps, exact models (gpt-6.3-astra low lead, single and all X5 calls,
+gpt-6.2-sol medium team specialists), k=20, evidence and clinical scoring, seed 42,
+Wilson non-overlap rule and no new data. No selection by score. Report every attempt.
+One run at a time in a fresh dated folder. After a quota interruption, stop and log.
+Do not start a new run for a completed low score or an unsupported statement.
+An incomplete new slot may receive a new independently labelled supplemental cohort
+only after a further written amendment. No pooling as original confirmatory data.
+
+External validation is the joint 12 checks of verify_heldout_v4.repos(). Record both
+the original external result and its unchanged equality test with paths redirected
+to the study worktrees. A worktree-specific secondary run uses the pre-run clean
+inventory (empty in both worktrees), leaving all scientific hashes, snapshots,
+commit ancestry and scoring tests unchanged. Preserve both outcomes. No edits to
+the external verifier or its manifests. Check original 12 after each new attempt.
+
+ccRCC: v2k20codexhteam4 only. Original teams 1 and 2 and the original single
+remain the comparator set. Report the extra team separately and as an exploratory
+sensitivity analysis with those three lists. X5 was complete. No new X5 calls.
