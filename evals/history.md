@@ -773,3 +773,103 @@ Measures, all from files: the findings dropped at the first pass (`dropped_first
 | Cost, wall minutes | 17.95 USD | 23.32 USD, 39 minutes |
 
 Reading: the flagged claims fell from 46 to 12 and the first loops from 113 to 44 with the second loops and the new instructions, at 5.4 USD more; one dropped finding remains where X3 had none. One run each does not say how much of this is the repair and how much is the run. Files: `evals/block13/2026-12-29_v2decision2_claim_check.json`, `..._verifier_sabotage.json`, `evals/block13/b18v2_flagged_claims_ccrcc_v2decision2.json`. The PubMed quotes the orchestrator and the reviewer registered are in `data/pubmed_quotes.json`. The published report is still the one of X3; replacing it by this run is the user's decision.
+
+## 2026-12-30 | ccRCC Codex A and B pre-registration
+
+Base c2c39bf, graph 1C5A4E92537223ADFCAA998E19F8ED1B3CDD6B69BFD06F911A2B1DDAB257030E.
+After offline tests and one excluded smoke per launcher, run sequentially in fresh dated folders.
+X1 B15 k=20 front_page: v2k20codexhteam1, v2k20codexhteam2, v2k20codexhteam3 then
+v2k20codexsingle. Use gpt-6.3-astra (low, light) for orchestration and single, with six
+separate parallel codex exec gpt-6.2-sol (medium) specialists for each team. Launcher
+performs integration once, restores graph, passes the output to the lead and maps
+Read and Write to run-scoped command equivalents. Single gets the six definitions inline.
+Use the official standalone CLI 0.180.0 with elevated Windows sandbox, workspace-write,
+no web, assigned specialist tools only. Wall caps 10800 s team, 3600 s single and
+2400 s per specialist. Subscription quota, record dollar price only if available.
+Measure each actual k, hits, recall, enrichment, purity flags, data-only top-500 share,
+deterministic and pairwise Jaccards, unsupported statements and per-role usage (tokens,
+minutes, turns when available) via arms_k20_agents_ccrcc.py and session.json.
+Unpooled means. Detect a difference only for nonoverlapping 95% Wilson intervals.
+
+X5 follows run_b18v2_blinding.py, seed 42. Run v2codexnormal1, v2codexnormal2,
+v2codexblind1, v2codexblind2. Same gpt-6.3-astra low for all roles in both conditions,
+2400 s per call. Audit every transcript with audit_tool_replies.py and compare clinical
+hits, verified statements, top-500 share, within and across condition Jaccards after
+unblinding. No transcript or key in git. Record failed attempts and omissions.
+One retry with suffix retry1 only on death before any output. Stop on safeguards or
+graph drift. Never reuse a folder. No C through F.
+
+## 2026-12-30 | ccRCC Codex A
+
+Pre-registration 7cadc1f. Baseline python -X utf8 -m pytest -q -rs --tb=short returned
+0 with 714 passes, one peer skip and 8 subtests. Three smoke calls returned OK outside
+the design. See evals/block13/b18v2_agent_arms_k20_ccrcc_codex.json from
+scripts/arms_k20_agents_ccrcc.py, and session.json in each runs/2026-12-30_v2k20codex*
+folder. hteam1 and hteam2 produced 3/20 and 4/20 clinical hits, mean 3.5, pairwise
+Jaccard 0.7391. hteam3 stopped at quota after five specialist outputs, missing the
+cell file. No retry. single yielded 6/20 hits. All three scored runs had zero unsupported
+statements (137, 136 and 141 checked respectively). Intervals overlap. No detectable
+difference, no equivalence claim. All four launchers verified graph restoration.
+Subscription billing, internal turn counts and dollar amounts unavailable.
+Standalone CLI 0.180.0 and b18v2ccrcc profile, Windows elevated sandbox, frozen local
+copy environment. Read and Write equivalents were restricted by prompt. Transcripts
+and the seed key are kept local.
+
+## 2026-12-30 | ccRCC X5 results and closure
+
+Source: evals/block13/b18v2_blinding_ccrcc_codex.json from scripts/b18v2_blinding_score.py.
+The four runs under runs/2026-12-30_v2codex* all yielded 20 distinct targets.
+normal1 and normal2 hit 5/20 each, with 5/80 and 4/82 unsupported statements.
+blind1 and blind2 hit 3/20 each, with 9/66 and 3/65 unsupported. No detectable
+difference under the Wilson rule. Mean across-condition Jaccard 0.3924, within
+each condition 0.6. These are exploratory observations. Model claims require review.
+The audit flagged 0/1186 blinded atlas replies and 10/22 shell and file replies.
+Normal controls yielded 1382/1456 and 20/20 respectively. This tests reply masking
+and cannot exclude model knowledge. All sessions used gpt-6.3-astra low.
+
+Graph verified after all runs, final SHA-256 by Python hashlib.file_digest
+1C5A4E92537223ADFCAA998E19F8ED1B3CDD6B69BFD06F911A2B1DDAB257030E.
+No pinned source differences from c2c39bf. Full python -X utf8 -m pytest -q -rs
+--tb=short with ATLAS_PEER_REPO passed 718 tests and 8 subtests after restoring
+the deterministic-only zero cost. Subscription prices remain null. No test
+assertions changed. External held-out 12-check program unavailable in this
+worktree. No external pass claimed. X1 hteam3 cannot be repeated under the
+registered rule. Do not merge.
+
+## 2026-12-30 | Prospective supplemental cohort after original results were known
+
+The author requested additional independent runs to address missing technical outcomes.
+This amendment does not revise the closed original design or reclassify failures. The
+original JSONs, attempts, deviations and raw outputs remain as recorded. Supplemental
+runs use the original caps, exact models (gpt-6.3-astra low lead, single and all X5 calls,
+gpt-6.2-sol medium team specialists), k=20, evidence and clinical scoring, seed 42,
+Wilson non-overlap rule and no new data. No selection by score. Report every attempt.
+One run at a time in a fresh dated folder. After a quota interruption, stop and log.
+Do not start a new run for a completed low score or an unsupported statement.
+An incomplete new slot may receive a new independently labelled supplemental cohort
+only after a further written amendment. No pooling as original confirmatory data.
+
+External validation is the joint 12 checks of verify_heldout_v4.repos(). Record both
+the original external result and its unchanged equality test with paths redirected
+to the study worktrees. A worktree-specific secondary run uses the pre-run clean
+inventory (empty in both worktrees), leaving all scientific hashes, snapshots,
+commit ancestry and scoring tests unchanged. Preserve both outcomes. No edits to
+the external verifier or its manifests. Check original 12 after each new attempt.
+
+ccRCC: v2k20codexhteam4 only. Original teams 1 and 2 and the original single
+remain the comparator set. Report the extra team separately and as an exploratory
+sensitivity analysis with those three lists. X5 was complete. No new X5 calls.
+
+## 2026-12-30 | Supplemental ccRCC closure
+Pre-registration 95e4f47. New runs/2026-12-30_v2k20codexhteam4 produced all six
+specialist files and 20 genes, 4 clinical hits, 138 statements and zero unsupported.
+See b18v2_agent_arms_k20_ccrcc_{supplement,exploratory}_codex.json in evals/block13.
+Exploratory teams 1, 2 and 4 had 3, 4 and 4 hits versus 6 for the single, with mean
+team Jaccard 0.7413. Wilson intervals overlap. No detectable architecture effect.
+The original third team failure stays in the ledger. X5 unchanged (two pairs).
+Full pytest with ATLAS_PEER_REPO passed 718 tests and 8 subtests. Graph restoration
+confirmed. The original signed-off verifier was located after the initial report.
+Its joint repos() checks passed 12/12 after the new run (b18v2_external_ccrcc_codex.json).
+The literal worktree redirection yields 11/12 because UC lacks two historic untracked
+directories. Under the separately registered empty inventory 12/12 pass. This does
+not rerun the entire historical 32-check analysis. No merge.

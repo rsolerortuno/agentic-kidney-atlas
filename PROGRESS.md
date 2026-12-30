@@ -146,3 +146,54 @@ The run re-registered five PubMed quotes of X3 with its own run and date, which 
 
 ## The public ccRCC package is rebuilt, version 2026.12.29 (2026-12-29)
 The clean package is exported again from the consolidated `main`: `ccrcc-atlas-package-2026.12.29.zip`, 35,009,236 bytes, SHA-256 `c0b1949939c959814b3b2a63cad66f03b102f217f2f69d02b058401c261e98fe`, with `aliases.json` (the unambiguous HGNC alias and previous symbols of its genes, written by `packages.hgnc_aliases`), so that a standalone zip resolves an old gene name with no repository (checked with the repository table disabled: NGAL gives LCN2). It still leaves out the verbatim PubMed sentences and the registry `pubmed_quotes.json` (publisher licences). `reproducibility/atlas_package_release.json`, the README and `docs/mcp-setup.md` give the new asset, size and hash. Not published: no tag and no release yet (the earlier release `atlas-package-2026.11.03` stays online). The CI workflow checks out the other atlas and runs the audit, contract and package tests.
+
+## 2026-12-30 | ccRCC Codex A
+
+Pre-registration 7cadc1f. Baseline python -X utf8 -m pytest -q -rs --tb=short returned
+0 with 714 passes, one peer skip and 8 subtests. Three smoke calls returned OK outside
+the design. See evals/block13/b18v2_agent_arms_k20_ccrcc_codex.json from
+scripts/arms_k20_agents_ccrcc.py, and session.json in each runs/2026-12-30_v2k20codex*
+folder. hteam1 and hteam2 produced 3/20 and 4/20 clinical hits, mean 3.5, pairwise
+Jaccard 0.7391. hteam3 stopped at quota after five specialist outputs, missing the
+cell file. No retry. single yielded 6/20 hits. All three scored runs had zero unsupported
+statements (137, 136 and 141 checked respectively). Intervals overlap. No detectable
+difference, no equivalence claim. All four launchers verified graph restoration.
+Subscription billing, internal turn counts and dollar amounts unavailable.
+Standalone CLI 0.180.0 and b18v2ccrcc profile, Windows elevated sandbox, frozen local
+copy environment. Read and Write equivalents were restricted by prompt. Transcripts
+and the seed key are kept local.
+
+## 2026-12-30 | ccRCC X5 results and closure
+
+Source: evals/block13/b18v2_blinding_ccrcc_codex.json from scripts/b18v2_blinding_score.py.
+The four runs under runs/2026-12-30_v2codex* all yielded 20 distinct targets.
+normal1 and normal2 hit 5/20 each, with 5/80 and 4/82 unsupported statements.
+blind1 and blind2 hit 3/20 each, with 9/66 and 3/65 unsupported. No detectable
+difference under the Wilson rule. Mean across-condition Jaccard 0.3924, within
+each condition 0.6. These are exploratory observations. Model claims require review.
+The audit flagged 0/1186 blinded atlas replies and 10/22 shell and file replies.
+Normal controls yielded 1382/1456 and 20/20 respectively. This tests reply masking
+and cannot exclude model knowledge. All sessions used gpt-6.3-astra low.
+
+Graph verified after all runs, final SHA-256 by Python hashlib.file_digest
+1C5A4E92537223ADFCAA998E19F8ED1B3CDD6B69BFD06F911A2B1DDAB257030E.
+No pinned source differences from c2c39bf. Full python -X utf8 -m pytest -q -rs
+--tb=short with ATLAS_PEER_REPO passed 718 tests and 8 subtests after restoring
+the deterministic-only zero cost. Subscription prices remain null. No test
+assertions changed. External held-out 12-check program unavailable in this
+worktree. No external pass claimed. X1 hteam3 cannot be repeated under the
+registered rule. Do not merge.
+
+## 2026-12-30 | Supplemental ccRCC closure
+Pre-registration 95e4f47. New runs/2026-12-30_v2k20codexhteam4 produced all six
+specialist files and 20 genes, 4 clinical hits, 138 statements and zero unsupported.
+See b18v2_agent_arms_k20_ccrcc_{supplement,exploratory}_codex.json in evals/block13.
+Exploratory teams 1, 2 and 4 had 3, 4 and 4 hits versus 6 for the single, with mean
+team Jaccard 0.7413. Wilson intervals overlap. No detectable architecture effect.
+The original third team failure stays in the ledger. X5 unchanged (two pairs).
+Full pytest with ATLAS_PEER_REPO passed 718 tests and 8 subtests. Graph restoration
+confirmed. The original signed-off verifier was located after the initial report.
+Its joint repos() checks passed 12/12 after the new run (b18v2_external_ccrcc_codex.json).
+The literal worktree redirection yields 11/12 because UC lacks two historic untracked
+directories. Under the separately registered empty inventory 12/12 pass. This does
+not rerun the entire historical 32-check analysis. No merge.

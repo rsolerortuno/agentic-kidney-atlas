@@ -52,6 +52,9 @@ def session_of(run: Path) -> dict:
         d = json.loads(p.read_text(encoding="utf-8-sig"))
     except ValueError as e:
         return {"status": f"unreadable session.json: {e}"}
+    if d.get("billing") == "subscription":
+        return {"status": "subscription", "cost_usd": None, "calls": d["calls"],
+                "is_error": not d["complete"], "strong": d["strong"], "weak": d["weak"]}
     return {"status": "ok", "cost_usd": round(float(d.get("total_cost_usd", 0)), 2), "api_minutes": round(d.get("duration_api_ms", 0) / 60000, 1),
             "wall_minutes": round(d.get("duration_ms", 0) / 60000, 1), "turns": d.get("num_turns"), "stop_reason": d.get("stop_reason"),
             "is_error": d.get("is_error"), "models": {k: round(v.get("costUSD", 0), 2) for k, v in (d.get("modelUsage") or {}).items()}}
@@ -140,7 +143,7 @@ def main(team: list[str], single: list[str], out: Path, preregistered: str, team
         hits = [res["runs"][n]["clinical_hits"]["k"] for n in eq]
         res["team_equal_power_mean_clinical_hits"] = {"mean": round(float(np.mean(hits)), 2), "per_run": hits, "k": [res["runs"][n]["k"] for n in eq]}
     costs = [r["session"]["cost_usd"] for r in res["runs"].values() if r.get("session", {}).get("status") == "ok"]
-    res["total_cost_usd"] = round(float(sum(costs)), 2)
+    res["total_cost_usd"] = None if any(r.get("session", {}).get("status") == "subscription" for r in res["runs"].values()) else round(float(sum(costs)), 2)
     out.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
     return res
 

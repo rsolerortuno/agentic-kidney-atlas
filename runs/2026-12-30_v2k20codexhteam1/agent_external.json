@@ -1,0 +1,463 @@
+{
+  "agent": "external-agent",
+  "findings": [
+    {
+      "gene": "EPAS1",
+      "role": "target",
+      "key": true,
+      "statement": "Established ccRCC target. Open Targets reports an association with ccRCC [gene=EPAS1; type=open_targets_association; source=Open Targets Platform; score=0.4871]. The genetic association component is positive [gene=EPAS1; type=open_targets_association; source=Open Targets Platform; genetic_association=0.5677]. The nuclear hypoxia transcription factor partners with ARNT and regulates VEGF expression. STRING links it to VHL and EGLN1. Small molecule tractability includes BELZUTIFAN (APPROVAL). Somatic mutations were nonrecurrent. A minority of ccRCC lines depended on EPAS1, with a trend toward selective dependency after multiple testing [gene=EPAS1; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; padj=0.061]. PRISM identified PT-2385 (Phase 1), a hypoxia inducible factor inhibitor, with one annotated target [gene=EPAS1; type=prism_response; source=DATASET:PRISM-20Q2; compound_targets=1]. Its ccRCC selectivity was inconclusive [gene=EPAS1; type=prism_response; source=DATASET:PRISM-20Q2; padj=0.232].",
+      "evidence_ids": [
+        "EV:open_targets_assoc:61983038a898",
+        "EV:depmap_dependency:6a657326c9fd",
+        "EV:prism_response:6a657326c9fd",
+        "EV:open_targets_tract:6a657326c9fd",
+        "EV:uniprot:d332bcfb6c96",
+        "EV:somatic_recurrence:6a657326c9fd",
+        "EV:open_targets_drug:199c475802ce",
+        "EV:string:9263361e948c",
+        "EV:string:ad912943fc6d"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:open_targets_assoc:61983038a898",
+          "field": [
+            "score"
+          ],
+          "display": "0.4871",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:open_targets_assoc:61983038a898",
+          "field": [
+            "genetic_association"
+          ],
+          "display": "0.5677",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:depmap_dependency:6a657326c9fd",
+          "field": [
+            "padj"
+          ],
+          "display": "0.061",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:prism_response:6a657326c9fd",
+          "field": [
+            "compound_targets"
+          ],
+          "display": "1",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:prism_response:6a657326c9fd",
+          "field": [
+            "padj"
+          ],
+          "display": "0.232",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "KDR",
+      "role": "target",
+      "statement": "Established VEGF receptor target. Open Targets reports a ccRCC association [gene=KDR; type=open_targets_association; source=Open Targets Platform; score=0.4566]. The cell-surface kinase binds VEGFA, VEGFC and VEGFD and promotes endothelial proliferation and survival. Secreted forms are also recorded. Antibody and small molecule options include RAMUCIRUMAB (APPROVAL), AXITINIB (APPROVAL), SUNITINIB (PHASE_4) and LENVATINIB (PHASE_4). Mutations were nonrecurrent. No ccRCC line met the dependency threshold [gene=KDR; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; frac_ccrcc_dependent=0]. PRISM identified golvatinib (Phase 2), a VEGFR inhibitor with two annotated targets [gene=KDR; type=prism_response; source=DATASET:PRISM-20Q2; compound_targets=2]. Its selectivity was inconclusive [gene=KDR; type=prism_response; source=DATASET:PRISM-20Q2; padj=0.462]. The endothelial function supports a vascular mechanism.",
+      "evidence_ids": [
+        "EV:open_targets_assoc:07cfe399d2b3",
+        "EV:depmap_dependency:fd47891e1c7f",
+        "EV:prism_response:fd47891e1c7f",
+        "EV:open_targets_tract:fd47891e1c7f",
+        "EV:uniprot:03a0601281b2",
+        "EV:somatic_recurrence:fd47891e1c7f",
+        "EV:open_targets_drug:a34fba9cb5bc",
+        "EV:open_targets_drug:8c76bcbe6697",
+        "EV:open_targets_drug:26912698cb08",
+        "EV:open_targets_drug:d077f08db906"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:open_targets_assoc:07cfe399d2b3",
+          "field": [
+            "score"
+          ],
+          "display": "0.4566",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:depmap_dependency:fd47891e1c7f",
+          "field": [
+            "frac_ccrcc_dependent"
+          ],
+          "display": "0",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:prism_response:fd47891e1c7f",
+          "field": [
+            "compound_targets"
+          ],
+          "display": "2",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:prism_response:fd47891e1c7f",
+          "field": [
+            "padj"
+          ],
+          "display": "0.462",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "VHL",
+      "role": "mechanism",
+      "key": true,
+      "statement": "Open Targets reports a ccRCC association [gene=VHL; type=open_targets_association; source=Open Targets Platform; score=0.6466]. VHL recruits hydroxylated HIF for degradation under normal oxygen conditions. STRING partners include EPAS1 and CUL2. Recurrent somatic mutations affected nearly half the tumours [gene=VHL; type=somatic_recurrence; source=DATASET:SOMATIC-CPTAC-TCGA; freq=0.483]. Loss of VHL impaired fitness less in ccRCC lines than in other lines [gene=VHL; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; padj=6.38e-7]. The profile flags small molecule binders but lists no clinical drug. This supports a tumour suppressor mechanism and argues against direct inhibition. Mouse kidney phenotypes include cortical cysts, hydronephrosis and dilated renal tubules.",
+      "evidence_ids": [
+        "EV:open_targets_assoc:730901c424b4",
+        "EV:somatic_recurrence:52e5aeb6c197",
+        "EV:depmap_dependency:52e5aeb6c197",
+        "EV:open_targets_tract:52e5aeb6c197",
+        "EV:uniprot:bf0b632030f1",
+        "EV:string:9263361e948c",
+        "EV:string:95c0ac058968",
+        "EV:mouse_kidney:52e5aeb6c197"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:open_targets_assoc:730901c424b4",
+          "field": [
+            "score"
+          ],
+          "display": "0.6466",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:somatic_recurrence:52e5aeb6c197",
+          "field": [
+            "freq"
+          ],
+          "display": "0.483",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:depmap_dependency:52e5aeb6c197",
+          "field": [
+            "padj"
+          ],
+          "display": "6.38e-7",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CA9",
+      "role": "target_and_biomarker",
+      "key": true,
+      "statement": "Open Targets reports a ccRCC association [gene=CA9; type=open_targets_association; source=Open Targets Platform; score=0.3088]. This membrane carbonic anhydrase catalyses carbon dioxide hydration. STRING links it to HIF1A and EPAS1. Tumour RNA was elevated in TCGA-KIRC [gene=CA9; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=9.712]. Protein was elevated in CPTAC [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.269]. The antibody and small molecule profile includes GIRENTUXIMAB (PHASE_3) and IODINE I 124 GIRENTUXIMAB (PHASE_2). Mutations were nonrecurrent. No ccRCC line met the dependency threshold [gene=CA9; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; frac_ccrcc_dependent=0]. PRISM highlighted para-toluenesulfonamide (Phase 3) with four annotated targets and no specified mechanism [gene=CA9; type=prism_response; source=DATASET:PRISM-20Q2; compound_targets=4]. Its selectivity was inconclusive [gene=CA9; type=prism_response; source=DATASET:PRISM-20Q2; padj=0.146]. I would prioritise antigen detection over direct enzyme inhibition.",
+      "evidence_ids": [
+        "EV:open_targets_assoc:dcacc6a531bf",
+        "EV:tcga_de:225a767ebcb5",
+        "EV:omics_de:5afe18b4024b",
+        "EV:depmap_dependency:225a767ebcb5",
+        "EV:prism_response:225a767ebcb5",
+        "EV:open_targets_tract:225a767ebcb5",
+        "EV:uniprot:93360ddb9195",
+        "EV:somatic_recurrence:225a767ebcb5",
+        "EV:open_targets_drug:646a0aec5b64",
+        "EV:open_targets_drug:7ed1f57af7b2",
+        "EV:string:9e9468e265e0",
+        "EV:string:4d5b50de268a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:open_targets_assoc:dcacc6a531bf",
+          "field": [
+            "score"
+          ],
+          "display": "0.3088",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:tcga_de:225a767ebcb5",
+          "field": [
+            "log2fc"
+          ],
+          "display": "9.712",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_de:5afe18b4024b",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.269",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:depmap_dependency:225a767ebcb5",
+          "field": [
+            "frac_ccrcc_dependent"
+          ],
+          "display": "0",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:prism_response:225a767ebcb5",
+          "field": [
+            "compound_targets"
+          ],
+          "display": "4",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:prism_response:225a767ebcb5",
+          "field": [
+            "padj"
+          ],
+          "display": "0.146",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CD70",
+      "role": "target_and_biomarker",
+      "key": true,
+      "statement": "Open Targets reports a ccRCC association [gene=CD70; type=open_targets_association; source=Open Targets Platform; score=0.0572]. The membrane ligand for CD27 participates in T-cell activation and is also expressed on B cells. Tumour RNA was elevated in TCGA-KIRC [gene=CD70; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=7.09]. Protein was elevated in CPTAC [gene=CD70; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.421]. Antibody candidates include VORSETUZUMAB (PHASE_1), VORSETUZUMAB MAFODOTIN (PHASE_1) and CUSATUZUMAB (PHASE_2). No ccRCC line met the dependency threshold [gene=CD70; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; frac_ccrcc_dependent=0]. This suggests testing antigen-directed delivery with attention to immune-cell expression. A separate inherited-risk lead linked higher plasma CD70 to lower odds of developing ccRCC without colocalisation [gene=CD70; type=germline_etiology_mr; source=DATASET:MR_GERMLINE_ETIOLOGY_CCRCC; layer=plasma; odds_ratio_per_sd=0.786].",
+      "evidence_ids": [
+        "EV:open_targets_assoc:255532a611b4",
+        "EV:tcga_de:908e84663f6a",
+        "EV:omics_de:8a1dc0572ead",
+        "EV:depmap_dependency:908e84663f6a",
+        "EV:germline_etiology_mr:261cc5652740",
+        "EV:open_targets_tract:908e84663f6a",
+        "EV:uniprot:e21e5815e1a4",
+        "EV:open_targets_drug:fcadbe214e8c",
+        "EV:open_targets_drug:289429f80a55",
+        "EV:open_targets_drug:0a02c566ec75"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:open_targets_assoc:255532a611b4",
+          "field": [
+            "score"
+          ],
+          "display": "0.0572",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:tcga_de:908e84663f6a",
+          "field": [
+            "log2fc"
+          ],
+          "display": "7.09",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_de:8a1dc0572ead",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.421",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:depmap_dependency:908e84663f6a",
+          "field": [
+            "frac_ccrcc_dependent"
+          ],
+          "display": "0",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:germline_etiology_mr:261cc5652740",
+          "field": [
+            "odds_ratio_per_sd"
+          ],
+          "display": "0.786",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "ENPP3",
+      "role": "target_and_biomarker",
+      "statement": "Open Targets reports a ccRCC association [gene=ENPP3; type=open_targets_association; source=Open Targets Platform; score=0.0356]. This extracellular nucleotide hydrolase occurs at the apical membrane and in secreted form. Tumour RNA was elevated in TCGA-KIRC [gene=ENPP3; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=5.557]. Protein was elevated in CPTAC [gene=ENPP3; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=1.544]. Open Targets flags antibody and small molecule tractability and lists AGS-16C3F (PHASE_2). Mutations were nonrecurrent. No ccRCC line met the dependency threshold [gene=ENPP3; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; frac_ccrcc_dependent=0]. The expression pattern supports evaluating surface targeting, with secretion a potential limitation.",
+      "evidence_ids": [
+        "EV:open_targets_assoc:9b858f1ca9f1",
+        "EV:tcga_de:d5aee88146ed",
+        "EV:omics_de:fad29d44ef95",
+        "EV:depmap_dependency:d5aee88146ed",
+        "EV:open_targets_tract:d5aee88146ed",
+        "EV:uniprot:61e515f3c5a3",
+        "EV:somatic_recurrence:d5aee88146ed",
+        "EV:open_targets_drug:49872cd86a77"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:open_targets_assoc:9b858f1ca9f1",
+          "field": [
+            "score"
+          ],
+          "display": "0.0356",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:tcga_de:d5aee88146ed",
+          "field": [
+            "log2fc"
+          ],
+          "display": "5.557",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_de:fad29d44ef95",
+          "field": [
+            "log2fc"
+          ],
+          "display": "1.544",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:depmap_dependency:d5aee88146ed",
+          "field": [
+            "frac_ccrcc_dependent"
+          ],
+          "display": "0",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "SCARB1",
+      "role": "biomarker",
+      "statement": "Open Targets reports a ccRCC association [gene=SCARB1; type=open_targets_association; source=Open Targets Platform; score=0.4049]. The genetic association component is positive [gene=SCARB1; type=open_targets_association; source=Open Targets Platform; genetic_association=0.519]. This receptor localises to the cell membrane and caveolae and participates in HDL clearance. Tumour RNA was elevated in TCGA-KIRC [gene=SCARB1; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=3.989]. Protein was elevated in CPTAC [gene=SCARB1; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=1.837]. Antibody and small molecule tractability are predicted, with no clinical drug listed. No ccRCC line met the dependency threshold [gene=SCARB1; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; frac_ccrcc_dependent=0]. I favour evaluating this as a tissue marker given the weak case for growth inhibition.",
+      "evidence_ids": [
+        "EV:open_targets_assoc:ee2e17841173",
+        "EV:tcga_de:2d66f8e78d0c",
+        "EV:omics_de:cd4a629b011f",
+        "EV:depmap_dependency:2d66f8e78d0c",
+        "EV:open_targets_tract:2d66f8e78d0c",
+        "EV:uniprot:e11b444a7dbb"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:open_targets_assoc:ee2e17841173",
+          "field": [
+            "score"
+          ],
+          "display": "0.4049",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:open_targets_assoc:ee2e17841173",
+          "field": [
+            "genetic_association"
+          ],
+          "display": "0.519",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:tcga_de:2d66f8e78d0c",
+          "field": [
+            "log2fc"
+          ],
+          "display": "3.989",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_de:cd4a629b011f",
+          "field": [
+            "log2fc"
+          ],
+          "display": "1.837",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:depmap_dependency:2d66f8e78d0c",
+          "field": [
+            "frac_ccrcc_dependent"
+          ],
+          "display": "0",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "PIGR",
+      "role": "biomarker",
+      "key": true,
+      "statement": "Open Targets reports a ccRCC association [gene=PIGR; type=open_targets_association; source=Open Targets Platform; score=0.4532]. The genetic association component is positive [gene=PIGR; type=open_targets_association; source=Open Targets Platform; genetic_association=0.7338]. The membrane and secreted receptor anchors secretory IgA to epithelial mucus. Tumour RNA was lower in TCGA-KIRC [gene=PIGR; type=tcga_de; source=DATASET:TCGA-KIRC-RNA; log2fc=-3.721]. Protein was lower in CPTAC [gene=PIGR; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=-1.235]. Open Targets flags antibody and small molecule tractability with no clinical drug listed. Mutations were nonrecurrent. No ccRCC line met the dependency threshold [gene=PIGR; type=depmap_dependency; source=DATASET:DEPMAP-26Q1; frac_ccrcc_dependent=0]. The decrease favours a loss marker. A separate inherited-risk lead linked higher plasma PIGR to lower odds of developing ccRCC and colocalised with the kidney cancer GWAS [gene=PIGR; type=germline_etiology_mr; source=DATASET:MR_GERMLINE_ETIOLOGY_CCRCC; layer=plasma; odds_ratio_per_sd=0.359].",
+      "evidence_ids": [
+        "EV:open_targets_assoc:1170ea2f4d6c",
+        "EV:tcga_de:6d388106d837",
+        "EV:omics_de:a614318ce428",
+        "EV:depmap_dependency:6d388106d837",
+        "EV:germline_etiology_mr:aee2da71f005",
+        "EV:open_targets_tract:6d388106d837",
+        "EV:uniprot:3e621c5515b1",
+        "EV:somatic_recurrence:6d388106d837"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:open_targets_assoc:1170ea2f4d6c",
+          "field": [
+            "score"
+          ],
+          "display": "0.4532",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:open_targets_assoc:1170ea2f4d6c",
+          "field": [
+            "genetic_association"
+          ],
+          "display": "0.7338",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:tcga_de:6d388106d837",
+          "field": [
+            "log2fc"
+          ],
+          "display": "-3.721",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_de:a614318ce428",
+          "field": [
+            "log2fc"
+          ],
+          "display": "-1.235",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:depmap_dependency:6d388106d837",
+          "field": [
+            "frac_ccrcc_dependent"
+          ],
+          "display": "0",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:germline_etiology_mr:aee2da71f005",
+          "field": [
+            "odds_ratio_per_sd"
+          ],
+          "display": "0.359",
+          "unit": "native"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "Open Targets ranks were unavailable in the verifiable association records. Drug stages are maximum stages across indications. Drug examples are selective.",
+    "The DepMap screen flagged none of these genes as common essentials. Cell lines can miss vascular, immune and hypoxia biology. Bulk expression and UniProt localisation alone cannot establish tumour-cell surface abundance.",
+    "Mutation queries for CD70 and SCARB1 returned no citable record. PRISM returned no annotated compound for CD70, SCARB1, PIGR, ENPP3 or VHL.",
+    "The plasma positive control failed. All germline estimates are leads for disease onset only. A noncolocalising signal may reflect a neighbouring variant. Missing mouse kidney records include untested genes."
+  ]
+}

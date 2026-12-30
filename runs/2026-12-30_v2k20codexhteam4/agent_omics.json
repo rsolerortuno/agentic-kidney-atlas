@@ -1,0 +1,317 @@
+{
+  "agent": "omics-agent",
+  "findings": [
+    {
+      "gene": "CA9",
+      "role": "target_and_biomarker",
+      "statement": "The membrane signal supports a tissue marker because CPTAC RNA and protein rose together, correlated across tumours and remained elevated after purity extrapolation, with RNA replication in TCGA-KIRC. Stomach enrichment raises a safety concern, and DepMap showed no dependent ccRCC lines and PRISM showed no significant selective killing for the reported compound. [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=6.3123] [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.2686] [gene=CA9; type=omics_rna_protein_correlation; source=DATASET:CPTAC-CCRCC-PROTEOME; spearman_rho=0.797] [gene=CA9; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=5.19]",
+      "evidence_ids": [
+        "EV:omics_de:b269736afdb0",
+        "EV:omics_de:5afe18b4024b",
+        "EV:omics_rna_protein:225a767ebcb5",
+        "EV:normal_proteome:225a767ebcb5",
+        "EV:adc_profile:225a767ebcb5",
+        "EV:purity:225a767ebcb5",
+        "EV:tcga_de:225a767ebcb5",
+        "EV:depmap_dependency:225a767ebcb5",
+        "EV:prism_response:225a767ebcb5"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:b269736afdb0",
+          "field": [
+            "log2fc"
+          ],
+          "display": "6.3123",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_de:5afe18b4024b",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.2686",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_rna_protein:225a767ebcb5",
+          "field": [
+            "spearman_rho"
+          ],
+          "display": "0.797",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:normal_proteome:225a767ebcb5",
+          "field": [
+            "vital_protein_ts_max"
+          ],
+          "display": "5.19",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "SCARB1",
+      "role": "target",
+      "statement": "The leading target-profile candidate showed concordant CPTAC RNA and protein increases that persisted at estimated full purity, with RNA replication in TCGA-KIRC. Adrenal enrichment and absent selective dependency in DepMap temper the case for targeting this surface protein. [gene=SCARB1; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=1.8371] [gene=SCARB1; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=5.08]",
+      "evidence_ids": [
+        "EV:omics_de:cd4a629b011f",
+        "EV:normal_proteome:2d66f8e78d0c",
+        "EV:omics_de:36b227bd1fb6",
+        "EV:purity:2d66f8e78d0c",
+        "EV:tcga_de:2d66f8e78d0c",
+        "EV:depmap_dependency:2d66f8e78d0c",
+        "EV:adc_profile:2d66f8e78d0c",
+        "EV:analysis_ranking:5b9d64ced87b"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:cd4a629b011f",
+          "field": [
+            "log2fc"
+          ],
+          "display": "1.8371",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:normal_proteome:2d66f8e78d0c",
+          "field": [
+            "vital_protein_ts_max"
+          ],
+          "display": "5.08",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "CD70",
+      "role": "target_and_biomarker",
+      "statement": "This surface antigen showed a large CPTAC protein increase and strong tumour RNA\u00e2\u20ac\u201cprotein agreement, with RNA upregulation replicated in TCGA-KIRC and both increases retained at full estimated purity. DepMap showed no dependent ccRCC lines, favouring evaluation as a surface marker for delivery. [gene=CD70; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.4207] [gene=CD70; type=omics_rna_protein_correlation; source=DATASET:CPTAC-CCRCC-PROTEOME; spearman_rho=0.843]",
+      "evidence_ids": [
+        "EV:omics_de:8a1dc0572ead",
+        "EV:omics_rna_protein:908e84663f6a",
+        "EV:omics_de:97c97f6d7d62",
+        "EV:purity:908e84663f6a",
+        "EV:tcga_de:908e84663f6a",
+        "EV:adc_profile:908e84663f6a",
+        "EV:depmap_dependency:908e84663f6a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:8a1dc0572ead",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.4207",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_rna_protein:908e84663f6a",
+          "field": [
+            "spearman_rho"
+          ],
+          "display": "0.843",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "SLC16A3",
+      "role": "target_and_biomarker",
+      "statement": "CPTAC RNA and membrane protein abundance increased, both remained elevated after purity adjustment and TCGA-KIRC confirmed the RNA increase. Phosphorylation at the reported site shifted in the opposite direction after adjustment for protein abundance, and adrenal staining raises a safety concern. [gene=SLC16A3; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.2792]",
+      "evidence_ids": [
+        "EV:omics_de:d93a2cc11342",
+        "EV:omics_de:545c6eb28bce",
+        "EV:purity:11298113327b",
+        "EV:tcga_de:11298113327b",
+        "EV:adc_profile:11298113327b",
+        "EV:phosphosite_de:326c8a79f577"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:d93a2cc11342",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.2792",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "ENPP3",
+      "role": "target_and_biomarker",
+      "statement": "The surface protein and RNA increased in CPTAC, with both increases persisting at estimated full purity and RNA replication in TCGA-KIRC. Normal kidney and duodenal staining warrant caution for surface-directed treatment. [gene=ENPP3; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=1.5438]",
+      "evidence_ids": [
+        "EV:omics_de:fad29d44ef95",
+        "EV:omics_de:d540450c23e1",
+        "EV:purity:d5aee88146ed",
+        "EV:tcga_de:d5aee88146ed",
+        "EV:adc_profile:d5aee88146ed"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:fad29d44ef95",
+          "field": [
+            "log2fc"
+          ],
+          "display": "1.5438",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "FCGR3A",
+      "role": "biomarker",
+      "statement": "CPTAC RNA and protein rose and higher TCGA-KIRC RNA was associated with worse overall survival. Both layers correlated inversely with purity and the estimated protein increase shrank substantially at full purity, suggesting an infiltration-sensitive biomarker. [gene=FCGR3A; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; protein_lfc_at_purity1=0.738]",
+      "evidence_ids": [
+        "EV:purity:af56881a4234",
+        "EV:omics_de:ee34c89df1f7",
+        "EV:omics_de:1dda3b1e510a",
+        "EV:tcga_survival:af56881a4234"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:purity:af56881a4234",
+          "field": [
+            "protein_lfc_at_purity1"
+          ],
+          "display": "0.738",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "PSAT1",
+      "role": "biomarker",
+      "statement": "The leading biomarker-profile gene showed marked CPTAC RNA and protein loss that persisted at estimated full purity, with RNA loss replicated in TCGA-KIRC. Within TCGA-KIRC tumours, RNA abundance nevertheless correlated with excess mortality in univariate analysis. [gene=PSAT1; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=0.43]",
+      "evidence_ids": [
+        "EV:tcga_survival:58119698ea36",
+        "EV:omics_de:fe09b800ea76",
+        "EV:omics_de:8fa49cbb1760",
+        "EV:purity:58119698ea36",
+        "EV:tcga_de:58119698ea36",
+        "EV:analysis_ranking:d43c46671b09"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:tcga_survival:58119698ea36",
+          "field": [
+            "log_hr_per_sd"
+          ],
+          "display": "0.43",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "PCK1",
+      "role": "biomarker",
+      "statement": "CPTAC RNA and protein were markedly lower in tumours and remained lower at estimated full purity. TCGA-KIRC replicated the RNA decrease and tumour expression was inversely associated with mortality. [gene=PCK1; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; log_hr_per_sd=-0.415]",
+      "evidence_ids": [
+        "EV:tcga_survival:fd99b19fe8a6",
+        "EV:omics_de:85b979e6e19a",
+        "EV:omics_de:6a1a53a41386",
+        "EV:purity:fd99b19fe8a6",
+        "EV:tcga_de:fd99b19fe8a6"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:tcga_survival:fd99b19fe8a6",
+          "field": [
+            "log_hr_per_sd"
+          ],
+          "display": "-0.415",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "VHL",
+      "role": "mechanism",
+      "statement": "Frequent loss of the short arm of chromosome three and recurrent somatic mutation support a driver mechanism, with copy number positively correlated with RNA in CPTAC. Neither CPTAC protein nor TCGA-KIRC RNA met the differential expression criteria. [gene=VHL; type=omics_cnv; source=DATASET:CPTAC-CCRCC-CNV; arm=3p; loss_freq=0.791] [gene=VHL; type=somatic_recurrence; source=DATASET:SOMATIC-CPTAC-TCGA; freq=0.4834]",
+      "evidence_ids": [
+        "EV:omics_cnv:52e5aeb6c197",
+        "EV:somatic_recurrence:52e5aeb6c197",
+        "EV:cis_dosage:52e5aeb6c197",
+        "EV:omics_de:d57df1dca677",
+        "EV:tcga_de:52e5aeb6c197"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_cnv:52e5aeb6c197",
+          "field": [
+            "loss_freq"
+          ],
+          "display": "0.791",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:somatic_recurrence:52e5aeb6c197",
+          "field": [
+            "freq"
+          ],
+          "display": "0.4834",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "PBRM1",
+      "role": "mechanism",
+      "statement": "Frequent loss of the short arm of chromosome three and recurrent somatic mutation coincide with positive copy-number correlations for both RNA and protein in CPTAC. This supports a dosage effect despite weak bulk tumour\u00e2\u20ac\u201cnormal differences in both layers. [gene=PBRM1; type=cis_dosage; source=DATASET:CPTAC-CCRCC-CNV; arm=3p; protein_rho=0.423]",
+      "evidence_ids": [
+        "EV:cis_dosage:07b6205e67e5",
+        "EV:omics_cnv:07b6205e67e5",
+        "EV:somatic_recurrence:07b6205e67e5",
+        "EV:omics_de:27766a00d24b",
+        "EV:omics_de:e0f9ac819ea2"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:cis_dosage:07b6205e67e5",
+          "field": [
+            "protein_rho"
+          ],
+          "display": "0.423",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "NNMT",
+      "role": "biomarker",
+      "statement": "CPTAC RNA and protein rose substantially and remained elevated after purity extrapolation, while TCGA-KIRC replicated the RNA increase and linked higher expression to worse overall survival. PRISM showed no significant preferential killing of ccRCC lines for the tested compound. [gene=NNMT; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.709]",
+      "evidence_ids": [
+        "EV:omics_de:de39cc0c5ed8",
+        "EV:omics_de:aefc373d6072",
+        "EV:purity:7dbf93860d9f",
+        "EV:tcga_de:7dbf93860d9f",
+        "EV:tcga_survival:7dbf93860d9f",
+        "EV:prism_response:7dbf93860d9f"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:de39cc0c5ed8",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.709",
+          "unit": "native"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "The target and biomarker leaders retained high probabilities of staying near the top under weight perturbation. Rank intervals measure sensitivity to the scoring weights.",
+    "Purity extrapolation uses bulk expression and cannot establish cell identity. Survival associations are univariate.",
+    "Normal proteome coverage excludes kidney. Low tissue specificity does not establish safety, and cell-line screens can miss hypoxia-dependent biology.",
+    "Protein-adjusted site changes alone do not establish kinase activation. Copy-number correlation measures dosage association within tumours."
+  ]
+}

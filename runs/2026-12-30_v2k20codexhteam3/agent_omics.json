@@ -1,0 +1,283 @@
+{
+  "agent": "omics-agent",
+  "findings": [
+    {
+      "gene": "SCARB1",
+      "role": "target",
+      "key": true,
+      "statement": "SCARB1 RNA and protein rose together in CPTAC, the increases persisted at estimated full tumour purity, and the confirmatory proteome replicated the increase in this membrane protein [gene=SCARB1; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=1.8371] [gene=SCARB1; type=omics_rna_protein_correlation; source=DATASET:CPTAC-CCRCC-PROTEOME; spearman_rho=0.746]. Adrenal enrichment raises a safety concern, and DepMap showed no selective ccRCC dependency [gene=SCARB1; type=normal_proteome; source=DATASET:GTEX-PROTEOME; vital_protein_ts_max=5.08].",
+      "evidence_ids": [
+        "EV:omics_de:36b227bd1fb6",
+        "EV:purity:2d66f8e78d0c",
+        "EV:confirmatory_replication:2d66f8e78d0c",
+        "EV:adc_profile:2d66f8e78d0c",
+        "EV:normal_proteome:2d66f8e78d0c",
+        "EV:depmap_dependency:2d66f8e78d0c",
+        "EV:tcga_de:2d66f8e78d0c",
+        "EV:sc_replication:2d66f8e78d0c",
+        "EV:omics_de:cd4a629b011f",
+        "EV:omics_rna_protein:2d66f8e78d0c"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:cd4a629b011f",
+          "field": [
+            "log2fc"
+          ],
+          "display": "1.8371",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_rna_protein:2d66f8e78d0c",
+          "field": [
+            "spearman_rho"
+          ],
+          "display": "0.746",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:normal_proteome:2d66f8e78d0c",
+          "field": [
+            "vital_protein_ts_max"
+          ],
+          "display": "5.08",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CA9",
+      "role": "target_and_biomarker",
+      "key": true,
+      "statement": "CA9 showed strong RNA and protein increases that persisted at estimated full tumour purity, with RNA replication in TCGA-KIRC and no established overall survival association [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-RNA; layer=rna; log2fc=6.3123] [gene=CA9; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.2686]. Stomach protein enrichment raises a safety concern for targeting this surface antigen, and PRISM did not establish selective killing by para-toluenesulfonamide [gene=CA9; type=prism_response; source=DATASET:PRISM-20Q2; padj=0.1459].",
+      "evidence_ids": [
+        "EV:purity:225a767ebcb5",
+        "EV:tcga_de:225a767ebcb5",
+        "EV:tcga_survival:225a767ebcb5",
+        "EV:normal_proteome:225a767ebcb5",
+        "EV:adc_profile:225a767ebcb5",
+        "EV:prism_response:225a767ebcb5",
+        "EV:sc_expr:35b84fee998f",
+        "EV:sc_replication:225a767ebcb5",
+        "EV:depmap_dependency:225a767ebcb5",
+        "EV:omics_de:b269736afdb0",
+        "EV:omics_de:5afe18b4024b"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:b269736afdb0",
+          "field": [
+            "log2fc"
+          ],
+          "display": "6.3123",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_de:5afe18b4024b",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.2686",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:prism_response:225a767ebcb5",
+          "field": [
+            "padj"
+          ],
+          "display": "0.1459",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "COXFA4L2",
+      "role": "biomarker",
+      "statement": "COXFA4L2 RNA and protein rose markedly, with both increases retained at estimated full tumour purity and RNA replication in TCGA-KIRC [gene=COXFA4L2; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=3.768]. The measured serine phosphosite signal rose in bulk but fell after adjustment for protein abundance [gene=COXFA4L2; type=phosphosite_de; source=DATASET:CPTAC-CCRCC-PHOSPHOSITE; protein_adjusted_log2fc=-1.5562].",
+      "evidence_ids": [
+        "EV:omics_de:c256227d9408",
+        "EV:purity:f0a8d64901b6",
+        "EV:tcga_de:f0a8d64901b6",
+        "EV:phosphosite_de:98c1b3cfc432",
+        "EV:sc_expr:d39b1500b0b2",
+        "EV:omics_de:82b179f21539"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:82b179f21539",
+          "field": [
+            "log2fc"
+          ],
+          "display": "3.768",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:phosphosite_de:98c1b3cfc432",
+          "field": [
+            "protein_adjusted_log2fc"
+          ],
+          "display": "-1.5562",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CD70",
+      "role": "target",
+      "key": true,
+      "statement": "CD70 has an extracellular domain, strongly correlated RNA and protein increases, and replicated RNA upregulation in TCGA-KIRC [gene=CD70; type=omics_de; source=DATASET:CPTAC-CCRCC-PROTEOME; layer=protein; log2fc=2.4207] [gene=CD70; type=omics_rna_protein_correlation; source=DATASET:CPTAC-CCRCC-PROTEOME; spearman_rho=0.843]. The increases persisted at estimated full tumour purity, but the single-cell studies disagreed on whether T and NK cells or RCC cells contributed the dominant transcript share.",
+      "evidence_ids": [
+        "EV:omics_de:97c97f6d7d62",
+        "EV:adc_profile:908e84663f6a",
+        "EV:tcga_de:908e84663f6a",
+        "EV:purity:908e84663f6a",
+        "EV:sc_replication:908e84663f6a",
+        "EV:normal_proteome:908e84663f6a",
+        "EV:depmap_dependency:908e84663f6a",
+        "EV:omics_de:8a1dc0572ead",
+        "EV:omics_rna_protein:908e84663f6a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:8a1dc0572ead",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.4207",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_rna_protein:908e84663f6a",
+          "field": [
+            "spearman_rho"
+          ],
+          "display": "0.843",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "PSAT1",
+      "role": "biomarker",
+      "key": true,
+      "statement": "PSAT1 RNA and protein fell in tumours, with RNA loss replicated in TCGA-KIRC and protein loss replicated in the confirmatory cohort [gene=PSAT1; type=confirmatory_replication; source=CPTAC ccRCC confirmatory cohort, DIA proteome and phosphoproteome (PDC000411); protein_conf_log2fc=-3.946]. Within TCGA-KIRC, higher expression nevertheless tracked with worse overall survival [gene=PSAT1; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; hr_per_sd=1.537].",
+      "evidence_ids": [
+        "EV:omics_de:fe09b800ea76",
+        "EV:omics_de:8fa49cbb1760",
+        "EV:tcga_de:58119698ea36",
+        "EV:purity:58119698ea36",
+        "EV:confirmatory_replication:58119698ea36",
+        "EV:tcga_survival:58119698ea36"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:confirmatory_replication:58119698ea36",
+          "field": [
+            "protein_conf_log2fc"
+          ],
+          "display": "-3.946",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:tcga_survival:58119698ea36",
+          "field": [
+            "hr_per_sd"
+          ],
+          "display": "1.537",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "SLC6A19",
+      "role": "biomarker",
+      "statement": "SLC6A19 RNA and protein fell even at estimated full tumour purity, with RNA loss replicated in TCGA-KIRC and protein loss in the confirmatory cohort. Higher tumour RNA expression tracked with better overall survival in TCGA-KIRC [gene=SLC6A19; type=tcga_survival; source=DATASET:TCGA-KIRC-RNA; hr_per_sd=0.634].",
+      "evidence_ids": [
+        "EV:omics_de:a685c4c3e10e",
+        "EV:omics_de:1e23b7dfbd84",
+        "EV:purity:a68c82cb3c87",
+        "EV:tcga_de:a68c82cb3c87",
+        "EV:confirmatory_replication:a68c82cb3c87",
+        "EV:tcga_survival:a68c82cb3c87"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:tcga_survival:a68c82cb3c87",
+          "field": [
+            "hr_per_sd"
+          ],
+          "display": "0.634",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "VHL",
+      "role": "mechanism",
+      "statement": "VHL showed frequent copy loss and recurrent somatic mutation [gene=VHL; type=omics_cnv; source=DATASET:CPTAC-CCRCC-CNV; arm=3p; loss_freq=0.791] [gene=VHL; type=somatic_recurrence; source=DATASET:SOMATIC-CPTAC-TCGA; freq=0.4834]. RNA abundance correlated positively with local copy number despite modest bulk RNA and protein decreases, supporting a dosage effect at the RNA level [gene=VHL; type=cis_dosage; source=DATASET:CPTAC-CCRCC-CNV; arm=3p; rna_rho=0.506].",
+      "evidence_ids": [
+        "EV:omics_cnv:52e5aeb6c197",
+        "EV:somatic_recurrence:52e5aeb6c197",
+        "EV:cis_dosage:52e5aeb6c197",
+        "EV:omics_de:820a46b9b018",
+        "EV:omics_de:d57df1dca677"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_cnv:52e5aeb6c197",
+          "field": [
+            "loss_freq"
+          ],
+          "display": "0.791",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:somatic_recurrence:52e5aeb6c197",
+          "field": [
+            "freq"
+          ],
+          "display": "0.4834",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:cis_dosage:52e5aeb6c197",
+          "field": [
+            "rna_rho"
+          ],
+          "display": "0.506",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "FCER1G",
+      "role": "biomarker",
+      "key": true,
+      "statement": "FCER1G RNA and protein increased in CPTAC, and higher RNA expression tracked with worse overall survival in TCGA-KIRC. RNA abundance fell as tumour purity rose, and both single-cell studies identified myeloid cells as the dominant source, suggesting a marker of immune infiltration [gene=FCER1G; type=purity; source=DATASET:CPTAC-CCRCC-PURITY; rna_purity_rho=-0.692].",
+      "evidence_ids": [
+        "EV:omics_de:28e69771bc7b",
+        "EV:omics_de:4e42a5460a74",
+        "EV:tcga_de:e5780c87a2a7",
+        "EV:tcga_survival:e5780c87a2a7",
+        "EV:purity:e5780c87a2a7",
+        "EV:sc_replication:e5780c87a2a7"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:purity:e5780c87a2a7",
+          "field": [
+            "rna_purity_rho"
+          ],
+          "display": "-0.692",
+          "unit": "native"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "Purity extrapolation is model based and can retain signals from infiltrating cells. Single-cell transcript shares do not establish surface protein abundance.",
+    "Normal tissue enrichment flags potential exposure. It does not measure clinical toxicity. Cell-line viability assays can miss effects that depend on the tumour microenvironment.",
+    "Protein-adjusted phosphosite changes are descriptive. The site-level significance tests concern the original phosphosite signal.",
+    "Survival associations require independent validation before clinical use."
+  ]
+}

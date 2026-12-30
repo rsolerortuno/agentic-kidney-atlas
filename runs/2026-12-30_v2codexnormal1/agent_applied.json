@@ -1,0 +1,391 @@
+{
+  "agent": "applied-agent",
+  "findings": [
+    {
+      "gene": "CA9",
+      "role": "target",
+      "layer": "adc",
+      "statement": "Both single-cell datasets identified RCC as the dominant group. The surface call supports testing targeted delivery, but high stomach staining and stomach protein enrichment warrant a safety assessment despite absent kidney staining.",
+      "evidence_ids": [
+        "EV:adc_profile:225a767ebcb5",
+        "EV:sc_replication:225a767ebcb5"
+      ],
+      "numeric_claims": [],
+      "key": true
+    },
+    {
+      "gene": "CA9",
+      "role": "target",
+      "layer": "immune",
+      "statement": "Immune cells accounted for a small share of tumour transcripts, and expression correlated inversely with the immune score.",
+      "evidence_ids": [
+        "EV:immune_profile:225a767ebcb5"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "CD70",
+      "role": "target",
+      "layer": "adc",
+      "statement": "The surface call supports ADC testing, but staining was unavailable and CSPA did not confirm surface exposure. No tested mutation qualified for subgroup selection.",
+      "evidence_ids": [
+        "EV:adc_profile:908e84663f6a",
+        "EV:subtype_profile:908e84663f6a"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "CD70",
+      "role": "target",
+      "layer": "immune",
+      "statement": "Immune cells accounted for most tumour transcripts, and expression correlated positively with CD8 and regulatory T-cell measures.",
+      "evidence_ids": [
+        "EV:immune_profile:908e84663f6a"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "CD70",
+      "role": "target",
+      "layer": "replication",
+      "statement": "The dominant group shifted from T/NK cells in Li to RCC in Zhang despite higher expression in tumour cells than tubules in both datasets. I would verify tumour-cell expression before selecting patients.",
+      "evidence_ids": [
+        "EV:sc_replication:908e84663f6a"
+      ],
+      "numeric_claims": [],
+      "key": true
+    },
+    {
+      "gene": "CA9",
+      "role": "target",
+      "layer": "subtype",
+      "statement": "PBRM1-mutant tumours had higher CPTAC RNA, CPTAC protein and TCGA RNA than wild type. Protein evidence was weaker, with adjusted P [gene=CA9; type=subtype_profile; source=CPTAC and TCGA-KIRC tumours split by driver mutation and ccA/ccB; PBRM1.cptac_protein.padj=0.067].",
+      "evidence_ids": [
+        "EV:subtype_profile:225a767ebcb5"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:subtype_profile:225a767ebcb5",
+          "field": [
+            "PBRM1",
+            "cptac_protein",
+            "padj"
+          ],
+          "display": "0.067",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "ENPP3",
+      "role": "target",
+      "layer": "subtype",
+      "statement": "PBRM1-mutant tumours had higher CPTAC RNA, CPTAC protein and TCGA RNA than wild type. This supports subgroup testing, with CPTAC protein adjusted P [gene=ENPP3; type=subtype_profile; source=CPTAC and TCGA-KIRC tumours split by driver mutation and ccA/ccB; PBRM1.cptac_protein.padj=0.007].",
+      "evidence_ids": [
+        "EV:subtype_profile:d5aee88146ed"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:subtype_profile:d5aee88146ed",
+          "field": [
+            "PBRM1",
+            "cptac_protein",
+            "padj"
+          ],
+          "display": "0.007",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "CD70",
+      "role": "target",
+      "layer": "treatment",
+      "statement": "Higher expression was associated with longer benefit on atezolizumab plus bevacizumab before correction (adjusted P [gene=CD70; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.atezolizumab_bevacizumab.padj=0.166]). The association did not differ significantly from sunitinib after correction (adjusted P [gene=CD70; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.difference_between_arms.padj=0.934]), and nivolumab versus everolimus also showed no significant difference (adjusted P [gene=CD70; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.difference_nivolumab_vs_everolimus.padj=0.999]).",
+      "evidence_ids": [
+        "EV:treatment_response:908e84663f6a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:treatment_response:908e84663f6a",
+          "field": [
+            "arms",
+            "atezolizumab_bevacizumab",
+            "padj"
+          ],
+          "display": "0.166",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:treatment_response:908e84663f6a",
+          "field": [
+            "arms",
+            "difference_between_arms",
+            "padj"
+          ],
+          "display": "0.934",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:treatment_response:908e84663f6a",
+          "field": [
+            "arms",
+            "difference_nivolumab_vs_everolimus",
+            "padj"
+          ],
+          "display": "0.999",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CA9",
+      "role": "target",
+      "layer": "treatment",
+      "statement": "Higher expression was associated with longer benefit on atezolizumab plus bevacizumab before correction (adjusted P [gene=CA9; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.atezolizumab_bevacizumab.padj=0.666]). The association did not differ significantly from sunitinib after correction (adjusted P [gene=CA9; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.difference_between_arms.padj=0.917]), and nivolumab versus everolimus also showed no significant difference (adjusted P [gene=CA9; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.difference_nivolumab_vs_everolimus.padj=0.999]).",
+      "evidence_ids": [
+        "EV:treatment_response:225a767ebcb5"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:treatment_response:225a767ebcb5",
+          "field": [
+            "arms",
+            "atezolizumab_bevacizumab",
+            "padj"
+          ],
+          "display": "0.666",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:treatment_response:225a767ebcb5",
+          "field": [
+            "arms",
+            "difference_between_arms",
+            "padj"
+          ],
+          "display": "0.917",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:treatment_response:225a767ebcb5",
+          "field": [
+            "arms",
+            "difference_nivolumab_vs_everolimus",
+            "padj"
+          ],
+          "display": "0.999",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "ENPP3",
+      "role": "target",
+      "layer": "adc",
+      "statement": "RCC dominated both single-cell datasets and CSPA confirmed surface exposure. High kidney and duodenal staining raise safety concerns for an ADC or radioligand.",
+      "evidence_ids": [
+        "EV:adc_profile:d5aee88146ed",
+        "EV:sc_replication:d5aee88146ed"
+      ],
+      "numeric_claims": [],
+      "key": true
+    },
+    {
+      "gene": "SCARB1",
+      "role": "target",
+      "layer": "adc",
+      "statement": "CSPA confirmed surface exposure, but high adrenal staining, adrenal protein enrichment and sparse tumour coverage argue against prioritising delivery. The dominant group shifted from myeloid cells to RCC and no mutation subgroup qualified.",
+      "evidence_ids": [
+        "EV:adc_profile:2d66f8e78d0c",
+        "EV:sc_replication:2d66f8e78d0c",
+        "EV:subtype_profile:2d66f8e78d0c"
+      ],
+      "numeric_claims": [],
+      "key": true
+    },
+    {
+      "gene": "SLC16A3",
+      "role": "target",
+      "layer": "adc",
+      "statement": "The surface call supports testing, but high adrenal staining and lack of CSPA confirmation warrant caution. Dominance shifted from T/NK cells to RCC and no mutation subgroup qualified.",
+      "evidence_ids": [
+        "EV:adc_profile:11298113327b",
+        "EV:sc_replication:11298113327b",
+        "EV:subtype_profile:11298113327b"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "EPAS1",
+      "role": "mechanism",
+      "layer": "replication",
+      "statement": "Dominance shifted from T/NK cells in Li to endothelial cells in Zhang. Internal localisation argues against surface delivery, staining was unavailable and no mutation subgroup qualified (no significant treatment interaction for nivolumab versus everolimus, adjusted P [gene=EPAS1; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.difference_nivolumab_vs_everolimus.padj=0.999]).",
+      "evidence_ids": [
+        "EV:sc_replication:6a657326c9fd",
+        "EV:adc_profile:6a657326c9fd",
+        "EV:subtype_profile:6a657326c9fd",
+        "EV:treatment_response:6a657326c9fd"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:treatment_response:6a657326c9fd",
+          "field": [
+            "arms",
+            "difference_nivolumab_vs_everolimus",
+            "padj"
+          ],
+          "display": "0.999",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "NNMT",
+      "role": "biomarker",
+      "layer": "confirmatory",
+      "statement": "The significant protein increase replicated and RCC dominated both single-cell datasets. Internal localisation and lack of a qualifying mutation subgroup favour biomarker work over surface delivery (no significant treatment interaction for nivolumab versus everolimus, adjusted P [gene=NNMT; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.difference_nivolumab_vs_everolimus.padj=0.999]).",
+      "evidence_ids": [
+        "EV:confirmatory_replication:7dbf93860d9f",
+        "EV:sc_replication:7dbf93860d9f",
+        "EV:adc_profile:7dbf93860d9f",
+        "EV:subtype_profile:7dbf93860d9f",
+        "EV:treatment_response:7dbf93860d9f"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:treatment_response:7dbf93860d9f",
+          "field": [
+            "arms",
+            "difference_nivolumab_vs_everolimus",
+            "padj"
+          ],
+          "display": "0.999",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "ENPP3",
+      "role": "target",
+      "layer": "confirmatory",
+      "statement": "The tumour protein increase replicated significantly in the confirmatory cohort (no significant treatment interaction for nivolumab versus everolimus, adjusted P [gene=ENPP3; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.difference_nivolumab_vs_everolimus.padj=0.999]).",
+      "evidence_ids": [
+        "EV:confirmatory_replication:d5aee88146ed",
+        "EV:treatment_response:d5aee88146ed"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:treatment_response:d5aee88146ed",
+          "field": [
+            "arms",
+            "difference_nivolumab_vs_everolimus",
+            "padj"
+          ],
+          "display": "0.999",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "SCARB1",
+      "role": "target",
+      "layer": "confirmatory",
+      "statement": "The confirmatory cohort reproduced the significant tumour protein increase (no significant treatment interaction for nivolumab versus everolimus, adjusted P [gene=SCARB1; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.difference_nivolumab_vs_everolimus.padj=0.999]).",
+      "evidence_ids": [
+        "EV:confirmatory_replication:2d66f8e78d0c",
+        "EV:treatment_response:2d66f8e78d0c"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:treatment_response:2d66f8e78d0c",
+          "field": [
+            "arms",
+            "difference_nivolumab_vs_everolimus",
+            "padj"
+          ],
+          "display": "0.999",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "SLC16A3",
+      "role": "target",
+      "layer": "confirmatory",
+      "statement": "The significant tumour protein increase and the discovery phosphosite signal both replicated (no significant treatment interaction for nivolumab versus everolimus, adjusted P [gene=SLC16A3; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.difference_nivolumab_vs_everolimus.padj=0.999]).",
+      "evidence_ids": [
+        "EV:confirmatory_replication:11298113327b",
+        "EV:treatment_response:11298113327b"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:treatment_response:11298113327b",
+          "field": [
+            "arms",
+            "difference_nivolumab_vs_everolimus",
+            "padj"
+          ],
+          "display": "0.999",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "PSAT1",
+      "role": "biomarker",
+      "layer": "confirmatory",
+      "statement": "The significant protein decrease replicated but the discovery phosphosite did not, weakening the case for phosphosite monitoring. Dominance shifted from T/NK cells to RCC and no mutation subgroup qualified, so I would deprioritise surface delivery (no significant treatment interaction for nivolumab versus everolimus, adjusted P [gene=PSAT1; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.difference_nivolumab_vs_everolimus.padj=0.999]).",
+      "evidence_ids": [
+        "EV:confirmatory_replication:58119698ea36",
+        "EV:sc_replication:58119698ea36",
+        "EV:subtype_profile:58119698ea36",
+        "EV:treatment_response:58119698ea36"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:treatment_response:58119698ea36",
+          "field": [
+            "arms",
+            "difference_nivolumab_vs_everolimus",
+            "padj"
+          ],
+          "display": "0.999",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "PCK1",
+      "role": "biomarker",
+      "layer": "confirmatory",
+      "statement": "The significant protein decrease and all shared discovery phosphosite signals replicated. RCC dominated both datasets and no mutation subgroup qualified, favouring a loss marker over surface delivery (no significant treatment interaction for nivolumab versus everolimus, adjusted P [gene=PCK1; type=treatment_response; source=IMmotion150 and Choueiri 2016 treatment-response trials (cBioPortal datahub); arms.difference_nivolumab_vs_everolimus.padj=0.999]).",
+      "evidence_ids": [
+        "EV:confirmatory_replication:fd99b19fe8a6",
+        "EV:sc_replication:fd99b19fe8a6",
+        "EV:subtype_profile:fd99b19fe8a6",
+        "EV:treatment_response:fd99b19fe8a6"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:treatment_response:fd99b19fe8a6",
+          "field": [
+            "arms",
+            "difference_nivolumab_vs_everolimus",
+            "padj"
+          ],
+          "display": "0.999",
+          "unit": "native"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "Neither convergence profile was available. Coverage is limited to the named candidates, so the leading genes and additional first-in-class candidates could not be verified against either ranking.",
+    "CA9, CD70 and EPAS1 were not tested in the confirmatory cohort. These lookups returned no evidence identifiers. Missing phosphosite results are inconclusive.",
+    "The ADC screen excluded PSAT1 and PCK1 from the tumour-up set. A surface call or high suitability score cannot establish efficacy, and missing staining cannot establish safety.",
+    "Single-arm associations in small cohorts are exploratory. Missing combination-arm results were left uninterpreted.",
+    "Immune infiltration can account for subgroup differences. Dominant cell groups describe transcript distribution, which cannot establish accessible protein abundance."
+  ]
+}

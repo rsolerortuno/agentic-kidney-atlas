@@ -1,0 +1,199 @@
+{
+  "agent": "pathway-agent",
+  "findings": [
+    {
+      "role": "pathway",
+      "statement": "The established hypoxia and VEGF pathways were more active in tumours in both cohorts. Inferred HIF1A and EPAS1 activity also increased in both cohorts.",
+      "evidence_ids": [
+        "EV:pathway_activity:2dff0fb8bf66",
+        "EV:pathway_activity:5aed088f1c1e",
+        "EV:tf_activity:ccac2e79153d",
+        "EV:tf_activity:6a657326c9fd"
+      ],
+      "numeric_claims": [],
+      "key": true
+    },
+    {
+      "role": "pathway",
+      "statement": "JAK-STAT activity was higher in tumours in CPTAC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=26.09] and TCGA-KIRC [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=23.28]. NFkB and TNFa activity also rose in both cohorts.",
+      "evidence_ids": [
+        "EV:pathway_activity:857e4a238866",
+        "EV:pathway_activity:83609ee9d45c",
+        "EV:pathway_activity:354d06d55f30"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:pathway_activity:857e4a238866",
+          "field": [
+            "per_cohort",
+            "CPTAC",
+            "t"
+          ],
+          "display": "26.09",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:pathway_activity:857e4a238866",
+          "field": [
+            "per_cohort",
+            "TCGA-KIRC",
+            "t"
+          ],
+          "display": "23.28",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "role": "pathway",
+      "statement": "Androgen and p53 pathway activity fell in tumours in both cohorts.",
+      "evidence_ids": [
+        "EV:pathway_activity:26c4b49f5c57",
+        "EV:pathway_activity:f22c2605df7f"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "role": "pathway",
+      "statement": "HDGF activity was higher in tumours in CPTAC [type=tf_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=39.88] and TCGA-KIRC [type=tf_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=50]. UTF1 and NR1H2 activity also increased in both cohorts.",
+      "evidence_ids": [
+        "EV:tf_activity:25ed04e48065",
+        "EV:tf_activity:be6a0d4a64e1",
+        "EV:tf_activity:e25a0c7b86ba"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:tf_activity:25ed04e48065",
+          "field": [
+            "per_cohort",
+            "CPTAC",
+            "t"
+          ],
+          "display": "39.88",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:tf_activity:25ed04e48065",
+          "field": [
+            "per_cohort",
+            "TCGA-KIRC",
+            "t"
+          ],
+          "display": "50",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "role": "pathway",
+      "statement": "DLX1 activity was lower in tumours in CPTAC [type=tf_activity; source=ANALYSIS:pathways; per_cohort.CPTAC.t=-40.46] and TCGA-KIRC [type=tf_activity; source=ANALYSIS:pathways; per_cohort.TCGA-KIRC.t=-30.23]. HIC1 and GTF2IRD1 activity also decreased in both cohorts.",
+      "evidence_ids": [
+        "EV:tf_activity:780a4cf10dc7",
+        "EV:tf_activity:e7840e7918e9",
+        "EV:tf_activity:b65db3658bcf"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:tf_activity:780a4cf10dc7",
+          "field": [
+            "per_cohort",
+            "CPTAC",
+            "t"
+          ],
+          "display": "-40.46",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:tf_activity:780a4cf10dc7",
+          "field": [
+            "per_cohort",
+            "TCGA-KIRC",
+            "t"
+          ],
+          "display": "-30.23",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "role": "pathway",
+      "statement": "PI3K activity increased in both cohorts. This suggests a reason to investigate the PI3K–mTOR axis further, with direct mTOR activity still uncertain.",
+      "evidence_ids": [
+        "EV:pathway_activity:3eaa6c455429"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "EPAS1",
+      "role": "target",
+      "statement": "BELZUTIFAN targets EPAS1.",
+      "evidence_ids": [
+        "EV:open_targets_drug:199c475802ce"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "VEGFA",
+      "role": "target",
+      "statement": "BEVACIZUMAB targets VEGFA.",
+      "evidence_ids": [
+        "EV:open_targets_drug:0bbcb9d3ee2a"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "MTOR",
+      "role": "target",
+      "statement": "RIDAFOROLIMUS targets MTOR.",
+      "evidence_ids": [
+        "EV:open_targets_drug:47a49b68dd99"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "CA9",
+      "role": "mechanism",
+      "statement": "CA9 ranked first in the convergence profile, with higher tumour RNA in CPTAC and TCGA-KIRC and higher protein in CPTAC. The RCC cell group contributed most CA9 transcripts in tumour tissue, supporting CA9 as a candidate tumour biomarker.",
+      "evidence_ids": [
+        "EV:analysis_ranking:8a1f27c129ba",
+        "EV:omics_de:b269736afdb0",
+        "EV:omics_de:5afe18b4024b",
+        "EV:tcga_de:225a767ebcb5",
+        "EV:sc_expr:35b84fee998f"
+      ],
+      "numeric_claims": [],
+      "key": true
+    },
+    {
+      "gene": "CD70",
+      "role": "target",
+      "statement": "CD70 ranked fourth in the convergence profile, with higher tumour RNA in both cohorts and higher protein in CPTAC. Cusatuzumab already targets CD70.",
+      "evidence_ids": [
+        "EV:analysis_ranking:57aaaf9e9b93",
+        "EV:omics_de:8a1dc0572ead",
+        "EV:omics_de:97c97f6d7d62",
+        "EV:tcga_de:908e84663f6a",
+        "EV:open_targets_drug:0a02c566ec75"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "role": "mechanism",
+      "statement": "The co-expression pattern suggests a hypothesis in which RCC cells send a CD70 signal to CD27 on CD8 T cells and regulatory T cells. Both pairings had higher scores in tumour than in adjacent normal tissue.",
+      "evidence_ids": [
+        "EV:communication:3869127e1057",
+        "EV:communication:7362c6f1a053"
+      ],
+      "numeric_claims": [],
+      "key": true
+    }
+  ],
+  "caveats": [
+    "Pathway and transcription-factor activities are inferred from expression. The transcription-factor estimates use target-gene expression.",
+    "The communication layer failed its pre-registered VEGFA to KDR control. Each score measures co-expression of donor-averaged pseudobulk values and cannot establish signalling.",
+    "The CD70 single-cell expression lookup returned no citable record for the sender. The RCC assignment comes from the communication records.",
+    "The drug records establish target links across indications. The lookup returned no Open Targets drug records for HDGF, UTF1 or DLX1, leaving their drug status uncertain."
+  ]
+}
