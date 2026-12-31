@@ -1,0 +1,25 @@
+# Atlas v5 · registro prospectivo 0.8 · X1 y X5 de Codex
+
+Congelación por commit idéntico de contenido en las dos ramas experiments/v5-codex antes de la primera asignación. Fecha UTC en Git. Este texto y el código congelado resuelven pendientes de ANEXO_08.md para GPT. La tabla SCHEDULE.csv fija los órdenes internos sorteados y todos los identificadores. Ningún piloto entra. No se consultarán aciertos entre bloques para decidir continuidad. Alcance estimativo. Las versiones y equivalencias de Claude y Gemini, el benchmark y R1 integral se validarán aparte antes de su uso. No se presupone que otras familias sean intercambiables.
+
+## Ventanas y población
+
+Primera ventana GPT renal desde el commit, X5 249–252 seguido por X1 1–2. Continuar en ventanas sucesivas alternando el siguiente cuarteto y par GPT disponible por índice dentro de cada experimento hasta agotar uno, luego completar el otro. Una sesión a la vez. Ante cuota insuficiente pausar cuanto antes y conservar orden y huecos. Registrar tiempos UTC, cambios de versión, interrupciones y distancia entre sesiones. No sustituir ni parar por efecto. SCHEDULE es asignación prevista, el libro privado ledger distingue consumo efectivo. 80 encargos GPT X1 y 120 X5. Solo inferencia global al completar las condiciones del anexo. Describir por separado diferencias entre momentos y familias.
+
+Codex CLI 0.180.0-alpha.5.1 con suscripción ChatGPT. gpt-6.3-astra low en selector, individuo y coordinador. gpt-6.2-sol medium en seis especialistas. Identificadores solicitados y aceptados por interfaz, sin prueba independiente de pesos ni versión interna. Sesiones efímeras y directorios vacíos, sin configuración personal, búsqueda web, shell, aplicaciones ni delegación adicional. Las capacidades auxiliares anunciadas por CLI no equivalen a aislamiento físico. Inspección de eventos y cuarentena ante invocación prohibida, sospecha de exposición o deriva del grafo. En X1 se admite el envoltorio exec del cliente para transportar consultas MCP. Se conserva traza privada. No entregar scripts, rutas de archivos, etiquetas, claves, tablas de asignación ni otras respuestas al selector.
+
+## X1
+
+Universo abierto de símbolos humanos HGNC aprobado por instantánea. Mismas operaciones permitidas en gateway.py en ambos brazos por enfermedad. Incluyen recuperación bibliográfica local y ranking congelado, susceptibles de revelar conocimiento clínico indirecto. Es recuperación retrospectiva. No establece novedad ni eficacia. Contraste entre sistemas completos, no efecto aislado de delegar. Seis perspectivas en orden fijo, hasta 2400 caracteres de cada una al coordinador. 36 consultas contadas, máximo 10000 caracteres por respuesta, 2100 s por individuo o seis cuotas de 6 y 300 s más 300 s para coordinación sin herramientas. Tiempo de proceso por intento, incluido arranque. Tokens registrados, sin igualdad de gasto garantizada. Una consulta registrada como mínimo por rol con herramientas. Si falta, su entrega se trata como ausente.
+
+Solo se procesa la matriz JSON final. Primeras veinte posiciones, mayúsculas y espacios externos normalizados, símbolos actuales prioritarios y alias o nombres previos únicos. Sin reparación. check.py define el recuento frente a listas privadas congeladas. Análisis operativo según anexo con sensibilidad de pares completos y entrega íntegra por rol. Límites de aciertos ausentes entre 0 y posiciones perdidas. Comparadores históricos solo descriptivos.
+
+## X5
+
+Una llamada por condición, máximo 600 s. Entrada serializada común por bloque con las vistas de pack.py, superiores acotadas por la mayor tabla verificada de 12173 bytes más instrucciones. Sin MCP configurado. No se acepta ningún evento de herramienta. Cinco permutaciones con claves privadas por panel y códigos opacos, mismos paquetes para todas las familias. LOCK.json fija los bytes locales. A y D muestran genes, A y B nombres de fármacos. Se mantienen número y conectividad de pistas. Posible reidentificación. Solo medir sensibilidad a visibilidad de nombres. Decodificar exclusivamente después de entregar. IDs exactos y únicos. Los incompletos no se imputan.
+
+Para bloques i y j distintos, promediar en AB y DC la mitad de J(ui,uj)+J(vi,vj)−J(ui,vj)−J(vi,uj), con J de Jaccard entre conjuntos de genes descodificados. Ponderación e inferencia según anexo. intervals.py usa bootstrap percentil estratificado H1 y aproximación normal jackknife H2 solo con al menos tres bloques completos por celda. Informar límites sobre todos los pares planeados y advertir si la varianza estimada es degenerada. Sin inferencia específica por panel.
+
+## Fallos
+
+Un solo reintento automático por timeout, conexión restablecida o 502 sin evento de salida ni consulta. Ningún reintento por rechazo, cuota, resultado previo o mala calidad. Los fallos conservan su asignación. Interrupción externa o cuarentena exige auditoría antes de reanudar, sin repetir lo emitido ni reutilizar carpetas. Preflight anterior a la asignación no consume una réplica. No interpretar efectos agrupados si falta un estrato. Las comparaciones faltantes siguen en la familia de ocho.
