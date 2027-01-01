@@ -53,7 +53,7 @@ def _read_clinical(key: str) -> pd.DataFrame:
     m = c.merge(s, on="PATIENT_ID", how="inner")
     m = m[m["SAMPLE_TREATMENT"].eq("Pre")].drop_duplicates("PATIENT_ID").set_index("SAMPLE_ID")
     m["pfs_time"] = pd.to_numeric(m["PFS_MONTHS"], errors="coerce")
-    m["pfs_event"] = m["PFS_STATUS"].astype(str).str.startswith("1").astype(int)
+    m["pfs_event"] = pd.to_numeric(m["PFS_STATUS"].astype(str).str.extract(r"^\s*([01])(?:\s*:|\.0$|$)", expand=False), errors="coerce")
     m["responder"] = m["RESPONSE"].map(lambda r: np.nan if pd.isna(r) else float(r in ("Complete Response",
                                                                                        "Partial Response")))
     if key == "immotion150":
@@ -91,13 +91,15 @@ def _auc(x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 def _arm_stats(x: pd.DataFrame, clin: pd.DataFrame, arm: str, study: str,
                scale: tuple[pd.Series, pd.Series] | None = None) -> pd.DataFrame:
     """scale = (mean, sd) per gene to standardize with (pooled over arms); default: this arm's own mean and SD."""
-    c = clin[(clin["arm"] == arm) & clin["pfs_time"].notna()]
+    c = clin[(clin["arm"] == arm) & clin["pfs_time"].notna() & clin["pfs_event"].isin([0, 1])]
     xs = x[c.index.intersection(x.columns)]
     # genes with little spread or mostly zero in this arm make the Cox fit diverge (|log HR| in the hundreds)
     xs = xs[(xs.std(axis=1) >= 0.25) & ((xs > 0).mean(axis=1) >= 0.5)]
     c = c.loc[xs.columns]
     mu, sd = (xs.mean(axis=1), xs.std(axis=1)) if scale is None else (scale[0].reindex(xs.index), scale[1].reindex(xs.index))
-    Z = ((xs.T - mu) / sd.replace(0, np.nan)).fillna(0).to_numpy(float)
+    z = (xs.T - mu) / sd.replace(0, np.nan)
+    xs = xs.loc[np.isfinite(z).all(axis=0)]
+    Z = z[xs.index].to_numpy(float)
     beta, p, se = cox_univariate(Z, c["pfs_time"].to_numpy(float), c["pfs_event"].to_numpy(int), return_se=True)
     bad = ~np.isfinite(beta) | (np.abs(beta) > MAX_LOG_HR)     # not converged
     beta, se, p = np.where(bad, np.nan, beta), np.where(bad, np.nan, se), np.where(bad, np.nan, p)
@@ -116,7 +118,7 @@ def _arm_stats(x: pd.DataFrame, clin: pd.DataFrame, arm: str, study: str,
 
 def _interaction(x: pd.DataFrame, clin: pd.DataFrame, io: str, other: str, study: str, name: str) -> pd.DataFrame:
     """Difference of the two arms' log HR with expression standardized over both arms (one scale)."""
-    pts = clin[clin["arm"].isin([io, other]) & clin["pfs_time"].notna()].index.intersection(x.columns)
+    pts = clin[clin["arm"].isin([io, other]) & clin["pfs_time"].notna() & clin["pfs_event"].isin([0, 1])].index.intersection(x.columns)
     scale = (x[pts].mean(axis=1), x[pts].std(axis=1))
     a = _arm_stats(x, clin, io, study, scale).set_index("gene")
     b = _arm_stats(x, clin, other, study, scale).set_index("gene")
@@ -143,7 +145,7 @@ def run() -> dict:
     for arm in ("atezo_bev", "atezo", "sunitinib"):
         rows.append(_arm_stats(x, clin, arm, "IMmotion150"))
         # signature positive controls: Cox on the standardized signature score in the arm
-        c = clin[(clin["arm"] == arm)].loc[lambda d: d.index.isin(sig.index) & d["pfs_time"].notna()]
+        c = clin[(clin["arm"] == arm)].loc[lambda d: d.index.isin(sig.index) & d["pfs_time"].notna() & d["pfs_event"].isin([0, 1])]
         s = sig.loc[c.index]
         s = (s - s.mean()) / s.std()
         b, p, se = cox_univariate(s.to_numpy(float), c["pfs_time"].to_numpy(float), c["pfs_event"].to_numpy(int),
@@ -182,6 +184,7 @@ def run() -> dict:
         cm_meta = {"patients": int(len(c3)), "arms": c3["arm"].value_counts().to_dict(),
                    "responders": int(c3["responder"].sum()), "genes_tested": int(len(x3))}
     df = pd.concat(parts, ignore_index=True)
+    df["endpoint_review_required"] = df["study"].isin(["Choueiri2016", "CheckMate025"])
     df.to_parquet(PROCESSED / "layer_treatment.parquet", index=False)
 
     ok_angio = controls["sunitinib"]["angiogenesis"]["hr_per_sd"] < 1 and controls["sunitinib"]["angiogenesis"]["pvalue"] < 0.05

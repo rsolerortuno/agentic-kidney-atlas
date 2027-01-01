@@ -239,7 +239,8 @@ def checkmate() -> tuple[pd.DataFrame, pd.DataFrame]:
     c = c[c["Cohort"].eq("CM-025") & c["RNA_ID"].isin(x.columns)].drop_duplicates("RNA_ID").set_index("RNA_ID")
     c["arm"] = c["Arm"].map({"NIVOLUMAB": "nivolumab_cm025", "EVEROLIMUS": "everolimus_cm025"})
     c["pfs_time"] = pd.to_numeric(c["PFS"], errors="coerce")
-    c["pfs_event"] = pd.to_numeric(c["PFS_CNSR"], errors="coerce").fillna(0).astype(int)
+    c["pfs_event"] = pd.to_numeric(c["PFS_CNSR"], errors="coerce")
+    c["pfs_event"] = c["pfs_event"].where(c["pfs_event"].isin([0, 1]))
     c["responder"] = c["ORR"].map({"CR": 1.0, "PR": 1.0, "CRPR": 1.0, "SD": 0.0, "PD": 0.0})
     return c.dropna(subset=["arm"]), x[c.index]
 
