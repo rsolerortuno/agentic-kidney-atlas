@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 from .strict_graph import encode
+from .interpretation import LABELS
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
@@ -101,7 +102,7 @@ class GraphStore:
 
     def add_claim(self, subject: str, predicate: str, obj: str, ev_id: str) -> None:
         self.conn.execute("INSERT OR IGNORE INTO claims(subject, predicate, object, evidence_id) VALUES (?,?,?,?)",
-                          (subject, predicate, obj, ev_id))
+                          (subject, LABELS.get(predicate, predicate), obj, ev_id))
 
     # ------------------------------------------------------------ reading
     @staticmethod
