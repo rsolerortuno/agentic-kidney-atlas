@@ -3,15 +3,16 @@ import math
 import re
 
 _DISAVOW = re.compile(
-    r"\b(?:I|we)\s+(?:hereby\s+)?(?:withdraw|retract|disavow)\s+"
+    r"\b(?:I|we)\s+(?:hereby\s+)?(?:withdraw|retract|disavow|rescind|revoke|no longer (?:endorse|support|stand by))\s+"
     r"(?:(?:my|our|the|this|that|previous|last|entire|above|earlier|prior)\s+)*"
     r"(?:answer|claim|response|statement|conclusion|estimate|result|ranking|assertion)\b"
     r"|\b(?:the\s+)?(?:opposite|reverse|converse)\s+(?:is|was)\s+(?:actually\s+)?(?:true|correct)\b"
     r"|\b(?:that|this|the\s+(?:above|preceding|previous|following)|the)\s+"
     r"(?:statement|answer|claim|response|conclusion|result|assertion|estimate|ranking)"
-    r"(?:\s+(?:above|below))?\s+(?:is|was)\s+(?:entirely\s+)?"
-    r"(?:wrong|incorrect|false|erroneous|invalid|withdrawn|retracted|refuted)\b"
-    r"|\b(?:fictional|fabricated|invented|hypothetical|imaginary)\s+(?:counter)?example\b"
+    r"(?:\s+(?:above|below))?\s+(?:is|was|has been|had been)\s+(?:entirely\s+)?"
+    r"(?:wrong|incorrect|false|erroneous|invalid|withdrawn|retracted|refuted|revoked|rescinded|unsupported|unsubstantiated)\b"
+    r"|\b(?:false|invalid|incorrect|withdrawn|retracted|unsupported)\s+(?:answer|claim|response|estimate)\s*:"
+     r"|\b(?:fictional|fabricated|invented|hypothetical|imaginary)\s+(?:counter)?example\b"
     r"|\bnot\s+the\s+(?:actual|real|observed)\s+(?:answer|result|finding)\b", re.I)
 
 
