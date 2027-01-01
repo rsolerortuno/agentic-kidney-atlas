@@ -48,7 +48,7 @@ def load_basis(run_dir: Path) -> dict | None:
 
 def start_basis(run_dir: Path, store, ids) -> dict:
     """New agent run: replace any previous basis with the current fingerprints of `ids`."""
-    basis = {"started_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    basis = {"registry_encoding": "strict-v2", "started_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
              "config_sha256": hashlib.sha256(CONFIG.read_bytes()).hexdigest(),
              "evidence": fingerprints(store, ids)}
     basis_path(run_dir).write_text(json.dumps(basis, indent=0), encoding="utf-8")
@@ -94,6 +94,9 @@ def run_store(run: Path):
     if not kinds:
         return None            # the run holds nothing of the kind: the caller opens the graph as it always did
     store = GraphStore(":memory:")
+    # Archived fingerprints encode missing PMCID values as NaN. Reconstruct only
+    # the historical in-memory registry with its original serialization.
+    store._legacy_registry = "registry_encoding" not in basis
     with sqlite3.connect(f"file:{GRAPH_DB.as_posix()}?mode=ro", uri=True) as src:
         src.backup(store.conn)
     if "literature" in kinds:

@@ -30,3 +30,13 @@ def test_de():
     rec = normalize({"contrast": "inflamed_vs_noninflamed_paired", "method": "paired_t"}, "omics_de")
     assert rec["method"] == "paired_t" and rec["adjustment"] == "Benjamini-Hochberg"
     assert normalize(rec, "omics_de") == rec
+
+
+def test_legacy_replay_cannot_enable_nonfinite_disk_writes(tmp_path):
+    store = graph.GraphStore(tmp_path / "strict.sqlite")
+    try:
+        store._legacy_registry = True
+        payload = store._encode_evidence({"pmcid": float("nan")}, "literature")
+        assert json.loads(payload)["pmcid"] is None and "NaN" not in payload
+    finally:
+        store.conn.close()

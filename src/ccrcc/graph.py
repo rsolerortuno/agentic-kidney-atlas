@@ -92,12 +92,17 @@ class GraphStore:
             (node_id, node_type, name, encode(props)))
         return node_id
 
+    def _encode_evidence(self, props, kind):
+        if getattr(self, "_legacy_registry", False) and str(self.path) == ":memory:":
+            return json.dumps(props, default=str)
+        return encode(props, kind)
+
     def add_evidence(self, ev_id: str, ev_type: str, source: str, date: str | None = None, **props) -> str:
         # Ids hash (type, key parts), not values: a reloaded layer must replace the old values, not keep them silently.
         self.conn.execute("INSERT INTO evidence(id, type, source, date, props) VALUES (?,?,?,?,?) "
                           "ON CONFLICT(id) DO UPDATE SET type = excluded.type, source = excluded.source, "
                           "date = excluded.date, props = excluded.props",
-                          (ev_id, ev_type, source, date, encode(props, ev_type)))
+                          (ev_id, ev_type, source, date, self._encode_evidence(props, ev_type)))
         return ev_id
 
     def add_claim(self, subject: str, predicate: str, obj: str, ev_id: str) -> None:
