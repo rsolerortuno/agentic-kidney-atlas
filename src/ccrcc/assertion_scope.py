@@ -39,13 +39,21 @@ def _consensus(records, field):
     return next(iter(signs)) if len(signs) == 1 else None
 
 
-def assess(text, gene, evidence):
+def assess(text, gene, evidence, *, coverage=None):
     """Return a contradiction and a separate review reason. Never infer sign from a p-value."""
     if disavowed(text):
         return "assertion explicitly disavowed or presented as fictional", None
     review = None
+    covered = 0
     plain = re.sub(r"\[[^\]]*\]", " ", text)
     for clause in re.split(r"(?<=[.!?])\s+|;|\b(?:whereas|but)\b", plain, flags=re.I):
+        # Negation of significance does not negate an explicitly reported signed estimate.
+        clause = re.sub(r"\bnot significant\b(?= and the sign is)", "nonsignificant", clause, flags=re.I)
+        if re.search(r"\b(?:gut|colon[- ]tissue) MR\b", clause, re.I):
+            clause = re.split(r",\s+(?=(?:gut|colon[- ]tissue) MR\b)", clause, flags=re.I)[-1]
+        # A separate, negated subgroup or treatment interaction is not a denied main effect.
+        if len(_DIRECTION.findall(clause)) == 1:
+            clause = re.split(r"\band (?:is not a subgroup|no difference between)\b", clause, flags=re.I)[0]
         records = [e for e in evidence if e.get("gene")]
         named = {e["gene"].upper() for e in records
                  if re.search(r"(?<![\w-])" + re.escape(e["gene"]) + r"(?![\w-])", clause, re.I)}
@@ -109,7 +117,11 @@ def assess(text, gene, evidence):
                 arms = [arm for e in focused if e.get("type") == "treatment_response"
                         for label, arm in (e.get("arms") or {}).items()
                         if any(label.lower().startswith(n.lower()) for n in names)]
-                expected = _consensus(arms, "log_hr_per_sd")
+                # A partially supported list of arms cannot certify the whole contrast.
+                labels = [label.lower() for e in focused if e.get("type") == "treatment_response"
+                          for label in (e.get("arms") or {})]
+                represented = all(any(k.startswith(n.lower()) for k in labels) for n in names)
+                expected = _consensus(arms, "log_hr_per_sd") if represented else None
                 actual = _sign(levels[0]) * (-1 if benefit.group().lower() == "longer benefit" else 1)
             else:
                 word, group, compound = relation.groups()
@@ -121,11 +133,20 @@ def assess(text, gene, evidence):
                     field = "ccB_minus_ccA_log2" if split else "mutant_minus_wildtype_log2"
                     if group == "cca":
                         actual *= -1
-                    cohorts = re.findall(r"\b(tcga|cptac)\b", clause.lower())
-                    estimates = [value for e in focused if e.get("type") == "subtype_profile"
+                    if re.search(r"\b(?:protein|proteomic\w*|phospho\w*)\b", clause, re.I):
+                        review = "subtype RNA cannot establish a protein contrast"
+                        continue
+                    cohorts = set(re.findall(r"\b(tcga|cptac)\b", clause.lower()))
+                    if re.search(r"\bboth\b", clause, re.I):
+                        cohorts.update(("tcga", "cptac"))
+                    estimates = [(k.split("_")[0], value) for e in focused
+                                 if e.get("type") == "subtype_profile"
                                  for k, value in (e.get(key) or {}).items()
                                  if k.endswith("_rna") and (not cohorts or k.split("_")[0] in cohorts)]
-                    expected = _consensus(estimates, field)
+                    if not cohorts.issubset({name for name, _ in estimates}):
+                        review = "missing subtype cohort"
+                        continue
+                    expected = _consensus([value for _, value in estimates], field)
                 elif re.search(r"\bconfirmatory\b", clause, re.I) and re.search(r"\bprotein\b", clause, re.I):
                     field = "protein_conf_log2fc"
                     if relation.start() < clause.lower().index("confirmatory"):
@@ -142,6 +163,12 @@ def assess(text, gene, evidence):
                 review = "missing or conflicting signed evidence"
             elif expected != actual:
                 return "direction conflicts with the cited signed estimate", None
+            elif risk and len(_DIRECTION.findall(clause)) == 2 and _DIRECTION.search(risk.group()):
+                covered += 2
+            elif len(_DIRECTION.findall(clause)) == 1:
+                covered += 1
+    if coverage is not None:
+        coverage.append(covered)
     return None, review
 
 
@@ -157,7 +184,7 @@ def needs_review(text, evidence):
     if not _DIRECTION.search(plain):
         return None
     if any("literature" in str(e.get("type")) or e.get("type") in {
-            "pubmed_quote", "treatment_response", "cell_communication", "tf_activity",
+            "genetic_target", "pubmed_quote", "treatment_response", "cell_communication", "tf_activity",
             "pathway_activity", "sc_replication", "sc_tumor_vs_pt", "subtype_profile",
             "rank_context", "confirmatory_replication", "discovery_profile",
             "germline_etiology_mr", "tcga_survival", "tcga_de",
@@ -166,3 +193,30 @@ def needs_review(text, evidence):
     if re.search(r"\b(?:rank\w*|track|regulon|score|literature|knockdown|knockout)\b", plain, re.I):
         return "direction outside simple expression contrast"
     return None
+
+
+def evaluate(text, gene, evidence):
+    """Only clear a blanket review when all direction cues have a signed check."""
+    from .signed_context import compare
+
+    coverage = []
+    error, review = assess(text, gene, evidence, coverage=coverage)
+    if error:
+        return error, None
+    plain = re.sub(r"\[[^\]]*\]", " ", text)
+    total = len(_DIRECTION.findall(plain))
+    covered = coverage[0]
+    # Do not sum two checks for the same token. Extra checks may clear a
+    # single-cue statement only, never a compound with another unresolved cue.
+    for sentence in re.split(r"(?<=[.!?])\s+|\bwhile\b", plain, flags=re.I):
+        if not _DIRECTION.search(sentence):
+            continue
+        result = compare(sentence, gene, evidence)
+        if result is False:
+            return "direction conflicts with cited context-specific evidence", None
+        if result is True and total == 1:
+            covered = 1
+    if total and covered == total and not review and not re.search(
+            r"\b(?:possibly|uncertain|speculative|hypothetical|might|may|could)\b", plain, re.I):
+        return None, None
+    return None, review or needs_review(text, evidence)

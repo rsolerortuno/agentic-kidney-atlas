@@ -194,10 +194,19 @@ def check(text: str, gene: str | None, evidence: list[dict], extra_values: set[f
         if context_mismatch or len(candidates) != 1 or (n["percent"] and field not in FRACTION_FIELDS) or not _matches(n, candidates):
             unmatched.append(n["text"])
     from . import assertion_scope
-    contradiction, review = assertion_scope.assess(text, gene, evidence) if contextual else (None, None)
+    contradiction, review = assertion_scope.evaluate(text, gene, evidence) if contextual else (None, None)
+    # A functional perturbation requires its own evidence. Keep checking
+    # every other clause against the measured tissue contrast.
+    direction_text = text
+    if contextual:
+        direction_text, interventions = re.subn(
+            r"\bits (?:down|up)-?regulation(?=\s+(?:impairs|inhibits|promotes|suppresses|enhances)\b)",
+            "its manipulation", text, flags=re.I)
+        if interventions:
+            review = review or "functional perturbation requires separate evidence"
     return {"unmatched_numbers": unmatched,
-            "direction_review": (review or assertion_scope.needs_review(text, evidence)) if contextual else None,
-            "direction_contradiction": contradiction or _direction(text, gene, evidence),
+            "direction_review": review,
+            "direction_contradiction": contradiction or _direction(direction_text, gene, evidence),
             "numeric_binding_errors": binding_errors,
             "scope_mismatch": cohort_scope_mismatch(text, gene, evidence)}
 

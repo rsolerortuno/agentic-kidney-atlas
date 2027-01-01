@@ -95,11 +95,17 @@ def _measure(run_dir: Path, seed: int, *, contextual: bool) -> dict:
         if not hit and len(o["missed_examples"]) < 5:
             o["missed_examples"].append({"location": loc, "text": mutant[_text_key(mutant)][:240]})
 
+    lexical = []
     for loc, s in stmts:
         m = corrupt_number(s)
         if m:
             record("number", loc, m)
         m = corrupt_direction(s)
+        if m and contextual:
+            raw = s[_text_key(s)]
+            word = WORD.search(raw)
+            if word and re.search(r"\b(?:follow-up|hold up|knocking down|knock-down)$", raw[:word.end()], re.I):
+                lexical.append(loc)
         if m:
             record("direction", loc, m, extra=_de_gene(s, v.store))
     for loc, s in gene_stmts:
@@ -118,6 +124,8 @@ def _measure(run_dir: Path, seed: int, *, contextual: bool) -> dict:
     res = {"run": Path(run_dir).name, "statements_passing": len(stmts), "seed": seed, "corruptions": out,
            "scope": "Detection of deliberately corrupted copies of statements that pass verification; a missed "
                     "mutation may be a non-biological edit. Review flags are not detections."}
+    if contextual:
+        res["lexical_edits_for_review"] = lexical
     return res
 
 
@@ -126,7 +134,7 @@ def run(run_dir: Path, seed: int = 7, out_path: Path | None = None) -> dict:
     res = _measure(run_dir, seed, contextual=False)
     res["protocol"] = "published"
     res["contextual"] = _measure(run_dir, seed, contextual=True)
-    res["contextual"]["protocol"] = "contextual_v1"
+    res["contextual"]["protocol"] = "contextual_v2"
     from .paths import ROOT
     (out_path or ROOT / "evals" / "verifier_sabotage.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     return res
