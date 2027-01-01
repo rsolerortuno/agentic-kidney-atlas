@@ -20,6 +20,8 @@ import hashlib
 import json
 import math
 import re
+
+from . import assertion_scope
 from collections import Counter
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -331,9 +333,14 @@ def resolve_discourse(text: str) -> tuple[str, list[str], list[str], bool]:
         if post:
             pre_syms = extract_gene_symbols(pre)
             post_syms = extract_gene_symbols(post)
-            effective = f"{sorted(pre_syms)[0]} {post}" if (pre_syms and not post_syms) else post
+            effective = f"{sorted(pre_syms)[0]} {post}" if (len(pre_syms) == 1 and not post_syms and not assertion_scope.disavowed(pre)) else post
 
-    if _RETRACTION_RE.search(effective):
+    # Do not let a negated metalinguistic aside reverse the preceding entity.
+    effective = re.sub(
+        r"(?<=[.!?])\s*(?:the\s+(?:opposite|reverse)\s+is\s+not\s+true|"
+        r"the\s+statement\s+above\s+is\s+not\s+(?:incorrect|false|wrong))\s*\.?\s*$",
+        "", effective, flags=re.I)
+    if _RETRACTION_RE.search(effective) or assertion_scope.disavowed(effective):
         codes.append("RETRACTED_CLAIM")
         reasons.append("claim was subsequently refuted, retracted, or invalidated")
 

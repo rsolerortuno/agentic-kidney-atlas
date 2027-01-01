@@ -153,7 +153,7 @@ def strip_adjacent_duplicates(text: str, gene: str | None, evidence: list[dict],
 
 
 def check(text: str, gene: str | None, evidence: list[dict], extra_values: set[float] | None = None,
-          numeric_claims: list[dict] | None = None) -> dict:
+          numeric_claims: list[dict] | None = None, *, contextual: bool = True) -> dict:
     """Return unmatched numbers and direction contradictions for one statement."""
     # Never accept a number merely because it occurs elsewhere in the evidence,
     # a ranking row, a date, an identifier or a global summary.
@@ -193,7 +193,11 @@ def check(text: str, gene: str | None, evidence: list[dict], extra_values: set[f
                     context_mismatch = True
         if context_mismatch or len(candidates) != 1 or (n["percent"] and field not in FRACTION_FIELDS) or not _matches(n, candidates):
             unmatched.append(n["text"])
-    return {"unmatched_numbers": unmatched, "direction_contradiction": _direction(text, gene, evidence),
+    from . import assertion_scope
+    contradiction, review = assertion_scope.assess(text, gene, evidence) if contextual else (None, None)
+    return {"unmatched_numbers": unmatched,
+            "direction_review": (review or assertion_scope.needs_review(text, evidence)) if contextual else None,
+            "direction_contradiction": contradiction or _direction(text, gene, evidence),
             "numeric_binding_errors": binding_errors,
             "scope_mismatch": cohort_scope_mismatch(text, gene, evidence)}
 

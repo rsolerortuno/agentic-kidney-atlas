@@ -67,10 +67,12 @@ def _de_gene(stmt: dict, store) -> bool:
     return bool(genes)
 
 
-def run(run_dir: Path, seed: int = 7, out_path: Path | None = None) -> dict:
+def _measure(run_dir: Path, seed: int, *, contextual: bool) -> dict:
     findings = json.loads((Path(run_dir) / "findings.json").read_text(encoding="utf-8"))
-    from .provenance import load_basis
-    v = Verifier(basis=load_basis(Path(run_dir)))
+    from .provenance import load_basis, run_store
+    # Match verify_final, including the run-specific quote and literature registries.
+    v = Verifier(store=run_store(Path(run_dir)), conv_path=Path(run_dir) / "convergence.json",
+                 basis=load_basis(Path(run_dir)), contextual=contextual)
     rng = random.Random(seed)
 
     def caught(stmt) -> bool:
@@ -115,7 +117,16 @@ def run(run_dir: Path, seed: int = 7, out_path: Path | None = None) -> dict:
                                   if d["applied_with_de_evidence"] else None)
     res = {"run": Path(run_dir).name, "statements_passing": len(stmts), "seed": seed, "corruptions": out,
            "scope": "Detection of deliberately corrupted copies of statements that pass verification; a missed "
-                    "corruption is a statement the automatic checks would accept although it is wrong."}
+                    "mutation may be a non-biological edit. Review flags are not detections."}
+    return res
+
+
+def run(run_dir: Path, seed: int = 7, out_path: Path | None = None) -> dict:
+    """Preserve the published replay and separately report the current verifier."""
+    res = _measure(run_dir, seed, contextual=False)
+    res["protocol"] = "published"
+    res["contextual"] = _measure(run_dir, seed, contextual=True)
+    res["contextual"]["protocol"] = "contextual_v1"
     from .paths import ROOT
     (out_path or ROOT / "evals" / "verifier_sabotage.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     return res
@@ -126,4 +137,5 @@ if __name__ == "__main__":
     from .paths import RUNS
     r = run(RUNS / (sys.argv[1] if len(sys.argv) > 1 else "2026-11-03"))
     print(json.dumps({k: {x: v[x] for x in ("applied", "caught", "rate")} for k, v in r["corruptions"].items()}, indent=1))
+    print("contextual direction:", r["contextual"]["corruptions"]["direction"]["rate"])
     print("direction with DE evidence:", r["corruptions"]["direction"]["rate_with_de_evidence"])
